@@ -1,7 +1,7 @@
 import type { GuessRound } from "@/games/shared/types";
 
-/** Which number decided a round: Last.fm play count, or Deezer popularity when plays are missing. */
-export type Measure = "lastfm" | "deezer";
+/** Which number decided a round: ListenBrainz listens, or Deezer popularity when listens are missing. */
+export type Measure = "listenbrainz" | "deezer";
 
 /** One dealt round: key = round number (1-based); `values` holds each song's number for the reveal. */
 export type MostPlayedRound = GuessRound & {

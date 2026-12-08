@@ -1,6 +1,56 @@
-POOL 4000 songs (top 4000 by Deezer popularity) · with Last.fm play counts: 0
+POOL 4000 songs (top 4000 by Deezer popularity) · with ListenBrainz listens: 2685
 
-TOP 50 BY LAST.FM PLAYS
+TOP 50 BY LISTENBRAINZ LISTENS
+      27,217  D-block & S-te-fan – Music Made Addict
+      17,770  DJ Paul Elstak & K&A – Luv U More
+      17,378  Neophyte – Braincracking
+      17,149  Technoboy – Ti Sento
+      17,072  Angerfist – Fuck Off
+      13,881  Scope DJ – Lockdown
+      12,924  Noisecontrollers – Attack Again
+      12,869  3 Steps Ahead – Drop It
+      12,033  Technoboy – Catfight
+      11,067  Evil Activities – No Place to Hide
+      10,786  Noisecontrollers – Gimme Love
+      10,768  Akira – Piece of Heaven
+      10,337  Neophyte & Stunned Guys – Army Of Hardcore
+      10,254  DJ Paul Elstak – Rainbow in the Sky
+      10,165  Dr. Peacock – Trip to Valhalla
+      10,164  The Prophet & Lil Texas & Revedge – Wanna Play?
+       9,769  Ran-D – Zombie
+       9,758  Noisecontrollers – Revolution Is Here
+       9,623  DJ Paul Elstak – Life Is Like a Dance
+       8,480  Art of Fighters – Artwork
+       8,389  Angerfist – Incoming
+       7,943  Darren Styles & Code Black – Feel Love
+       7,918  Dutch Master – Recalled To Life
+       7,850  Tha Playah – Why So serious
+       7,757  Lil Texas – Die Young
+       7,388  Technoboy & Technoboy and Ruffian & Ruffian – The Undersound
+       7,304  Akira – Million Miles from Home
+       7,110  Psyko Punkz – Bassboom
+       7,097  Tha Playah – Walking The Line
+       6,762  Korsakoff – Pink Noise
+       6,438  Darren Styles – Us Against the World
+       6,337  Project One – Life Beyond Earth
+       6,108  D-block & S-te-fan – Rockin Ur Mind
+       5,662  Endymion & Art of Fighters & Lilly Julian – A New Today
+       4,996  The Prophet & Brennan Heart – Wake Up
+       4,962  Dr. Peacock – Trip to Ireland
+       4,944  Da Tweekaz – Jägermeister
+       4,858  Radium – Renegade Return
+       4,771  Art of Fighters – Nirvana of noise (Official Dominator Anthem 2011)
+       4,733  Angerfist – Pissin' Razorbladez
+       4,701  Crypsis & Sasha F – Get Hit
+       4,679  Rotterdam Terror Corps – The Horror
+       4,621  Angerfist & Outblast – Odious
+       4,620  Headhunterz & Wildstylez – The Story Unfolds
+       4,598  Evil Activities & Panic – Never Fall Asleep
+       4,466  Art of Fighters & Nikkita – Symphony of the dead
+       4,461  Headhunterz & Wildstylez – The Art Of Creation
+       4,442  Angerfist & Dyprax – The Pearly Gates
+       4,339  Headhunterz & Sub Zero Project – Our Church
+       4,229  Davide Sonar – All Of Me
 
 TOP 50 BY DEEZER POPULARITY
   716012  Yoshiko – Lean On
@@ -71,6 +121,7 @@ ARTISTS IN THE POOL (songs)
   39  Remzcore
   39  D-Sturb
   39  Radical Redemption
+  39  MAD DOG
   38  D-Frek
   38  Coone
   38  GPF
@@ -89,7 +140,6 @@ ARTISTS IN THE POOL (songs)
   31  Billx
   31  The Prophet
   31  Jebroer
-  31  MAD DOG
   30  KELTEK
   29  TNT
   29  DJ Paul Elstak
@@ -103,11 +153,11 @@ ARTISTS IN THE POOL (songs)
   27  JKLL
   27  Gunz For Hire
   27  Anderex
+  27  Wildstylez
   27  Atmozfears
   27  Anime
   27  Fraw
   26  Hysta
-  26  Wildstylez
   26  Korsakoff
   26  Odium
   26  Wasted Penguinz
@@ -137,6 +187,7 @@ ARTISTS IN THE POOL (songs)
   21  Psyko Punkz
   21  HET POMPSTATION
   21  Hyperverb
+  21  Dr. Rude
   20  Krowdexx
   20  Toza
   20  Vertile
@@ -144,27 +195,26 @@ ARTISTS IN THE POOL (songs)
   20  Deezl
   19  Mutilator
   18  Bloodlust
+  18  Spitnoise
   18  E-force
   18  Irradiate
   18  Mr. Bassmeister
-  18  DR Rude
   17  Galactixx
   17  Dither
-  17  Spitnoise
   17  Satirized
-  17  Tha Playah
   17  Primeshock
   17  Rotterdam Terror Corps
+  17  Promo
   16  Bass Modulators
   16  Radium
   16  F. Noize
   16  Broken Minds
   16  Exproz
+  16  Tha Playah
   16  Cyber Gunz
   16  Devin Wild
   16  The Pitcher
   16  B-Front
-  16  Promo
   15  Kruelty
   15  Le Bask
   15  reflexx
@@ -193,6 +243,7 @@ ARTISTS IN THE POOL (songs)
   11  EQUAL2
   11  The Whistlers
   11  Partyraiser
+  11  Painbringer
   11  Ransom
   11  Adjuzt
   11  D-Charged
@@ -200,12 +251,10 @@ ARTISTS IN THE POOL (songs)
   11  Ophidian
   10  Project One
   10  Activator
-  10  Technoboy
   10  Endymion
-  10  Painbringer
-  10  DJ MAD DOG
   10  Demi Kanon
    9  Crude Intentions
+   9  Technoboy
    9  The Sickest Squad
    9  Audiofreq
    9  Digital Punk
@@ -248,6 +297,7 @@ ARTISTS IN THE POOL (songs)
    5  Noize Suppressor
    5  Rebourne
    5  Bulletproof
+   5  MYST
    5  Dj Thera
    5  Crypton
    5  Envine
@@ -263,7 +313,6 @@ ARTISTS IN THE POOL (songs)
    4  Outblast
    4  Noisekick
    4  Luminite
-   4  MYST
    4  Level One
    4  Chaotic Hostility
    4  Hellfish
@@ -276,7 +325,6 @@ ARTISTS IN THE POOL (songs)
    4  Clockartz
    3  Rob Gee
    3  Predator
-   3  Dr. Rude
    3  Akira
    3  DJ Chosen Few
    3  Crystal Lake
@@ -293,6 +341,7 @@ ARTISTS IN THE POOL (songs)
    2  Invector
    2  Day-Mar
    2  Tieum
+   2  Detest
    2  Sirio
    2  Scope DJ
    2  Scarra
@@ -309,9 +358,7 @@ ARTISTS IN THE POOL (songs)
    1  Bioweapon
    1  Stormtrooper
    1  Imperial
-   1  IsaAc
    1  Tuneboy
-   1  Detest
    1  DJ Duro
    1  Uncaged
    1  Dyprax
@@ -331,5 +378,4 @@ ARTISTS IN THE POOL (songs)
    1  RVAGE
    1  Chain Reaction
    1  Ncrypta
-   1  Dj Promo
    1  Energyzed

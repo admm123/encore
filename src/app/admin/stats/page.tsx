@@ -103,8 +103,8 @@ export default async function StatsPage() {
 
       <h2 className="font-display mt-12 text-2xl font-bold">Most Played</h2>
       <p className="mt-1 text-sm text-white/50">
-        Rounds are dealt at random. If Deezer-ranked rounds are found much less often than Last.fm ones, add the
-        Last.fm key and rerun <code>npm run pipeline:most-played</code> + <code>npm run db:seed</code>.
+        Rounds are dealt at random. A round is ranked by ListenBrainz listens when all its songs have them, otherwise
+        by Deezer popularity. To refresh the numbers: <code>npm run pipeline:most-played</code> + <code>npm run db:seed</code>.
       </p>
 
       <div className="grid gap-6 lg:grid-cols-2">
@@ -118,7 +118,7 @@ export default async function StatsPage() {
         <Card title="Found the #1, by what decided the round">
           <Table
             head={["Ranked by", "Rounds", "Picks", "Found #1", "Avg points"]}
-            rows={mpMeasure.map((m) => [m.measure === "lastfm" ? "Last.fm plays" : "Deezer popularity", m.rounds, m.picks, `${m.topRate}%`, m.avgPoints])}
+            rows={mpMeasure.map((m) => [m.measure === "listenbrainz" ? "ListenBrainz listens" : "Deezer popularity", m.rounds, m.picks, `${m.topRate}%`, m.avgPoints])}
             empty="No rounds yet."
           />
         </Card>

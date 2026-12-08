@@ -37,6 +37,12 @@ export function cached(file) {
       if (++dirty % 25 === 0) writeJson(file, data);
       return data[key];
     },
+    /** the cached value without fetching (undefined when not cached) */
+    peek: (key) => data[key],
+    set(key, value) {
+      data[key] = value;
+      if (++dirty % 25 === 0) writeJson(file, data);
+    },
     save: () => writeJson(file, data),
   };
 }

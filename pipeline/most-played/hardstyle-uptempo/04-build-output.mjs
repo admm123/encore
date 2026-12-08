@@ -6,29 +6,29 @@ import { readJson, writeJson } from "../lib.mjs";
 
 const POOL_SIZE = 4000; // most popular songs on Deezer; further down they get too obscure to guess
 
-const lastfm = readJson("data/lastfm.json", {});
+const listens = readJson("data/listens.json", {}); // from step 3
 const pool = readJson("data/tracks.json", [])
   .slice(0, POOL_SIZE)
   .map((t) => {
-    const lf = lastfm[String(t.id)];
+    const lb = listens[String(t.id)];
     return {
       id: t.id,
       artist: t.artist,
       title: t.title,
       deezerRank: t.rank,
-      lastfmPlays: lf?.plays || null,
-      lastfmListeners: lf?.listeners || null,
+      listens: lb?.listens || null,
+      listeners: lb?.listeners || null,
     };
   });
 writeJson("output/tracks-hardstyle-uptempo.json", pool);
 
-const withPlays = pool.filter((t) => t.lastfmPlays);
+const withPlays = pool.filter((t) => t.listens);
 const fmt = (n) => n.toLocaleString("en");
 const report = [
-  `POOL ${pool.length} songs (top ${POOL_SIZE} by Deezer popularity) · with Last.fm play counts: ${withPlays.length}`,
+  `POOL ${pool.length} songs (top ${POOL_SIZE} by Deezer popularity) · with ListenBrainz listens: ${withPlays.length}`,
   "",
-  "TOP 50 BY LAST.FM PLAYS",
-  ...[...withPlays].sort((a, b) => b.lastfmPlays - a.lastfmPlays).slice(0, 50).map((t) => `${fmt(t.lastfmPlays).padStart(12)}  ${t.artist} – ${t.title}`),
+  "TOP 50 BY LISTENBRAINZ LISTENS",
+  ...[...withPlays].sort((a, b) => b.listens - a.listens).slice(0, 50).map((t) => `${fmt(t.listens).padStart(12)}  ${t.artist} – ${t.title}`),
   "",
   "TOP 50 BY DEEZER POPULARITY",
   ...pool.slice(0, 50).map((t) => `${String(t.deezerRank).padStart(8)}  ${t.artist} – ${t.title}`),
@@ -39,4 +39,4 @@ const report = [
     .map(([a, n]) => `${String(n).padStart(4)}  ${a}`),
 ];
 fs.writeFileSync("data/report.txt", report.join("\n"));
-console.log(`pool ${pool.length}, with Last.fm plays ${withPlays.length}, artists ${new Set(pool.map((t) => t.artist.split(" & ")[0])).size}`);
+console.log(`pool ${pool.length}, with ListenBrainz listens ${withPlays.length}, artists ${new Set(pool.map((t) => t.artist.split(" & ")[0])).size}`);

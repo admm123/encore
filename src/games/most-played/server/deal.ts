@@ -6,7 +6,7 @@ import { shuffle } from "@/lib/random";
 import { SONGS_PER_ROUND } from "../config";
 import type { Measure, MostPlayedRound } from "../types";
 
-type PoolTrack = { id: number; artist: string; title: string; deezerRank: number; lastfmPlays: number | null };
+type PoolTrack = { id: number; artist: string; title: string; deezerRank: number; listens: number | null };
 
 // The pool of a genre changes only when the seed runs: keep it in memory for a few minutes.
 const POOL_TTL_MS = 5 * 60_000;
@@ -21,7 +21,7 @@ async function pool(genreId: string): Promise<PoolTrack[]> {
       artist: mostPlayedTracks.artist,
       title: mostPlayedTracks.title,
       deezerRank: mostPlayedTracks.deezerRank,
-      lastfmPlays: mostPlayedTracks.lastfmPlays,
+      listens: mostPlayedTracks.listens,
     })
     .from(mostPlayedTracks)
     .where(eq(mostPlayedTracks.genreId, genreId));
@@ -45,7 +45,7 @@ const mainArtist = (t: PoolTrack) => t.artist.split(" & ")[0].toLowerCase();
 /**
  * Deals a fresh, random game: `count` rounds of 10 songs, no song twice in a game, no artist
  * twice in a round, and (while the pool allows) none of the songs the browser saw recently.
- * A round is ranked by Last.fm plays when all 10 songs have them, otherwise by Deezer popularity,
+ * A round is ranked by ListenBrainz listens when all 10 songs have them, otherwise by Deezer popularity,
  * and only rounds with a clear #1 and #2 (no ties) are used.
  */
 export async function dealRounds(genreId: string, count: number, recentlySeen: number[]): Promise<MostPlayedRound[]> {
@@ -53,10 +53,15 @@ export async function dealRounds(genreId: string, count: number, recentlySeen: n
   const needed = count * SONGS_PER_ROUND;
   if (all.length < needed * 2) throw new Error(`genre ${genreId} has too few songs`);
 
+  // Real play counts beat popularity scores: when enough songs have ListenBrainz listens, deal
+  // only those, so every round can be ranked by listens (a round needs them for all 10 songs).
+  const withListens = all.filter((t) => t.listens);
+  const candidates = withListens.length >= needed * 4 ? withListens : all;
+
   const seen = new Set(recentlySeen);
   // forget the oldest "seen" songs if too few fresh ones are left
-  const fresh = all.filter((t) => !seen.has(t.id));
-  const usable = fresh.length >= needed * 3 ? fresh : all;
+  const fresh = candidates.filter((t) => !seen.has(t.id));
+  const usable = fresh.length >= needed * 3 ? fresh : candidates;
 
   const tiers = TIERS.map((tier, i) => {
     const from = Math.floor((i === 0 ? 0 : TIERS[i - 1].upTo) * usable.length);
@@ -80,8 +85,8 @@ export async function dealRounds(genreId: string, count: number, recentlySeen: n
     }
     if (songs.length < SONGS_PER_ROUND) break;
 
-    const measure: Measure = songs.every((s) => s.lastfmPlays) ? "lastfm" : "deezer";
-    const value = (s: PoolTrack) => (measure === "lastfm" ? s.lastfmPlays! : s.deezerRank);
+    const measure: Measure = songs.every((s) => s.listens) ? "listenbrainz" : "deezer";
+    const value = (s: PoolTrack) => (measure === "listenbrainz" ? s.listens! : s.deezerRank);
     const ranked = [...songs].sort((a, b) => value(b) - value(a));
     if (value(ranked[0]) === value(ranked[1]) || value(ranked[1]) === value(ranked[2])) {
       // a tie: put the songs back in a different order and try again

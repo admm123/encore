@@ -13,6 +13,16 @@ const VERSION_NOISE = /\((radio|extended|original|club|pro|short|single|album)?\
 // but their songs aren't used (Showtek's top tracks are EDM, not their early hardstyle).
 const NO_SONGS_FROM = new Set(["Showtek"].map(norm));
 
+// One artist with two Deezer profiles: songs of the alias are counted as the main profile's
+// (so the artist shows under one name and never twice in the same round). Deezer artist ids.
+const ALIASES = {
+  198838: { id: 310392, name: "Dj Isaac" }, // "IsaAc"
+  158943: { id: 190662, name: "MAD DOG" }, // "DJ MAD DOG"
+  873939: { id: 535246, name: "Dr. Rude" }, // "DR Rude"
+  158924: { id: 184138, name: "Promo" }, // "Dj Promo"
+};
+const unalias = (c) => ALIASES[c.id] ?? c;
+
 const artists = readJson("data/artists.json", []);
 const accepted = new Set(artists.map((a) => a.id));
 const topCache = cached("data/deezer-top.json");
@@ -34,8 +44,11 @@ for (const a of artists) {
     })),
   );
   if (NO_SONGS_FROM.has(norm(a.name))) continue;
-  for (const t of tracks) {
+  for (const original of tracks) {
     raw++;
+    // same artist under two profiles in one song (e.g. "MAD DOG & DJ MAD DOG") → once
+    const credited = original.artists.map(unalias).filter((c, i, all) => all.findIndex((x) => x.id === c.id) === i);
+    const t = { ...original, artists: credited };
     if (!t.preview || t.readable === false) continue;
     // the main (first) artist must be a hardstyle/uptempo artist, not a pop act featuring one
     if (!accepted.has(t.artists[0].id) || NO_SONGS_FROM.has(norm(t.artists[0].name))) continue;

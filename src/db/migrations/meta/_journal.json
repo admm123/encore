@@ -22,6 +22,20 @@
       "when": 1796755833915,
       "tag": "0002_most_played",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796757167549,
+      "tag": "0003_listenbrainz_add",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796757169462,
+      "tag": "0004_listenbrainz_drop_lastfm",
+      "breakpoints": true
     }
   ]
 }

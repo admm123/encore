@@ -29,8 +29,8 @@ type TrackFile = {
   artist: string;
   title: string;
   deezerRank: number;
-  lastfmPlays: number | null;
-  lastfmListeners: number | null;
+  listens: number | null;
+  listeners: number | null;
 }[];
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
@@ -101,12 +101,12 @@ async function main() {
             artist: t.artist,
             title: t.title,
             deezerRank: t.deezerRank,
-            lastfmPlays: t.lastfmPlays,
-            lastfmListeners: t.lastfmListeners,
+            listens: t.listens,
+            listeners: t.listeners,
           })),
         );
       }
-      console.log(`${genre.id}: ${tracks.length} songs, ${tracks.filter((t) => t.lastfmPlays).length} with Last.fm plays`);
+      console.log(`${genre.id}: ${tracks.length} songs, ${tracks.filter((t) => t.listens).length} with ListenBrainz listens`);
     }
   });
   console.log(`games: ${GAMES.length}, editions: ${EDITIONS.length}, genres: ${GENRES.length}`);

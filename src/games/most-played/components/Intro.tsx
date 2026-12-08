@@ -110,7 +110,7 @@ export function Intro({
       </motion.div>
 
       <p className="mt-8 max-w-lg text-xs text-white/40">
-        Song previews and popularity: Deezer · Play counts: Last.fm (when every song in a round has one, otherwise
+        Song previews and popularity: Deezer · Play counts: ListenBrainz (when every song in a round has one, otherwise
         Deezer popularity decides)
       </p>
     </motion.main>

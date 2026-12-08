@@ -3579,10 +3579,10 @@
  {
   "id": 3605364382,
   "title": "Life's A Bitch",
-  "artist": "LNY TNZ & Jebroer & DR Rude",
+  "artist": "LNY TNZ & Jebroer & Dr. Rude",
   "artistIds": [
    194191,
-   873939,
+   535246,
    4854506
   ],
   "rank": 357496
@@ -10371,9 +10371,9 @@
  {
   "id": 80864840,
   "title": "Nothing else matters",
-  "artist": "DJ MAD DOG",
+  "artist": "MAD DOG",
   "artistIds": [
-   158943
+   190662
   ],
   "rank": 267632
  },
@@ -11321,9 +11321,9 @@
  {
   "id": 3909463471,
   "title": "Fire Bomb",
-  "artist": "DJ MAD DOG & Omaks & ENERGIC",
+  "artist": "MAD DOG & Omaks & ENERGIC",
   "artistIds": [
-   158943,
+   190662,
    98275262,
    303815291
   ],
@@ -11432,9 +11432,9 @@
  {
   "id": 2700250742,
   "title": "Move Your Feet",
-  "artist": "DR Rude",
+  "artist": "Dr. Rude",
   "artistIds": [
-   873939
+   535246
   ],
   "rank": 258719
  },
@@ -11595,9 +11595,9 @@
  {
   "id": 4136483861,
   "title": "'t Rode Licht",
-  "artist": "DR Rude & LARSTIG & GASDROP & Johan Kettenburg",
+  "artist": "Dr. Rude & LARSTIG & GASDROP & Johan Kettenburg",
   "artistIds": [
-   873939,
+   535246,
    4115489,
    361530372
   ],
@@ -11796,10 +11796,10 @@
  {
   "id": 432680492,
   "title": "From The Ashes",
-  "artist": "Angerfist & DJ MAD DOG",
+  "artist": "Angerfist & MAD DOG",
   "artistIds": [
    15746,
-   158943
+   190662
   ],
   "rank": 255325
  },
@@ -15444,9 +15444,9 @@
  {
   "id": 3066137861,
   "title": "Bietje Bas",
-  "artist": "DR Rude & Schorre Chef & MC Vals",
+  "artist": "Dr. Rude & Schorre Chef & MC Vals",
   "artistIds": [
-   873939,
+   535246,
    13345801
   ],
   "rank": 228816
@@ -18560,15 +18560,6 @@
   "rank": 211828
  },
  {
-  "id": 118029170,
-  "title": "Burn",
-  "artist": "IsaAc",
-  "artistIds": [
-   198838
-  ],
-  "rank": 211777
- },
- {
   "id": 677031852,
   "title": "Miracles",
   "artist": "Refuzion & fawlin",
@@ -19097,15 +19088,6 @@
    72495542
   ],
   "rank": 208811
- },
- {
-  "id": 2306232305,
-  "title": "Energy 1996",
-  "artist": "DJ MAD DOG",
-  "artistIds": [
-   158943
-  ],
-  "rank": 208716
  },
  {
   "id": 2713627852,
@@ -21753,9 +21735,9 @@
  {
   "id": 1257469932,
   "title": "Atlantis 2021",
-  "artist": "DR Rude",
+  "artist": "Dr. Rude",
   "artistIds": [
-   873939
+   535246
   ],
   "rank": 194518
  },
@@ -21960,10 +21942,10 @@
  {
   "id": 80864788,
   "title": "Apocalypse",
-  "artist": "Art of Fighters & DJ MAD DOG",
+  "artist": "Art of Fighters & MAD DOG",
   "artistIds": [
    16152,
-   158943
+   190662
   ],
   "rank": 193648
  },
@@ -22172,9 +22154,9 @@
  {
   "id": 3576078661,
   "title": "Dogfight",
-  "artist": "DJ MAD DOG",
+  "artist": "MAD DOG",
   "artistIds": [
-   158943
+   190662
   ],
   "rank": 192650
  },
@@ -22316,10 +22298,10 @@
  {
   "id": 80864848,
   "title": "Hardcore machine",
-  "artist": "Anime & DJ MAD DOG",
+  "artist": "Anime & MAD DOG",
   "artistIds": [
    147485,
-   158943
+   190662
   ],
   "rank": 192027
  },
@@ -22795,10 +22777,10 @@
  {
   "id": 4067572461,
   "title": "Let It Rip",
-  "artist": "DR Rude & Pat B",
+  "artist": "Dr. Rude & Pat B",
   "artistIds": [
    364072,
-   873939
+   535246
   ],
   "rank": 189603
  },
@@ -24024,9 +24006,9 @@
  {
   "id": 79385529,
   "title": "Welcome down",
-  "artist": "DJ MAD DOG",
+  "artist": "MAD DOG",
   "artistIds": [
-   158943
+   190662
   ],
   "rank": 184481
  },
@@ -24108,9 +24090,9 @@
  {
   "id": 106840654,
   "title": "Not my tempo",
-  "artist": "DJ MAD DOG",
+  "artist": "MAD DOG",
   "artistIds": [
-   158943
+   190662
   ],
   "rank": 183900
  },
@@ -25875,10 +25857,10 @@
  {
   "id": 98958214,
   "title": "Namasté motherfuckers",
-  "artist": "Rob Gee & DJ MAD DOG",
+  "artist": "Rob Gee & MAD DOG",
   "artistIds": [
    66607,
-   158943
+   190662
   ],
   "rank": 176336
  },
@@ -26550,10 +26532,10 @@
  {
   "id": 4350310862,
   "title": "Rave Cave",
-  "artist": "Crude Intentions & DR Rude & Ruthless",
+  "artist": "Crude Intentions & Dr. Rude & Ruthless",
   "artistIds": [
+   535246,
    647718,
-   873939,
    9190246,
    349890952
   ],
@@ -27020,10 +27002,10 @@
  {
   "id": 4278387152,
   "title": "House Of God",
-  "artist": "DR Rude & The Darkraver",
+  "artist": "Dr. Rude & The Darkraver",
   "artistIds": [
    158940,
-   873939
+   535246
   ],
   "rank": 171253
  },
@@ -27271,10 +27253,10 @@
  {
   "id": 79385733,
   "title": "Fire",
-  "artist": "Noize Suppressor & DJ MAD DOG",
+  "artist": "Noize Suppressor & MAD DOG",
   "artistIds": [
    119858,
-   158943
+   190662
   ],
   "rank": 170366
  },
@@ -27357,9 +27339,9 @@
  {
   "id": 3885970851,
   "title": "Oldschool Lovers",
-  "artist": "Adaro & DR Rude",
+  "artist": "Adaro & Dr. Rude",
   "artistIds": [
-   873939,
+   535246,
    1419686
   ],
   "rank": 170204
@@ -27385,9 +27367,9 @@
  {
   "id": 576243682,
   "title": "Embrace The Fire",
-  "artist": "DJ MAD DOG & Tha Playah",
+  "artist": "MAD DOG & Tha Playah",
   "artistIds": [
-   158943,
+   190662,
    433230
   ],
   "rank": 170146
@@ -27587,9 +27569,9 @@
  {
   "id": 80864828,
   "title": "A night of madness",
-  "artist": "DJ MAD DOG",
+  "artist": "MAD DOG",
   "artistIds": [
-   158943
+   190662
   ],
   "rank": 169363
  },
@@ -28449,9 +28431,9 @@
  {
   "id": 4136504091,
   "title": "Red Light District",
-  "artist": "DR Rude & Potato & Playboyz",
+  "artist": "Dr. Rude & Potato & Playboyz",
   "artistIds": [
-   873939,
+   535246,
    1197448,
    236126671
   ],
@@ -28992,9 +28974,9 @@
  {
   "id": 110576204,
   "title": "Here comes the madness",
-  "artist": "DJ MAD DOG",
+  "artist": "MAD DOG",
   "artistIds": [
-   158943
+   190662
   ],
   "rank": 164973
  },
@@ -29023,9 +29005,9 @@
  {
   "id": 85077254,
   "title": "Rewind #TiH",
-  "artist": "DJ MAD DOG",
+  "artist": "MAD DOG",
   "artistIds": [
-   158943
+   190662
   ],
   "rank": 164762
  },
@@ -29303,9 +29285,9 @@
  {
   "id": 2079978167,
   "title": "Tell Me Now",
-  "artist": "Crude Intentions & DR Rude",
+  "artist": "Crude Intentions & Dr. Rude",
   "artistIds": [
-   873939,
+   535246,
    9190246
   ],
   "rank": 164083
@@ -29369,9 +29351,9 @@
  {
   "id": 358772831,
   "title": "Out of Heaven",
-  "artist": "DR Rude & Jesse Lyons",
+  "artist": "Dr. Rude & Jesse Lyons",
   "artistIds": [
-   873939,
+   535246,
    5759784
   ],
   "rank": 163981
@@ -29394,16 +29376,6 @@
    14193815
   ],
   "rank": 163882
- },
- {
-  "id": 3059296381,
-  "title": "Enter The Time Machine",
-  "artist": "Tha Playah & DJ MAD DOG",
-  "artistIds": [
-   158943,
-   433230
-  ],
-  "rank": 163880
  },
  {
   "id": 2930388021,
@@ -29560,11 +29532,11 @@
  {
   "id": 1915217267,
   "title": "Digital Nation",
-  "artist": "Technoboy & IsaAc & Tuneboy",
+  "artist": "Technoboy & Dj Isaac & Tuneboy",
   "artistIds": [
    69202,
    189469,
-   198838
+   310392
   ],
   "rank": 163419
  },
@@ -29790,9 +29762,9 @@
  {
   "id": 4374872211,
   "title": "I Feel Love",
-  "artist": "Crude Intentions & DR Rude",
+  "artist": "Crude Intentions & Dr. Rude",
   "artistIds": [
-   873939,
+   535246,
    9190246
   ],
   "rank": 162250
@@ -30603,9 +30575,9 @@
  {
   "id": 2107392377,
   "title": "Euphoria",
-  "artist": "DR Rude & Kane Scott",
+  "artist": "Dr. Rude & Kane Scott",
   "artistIds": [
-   873939,
+   535246,
    87681222
   ],
   "rank": 159369
@@ -31464,16 +31436,6 @@
   "rank": 157011
  },
  {
-  "id": 628387922,
-  "title": "Embrace The Fire",
-  "artist": "MAD DOG & Tha Playah",
-  "artistIds": [
-   190662,
-   433230
-  ],
-  "rank": 157008
- },
- {
   "id": 945824012,
   "title": "Kick It",
   "artist": "Dither",
@@ -31735,10 +31697,10 @@
  {
   "id": 491609762,
   "title": "Symmetry",
-  "artist": "Anime & DJ MAD DOG",
+  "artist": "Anime & MAD DOG",
   "artistIds": [
    147485,
-   158943
+   190662
   ],
   "rank": 156090
  },
@@ -32823,9 +32785,9 @@
  {
   "id": 1839410267,
   "title": "Sweet Caroline",
-  "artist": "DR Rude & 2nd Bass",
+  "artist": "Dr. Rude & 2nd Bass",
   "artistIds": [
-   873939,
+   535246,
    7961242
   ],
   "rank": 152704
@@ -33569,9 +33531,9 @@
  {
   "id": 95438146,
   "title": "Groundstomp",
-  "artist": "DR Rude & Phrantic",
+  "artist": "Dr. Rude & Phrantic",
   "artistIds": [
-   873939,
+   535246,
    1479857
   ],
   "rank": 150122
@@ -35320,9 +35282,9 @@
  {
   "id": 446951932,
   "title": "We Are Perfect",
-  "artist": "DR Rude & Fred Maple",
+  "artist": "Dr. Rude & Fred Maple",
   "artistIds": [
-   873939,
+   535246,
    7154502
   ],
   "rank": 145981
@@ -35840,9 +35802,9 @@
  {
   "id": 1038973912,
   "title": "How Could It Be Wrong",
-  "artist": "DR Rude",
+  "artist": "Dr. Rude",
   "artistIds": [
-   873939
+   535246
   ],
   "rank": 144820
  },
@@ -37017,10 +36979,10 @@
  {
   "id": 119638068,
   "title": "Violent",
-  "artist": "Zatox & DJ MAD DOG & Zatox and DJ Mad Dog",
+  "artist": "Zatox & MAD DOG & Zatox and DJ Mad Dog",
   "artistIds": [
    58434,
-   158943,
+   190662,
    9895426
   ],
   "rank": 141342
@@ -37140,9 +37102,9 @@
  {
   "id": 1675447617,
   "title": "Rave For You",
-  "artist": "DR Rude & Kane Scott & Lune",
+  "artist": "Dr. Rude & Kane Scott & Lune",
   "artistIds": [
-   873939,
+   535246,
    87681222,
    109918562
   ],
@@ -37369,17 +37331,6 @@
   "rank": 140224
  },
  {
-  "id": 399462552,
-  "title": "911",
-  "artist": "Evil Activities & Evil Activities & DJ Mad Dog & DJ MAD DOG",
-  "artistIds": [
-   158927,
-   158943,
-   11200694
-  ],
-  "rank": 140188
- },
- {
   "id": 4213965092,
   "title": "Unstoppable Mind",
   "artist": "Manifest Destiny & T.M.O.",
@@ -37411,9 +37362,9 @@
  {
   "id": 137798957,
   "title": "Not Down With The Standard",
-  "artist": "Dj Promo",
+  "artist": "Promo",
   "artistIds": [
-   158924
+   184138
   ],
   "rank": 140014
  },
@@ -37655,9 +37606,9 @@
  {
   "id": 2240267137,
   "title": "Don't Let Me Down",
-  "artist": "DR Rude & Kane Scott",
+  "artist": "Dr. Rude & Kane Scott",
   "artistIds": [
-   873939,
+   535246,
    87681222
   ],
   "rank": 139258
@@ -38123,18 +38074,18 @@
  {
   "id": 3219071001,
   "title": "The Sound",
-  "artist": "DR Rude",
+  "artist": "Dr. Rude",
   "artistIds": [
-   873939
+   535246
   ],
   "rank": 137315
  },
  {
   "id": 983354542,
   "title": "Free Falling",
-  "artist": "DR Rude & Crude Intentions",
+  "artist": "Dr. Rude & Crude Intentions",
   "artistIds": [
-   873939,
+   535246,
    9190246
   ],
   "rank": 137285
@@ -38359,18 +38310,6 @@
    6457073
   ],
   "rank": 136316
- },
- {
-  "id": 360896641,
-  "title": "Digital Nation",
-  "artist": "Technoboy & Technoboy, Tuneboy and Dj Isaac & Tuneboy",
-  "artistIds": [
-   69202,
-   189469,
-   310392,
-   12438732
-  ],
-  "rank": 136269
  },
  {
   "id": 2932425081,
@@ -38673,9 +38612,9 @@
  {
   "id": 4139129471,
   "title": "Kabouterpost",
-  "artist": "DR Rude",
+  "artist": "Dr. Rude",
   "artistIds": [
-   873939
+   535246
   ],
   "rank": 134031
  },
@@ -39682,9 +39621,9 @@
  {
   "id": 118029178,
   "title": "Apocalypse",
-  "artist": "DR Rude",
+  "artist": "Dr. Rude",
   "artistIds": [
-   873939
+   535246
   ],
   "rank": 128114
  },
@@ -39930,9 +39869,9 @@
  {
   "id": 2336440415,
   "title": "Work My Body",
-  "artist": "DR Rude",
+  "artist": "Dr. Rude",
   "artistIds": [
-   873939
+   535246
   ],
   "rank": 127313
  },
@@ -39949,10 +39888,10 @@
  {
   "id": 80864786,
   "title": "Rude motherfuckers",
-  "artist": "Lenny Dee & DJ MAD DOG",
+  "artist": "Lenny Dee & MAD DOG",
   "artistIds": [
    95140,
-   158943
+   190662
   ],
   "rank": 127170
  },
@@ -40308,9 +40247,9 @@
  {
   "id": 80864804,
   "title": "The future",
-  "artist": "DJ MAD DOG & MC Jeff",
+  "artist": "MAD DOG & MC Jeff",
   "artistIds": [
-   158943,
+   190662,
    4782701
   ],
   "rank": 125867
@@ -40717,9 +40656,9 @@
  {
   "id": 626326812,
   "title": "It's On",
-  "artist": "DR Rude & Alee",
+  "artist": "Dr. Rude & Alee",
   "artistIds": [
-   873939,
+   535246,
    112130552
   ],
   "rank": 124224
@@ -41253,10 +41192,10 @@
  {
   "id": 117680798,
   "title": "Ama shishi",
-  "artist": "Anime & DJ MAD DOG & DJ Mad Dog & AniMe",
+  "artist": "Anime & MAD DOG & DJ Mad Dog & AniMe",
   "artistIds": [
    147485,
-   158943,
+   190662,
    8280964
   ],
   "rank": 122654
@@ -41706,9 +41645,9 @@
  {
   "id": 1529890562,
   "title": "Natural High",
-  "artist": "DR Rude",
+  "artist": "Dr. Rude",
   "artistIds": [
-   873939
+   535246
   ],
   "rank": 121540
  },
@@ -42246,9 +42185,9 @@
  {
   "id": 105555538,
   "title": "Bullet Hole",
-  "artist": "DR Rude",
+  "artist": "Dr. Rude",
   "artistIds": [
-   873939
+   535246
   ],
   "rank": 119713
  },
@@ -44036,9 +43975,9 @@
  {
   "id": 1670639092,
   "title": "Wir Sind Wieder Da",
-  "artist": "DR Rude & Otto Wunderbar",
+  "artist": "Dr. Rude & Otto Wunderbar",
   "artistIds": [
-   873939,
+   535246,
    50136272
   ],
   "rank": 114680
@@ -44574,9 +44513,9 @@
  {
   "id": 2555389292,
   "title": "Alive",
-  "artist": "DR Rude & Kane Scott",
+  "artist": "Dr. Rude & Kane Scott",
   "artistIds": [
-   873939,
+   535246,
    87681222
   ],
   "rank": 113133
@@ -46349,9 +46288,9 @@
  {
   "id": 2827203712,
   "title": "Surrender",
-  "artist": "DJ MAD DOG & Johannes Schuster",
+  "artist": "MAD DOG & Johannes Schuster",
   "artistIds": [
-   158943,
+   190662,
    71456032
   ],
   "rank": 109238
@@ -46545,20 +46484,11 @@
   "rank": 108887
  },
  {
-  "id": 576243712,
-  "title": "Laughing Loud",
-  "artist": "DJ MAD DOG",
-  "artistIds": [
-   158943
-  ],
-  "rank": 108872
- },
- {
   "id": 539027962,
   "title": "Babylon Dead",
-  "artist": "DJ MAD DOG",
+  "artist": "MAD DOG",
   "artistIds": [
-   158943
+   190662
   ],
   "rank": 108792
  },
@@ -48935,9 +48865,9 @@
  {
   "id": 3693644122,
   "title": "One More",
-  "artist": "DR Rude & Runeforce",
+  "artist": "Dr. Rude & Runeforce",
   "artistIds": [
-   873939,
+   535246,
    128567292
   ],
   "rank": 102777
@@ -49329,10 +49259,10 @@
  {
   "id": 3164309311,
   "title": "Bitte Ein Bass!",
-  "artist": "DR Rude & The Darkraver & Lune",
+  "artist": "Dr. Rude & The Darkraver & Lune",
   "artistIds": [
    158940,
-   873939,
+   535246,
    280670161
   ],
   "rank": 101986
@@ -49407,10 +49337,10 @@
  {
   "id": 80864820,
   "title": "Party starter",
-  "artist": "Art of Fighters & DJ MAD DOG",
+  "artist": "Art of Fighters & MAD DOG",
   "artistIds": [
    16152,
-   158943
+   190662
   ],
   "rank": 101785
  },
@@ -50945,15 +50875,6 @@
   "rank": 97080
  },
  {
-  "id": 356862891,
-  "title": "Dj, Ease My Mind",
-  "artist": "IsaAc",
-  "artistIds": [
-   198838
-  ],
-  "rank": 97030
- },
- {
   "id": 604768542,
   "title": "Victorious",
   "artist": "Delete",
@@ -51439,9 +51360,9 @@
  {
   "id": 119899288,
   "title": "Exhale",
-  "artist": "DR Rude & Rebourne",
+  "artist": "Dr. Rude & Rebourne",
   "artistIds": [
-   873939,
+   535246,
    1003804
   ],
   "rank": 95493
@@ -52334,10 +52255,10 @@
  {
   "id": 79824232,
   "title": "Fight the power",
-  "artist": "DJ MAD DOG & Unexist",
+  "artist": "MAD DOG & Unexist",
   "artistIds": [
-   158943,
-   179700
+   179700,
+   190662
   ],
   "rank": 92638
  },
@@ -53648,9 +53569,9 @@
  {
   "id": 2042983577,
   "title": "In My House",
-  "artist": "DJ MAD DOG",
+  "artist": "MAD DOG",
   "artistIds": [
-   158943
+   190662
   ],
   "rank": 89069
  },
@@ -55197,9 +55118,9 @@
  {
   "id": 1435126742,
   "title": "Hypnotized",
-  "artist": "DR Rude",
+  "artist": "Dr. Rude",
   "artistIds": [
-   873939
+   535246
   ],
   "rank": 84236
  },
@@ -56095,15 +56016,6 @@
   "rank": 79766
  },
  {
-  "id": 374650581,
-  "title": "Dogfight",
-  "artist": "MAD DOG",
-  "artistIds": [
-   190662
-  ],
-  "rank": 79624
- },
- {
   "id": 374679421,
   "title": "La Nuit Noire",
   "artist": "The Pitcher",
@@ -56499,16 +56411,6 @@
   "rank": 78251
  },
  {
-  "id": 377332961,
-  "title": "Namaste Motherfuckers",
-  "artist": "MAD DOG & Rob Gee",
-  "artistIds": [
-   66607,
-   190662
-  ],
-  "rank": 78228
- },
- {
   "id": 2714073782,
   "title": "Go Down Low",
   "artist": "Crude Intentions & NLCK",
@@ -56589,9 +56491,9 @@
  {
   "id": 3575528641,
   "title": "Oranje Energie",
-  "artist": "Primeshock & DR Rude & Tim Schalkx",
+  "artist": "Primeshock & Dr. Rude & Tim Schalkx",
   "artistIds": [
-   873939,
+   535246,
    1579400,
    14193815
   ],
@@ -57019,9 +56921,9 @@
  {
   "id": 515079052,
   "title": "Drop That Low",
-  "artist": "DR Rude",
+  "artist": "Dr. Rude",
   "artistIds": [
-   873939
+   535246
   ],
   "rank": 76846
  },
@@ -57631,15 +57533,6 @@
    1650720
   ],
   "rank": 75277
- },
- {
-  "id": 2042983517,
-  "title": "Reset",
-  "artist": "DJ MAD DOG",
-  "artistIds": [
-   158943
-  ],
-  "rank": 75265
  },
  {
   "id": 438613932,
@@ -59197,15 +59090,6 @@
    5172238
   ],
   "rank": 71700
- },
- {
-  "id": 1146314802,
-  "title": "Aria",
-  "artist": "DJ MAD DOG",
-  "artistIds": [
-   158943
-  ],
-  "rank": 71689
  },
  {
   "id": 732202352,
@@ -62513,9 +62397,9 @@
  {
   "id": 507827102,
   "title": "SNPR (2018 Refixx)",
-  "artist": "DR Rude",
+  "artist": "Dr. Rude",
   "artistIds": [
-   873939
+   535246
   ],
   "rank": 64426
  },
@@ -64814,10 +64698,10 @@
  {
   "id": 80864822,
   "title": "Bassdrum bitch",
-  "artist": "Noize Suppressor & DJ MAD DOG",
+  "artist": "Noize Suppressor & MAD DOG",
   "artistIds": [
    119858,
-   158943
+   190662
   ],
   "rank": 55182
  },
@@ -64864,16 +64748,6 @@
    535430
   ],
   "rank": 55043
- },
- {
-  "id": 377333091,
-  "title": "Bassdrum Bitch",
-  "artist": "MAD DOG & Noize Suppressor",
-  "artistIds": [
-   119858,
-   190662
-  ],
-  "rank": 55030
  },
  {
   "id": 1630512702,
@@ -64970,15 +64844,6 @@
    9357714
   ],
   "rank": 54914
- },
- {
-  "id": 1008653092,
-  "title": "In My House",
-  "artist": "MAD DOG",
-  "artistIds": [
-   190662
-  ],
-  "rank": 54899
  },
  {
   "id": 80522684,
@@ -65456,10 +65321,10 @@
  {
   "id": 80864838,
   "title": "Get a life",
-  "artist": "Noize Suppressor & DJ MAD DOG & MC Jeff",
+  "artist": "Noize Suppressor & MAD DOG & MC Jeff",
   "artistIds": [
    119858,
-   158943,
+   190662,
    4782701
   ],
   "rank": 53788
@@ -66151,9 +66016,9 @@
  {
   "id": 141082155,
   "title": "It's War",
-  "artist": "DR Rude",
+  "artist": "Dr. Rude",
   "artistIds": [
-   873939
+   535246
   ],
   "rank": 51937
  },
@@ -66672,17 +66537,6 @@
   "rank": 50090
  },
  {
-  "id": 2714087772,
-  "title": "Oranje Energie",
-  "artist": "Primeshock & Dr. Rude & Tim Schalkx",
-  "artistIds": [
-   535246,
-   1579400,
-   14193815
-  ],
-  "rank": 50065
- },
- {
   "id": 1479364682,
   "title": "No Hero",
   "artist": "Mr. Ivex & R3T3P",
@@ -66714,9 +66568,9 @@
  {
   "id": 1331998942,
   "title": "Twisted",
-  "artist": "DR Rude & Crude Intentions",
+  "artist": "Dr. Rude & Crude Intentions",
   "artistIds": [
-   873939,
+   535246,
    9190246
   ],
   "rank": 49851
@@ -66827,9 +66681,9 @@
  {
   "id": 3066267481,
   "title": "Waar Is De After?",
-  "artist": "DR Rude & Schorre Chef & MC Vals",
+  "artist": "Dr. Rude & Schorre Chef & MC Vals",
   "artistIds": [
-   873939,
+   535246,
    13345801
   ],
   "rank": 49401
@@ -67847,9 +67701,9 @@
  {
   "id": 67040714,
   "title": "Believe",
-  "artist": "IsaAc",
+  "artist": "Dj Isaac",
   "artistIds": [
-   198838
+   310392
   ],
   "rank": 44857
  },
@@ -69689,9 +69543,9 @@
  {
   "id": 3604660442,
   "title": "Oorum Fever",
-  "artist": "Dj Promo",
+  "artist": "Promo",
   "artistIds": [
-   158924
+   184138
   ],
   "rank": 39138
  },
@@ -70435,9 +70289,9 @@
  {
   "id": 933107832,
   "title": "Nothing else matters",
-  "artist": "DJ MAD DOG & The Stunned Guys",
+  "artist": "MAD DOG & The Stunned Guys",
   "artistIds": [
-   158943,
+   190662,
    1421175
   ],
   "rank": 38072
@@ -70942,9 +70796,9 @@
  {
   "id": 80864826,
   "title": "Game over",
-  "artist": "DJ MAD DOG & Amnesys",
+  "artist": "MAD DOG & Amnesys",
   "artistIds": [
-   158943,
+   190662,
    1203871
   ],
   "rank": 37472
@@ -71887,9 +71741,9 @@
  {
   "id": 75146070,
   "title": "Groupie Love (150 Mix)",
-  "artist": "IsaAc & F8trix",
+  "artist": "Dj Isaac & F8trix",
   "artistIds": [
-   198838,
+   310392,
    2300441
   ],
   "rank": 35106
@@ -72508,10 +72362,10 @@
  {
   "id": 80864810,
   "title": "Disproving God",
-  "artist": "DJ MAD DOG & Unexist",
+  "artist": "MAD DOG & Unexist",
   "artistIds": [
-   158943,
-   179700
+   179700,
+   190662
   ],
   "rank": 33252
  },
@@ -73282,9 +73136,9 @@
  {
   "id": 1573791582,
   "title": "Yêu Dại Khờ",
-  "artist": "IsaAc",
+  "artist": "Dj Isaac",
   "artistIds": [
-   198838
+   310392
   ],
   "rank": 32397
  },
@@ -73498,10 +73352,10 @@
  {
   "id": 79824228,
   "title": "D3stroy the system",
-  "artist": "DJ MAD DOG & Unexist",
+  "artist": "MAD DOG & Unexist",
   "artistIds": [
-   158943,
-   179700
+   179700,
+   190662
   ],
   "rank": 32174
  },
@@ -73697,9 +73551,9 @@
  {
   "id": 750080572,
   "title": "Sunburst (170 Mix)",
-  "artist": "DR Rude",
+  "artist": "Dr. Rude",
   "artistIds": [
-   873939
+   535246
   ],
   "rank": 32031
  },
@@ -73979,9 +73833,9 @@
  {
   "id": 3576376601,
   "title": "A Real Voice #TiH",
-  "artist": "DJ MAD DOG & MC Jeff",
+  "artist": "MAD DOG & MC Jeff",
   "artistIds": [
-   158943,
+   190662,
    4782701
   ],
   "rank": 31604
@@ -74312,10 +74166,10 @@
  {
   "id": 118350966,
   "title": "Priests",
-  "artist": "DJ MAD DOG & DJ Mad Dog & Tieum & Tieum",
+  "artist": "MAD DOG & DJ Mad Dog & Tieum & Tieum",
   "artistIds": [
    57587,
-   158943,
+   190662,
    9772760
   ],
   "rank": 31250
@@ -76538,9 +76392,9 @@
  {
   "id": 91833824,
   "title": "Turn Up",
-  "artist": "DR Rude & Crystal Lake",
+  "artist": "Dr. Rude & Crystal Lake",
   "artistIds": [
-   873939,
+   535246,
    13677179
   ],
   "rank": 25620
@@ -77476,10 +77330,10 @@
  {
   "id": 72112603,
   "title": "Digital Playground",
-  "artist": "Technoboy & IsaAc",
+  "artist": "Technoboy & Dj Isaac",
   "artistIds": [
    69202,
-   198838
+   310392
   ],
   "rank": 23421
  },
@@ -77514,9 +77368,9 @@
  {
   "id": 79385959,
   "title": "Nasty",
-  "artist": "DJ MAD DOG",
+  "artist": "MAD DOG",
   "artistIds": [
-   158943
+   190662
   ],
   "rank": 23293
  },
@@ -79034,9 +78888,9 @@
  {
   "id": 1573791592,
   "title": "Yêu Làm Chi",
-  "artist": "IsaAc",
+  "artist": "Dj Isaac",
   "artistIds": [
-   198838
+   310392
   ],
   "rank": 20861
  },
@@ -79182,9 +79036,9 @@
  {
   "id": 3842157371,
   "title": "Feeling",
-  "artist": "Dj Promo",
+  "artist": "Promo",
   "artistIds": [
-   158924
+   184138
   ],
   "rank": 19063
  },
@@ -79650,16 +79504,6 @@
    1003804
   ],
   "rank": 18320
- },
- {
-  "id": 2196174287,
-  "title": "Euphoria",
-  "artist": "Dr. Rude & Kane Scott",
-  "artistIds": [
-   535246,
-   87681222
-  ],
-  "rank": 18300
  },
  {
   "id": 80522686,
@@ -80197,9 +80041,9 @@
  {
   "id": 1573791572,
   "title": "Đau Đầu",
-  "artist": "IsaAc",
+  "artist": "Dj Isaac",
   "artistIds": [
-   198838
+   310392
   ],
   "rank": 15801
  },
@@ -80272,10 +80116,10 @@
  {
   "id": 423443962,
   "title": "Who's the best",
-  "artist": "DJ MAD DOG & DJ Mad Dog & Tommyknocker & Tommyknocker",
+  "artist": "MAD DOG & DJ Mad Dog & Tommyknocker & Tommyknocker",
   "artistIds": [
-   158943,
    158944,
+   190662,
    1652131
   ],
   "rank": 15737
@@ -81170,9 +81014,9 @@
  {
   "id": 4263436791,
   "title": "SACANAGEM",
-  "artist": "Dj Promo",
+  "artist": "Promo",
   "artistIds": [
-   158924
+   184138
   ],
   "rank": 10079
  },
@@ -81467,11 +81311,11 @@
  {
   "id": 137799101,
   "title": "#MFFYF",
-  "artist": "Noize Suppressor & DJ MAD DOG & Rob Gee",
+  "artist": "Noize Suppressor & MAD DOG & Rob Gee",
   "artistIds": [
    66607,
    119858,
-   158943
+   190662
   ],
   "rank": 8962
  },

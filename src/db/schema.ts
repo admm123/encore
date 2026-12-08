@@ -209,8 +209,9 @@ export const mostPlayedTracks = pgTable(
     artist: text("artist").notNull(),
     title: text("title").notNull(),
     deezerRank: integer("deezer_rank").notNull(),
-    lastfmPlays: bigint("lastfm_plays", { mode: "number" }),
-    lastfmListeners: bigint("lastfm_listeners", { mode: "number" }),
+    /** ListenBrainz listens (all versions of the song summed), null when unknown */
+    listens: bigint("listens", { mode: "number" }),
+    listeners: bigint("listeners", { mode: "number" }),
   },
   (t) => [primaryKey({ columns: [t.genreId, t.trackId] })],
 );
@@ -226,8 +227,8 @@ export const mostPlayedRounds = pgTable(
     trackIds: bigint("track_ids", { mode: "number" }).array().notNull(),
     topId: bigint("top_id", { mode: "number" }).notNull(),
     secondId: bigint("second_id", { mode: "number" }).notNull(),
-    /** which number decided the round: Last.fm plays or Deezer popularity */
-    measure: text("measure", { enum: ["lastfm", "deezer"] }).notNull(),
+    /** which number decided the round: ListenBrainz listens or Deezer popularity */
+    measure: text("measure", { enum: ["listenbrainz", "deezer"] }).notNull(),
   },
   (t) => [primaryKey({ columns: [t.sessionId, t.roundNumber] })],
 );
