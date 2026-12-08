@@ -61,7 +61,8 @@ function Game({ editions }: { editions: EditionOption[] }) {
 
   return (
     <div className="relative min-h-[calc(100dvh-var(--nav-h))] overflow-hidden">
-      <GlowBackdrop a={theme.a} b={theme.b} />
+      {/* no glow behind the year (top left), only the decade colour in the corner */}
+      <GlowBackdrop a={null} b={theme.b} />
 
       {inGame && (
         <>
