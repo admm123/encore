@@ -14,13 +14,23 @@ import { themeFor } from "./lib/decade-theme";
 import { finalizePlayers, loadRememberedNames, makePlayer, rememberNames } from "./lib/players";
 import { clearOldSaves, loadSavedGame, storeSavedGame, type SavedGame } from "./lib/saved-game";
 import { pointsFor, standings, turnOrder } from "./lib/scoring";
-import { FIRST_YEAR, LAST_YEAR, ROUNDS } from "./rounds";
-import type { Pick, Player, RoundResult, Song } from "./types";
+import { RoundsProvider, useRounds } from "./lib/rounds-context";
+import type { Pick, Player, RoundResult, Song, YearRound } from "./types";
 
 /** Screens of the game, in order: intro → (transition → round → reveal) × years → results. */
 type Screen = "intro" | "transition" | "round" | "reveal" | "results";
 
-export default function HitOfTheYear() {
+/** The game, played with the rounds of one edition (loaded from the database by the page). */
+export default function HitOfTheYear({ editionId, rounds }: { editionId: string; rounds: YearRound[] }) {
+  return (
+    <RoundsProvider editionId={editionId} rounds={rounds}>
+      <Game />
+    </RoundsProvider>
+  );
+}
+
+function Game() {
+  const { editionId, rounds, firstYear, lastYear } = useRounds();
   const [screen, setScreen] = useState<Screen>("intro");
   const [index, setIndex] = useState(0);
   /** players being set up on the intro screen */
@@ -36,13 +46,13 @@ export default function HitOfTheYear() {
 
   useEffect(() => {
     clearOldSaves();
-    setSaved(loadSavedGame());
+    setSaved(loadSavedGame(editionId));
     const names = loadRememberedNames();
     if (names.length) setSetupPlayers(names.map((name, seat) => makePlayer(seat, name)));
-  }, []);
+  }, [editionId]);
 
-  const round = ROUNDS[index];
-  const year = screen === "intro" ? FIRST_YEAR : screen === "results" ? LAST_YEAR : (round?.year ?? LAST_YEAR);
+  const round = rounds[index];
+  const year = screen === "intro" ? firstYear : screen === "results" ? lastYear : (round?.year ?? lastYear);
   const theme = themeFor(year);
   const inGame = screen !== "intro" && screen !== "results";
   const solo = players.length === 1;
@@ -66,7 +76,7 @@ export default function HitOfTheYear() {
     rememberNames(final);
     setPlayers(final);
     setResults([]);
-    storeSavedGame({ index: 0, players: final, results: [] });
+    storeSavedGame({ editionId, index: 0, players: final, results: [] });
     goTo(0, null);
   };
 
@@ -88,14 +98,14 @@ export default function HitOfTheYear() {
     const nextResults = [...results, { year: round.year, picks: yearPicks }];
     setPicks(yearPicks);
     setResults(nextResults);
-    storeSavedGame({ index: index + 1, players, results: nextResults });
+    storeSavedGame({ editionId, index: index + 1, players, results: nextResults });
     setScreen("reveal");
     player.play(round.hitId);
   };
 
   const nextRound = () => {
     if (screen !== "reveal") return; // the button and the auto timer can both fire
-    if (index + 1 >= ROUNDS.length) {
+    if (index + 1 >= rounds.length) {
       player.stop();
       storeSavedGame(null);
       setScreen("results");
@@ -104,7 +114,7 @@ export default function HitOfTheYear() {
 
   const backToIntro = () => {
     player.stop();
-    setSaved(loadSavedGame());
+    setSaved(loadSavedGame(editionId));
     if (players.length) setSetupPlayers(players);
     setScreen("intro");
   };
@@ -159,7 +169,7 @@ export default function HitOfTheYear() {
             player={player}
             onPick={pick}
             onNext={nextRound}
-            isLast={index + 1 >= ROUNDS.length}
+            isLast={index + 1 >= rounds.length}
           />
         )}
 

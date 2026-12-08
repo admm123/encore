@@ -42,3 +42,6 @@ next-env.d.ts
 
 # pipeline logs
 data/*.log
+
+# env files (the example is shared)
+!.env.example

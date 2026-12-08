@@ -1,17 +1,19 @@
+import { DEFAULT_EDITION } from "../editions";
 import type { Player, RoundResult } from "../types";
 
 /** A game in progress, kept in the browser so a refresh doesn't lose it. */
-export type SavedGame = { index: number; players: Player[]; results: RoundResult[] };
+export type SavedGame = { editionId: string; index: number; players: Player[]; results: RoundResult[] };
 
 const STORAGE_KEY = "encore:hit-of-the-year:v2";
 
-export function loadSavedGame(): SavedGame | null {
+/** The saved game of this edition, if any. */
+export function loadSavedGame(editionId: string): SavedGame | null {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const s = JSON.parse(raw) as SavedGame;
     const valid = typeof s.index === "number" && Array.isArray(s.players) && s.players.length > 0 && Array.isArray(s.results);
-    return valid ? s : null;
+    return valid && (s.editionId ?? DEFAULT_EDITION) === editionId ? { ...s, editionId } : null;
   } catch {
     return null;
   }

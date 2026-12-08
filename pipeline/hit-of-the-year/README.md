@@ -16,9 +16,12 @@ Run in this order (from any folder). Each step reads/writes files in `data/`.
 | 7 | `07-fix-versions.mjs` | Swaps German recordings for the Czech/Slovak ones |
 | 8 | `08-musicbrainz-years.mjs` | Original release year per song (cached in `data/musicbrainz-cache.json`) |
 | 9 | `09-musicbrainz-songs.mjs` | Per-song lookup for songs step 8 couldn't date |
-| 10 | `10-build-rounds.mjs` | Picks 10 songs per year and the hit → `src/games/hit-of-the-year/data/rounds-cz-sk.json`, readable `data/report.txt` |
+| 10 | `10-build-rounds.mjs` | Picks 10 songs per year and the hit → `output/rounds-cz-sk.json`, readable `data/report.txt` |
 | 11 | `11-check-previews.mjs` | Checks every song still has a playable Deezer preview |
 
 **Fixing data:** wrong years go in `year-fixes.json`; documented year winners (Bratislavská lýra,
 Slávik "Hit roka", Czech Radio) are in the `OVERRIDES` list in `10-build-rounds.mjs`. Then rerun
 step 10 (`npm run pipeline:rounds`) — no refetching needed.
+
+**Getting it into the game:** the game reads rounds from the database. After rebuilding
+`output/rounds-cz-sk.json`, run `npm run db:seed` to load it.

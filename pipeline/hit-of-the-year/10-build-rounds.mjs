@@ -1,6 +1,6 @@
 // Step 4: build 10 songs per year (1970-2026) + the year's hit
 import "./run-here.mjs";
-const OUTPUT = "../../src/games/hit-of-the-year/data/rounds-cz-sk.json";
+const OUTPUT = "output/rounds-cz-sk.json";
 import fs from "node:fs";
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\(.*?\)/g,"").replace(/[^a-z0-9]/g, "");
 const sleep = ms => new Promise(r => setTimeout(r, ms));

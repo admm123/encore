@@ -4,12 +4,11 @@ import { CountUp } from "@/components/ui/CountUp";
 import { Vinyl } from "@/components/ui/Vinyl";
 import { POINTS } from "../config";
 import { DECADES, themeFor } from "../lib/decade-theme";
+import { useRounds } from "../lib/rounds-context";
 import { standings, verdictFor, type Standing } from "../lib/scoring";
-import { ROUNDS } from "../rounds";
 import type { Player, RoundResult } from "../types";
 import { PlayerTag } from "./PlayerTag";
 
-const MAX_POINTS = ROUNDS.length * POINTS.hit;
 const inDecade = (year: number, decade: number) => Math.floor(year / 10) * 10 === decade;
 
 /** End of the game. Alone: score, verdict, decades. With friends: podium and table. */
@@ -51,18 +50,19 @@ export function Results({
 }
 
 function SoloSummary({ standing }: { standing: Standing }) {
+  const { maxPoints } = useRounds();
   return (
     <>
       <Vinyl size={140} spinning />
       <p className="mt-8 text-sm font-semibold uppercase tracking-[0.3em] text-white/60">End of the journey</p>
       <h2 className="font-display mt-2 text-8xl font-extrabold tracking-tighter">
         <CountUp to={standing.points} />
-        <span className="text-4xl text-white/30"> / {MAX_POINTS} pts</span>
+        <span className="text-4xl text-white/30"> / {maxPoints} pts</span>
       </h2>
       <p className="mt-3 text-white/60">
         👑 {standing.hits} hits · 🥈 {standing.runnerUps} second-biggest songs
       </p>
-      <p className="mt-4 text-xl">{verdictFor(standing.points / MAX_POINTS)}</p>
+      <p className="mt-4 text-xl">{verdictFor(standing.points / maxPoints)}</p>
     </>
   );
 }
@@ -145,12 +145,13 @@ function Podium({ table }: { table: Standing[] }) {
 /** Points per decade: one card per decade, one line per player. */
 function DecadeTable({ players, results }: { players: Player[]; results: RoundResult[] }) {
   const solo = players.length === 1;
+  const { rounds } = useRounds();
   return (
     <div className="mt-10 grid w-full grid-cols-2 gap-3 sm:grid-cols-3">
       {DECADES.map((decade) => {
         const theme = themeFor(decade);
         const decadeResults = results.filter((r) => inDecade(r.year, decade));
-        const max = ROUNDS.filter((r) => inDecade(r.year, decade)).length * POINTS.hit;
+        const max = rounds.filter((r) => inDecade(r.year, decade)).length * POINTS.hit;
         return (
           <div key={decade} className="rounded-2xl border border-white/10 bg-white/5 p-4 text-left">
             <p className="text-sm font-semibold" style={{ color: theme.accent }}>

@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { Vinyl } from "@/components/ui/Vinyl";
 import { hasDuplicateNames } from "../lib/players";
 import type { SavedGame } from "../lib/saved-game";
-import { FIRST_YEAR, LAST_YEAR, ROUNDS } from "../rounds";
+import { useRounds } from "../lib/rounds-context";
 import type { Player } from "../types";
 import { PlayerSetup } from "./PlayerSetup";
 
@@ -20,7 +20,8 @@ export function Intro({
   onStart: () => void;
   onResume: () => void;
 }) {
-  const canResume = saved && saved.index > 0 && saved.index < ROUNDS.length;
+  const { rounds, firstYear, lastYear } = useRounds();
+  const canResume = saved && saved.index > 0 && saved.index < rounds.length;
   const duplicate = hasDuplicateNames(players);
   const appear = (delay: number) => ({
     initial: { y: 20, opacity: 0 },
@@ -49,7 +50,7 @@ export function Intro({
       >
         Hit of the Year
         <span className="block whitespace-nowrap bg-gradient-to-r from-amber-300 via-pink-400 to-cyan-300 bg-clip-text text-transparent">
-          {FIRST_YEAR}–{LAST_YEAR}
+          {firstYear}–{lastYear}
         </span>
       </motion.h1>
       <motion.p className="mt-5 max-w-xl text-lg text-white/70" {...appear(0.45)}>
@@ -65,7 +66,7 @@ export function Intro({
         <div className="flex flex-col gap-3 sm:flex-row">
           {canResume && (
             <button onClick={onResume} className="btn-primary px-8">
-              Continue from {ROUNDS[saved!.index].year}
+              Continue from {rounds[saved!.index].year}
             </button>
           )}
           <button
@@ -73,7 +74,7 @@ export function Intro({
             disabled={duplicate}
             className={`${canResume ? "btn-ghost px-8" : "btn-primary px-10"} disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100`}
           >
-            {canResume ? "New game" : `Start — ${FIRST_YEAR}`}
+            {canResume ? "New game" : `Start — ${firstYear}`}
           </button>
         </div>
         {canResume && (

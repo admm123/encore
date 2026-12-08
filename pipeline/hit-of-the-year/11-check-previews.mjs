@@ -1,6 +1,6 @@
 // Verify every song in the game has a playable Deezer preview
 import "./run-here.mjs";
-const OUTPUT = "../../src/games/hit-of-the-year/data/rounds-cz-sk.json";
+const OUTPUT = "output/rounds-cz-sk.json";
 import fs from "node:fs";
 const rounds = JSON.parse(fs.readFileSync(OUTPUT));
 const ids = rounds.flatMap(r => r.songs.map(s => ({ ...s, year: r.year, hit: s.id === r.hitId })));

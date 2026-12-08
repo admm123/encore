@@ -1,0 +1,23 @@
+# Local database for Encore. Start with `npm run db:up`.
+# Port 5433 on the host (5432 is often taken by other projects).
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: encore-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: encore
+      POSTGRES_PASSWORD: encore
+      POSTGRES_DB: encore
+    ports:
+      - "5433:5432"
+    volumes:
+      - encore-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U encore -d encore"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  encore-db-data:

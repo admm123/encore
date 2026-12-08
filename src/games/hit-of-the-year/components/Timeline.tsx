@@ -2,7 +2,7 @@
 import { motion } from "motion/react";
 import { POINTS } from "../config";
 import { bestPoints } from "../lib/scoring";
-import { ROUNDS } from "../rounds";
+import { useRounds } from "../lib/rounds-context";
 import type { RoundResult } from "../types";
 
 const colorFor = (points: number) =>
@@ -10,10 +10,11 @@ const colorFor = (points: number) =>
 
 /** One bar per year: green = someone found the hit, amber = best was the #2 song, red = missed. */
 export function Timeline({ index, results, accent }: { index: number; results: RoundResult[]; accent: string }) {
+  const { rounds } = useRounds();
   return (
     <div className="relative z-20 mx-auto mt-4 max-w-6xl px-4 sm:px-6">
       <div className="flex h-6 items-center gap-[3px]">
-        {ROUNDS.map((r, i) => {
+        {rounds.map((r, i) => {
           const result = results.find((x) => x.year === r.year);
           const current = i === index;
           return (
