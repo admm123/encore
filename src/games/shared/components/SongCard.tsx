@@ -85,7 +85,14 @@ export function SongCard({
                 : { opacity: 0.35, y: 0, scale: 0.98, rotateX: 0 }
           : { opacity: 1, y: 0, scale: isCurrent ? 1.02 : 1, rotateX: 0 }
       }
-      transition={{ type: "spring", damping: 20, stiffness: 200 }}
+      // springs can't run through several keyframes (the shake and the pop): those get a timed animation
+      transition={{
+        type: "spring",
+        damping: 20,
+        stiffness: 200,
+        x: { type: "tween", duration: 0.45, ease: "easeInOut" },
+        scale: { type: "tween", duration: 0.35, ease: "easeOut" },
+      }}
       style={{
         transformPerspective: 800,
         boxShadow: playing && !revealed ? `0 0 36px ${accent}55` : undefined,
