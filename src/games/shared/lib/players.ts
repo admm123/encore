@@ -1,7 +1,8 @@
 import { MAX_NAME_LENGTH, PLAYER_COLORS } from "../config";
 import type { Player } from "../types";
 
-const NAMES_KEY = "encore:hit-of-the-year:names";
+/** Nicknames are shared by all games of the hub. */
+const NAMES_KEY = "encore:player-names";
 
 export const newPlayerId = () => Math.random().toString(36).slice(2, 10);
 

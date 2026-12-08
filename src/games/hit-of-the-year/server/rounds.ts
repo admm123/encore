@@ -23,9 +23,9 @@ export async function getRounds(editionId: string): Promise<YearRound[]> {
     .orderBy(asc(roundSongs.roundId), asc(roundSongs.position));
 
   return roundRows.map((r) => ({
-    year: r.year,
-    hitId: r.hitSongId,
-    runnerUpId: r.runnerUpSongId,
+    key: r.year,
+    topId: r.hitSongId,
+    secondId: r.runnerUpSongId,
     songs: songRows
       .filter((s) => s.roundId === r.id)
       .map(({ id, artist, title, country }) => ({ id, artist, title, country })),

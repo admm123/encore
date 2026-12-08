@@ -1,6 +1,6 @@
 "use client";
 import { motion } from "motion/react";
-import { hitStreak, pointsOf } from "../lib/scoring";
+import { pointsOf, topStreak } from "../lib/scoring";
 import type { Player, RoundResult } from "../types";
 
 /**
@@ -8,12 +8,14 @@ import type { Player, RoundResult } from "../types";
  * With friends: every player's points, the one whose turn it is highlighted.
  */
 export function GameBar({
+  title,
   accent,
   players,
   results,
   currentPlayerId,
   onHome,
 }: {
+  title: string;
   accent: string;
   players: Player[];
   results: RoundResult[];
@@ -21,15 +23,13 @@ export function GameBar({
   onHome: () => void;
 }) {
   const solo = players.length === 1;
-  const streak = solo ? hitStreak(players[0].id, results) : 0;
+  const streak = solo ? topStreak(players[0].id, results) : 0;
 
   return (
     <header className="relative z-20 mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 pt-4 sm:px-6">
-      <button
-        onClick={onHome}
-        className="font-display text-lg font-extrabold tracking-tight opacity-90 hover:opacity-100"
-      >
-        Hit of the Year<span style={{ color: accent }}>.</span>
+      <button onClick={onHome} className="font-display text-lg font-extrabold tracking-tight opacity-90 hover:opacity-100">
+        {title}
+        <span style={{ color: accent }}>.</span>
       </button>
       <div className="flex flex-wrap items-center justify-end gap-2 text-sm">
         {solo && streak >= 2 && (

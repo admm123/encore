@@ -3,8 +3,8 @@ import { motion } from "motion/react";
 import { useEffect } from "react";
 import { Vinyl } from "@/components/ui/Vinyl";
 import { themeFor } from "../lib/decade-theme";
-import type { Standing } from "../lib/scoring";
-import { PlayerTag } from "./PlayerTag";
+import { PlayerTag } from "@/games/shared/components/PlayerTag";
+import type { Standing } from "@/games/shared/lib/scoring";
 
 /** Full-screen "flip" from one year to the next; the decade name shows when a decade starts. */
 export function YearTransition({

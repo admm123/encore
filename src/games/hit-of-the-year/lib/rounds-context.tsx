@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useContext, useMemo } from "react";
-import { POINTS } from "../config";
+import { POINTS } from "@/games/shared/config";
 import type { YearRound } from "../types";
 
 type RoundsData = {
@@ -27,9 +27,9 @@ export function RoundsProvider({
     () => ({
       editionId,
       rounds,
-      firstYear: rounds[0].year,
-      lastYear: rounds[rounds.length - 1].year,
-      maxPoints: rounds.length * POINTS.hit,
+      firstYear: rounds[0].key,
+      lastYear: rounds[rounds.length - 1].key,
+      maxPoints: rounds.length * POINTS.top,
     }),
     [editionId, rounds],
   );

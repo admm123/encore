@@ -3,7 +3,8 @@ import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { fetchTrackMeta } from "@/lib/deezer";
 import { AUTO_NEXT_MS, POINTS } from "../config";
-import type { Pick, Player, YearRound } from "../types";
+import type { RoundTexts } from "../texts";
+import type { GuessRound, Pick, Player } from "../types";
 import { PlayerTag } from "./PlayerTag";
 
 const STYLES = {
@@ -13,29 +14,29 @@ const STYLES = {
   group: { panel: "border-white/15 bg-[#121220]/90", bar: "bg-white/60", text: "text-white" },
 };
 
-/** Slides up once everyone picked: the year's hit, who scored what, then moves on by itself. */
+/** Slides up once everyone picked: the round's top song, who scored what, then moves on by itself. */
 export function RevealPanel({
   round,
+  texts,
   players,
   picks,
   onNext,
-  isLast,
 }: {
-  round: YearRound;
+  round: GuessRound;
+  texts: RoundTexts;
   players: Player[];
   picks: Pick[];
   onNext: () => void;
-  isLast: boolean;
 }) {
   const solo = players.length === 1;
-  const hit = round.songs.find((s) => s.id === round.hitId)!;
-  const runnerUp = round.songs.find((s) => s.id === round.runnerUpId);
+  const hit = round.songs.find((s) => s.id === round.topId)!;
+  const runnerUp = round.songs.find((s) => s.id === round.secondId);
   const soloPoints = solo ? (picks[0]?.points ?? 0) : 0;
   const style = !solo
     ? STYLES.group
-    : soloPoints === POINTS.hit
+    : soloPoints === POINTS.top
       ? STYLES.hit
-      : soloPoints === POINTS.runnerUp
+      : soloPoints === POINTS.second
         ? STYLES.runnerUp
         : STYLES.miss;
   const waitMs = solo ? AUTO_NEXT_MS.solo : AUTO_NEXT_MS.group;
@@ -45,7 +46,7 @@ export function RevealPanel({
     fetchTrackMeta(hit.id).then((m) => setCover(m.coverBig || m.cover || m.artistPic || null));
   }, [hit.id]);
 
-  // move on to the next year automatically; unmounting cancels the timer
+  // move on to the next round automatically; unmounting cancels the timer
   const onNextRef = useRef(onNext);
   useEffect(() => {
     onNextRef.current = onNext;
@@ -56,12 +57,14 @@ export function RevealPanel({
   }, [waitMs]);
 
   const headline = !solo
-    ? `The biggest hit of ${round.year}`
-    : soloPoints === POINTS.hit
-      ? `Correct! +${POINTS.hit} 🎉`
-      : soloPoints === POINTS.runnerUp
-        ? `So close — that's the #2 song! +${POINTS.runnerUp}`
+    ? texts.revealTitle
+    : soloPoints === POINTS.top
+      ? `Correct! +${POINTS.top} 🎉`
+      : soloPoints === POINTS.second
+        ? `So close — that's the #2 song! +${POINTS.second}`
         : "Not quite!";
+  const hitNote = texts.songNote?.(hit);
+  const runnerUpNote = runnerUp ? texts.songNote?.(runnerUp) : null;
 
   return (
     <motion.div
@@ -94,13 +97,15 @@ export function RevealPanel({
           </motion.div>
           <div className="min-w-0 flex-1">
             <p className={`text-lg font-extrabold ${style.text}`}>{headline}</p>
-            {solo && <p className="text-sm text-white/60">The biggest hit of {round.year}:</p>}
+            {solo && <p className="text-sm text-white/60">{texts.revealTitle}:</p>}
             <p className="truncate text-lg font-bold">
               👑 {hit.title} <span className="font-normal text-white/60">— {hit.artist}</span>
+              {hitNote && <span className="ml-2 text-sm font-semibold text-white/80">{hitNote}</span>}
             </p>
             {runnerUp && (
               <p className="truncate text-sm text-white/60">
                 🥈 #2: {runnerUp.title} — {runnerUp.artist}
+                {runnerUpNote && <span className="ml-2 font-semibold text-white/70">{runnerUpNote}</span>}
               </p>
             )}
           </div>
@@ -109,11 +114,11 @@ export function RevealPanel({
             autoFocus
             className="shrink-0 rounded-full bg-white px-5 py-3 font-bold text-black transition hover:scale-105"
           >
-            {isLast ? "Results" : `${round.year + 1} →`}
+            {texts.next}
           </button>
         </div>
 
-        {/* points of this year, per player */}
+        {/* points of this round, per player */}
         {!solo && (
           <div className="mt-3 flex flex-wrap gap-2 border-t border-white/10 pt-3">
             {players.map((p, i) => {
@@ -129,7 +134,7 @@ export function RevealPanel({
                   <PlayerTag player={p} className="max-w-[8rem]" />
                   <span
                     className={
-                      points === POINTS.hit ? "text-green-300" : points === POINTS.runnerUp ? "text-amber-300" : "text-white/40"
+                      points === POINTS.top ? "text-green-300" : points === POINTS.second ? "text-amber-300" : "text-white/40"
                     }
                   >
                     +{points}

@@ -1,12 +1,16 @@
-/** Timing of a round. */
+/**
+ * Rules and timing shared by the "pick one of 10 songs" games
+ * (Hit of the Year, Most Played, …).
+ */
+
+/** Points per pick: the round's top song, the runner-up, anything else. */
+export const POINTS = { top: 10, second: 5, miss: 0 } as const;
+
 export const SNIPPET_MS = 5000; // each song plays this long in the intro sequence
 export const SNIPPET_START = 0.4; // intro snippets start ~12 s into the 30 s preview
 export const SAFETY_SKIP_MS = 8000; // move on if a preview never starts playing
-/** After everyone picked, show the result this long, then go to the next year. */
+/** After everyone picked, show the result this long, then go to the next round. */
 export const AUTO_NEXT_MS = { solo: 3000, group: 6000 };
-
-/** Points per pick. */
-export const POINTS = { hit: 10, runnerUp: 5, miss: 0 } as const;
 
 export const MAX_PLAYERS = 8;
 export const MAX_NAME_LENGTH = 16;

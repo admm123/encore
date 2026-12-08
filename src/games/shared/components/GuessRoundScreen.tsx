@@ -4,18 +4,20 @@ import { useEffect, useMemo, useState } from "react";
 import type { PreviewPlayer } from "@/lib/audio/usePreviewPlayer";
 import { fetchTrackMeta } from "@/lib/deezer";
 import { shuffle } from "@/lib/random";
-import { SAFETY_SKIP_MS, SNIPPET_MS, SNIPPET_START } from "../config";
-import { themeFor } from "../lib/decade-theme";
-import type { Pick, Player, Song, YearRound } from "../types";
+import { POINTS, SAFETY_SKIP_MS, SNIPPET_MS, SNIPPET_START } from "../config";
+import type { RoundTexts } from "../texts";
+import type { GuessRound, Pick, Player, RoundTheme, Song } from "../types";
 import { RevealPanel } from "./RevealPanel";
 import { SongCard } from "./SongCard";
 
 /**
- * One year: the songs appear one by one, each playing a short snippet,
- * then the players take turns picking the hit, and the answer is revealed.
+ * One round: the songs appear one by one, each playing a short snippet,
+ * then the players take turns picking, and the answer is revealed.
  */
-export function Round({
+export function GuessRoundScreen({
   round,
+  theme,
+  texts,
   players,
   picks,
   currentPlayer,
@@ -23,11 +25,12 @@ export function Round({
   player,
   onPick,
   onNext,
-  isLast,
 }: {
-  round: YearRound;
+  round: GuessRound;
+  theme: RoundTheme;
+  texts: RoundTexts;
   players: Player[];
-  /** picks made so far this year (all of them once revealed) */
+  /** picks made so far this round (all of them once revealed) */
   picks: Pick[];
   /** whose turn it is (null once everyone picked) */
   currentPlayer: Player | null;
@@ -35,11 +38,9 @@ export function Round({
   player: PreviewPlayer;
   onPick: (s: Song) => void;
   onNext: () => void;
-  isLast: boolean;
 }) {
   const solo = players.length === 1;
   const byId = new Map(players.map((p) => [p.id, p]));
-  const theme = themeFor(round.year);
   const songs = useMemo(() => shuffle(round.songs), [round]);
   // how many cards are on screen; during the intro they appear one by one
   const [shown, setShown] = useState(0);
@@ -105,7 +106,7 @@ export function Round({
     : listening
       ? "Listen… the songs arrive one by one."
       : solo
-        ? "Click a card to hear it again. When you're sure, press “This is the hit!”"
+        ? `Click a card to hear it again. When you're sure, press “${texts.soloPick}”`
         : "Click a card to hear it again. Picks stay visible — choose wisely.";
 
   return (
@@ -119,10 +120,10 @@ export function Round({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.25em]" style={{ color: theme.accent }}>
-            {theme.label}
+            {texts.overline}
           </p>
           <h2 className="font-display text-7xl font-extrabold leading-none tracking-tighter sm:text-8xl">
-            {round.year}
+            {texts.heading}
           </h2>
         </div>
         {!revealed && (
@@ -177,10 +178,13 @@ export function Round({
               accent={theme.accent}
               revealed={revealed}
               canPick={canPick && !!currentPlayer}
-              pickLabel={solo ? "This is the hit!" : "Pick"}
+              pickLabel={solo ? texts.soloPick : "Pick"}
               pickColor={currentPlayer?.color ?? theme.accent}
-              isHit={s.id === round.hitId}
-              isRunnerUp={s.id === round.runnerUpId}
+              isHit={s.id === round.topId}
+              isRunnerUp={s.id === round.secondId}
+              topBadge={`${texts.topBadge} · ${POINTS.top} pts`}
+              secondBadge={`${texts.secondBadge} · ${POINTS.second} pts`}
+              note={texts.songNote?.(s)}
               pickedBy={picks.filter((p) => p.songId === s.id).map((p) => byId.get(p.playerId)!)}
               solo={solo}
               isCurrent={sequenceIndex === i}
@@ -207,7 +211,7 @@ export function Round({
       </div>
 
       <AnimatePresence>
-        {revealed && <RevealPanel round={round} players={players} picks={picks} onNext={onNext} isLast={isLast} />}
+        {revealed && <RevealPanel round={round} texts={texts} players={players} picks={picks} onNext={onNext} />}
       </AnimatePresence>
     </motion.main>
   );

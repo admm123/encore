@@ -1,12 +1,14 @@
 "use client";
 import { motion } from "motion/react";
 import { Vinyl } from "@/components/ui/Vinyl";
-import { hasDuplicateNames } from "../lib/players";
-import type { SavedGame } from "../lib/saved-game";
+import { PlayerSetup } from "@/games/shared/components/PlayerSetup";
+import { POINTS } from "@/games/shared/config";
+import { hasDuplicateNames } from "@/games/shared/lib/players";
+import type { SavedGame } from "@/games/shared/lib/saved-game";
+import type { Player } from "@/games/shared/types";
 import { useRounds } from "../lib/rounds-context";
-import type { EditionOption, Player } from "../types";
+import type { EditionOption, YearRound } from "../types";
 import { EditionPicker } from "./EditionPicker";
-import { PlayerSetup } from "./PlayerSetup";
 
 export function Intro({
   editions,
@@ -17,15 +19,15 @@ export function Intro({
   onResume,
 }: {
   editions: EditionOption[];
-  saved: SavedGame | null;
+  saved: SavedGame<YearRound> | null;
   players: Player[];
   onPlayersChange: (players: Player[]) => void;
   onStart: () => void;
   onResume: () => void;
 }) {
-  const { editionId, rounds, firstYear, lastYear } = useRounds();
+  const { editionId, firstYear, lastYear } = useRounds();
   const edition = editions.find((e) => e.id === editionId);
-  const canResume = saved && saved.index > 0 && saved.index < rounds.length;
+  const canResume = saved && saved.index > 0;
   const duplicate = hasDuplicateNames(players);
   const appear = (delay: number) => ({
     initial: { y: 20, opacity: 0 },
@@ -64,14 +66,18 @@ export function Intro({
 
       <motion.div className="mt-8 flex w-full flex-col items-center gap-6" {...appear(0.55)}>
         <EditionPicker editions={editions} selectedId={editionId} />
-        <PlayerSetup players={players} onChange={onPlayersChange} />
+        <PlayerSetup
+          players={players}
+          onChange={onPlayersChange}
+          rules={`The year's hit = ${POINTS.top} points, the second-biggest song = ${POINTS.second}.`}
+        />
       </motion.div>
 
       <motion.div className="mt-6 flex flex-col items-center gap-3" {...appear(0.65)}>
         <div className="flex flex-col gap-3 sm:flex-row">
           {canResume && (
             <button onClick={onResume} className="btn-primary px-8">
-              Continue from {rounds[saved!.index].year}
+              Continue from {saved!.rounds[saved!.index].key}
             </button>
           )}
           <button

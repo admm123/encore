@@ -2,7 +2,7 @@ import "server-only";
 import { and, eq, sql } from "drizzle-orm";
 import { db } from "@/db/client";
 import { editions, gameSessions, hitOfTheYearPicks, roundSongs, rounds } from "@/db/schema";
-import { MAX_PLAYERS, POINTS } from "../config";
+import { MAX_PLAYERS, POINTS } from "@/games/shared/config";
 
 const GAME = "hit-of-the-year";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -65,7 +65,7 @@ export async function recordRound(sessionId: string, year: number, picks: PickIn
   if (!valid) return "invalid";
 
   const pointsFor = (songId: number) =>
-    songId === round.hitSongId ? POINTS.hit : songId === round.runnerUpSongId ? POINTS.runnerUp : POINTS.miss;
+    songId === round.hitSongId ? POINTS.top : songId === round.runnerUpSongId ? POINTS.second : POINTS.miss;
 
   await db.transaction(async (tx) => {
     await tx

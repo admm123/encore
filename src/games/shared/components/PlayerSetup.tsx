@@ -1,11 +1,22 @@
 "use client";
 import { AnimatePresence, motion } from "motion/react";
-import { MAX_NAME_LENGTH, MAX_PLAYERS, POINTS } from "../config";
+import { MAX_NAME_LENGTH, MAX_PLAYERS } from "../config";
 import { makePlayer } from "../lib/players";
 import type { Player } from "../types";
 
-/** "Who's playing?" — add, rename and remove players before the game starts. */
-export function PlayerSetup({ players, onChange }: { players: Player[]; onChange: (players: Player[]) => void }) {
+/**
+ * "Who's playing?" — add, rename and remove players before the game starts.
+ * `rules` is one sentence about scoring, shown under the list.
+ */
+export function PlayerSetup({
+  players,
+  onChange,
+  rules,
+}: {
+  players: Player[];
+  onChange: (players: Player[]) => void;
+  rules: string;
+}) {
   const rename = (id: string, name: string) =>
     onChange(players.map((p) => (p.id === id ? { ...p, name: name.slice(0, MAX_NAME_LENGTH) } : p)));
   const remove = (id: string) => onChange(players.filter((p) => p.id !== id));
@@ -73,9 +84,8 @@ export function PlayerSetup({ players, onChange }: { players: Player[]; onChange
         </button>
       )}
       <p className="mt-3 px-1 text-xs leading-relaxed text-white/50">
-        {players.length > 1
-          ? `Players take turns picking a song each year. The year's hit = ${POINTS.hit} points, the second-biggest song = ${POINTS.runnerUp}.`
-          : `Playing alone? Add friends to compete. The year's hit = ${POINTS.hit} points, the second-biggest song = ${POINTS.runnerUp}.`}
+        {players.length > 1 ? "Players take turns picking a song each round. " : "Playing alone? Add friends to compete. "}
+        {rules}
       </p>
     </div>
   );

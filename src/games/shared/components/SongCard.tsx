@@ -6,7 +6,6 @@ import { Spinner } from "@/components/ui/Spinner";
 import type { PreviewPlayer } from "@/lib/audio/usePreviewPlayer";
 import { flagOf } from "@/lib/flags";
 import { fetchTrackMeta } from "@/lib/deezer";
-import { POINTS } from "../config";
 import type { Player, Song } from "../types";
 
 function useArtistImage(trackId: number) {
@@ -35,6 +34,9 @@ export function SongCard({
   pickedBy,
   solo,
   isCurrent,
+  topBadge,
+  secondBadge,
+  note,
   onPlay,
   onPick,
 }: {
@@ -53,6 +55,10 @@ export function SongCard({
   pickedBy: Player[];
   solo: boolean;
   isCurrent: boolean;
+  topBadge: string;
+  secondBadge: string;
+  /** extra line shown after the reveal, e.g. the play count */
+  note?: React.ReactNode;
   onPlay: () => void;
   onPick: () => void;
 }) {
@@ -131,14 +137,15 @@ export function SongCard({
       <button onClick={onPlay} className="relative min-w-0 flex-1 text-left">
         <div className="flex items-center gap-2 text-xs font-semibold text-white/50">
           <span className="tabular-nums">#{number}</span>
-          <span title={song.country}>{flagOf(song.country)}</span>
-          {revealed && isHit && <span className="text-green-300">👑 Hit of the year · {POINTS.hit} pts</span>}
-          {runnerUpShown && <span className="text-amber-300">🥈 #2 · {POINTS.runnerUp} pts</span>}
+          {song.country && <span title={song.country}>{flagOf(song.country)}</span>}
+          {revealed && isHit && <span className="text-green-300">{topBadge}</span>}
+          {runnerUpShown && <span className="text-amber-300">{secondBadge}</span>}
           {solo && wrongPick && <span className="text-red-300">Your pick</span>}
           {failed && <span className="text-white/40">preview unavailable</span>}
         </div>
         <div className="truncate text-base font-bold leading-tight sm:text-lg">{song.title}</div>
         <div className="truncate text-sm text-white/60">{song.artist}</div>
+        {revealed && note && <div className="mt-0.5 text-xs font-semibold text-white/80">{note}</div>}
         {/* who picked this song (multiplayer: picks are visible to everyone) */}
         {!solo && picked && (
           <div className="mt-1 flex flex-wrap gap-1">
