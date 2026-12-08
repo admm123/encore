@@ -4,6 +4,10 @@ import {
   confusedSongs,
   gamesSummary,
   hardestYears,
+  missedTops,
+  mostPlayedByMeasure,
+  mostPlayedGames,
+  overratedSongs,
   playerCounts,
   pointsByTurn,
   topPages,
@@ -19,7 +23,7 @@ const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFracti
 
 /** Maintenance dashboard: traffic, games, and data problems to fix. Behind ADMIN_PASSWORD. */
 export default async function StatsPage() {
-  const [t, days, pages, games, sizes, hard, confused, turns, broken] = await Promise.all([
+  const [t, days, pages, games, sizes, hard, confused, turns, broken, mpGames, mpMeasure, overrated, missed] = await Promise.all([
     totals(),
     trafficByDay(30),
     topPages(),
@@ -29,6 +33,10 @@ export default async function StatsPage() {
     confusedSongs(),
     pointsByTurn(),
     brokenPreviews(),
+    mostPlayedGames(),
+    mostPlayedByMeasure(),
+    overratedSongs(),
+    missedTops(),
   ]);
 
   return (
@@ -56,7 +64,7 @@ export default async function StatsPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card title="Games">
           <Table
-            head={["Game", "Started", "Finished", "Avg players", "Avg years played", "Best score"]}
+            head={["Game", "Started", "Finished", "Avg players", "Avg rounds played", "Best score"]}
             rows={games.map((g) => [g.game, g.started, g.finished, g.avgPlayers, g.avgRounds, g.bestScore ?? "–"])}
           />
           <p className="mt-4 text-sm text-white/50">
@@ -91,6 +99,43 @@ export default async function StatsPage() {
             empty="No wrong picks yet."
           />
         </Card>
+      </div>
+
+      <h2 className="font-display mt-12 text-2xl font-bold">Most Played</h2>
+      <p className="mt-1 text-sm text-white/50">
+        Rounds are dealt at random. If Deezer-ranked rounds are found much less often than Last.fm ones, add the
+        Last.fm key and rerun <code>npm run pipeline:most-played</code> + <code>npm run db:seed</code>.
+      </p>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card title="Games by genre and length">
+          <Table
+            head={["Genre", "Rounds", "Started", "Finished", "Winner's score"]}
+            rows={mpGames.map((g) => [g.genre, g.rounds, g.started, g.finished, g.avgShare === null ? "–" : `${g.avgShare}%`])}
+            empty="No games yet."
+          />
+        </Card>
+        <Card title="Found the #1, by what decided the round">
+          <Table
+            head={["Ranked by", "Rounds", "Picks", "Found #1", "Avg points"]}
+            rows={mpMeasure.map((m) => [m.measure === "lastfm" ? "Last.fm plays" : "Deezer popularity", m.rounds, m.picks, `${m.topRate}%`, m.avgPoints])}
+            empty="No rounds yet."
+          />
+        </Card>
+        <Card title="Overrated: picked most, but not the #1">
+          <Table head={["Song", "Wrong picks"]} rows={overrated.map((o) => [`${o.artist} – ${o.title}`, o.wrongPicks])} empty="No wrong picks yet." />
+        </Card>
+        <Card title="Underrated: real #1s players missed">
+          <Table
+            head={["Song", "As #1", "Found"]}
+            rows={missed.map((m) => [`${m.artist} – ${m.title}`, m.dealt, m.found])}
+            empty="No rounds played yet."
+          />
+        </Card>
+      </div>
+
+      <h2 className="font-display mt-12 text-2xl font-bold">All games</h2>
+      <div className="grid gap-6 lg:grid-cols-2">
         <Card title="Broken previews, last 30 days">
           <Table
             head={["Song", "Failures", "Last seen"]}

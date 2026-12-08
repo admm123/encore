@@ -39,7 +39,8 @@ export const totals = async () =>
       (select count(*)::int from game_sessions) as "gamesStarted",
       (select count(*)::int from game_sessions where status = 'finished') as "gamesFinished",
       (select count(*)::int from game_sessions where started_at::date = current_date) as "gamesToday",
-      (select count(*)::int from hit_of_the_year_picks) as "picks"`)
+      (select count(*)::int from hit_of_the_year_picks)
+        + (select count(*)::int from most_played_picks) as "picks"`)
   )[0];
 
 export const topPages = () =>
@@ -86,14 +87,66 @@ export const confusedSongs = () =>
 /** Does picking later (seeing the others' picks) help? */
 export const pointsByTurn = () =>
   rows<{ turn: number; picks: number; avgPoints: number }>(sql`
+    with p as (
+      select session_id, turn_position, points from hit_of_the_year_picks
+      union all select session_id, turn_position, points from most_played_picks
+    )
     select turn_position + 1 as turn, count(*)::int as picks, round(avg(points), 2)::float as "avgPoints"
-    from hit_of_the_year_picks p join game_sessions s on s.id = p.session_id
+    from p join game_sessions s on s.id = p.session_id
     where s.player_count > 1 group by turn_position order by turn_position`);
 
 export const brokenPreviews = () =>
   rows<{ trackId: number; artist: string | null; title: string | null; failures: number; lastDay: string }>(sql`
-    select f.track_id::float as "trackId", s.artist, s.title, sum(f.failures)::int as failures,
+    with names as (
+      select id as track_id, artist, title from songs
+      union select distinct on (track_id) track_id, artist, title from most_played_tracks
+    )
+    select f.track_id::float as "trackId", n.artist, n.title, sum(f.failures)::int as failures,
       to_char(max(f.day), 'YYYY-MM-DD') as "lastDay"
-    from preview_failures f left join songs s on s.id = f.track_id
+    from preview_failures f left join names n on n.track_id = f.track_id
     where f.day > current_date - 30
-    group by f.track_id, s.artist, s.title order by failures desc limit 20`);
+    group by f.track_id, n.artist, n.title order by failures desc limit 20`);
+
+/* ------------------------------------------------------------ Most Played */
+
+/** Games per genre and length. */
+export const mostPlayedGames = () =>
+  rows<{ genre: string; rounds: number; started: number; finished: number; avgShare: number | null }>(sql`
+    select g.name as genre, s.rounds_total::int as rounds, count(*)::int as started,
+      count(*) filter (where s.status = 'finished')::int as finished,
+      round(100.0 * avg(s.scores[1]::float / (s.rounds_total * 10)) filter (where s.status = 'finished'))::int as "avgShare"
+    from game_sessions s join most_played_genres g on g.id = s.variant
+    where s.game_slug = 'most-played'
+    group by g.name, s.rounds_total order by g.name, s.rounds_total`);
+
+/** How often players find the #1, by what decided the round: tells if Deezer-ranked rounds are fair. */
+export const mostPlayedByMeasure = () =>
+  rows<{ measure: string; rounds: number; picks: number; topRate: number; avgPoints: number }>(sql`
+    select r.measure, count(distinct (r.session_id, r.round_number))::int as rounds, count(p.id)::int as picks,
+      coalesce(round(100.0 * count(*) filter (where p.points = 10) / nullif(count(p.id), 0)), 0)::int as "topRate",
+      coalesce(round(avg(p.points), 1), 0)::float as "avgPoints"
+    from most_played_rounds r left join most_played_picks p on p.session_id = r.session_id and p.round_number = r.round_number
+    group by r.measure order by r.measure`);
+
+/** Songs players think are bigger than they are: picked often, but weren't the #1. */
+export const overratedSongs = () =>
+  rows<{ artist: string; title: string; wrongPicks: number }>(sql`
+    select t.artist, t.title, count(*)::int as "wrongPicks"
+    from most_played_picks p
+    join game_sessions s on s.id = p.session_id
+    join most_played_tracks t on t.track_id = p.track_id and t.genre_id = s.variant
+    where p.points = 0
+    group by t.artist, t.title order by "wrongPicks" desc limit 10`);
+
+/** Real #1s that players missed most: big songs nobody recognises (or wrong data). */
+export const missedTops = () =>
+  rows<{ artist: string; title: string; dealt: number; found: number }>(sql`
+    select t.artist, t.title, count(distinct (r.session_id, r.round_number))::int as dealt,
+      count(p.id) filter (where p.points = 10)::int as found
+    from most_played_rounds r
+    join game_sessions s on s.id = r.session_id
+    join most_played_tracks t on t.track_id = r.top_id and t.genre_id = s.variant
+    left join most_played_picks p on p.session_id = r.session_id and p.round_number = r.round_number
+    group by t.artist, t.title
+    having count(p.id) > 0
+    order by count(p.id) filter (where p.points = 10)::float / count(p.id), count(p.id) desc limit 10`);
