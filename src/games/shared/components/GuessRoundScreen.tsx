@@ -25,6 +25,7 @@ export function GuessRoundScreen({
   player,
   onPick,
   onNext,
+  intro = { startAt: SNIPPET_START, playFor: SNIPPET_MS },
 }: {
   round: GuessRound;
   theme: RoundTheme;
@@ -38,6 +39,11 @@ export function GuessRoundScreen({
   player: PreviewPlayer;
   onPick: (s: Song) => void;
   onNext: () => void;
+  /**
+   * How each song plays while the cards appear: from where (fraction of the 30 s preview) and
+   * for how long (ms of playing time; leave out to play the whole preview).
+   */
+  intro?: { startAt: number; playFor?: number };
 }) {
   const solo = players.length === 1;
   const byId = new Map(players.map((p) => [p.id, p]));
@@ -79,8 +85,7 @@ export function GuessRoundScreen({
     const startTimer = setTimeout(() => {
       player
         .play(songs[sequenceIndex].id, {
-          startAt: SNIPPET_START,
-          playFor: SNIPPET_MS,
+          ...intro,
           onEnded: next,
         })
         .then((started) => {
@@ -107,13 +112,21 @@ export function GuessRoundScreen({
     setSequenceIndex(0);
   };
 
-  /** During the intro, a click on empty space (not a card or a button) skips to the next song. */
-  const skipOnEmptyClick = (e: React.MouseEvent) => {
-    if (sequenceIndex === null || held || revealed) return;
-    if ((e.target as HTMLElement).closest("button, a, input, [data-song-card]"))
-      return;
+  /** During the intro: end the current song now and bring the next one. */
+  const nextSong = () => {
+    if (sequenceIndex === null || revealed) return;
+    setHeld(false);
     player.stop();
     setSequenceIndex((i) => (i === null ? null : i + 1));
+  };
+  /** During the intro, a click on empty space (not a card or a button) skips to the next song. */
+  const skipOnEmptyClick = (e: React.MouseEvent) => {
+    if (
+      held ||
+      (e.target as HTMLElement).closest("button, a, input, [data-song-card]")
+    )
+      return;
+    nextSong();
   };
 
   /** A click on a card: pause / resume it, or play it (during the intro the rest still arrives). */
@@ -173,8 +186,11 @@ export function GuessRoundScreen({
                     Song {Math.min(sequenceIndex + 1, songs.length)} /{" "}
                     {songs.length}
                   </span>
+                  <button onClick={nextSong} className="btn-glass">
+                    Next song →
+                  </button>
                   <button onClick={skipIntro} className="btn-glass">
-                    Skip ⏭
+                    Skip all ⏭
                   </button>
                 </>
               ) : (

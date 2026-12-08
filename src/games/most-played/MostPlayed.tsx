@@ -21,7 +21,13 @@ import { themeForGenre } from "./lib/theme";
 import type { GenreOption, MostPlayedRound } from "./types";
 
 /** Most Played in one genre. Every new game asks the server for a fresh random deal of songs. */
-export default function MostPlayed({ genres, genreId }: { genres: GenreOption[]; genreId: string }) {
+export default function MostPlayed({
+  genres,
+  genreId,
+}: {
+  genres: GenreOption[];
+  genreId: string;
+}) {
   const genre = genres.find((g) => g.id === genreId)!;
   const game = useGuessGame<MostPlayedRound>({
     storageKey: "encore:most-played:v1",
@@ -39,8 +45,16 @@ export default function MostPlayed({ genres, genreId }: { genres: GenreOption[];
     setDealing(true);
     setError(null);
     try {
-      const { sessionId, rounds } = await deal(genreId, count, gamePlayers.length, loadRecentlySeen(genreId));
-      addRecentlySeen(genreId, rounds.flatMap((r) => r.songs.map((s) => s.id)));
+      const { sessionId, rounds } = await deal(
+        genreId,
+        count,
+        gamePlayers.length,
+        loadRecentlySeen(genreId),
+      );
+      addRecentlySeen(
+        genreId,
+        rounds.flatMap((r) => r.songs.map((s) => s.id)),
+      );
       game.start(gamePlayers, rounds, () => Promise.resolve(sessionId));
     } catch {
       setError("Couldn't deal the songs. Please try again in a moment.");
@@ -56,7 +70,10 @@ export default function MostPlayed({ genres, genreId }: { genres: GenreOption[];
     topBadge: "🔥 Most played",
     secondBadge: "🥈 #2",
     soloPick: "Most played!",
-    revealTitle: r.measure === "listenbrainz" ? "The most played song" : "The most popular song",
+    revealTitle:
+      r.measure === "listenbrainz"
+        ? "The most played song"
+        : "The most popular song",
     next: game.isLast ? "Results" : `Round ${r.key + 1} →`,
     songNote: (s) => formatValue(r.measure, r.values[s.id]),
   });
@@ -77,7 +94,13 @@ export default function MostPlayed({ genres, genreId }: { genres: GenreOption[];
             onVolumeChange={game.player.setVolume}
             onHome={game.backToIntro}
           />
-          <Timeline rounds={game.rounds} index={game.index} results={game.results} accent={theme.accent} marker={() => null} />
+          <Timeline
+            rounds={game.rounds}
+            index={game.index}
+            results={game.results}
+            accent={theme.accent}
+            marker={() => null}
+          />
         </>
       )}
 
@@ -105,7 +128,11 @@ export default function MostPlayed({ genres, genreId }: { genres: GenreOption[];
             round={round.key}
             total={game.rounds.length}
             theme={theme}
-            standings={!game.solo && game.results.length > 0 ? standings(players, game.results) : undefined}
+            standings={
+              !game.solo && game.results.length > 0
+                ? standings(players, game.results)
+                : undefined
+            }
             onDone={game.showRound}
           />
         )}
@@ -123,6 +150,8 @@ export default function MostPlayed({ genres, genreId }: { genres: GenreOption[];
             player={game.player}
             onPick={game.pick}
             onNext={game.nextRound}
+            // every song plays its whole preview from the start; "Next song" or a click beside skips
+            intro={{ startAt: 0 }}
           />
         )}
 
