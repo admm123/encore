@@ -77,6 +77,21 @@ export function usePreviewPlayer() {
    * Play a song's preview. `startAt` is a fraction of the clip (0 = beginning, 0.4 = middle-ish).
    * Resolves to true once sound actually starts (false if it failed or was superseded).
    */
+  const markFailed = useCallback((id: number, failed: boolean) => {
+    setFailed((f) => {
+      if (f.has(id) === failed) return f;
+      const next = new Set(f);
+      if (failed) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  }, []);
+
+  /**
+   * Play a song's preview. `startAt` is a fraction of the clip (0 = beginning, 0.4 = middle-ish).
+   * Resolves to true once sound actually starts (false if it failed or was superseded).
+   * A link that doesn't load (e.g. expired) is fetched fresh from Deezer and tried once more.
+   */
   const play = useCallback(
     async (id: number, onEnded?: () => void, startAt = 0): Promise<boolean> => {
       const a = audio.current;
@@ -86,44 +101,52 @@ export function usePreviewPlayer() {
       setPlayingId(null);
       setProgress(0);
       setLoadingId(id);
-      const meta = await fetchTrackMeta(id);
-      if (token !== reqToken.current) return false;
-      if (!meta.preview) {
-        reportPreviewFailure(id);
-        setLoadingId(null);
-        setFailed((f) => new Set(f).add(id));
-        onEnded?.();
-        return false;
-      }
-      endedCb.current = onEnded ?? null;
-      a.src = meta.preview;
-      try {
-        if (startAt > 0) {
-          // need the duration before we can jump into the middle of the clip
-          if (a.readyState < 1) {
-            await new Promise<void>((res, rej) => {
-              a.addEventListener("loadedmetadata", () => res(), { once: true });
-              a.addEventListener("error", () => rej(new Error("load failed")), { once: true });
-            });
-          }
-          if (token !== reqToken.current) return false;
-          if (isFinite(a.duration)) a.currentTime = a.duration * startAt;
-        }
-        await a.play();
+
+      let lastError: unknown = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const meta = await fetchTrackMeta(id, { fresh: attempt > 0 });
         if (token !== reqToken.current) return false;
-        setLoadingId(null);
-        setPlayingId(id);
-        return true;
-      } catch (error) {
-        if (!NOT_A_BROKEN_PREVIEW.has((error as Error)?.name)) reportPreviewFailure(id);
-        if (token === reqToken.current) {
+        if (!meta.preview) continue; // no link (or Deezer was busy): ask again with a fresh request
+        endedCb.current = onEnded ?? null;
+        a.src = meta.preview;
+        try {
+          if (startAt > 0) {
+            // need the duration before we can jump into the middle of the clip
+            if (a.readyState < 1) {
+              await new Promise<void>((res, rej) => {
+                a.addEventListener("loadedmetadata", () => res(), { once: true });
+                a.addEventListener("error", () => rej(new Error("load failed")), { once: true });
+              });
+            }
+            if (token !== reqToken.current) return false;
+            if (isFinite(a.duration)) a.currentTime = a.duration * startAt;
+          }
+          await a.play();
+          if (token !== reqToken.current) return false;
           setLoadingId(null);
-          setFailed((f) => new Set(f).add(id));
+          setPlayingId(id);
+          markFailed(id, false);
+          return true;
+        } catch (error) {
+          if (token !== reqToken.current) return false;
+          // the browser blocked autoplay, or another song interrupted this one: not a broken preview
+          if (NOT_A_BROKEN_PREVIEW.has((error as Error)?.name)) {
+            setLoadingId(null);
+            return false;
+          }
+          lastError = error;
         }
-        return false;
       }
+
+      // no working preview, even with a fresh link
+      if (token !== reqToken.current) return false;
+      reportPreviewFailure(id);
+      setLoadingId(null);
+      markFailed(id, true);
+      if (!lastError) onEnded?.(); // no link at all: let an auto-play sequence move on
+      return false;
     },
-    [],
+    [markFailed],
   );
 
   /** Stop after `ms` milliseconds (used by auto-play mode) */
