@@ -1,4 +1,5 @@
-export type Country = "SK" | "CZ";
+/** ISO country code of a song, e.g. "SK" */
+export type Country = string;
 
 export type Song = {
   id: number; // Deezer track id
@@ -12,6 +13,14 @@ export type YearRound = {
   hitId: number; // the most popular song of that year: full points
   runnerUpId: number; // the second most popular: half points
   songs: Song[]; // 10 songs, both of the above included
+};
+
+/** A song set the players can choose (from the database). */
+export type EditionOption = {
+  id: string;
+  name: string;
+  flag: string;
+  status: "live" | "coming-soon";
 };
 
 export type Player = {

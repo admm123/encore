@@ -4,23 +4,27 @@ import { Vinyl } from "@/components/ui/Vinyl";
 import { hasDuplicateNames } from "../lib/players";
 import type { SavedGame } from "../lib/saved-game";
 import { useRounds } from "../lib/rounds-context";
-import type { Player } from "../types";
+import type { EditionOption, Player } from "../types";
+import { EditionPicker } from "./EditionPicker";
 import { PlayerSetup } from "./PlayerSetup";
 
 export function Intro({
+  editions,
   saved,
   players,
   onPlayersChange,
   onStart,
   onResume,
 }: {
+  editions: EditionOption[];
   saved: SavedGame | null;
   players: Player[];
   onPlayersChange: (players: Player[]) => void;
   onStart: () => void;
   onResume: () => void;
 }) {
-  const { rounds, firstYear, lastYear } = useRounds();
+  const { editionId, rounds, firstYear, lastYear } = useRounds();
+  const edition = editions.find((e) => e.id === editionId);
   const canResume = saved && saved.index > 0 && saved.index < rounds.length;
   const duplicate = hasDuplicateNames(players);
   const appear = (delay: number) => ({
@@ -42,7 +46,7 @@ export function Intro({
         className="mt-8 text-sm font-semibold uppercase tracking-[0.3em] text-amber-300"
         {...appear(0.2)}
       >
-        🇸🇰 Slovak &amp; Czech hits 🇨🇿
+        {edition ? `${edition.flag} ${edition.name} hits` : "Hits"}
       </motion.p>
       <motion.h1
         className="font-display mt-3 text-5xl font-extrabold leading-none tracking-tight sm:text-7xl"
@@ -58,7 +62,8 @@ export function Intro({
         biggest hit.
       </motion.p>
 
-      <motion.div className="mt-8 flex w-full flex-col items-center" {...appear(0.55)}>
+      <motion.div className="mt-8 flex w-full flex-col items-center gap-6" {...appear(0.55)}>
+        <EditionPicker editions={editions} selectedId={editionId} />
         <PlayerSetup players={players} onChange={onPlayersChange} />
       </motion.div>
 

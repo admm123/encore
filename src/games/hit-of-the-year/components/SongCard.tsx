@@ -4,11 +4,10 @@ import { useEffect, useState } from "react";
 import { Equalizer } from "@/components/ui/Equalizer";
 import { Spinner } from "@/components/ui/Spinner";
 import type { PreviewPlayer } from "@/lib/audio/usePreviewPlayer";
+import { flagOf } from "@/lib/flags";
 import { fetchTrackMeta } from "@/lib/deezer";
 import { POINTS } from "../config";
 import type { Player, Song } from "../types";
-
-const FLAGS: Record<Song["country"], string> = { SK: "🇸🇰", CZ: "🇨🇿" };
 
 function useArtistImage(trackId: number) {
   const [img, setImg] = useState<string | null>(null);
@@ -132,7 +131,7 @@ export function SongCard({
       <button onClick={onPlay} className="relative min-w-0 flex-1 text-left">
         <div className="flex items-center gap-2 text-xs font-semibold text-white/50">
           <span className="tabular-nums">#{number}</span>
-          <span>{FLAGS[song.country]}</span>
+          <span title={song.country}>{flagOf(song.country)}</span>
           {revealed && isHit && <span className="text-green-300">👑 Hit of the year · {POINTS.hit} pts</span>}
           {runnerUpShown && <span className="text-amber-300">🥈 #2 · {POINTS.runnerUp} pts</span>}
           {solo && wrongPick && <span className="text-red-300">Your pick</span>}

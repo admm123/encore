@@ -16,21 +16,29 @@ import { clearOldSaves, loadSavedGame, storeSavedGame, type SavedGame } from "./
 import { pointsFor, standings, turnOrder } from "./lib/scoring";
 import { finishSession, recordRound, startSession } from "./lib/session-tracking";
 import { RoundsProvider, useRounds } from "./lib/rounds-context";
-import type { Pick, Player, RoundResult, Song, YearRound } from "./types";
+import type { EditionOption, Pick, Player, RoundResult, Song, YearRound } from "./types";
 
 /** Screens of the game, in order: intro → (transition → round → reveal) × years → results. */
 type Screen = "intro" | "transition" | "round" | "reveal" | "results";
 
 /** The game, played with the rounds of one edition (loaded from the database by the page). */
-export default function HitOfTheYear({ editionId, rounds }: { editionId: string; rounds: YearRound[] }) {
+export default function HitOfTheYear({
+  editions,
+  editionId,
+  rounds,
+}: {
+  editions: EditionOption[];
+  editionId: string;
+  rounds: YearRound[];
+}) {
   return (
     <RoundsProvider editionId={editionId} rounds={rounds}>
-      <Game />
+      <Game editions={editions} />
     </RoundsProvider>
   );
 }
 
-function Game() {
+function Game({ editions }: { editions: EditionOption[] }) {
   const { editionId, rounds, firstYear, lastYear } = useRounds();
   const [screen, setScreen] = useState<Screen>("intro");
   const [index, setIndex] = useState(0);
@@ -164,6 +172,7 @@ function Game() {
         {screen === "intro" && (
           <Intro
             key="intro"
+            editions={editions}
             saved={saved}
             players={setupPlayers}
             onPlayersChange={setSetupPlayers}

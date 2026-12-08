@@ -2,7 +2,7 @@ import "server-only";
 import { asc, eq, inArray } from "drizzle-orm";
 import { db } from "@/db/client";
 import { editions, roundSongs, rounds, songs } from "@/db/schema";
-import type { Country, YearRound } from "../types";
+import type { EditionOption, YearRound } from "../types";
 
 /** All rounds of an edition, oldest year first, each with its songs in stored order. */
 export async function getRounds(editionId: string): Promise<YearRound[]> {
@@ -28,10 +28,15 @@ export async function getRounds(editionId: string): Promise<YearRound[]> {
     runnerUpId: r.runnerUpSongId,
     songs: songRows
       .filter((s) => s.roundId === r.id)
-      .map(({ id, artist, title, country }) => ({ id, artist, title, country: country as Country })),
+      .map(({ id, artist, title, country }) => ({ id, artist, title, country })),
   }));
 }
 
-export async function getEditions() {
-  return db.select().from(editions).where(eq(editions.gameSlug, "hit-of-the-year")).orderBy(asc(editions.sortOrder));
+/** Editions of the game, in display order (live and coming soon). */
+export async function getEditions(): Promise<EditionOption[]> {
+  return db
+    .select({ id: editions.id, name: editions.name, flag: editions.flag, status: editions.status })
+    .from(editions)
+    .where(eq(editions.gameSlug, "hit-of-the-year"))
+    .orderBy(asc(editions.sortOrder));
 }
