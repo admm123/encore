@@ -1,14 +1,19 @@
 {
-  "name": "slovak-hits",
+  "name": "encore",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "pipeline:rounds": "node pipeline/hit-of-the-year/10-build-rounds.mjs",
+    "pipeline:check-previews": "node pipeline/hit-of-the-year/11-check-previews.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.1",
     "motion": "^12.43.0",
     "next": "15.5.29",
     "react": "19.1.0",

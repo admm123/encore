@@ -1,0 +1,143 @@
+"use client";
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useState } from "react";
+import { Equalizer } from "@/components/ui/Equalizer";
+import { Spinner } from "@/components/ui/Spinner";
+import type { PreviewPlayer } from "@/lib/audio/usePreviewPlayer";
+import { fetchTrackMeta } from "@/lib/deezer";
+import type { Song } from "../types";
+
+const FLAGS: Record<Song["country"], string> = { SK: "🇸🇰", CZ: "🇨🇿" };
+
+function useArtistImage(trackId: number) {
+  const [img, setImg] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true;
+    fetchTrackMeta(trackId).then((m) => live && setImg(m.artistPic || m.cover || null));
+    return () => {
+      live = false;
+    };
+  }, [trackId]);
+  return img;
+}
+
+export function SongCard({
+  number,
+  song,
+  player,
+  accent,
+  revealed,
+  canPick,
+  isHit,
+  isPicked,
+  isCurrent,
+  onPlay,
+  onPick,
+}: {
+  number: number;
+  song: Song;
+  player: PreviewPlayer;
+  accent: string;
+  revealed: boolean;
+  canPick: boolean;
+  isHit: boolean;
+  isPicked: boolean;
+  isCurrent: boolean;
+  onPlay: () => void;
+  onPick: () => void;
+}) {
+  const img = useArtistImage(song.id);
+  const playing = player.playingId === song.id;
+  const loading = player.loadingId === song.id;
+  const failed = player.failed.has(song.id);
+  const wrongPick = revealed && isPicked && !isHit;
+
+  return (
+    <motion.div
+      layout
+      initial={{ opacity: 0, y: 40, scale: 0.9, rotateX: -35 }}
+      animate={
+        revealed
+          ? isHit
+            ? { opacity: 1, y: 0, scale: [1, 1.04, 1.02], rotateX: 0 }
+            : wrongPick
+              ? { opacity: 1, y: 0, scale: 1, rotateX: 0, x: [0, -10, 10, -6, 6, 0] }
+              : { opacity: 0.35, y: 0, scale: 0.98, rotateX: 0 }
+          : { opacity: 1, y: 0, scale: isCurrent ? 1.02 : 1, rotateX: 0 }
+      }
+      transition={{ type: "spring", damping: 20, stiffness: 200 }}
+      style={{
+        transformPerspective: 800,
+        boxShadow: playing && !revealed ? `0 0 36px ${accent}55` : undefined,
+        borderColor: playing && !revealed ? accent : undefined,
+      }}
+      className={`group relative flex items-center gap-3 overflow-hidden rounded-2xl border p-3 backdrop-blur-md transition-colors ${
+        revealed && isHit
+          ? "border-green-400/80 bg-green-500/15 shadow-[0_0_40px_rgba(34,197,94,0.35)]"
+          : wrongPick
+            ? "border-red-400/80 bg-red-500/15"
+            : playing
+              ? "bg-white/12"
+              : "border-white/10 bg-white/[0.06] hover:border-white/25 hover:bg-white/10"
+      }`}
+    >
+      {playing && (
+        <div
+          className="absolute bottom-0 left-0 h-[3px]"
+          style={{ width: `${player.progress * 100}%`, backgroundColor: accent }}
+        />
+      )}
+
+      <button
+        onClick={onPlay}
+        className="relative h-[68px] w-[68px] shrink-0 overflow-hidden rounded-full bg-white/10 ring-2 ring-white/10"
+        aria-label={playing ? "Stop" : "Play preview"}
+      >
+        {img && (
+          <motion.img
+            src={img}
+            alt={song.artist}
+            className="h-full w-full object-cover"
+            initial={{ opacity: 0, scale: 1.2 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
+          />
+        )}
+        <span
+          className={`absolute inset-0 flex items-center justify-center bg-black/40 text-2xl transition-opacity ${
+            playing || loading ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+          }`}
+        >
+          {loading ? <Spinner /> : playing ? <Equalizer /> : failed ? "🔇" : "▶"}
+        </span>
+      </button>
+
+      <button onClick={onPlay} className="relative min-w-0 flex-1 text-left">
+        <div className="flex items-center gap-2 text-xs font-semibold text-white/50">
+          <span className="tabular-nums">#{number}</span>
+          <span>{FLAGS[song.country]}</span>
+          {revealed && isHit && <span className="text-green-300">👑 Hit of the year</span>}
+          {wrongPick && <span className="text-red-300">Your pick</span>}
+          {failed && <span className="text-white/40">preview unavailable</span>}
+        </div>
+        <div className="truncate text-base font-bold leading-tight sm:text-lg">{song.title}</div>
+        <div className="truncate text-sm text-white/60">{song.artist}</div>
+      </button>
+
+      <AnimatePresence>
+        {!revealed && canPick && (
+          <motion.button
+            initial={{ opacity: 0, scale: 0.6 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.6 }}
+            onClick={onPick}
+            className="relative shrink-0 rounded-full px-4 py-2 text-sm font-bold text-black transition hover:scale-105"
+            style={{ backgroundColor: accent }}
+          >
+            This is the hit!
+          </motion.button>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+}
