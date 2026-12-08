@@ -3,15 +3,29 @@ import { motion } from "motion/react";
 import { useEffect } from "react";
 import { Vinyl } from "@/components/ui/Vinyl";
 import { themeFor } from "../lib/decade-theme";
+import type { Standing } from "../lib/scoring";
+import { PlayerTag } from "./PlayerTag";
 
 /** Full-screen "flip" from one year to the next; the decade name shows when a decade starts. */
-export function YearTransition({ from, to, onDone }: { from: number | null; to: number; onDone: () => void }) {
+export function YearTransition({
+  from,
+  to,
+  standings,
+  onDone,
+}: {
+  from: number | null;
+  to: number;
+  /** current standings, shown between years in multiplayer */
+  standings?: Standing[];
+  onDone: () => void;
+}) {
   const theme = themeFor(to);
   const newDecade = from === null || Math.floor(from / 10) !== Math.floor(to / 10);
   useEffect(() => {
-    const t = setTimeout(onDone, newDecade ? 2100 : 1500);
+    const showsStandings = !!standings?.length;
+    const t = setTimeout(onDone, (newDecade ? 2100 : 1500) + (showsStandings ? 800 : 0));
     return () => clearTimeout(t);
-  }, [onDone, newDecade]);
+  }, [onDone, newDecade, standings]);
 
   const digits = String(to).split("");
   const fromDigits = from ? String(from).split("") : digits.map(() => "");
@@ -87,6 +101,25 @@ export function YearTransition({ from, to, onDone }: { from: number | null; to: 
       >
         Which song ruled this year?
       </motion.p>
+      {standings && standings.length > 0 && (
+        <motion.ol
+          className="relative mt-6 flex max-w-3xl flex-wrap justify-center gap-2 px-4"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.9 }}
+        >
+          {standings.map((s) => (
+            <li
+              key={s.player.id}
+              className="flex items-center gap-2 rounded-full border border-white/10 bg-black/40 px-3 py-1 text-sm font-semibold backdrop-blur"
+            >
+              <span className="text-white/40">{s.rank}.</span>
+              <PlayerTag player={s.player} className="max-w-[8rem]" />
+              <span className="tabular-nums">{s.points}</span>
+            </li>
+          ))}
+        </motion.ol>
+      )}
     </motion.div>
   );
 }

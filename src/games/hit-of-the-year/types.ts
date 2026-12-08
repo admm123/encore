@@ -9,8 +9,19 @@ export type Song = {
 
 export type YearRound = {
   year: number;
-  hitId: number; // the most popular song of that year
-  songs: Song[]; // 10 songs, hit included
+  hitId: number; // the most popular song of that year: full points
+  runnerUpId: number; // the second most popular: half points
+  songs: Song[]; // 10 songs, both of the above included
 };
 
-export type Answer = { year: number; pickedId: number; correct: boolean };
+export type Player = {
+  id: string;
+  name: string;
+  color: string;
+};
+
+/** One player's pick in one year. */
+export type Pick = { playerId: string; songId: number; points: number };
+
+/** Everything that happened in one finished year. */
+export type RoundResult = { year: number; picks: Pick[] };

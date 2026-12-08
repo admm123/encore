@@ -11,10 +11,11 @@ import { Round } from "./components/Round";
 import { Timeline } from "./components/Timeline";
 import { YearTransition } from "./components/YearTransition";
 import { themeFor } from "./lib/decade-theme";
-import { loadSavedGame, storeSavedGame, type SavedGame } from "./lib/saved-game";
-import { countCorrect, currentStreak } from "./lib/scoring";
+import { finalizePlayers, loadRememberedNames, makePlayer, rememberNames } from "./lib/players";
+import { clearOldSaves, loadSavedGame, storeSavedGame, type SavedGame } from "./lib/saved-game";
+import { pointsFor, standings, turnOrder } from "./lib/scoring";
 import { FIRST_YEAR, LAST_YEAR, ROUNDS } from "./rounds";
-import type { Answer, Song } from "./types";
+import type { Pick, Player, RoundResult, Song } from "./types";
 
 /** Screens of the game, in order: intro → (transition → round → reveal) × years → results. */
 type Screen = "intro" | "transition" | "round" | "reveal" | "results";
@@ -22,44 +23,72 @@ type Screen = "intro" | "transition" | "round" | "reveal" | "results";
 export default function HitOfTheYear() {
   const [screen, setScreen] = useState<Screen>("intro");
   const [index, setIndex] = useState(0);
-  const [answers, setAnswers] = useState<Answer[]>([]);
+  /** players being set up on the intro screen */
+  const [setupPlayers, setSetupPlayers] = useState<Player[]>(() => [makePlayer(0)]);
+  /** players of the running game */
+  const [players, setPlayers] = useState<Player[]>([]);
+  const [results, setResults] = useState<RoundResult[]>([]);
+  /** picks made so far in the current year */
+  const [picks, setPicks] = useState<Pick[]>([]);
   const [saved, setSaved] = useState<SavedGame | null>(null);
   const [previousYear, setPreviousYear] = useState<number | null>(null);
   const player = usePreviewPlayer();
 
-  useEffect(() => setSaved(loadSavedGame()), []);
+  useEffect(() => {
+    clearOldSaves();
+    setSaved(loadSavedGame());
+    const names = loadRememberedNames();
+    if (names.length) setSetupPlayers(names.map((name, seat) => makePlayer(seat, name)));
+  }, []);
 
   const round = ROUNDS[index];
   const year = screen === "intro" ? FIRST_YEAR : screen === "results" ? LAST_YEAR : (round?.year ?? LAST_YEAR);
   const theme = themeFor(year);
   const inGame = screen !== "intro" && screen !== "results";
+  const solo = players.length === 1;
+
+  const order = players.length ? turnOrder(players, index) : [];
+  const currentPlayer = screen === "round" && picks.length < order.length ? order[picks.length] : null;
 
   const goTo = useCallback(
     (i: number, from: number | null) => {
       player.stop();
       setPreviousYear(from);
       setIndex(i);
+      setPicks([]);
       setScreen("transition");
     },
     [player],
   );
 
-  const start = (resume: boolean) => {
-    if (resume && saved) {
-      setAnswers(saved.answers);
-      goTo(saved.index, null);
-    } else {
-      setAnswers([]);
-      storeSavedGame({ index: 0, answers: [] });
-      goTo(0, null);
-    }
+  const startGame = (gamePlayers: Player[]) => {
+    const final = finalizePlayers(gamePlayers);
+    rememberNames(final);
+    setPlayers(final);
+    setResults([]);
+    storeSavedGame({ index: 0, players: final, results: [] });
+    goTo(0, null);
+  };
+
+  const resume = () => {
+    if (!saved) return;
+    setPlayers(saved.players);
+    setResults(saved.results);
+    goTo(saved.index, null);
   };
 
   const pick = (song: Song) => {
-    if (screen !== "round") return;
-    const next = [...answers, { year: round.year, pickedId: song.id, correct: song.id === round.hitId }];
-    setAnswers(next);
-    storeSavedGame({ index: index + 1, answers: next });
+    if (screen !== "round" || !currentPlayer) return;
+    const yearPicks = [...picks, { playerId: currentPlayer.id, songId: song.id, points: pointsFor(round, song.id) }];
+    if (yearPicks.length < players.length) {
+      setPicks(yearPicks); // next player's turn
+      return;
+    }
+    // everyone picked: reveal
+    const nextResults = [...results, { year: round.year, picks: yearPicks }];
+    setPicks(yearPicks);
+    setResults(nextResults);
+    storeSavedGame({ index: index + 1, players, results: nextResults });
     setScreen("reveal");
     player.play(round.hitId);
   };
@@ -76,6 +105,7 @@ export default function HitOfTheYear() {
   const backToIntro = () => {
     player.stop();
     setSaved(loadSavedGame());
+    if (players.length) setSetupPlayers(players);
     setScreen("intro");
   };
 
@@ -87,23 +117,33 @@ export default function HitOfTheYear() {
         <>
           <GameBar
             accent={theme.accent}
-            streak={currentStreak(answers)}
-            score={countCorrect(answers)}
-            answered={answers.length}
+            players={players}
+            results={results}
+            currentPlayerId={currentPlayer?.id ?? null}
             onHome={backToIntro}
           />
-          <Timeline index={index} answers={answers} accent={theme.accent} />
+          <Timeline index={index} results={results} accent={theme.accent} />
         </>
       )}
 
       <AnimatePresence mode="wait">
-        {screen === "intro" && <Intro key="intro" saved={saved} onStart={start} />}
+        {screen === "intro" && (
+          <Intro
+            key="intro"
+            saved={saved}
+            players={setupPlayers}
+            onPlayersChange={setSetupPlayers}
+            onStart={() => startGame(setupPlayers)}
+            onResume={resume}
+          />
+        )}
 
         {screen === "transition" && round && (
           <YearTransition
             key={`transition-${round.year}`}
             from={previousYear}
             to={round.year}
+            standings={!solo && results.length > 0 ? standings(players, results) : undefined}
             onDone={() => setScreen("round")}
           />
         )}
@@ -112,8 +152,10 @@ export default function HitOfTheYear() {
           <Round
             key={`round-${round.year}`}
             round={round}
+            players={players}
+            picks={picks}
+            currentPlayer={currentPlayer}
             revealed={screen === "reveal"}
-            picked={screen === "reveal" ? answers[answers.length - 1] : undefined}
             player={player}
             onPick={pick}
             onNext={nextRound}
@@ -121,7 +163,15 @@ export default function HitOfTheYear() {
           />
         )}
 
-        {screen === "results" && <Results key="results" answers={answers} onRestart={() => start(false)} />}
+        {screen === "results" && (
+          <Results
+            key="results"
+            players={players}
+            results={results}
+            onPlayAgain={() => startGame(players)}
+            onNewPlayers={backToIntro}
+          />
+        )}
       </AnimatePresence>
     </div>
   );

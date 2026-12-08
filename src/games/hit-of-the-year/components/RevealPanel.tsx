@@ -2,23 +2,44 @@
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { fetchTrackMeta } from "@/lib/deezer";
-import { AUTO_NEXT_MS } from "../config";
-import type { Song } from "../types";
+import { AUTO_NEXT_MS, POINTS } from "../config";
+import type { Pick, Player, YearRound } from "../types";
+import { PlayerTag } from "./PlayerTag";
 
-/** Slides up after a pick: right or wrong, the year's hit, then moves on by itself. */
+const STYLES = {
+  hit: { panel: "border-green-400/40 bg-green-950/80", bar: "bg-green-400", text: "text-green-300" },
+  runnerUp: { panel: "border-amber-400/40 bg-amber-950/80", bar: "bg-amber-400", text: "text-amber-300" },
+  miss: { panel: "border-red-400/40 bg-red-950/80", bar: "bg-red-400", text: "text-red-300" },
+  group: { panel: "border-white/15 bg-[#121220]/90", bar: "bg-white/60", text: "text-white" },
+};
+
+/** Slides up once everyone picked: the year's hit, who scored what, then moves on by itself. */
 export function RevealPanel({
-  hit,
-  correct,
+  round,
+  players,
+  picks,
   onNext,
   isLast,
-  year,
 }: {
-  hit: Song;
-  correct: boolean;
+  round: YearRound;
+  players: Player[];
+  picks: Pick[];
   onNext: () => void;
   isLast: boolean;
-  year: number;
 }) {
+  const solo = players.length === 1;
+  const hit = round.songs.find((s) => s.id === round.hitId)!;
+  const runnerUp = round.songs.find((s) => s.id === round.runnerUpId);
+  const soloPoints = solo ? (picks[0]?.points ?? 0) : 0;
+  const style = !solo
+    ? STYLES.group
+    : soloPoints === POINTS.hit
+      ? STYLES.hit
+      : soloPoints === POINTS.runnerUp
+        ? STYLES.runnerUp
+        : STYLES.miss;
+  const waitMs = solo ? AUTO_NEXT_MS.solo : AUTO_NEXT_MS.group;
+
   const [cover, setCover] = useState<string | null>(null);
   useEffect(() => {
     fetchTrackMeta(hit.id).then((m) => setCover(m.coverBig || m.cover || m.artistPic || null));
@@ -30,9 +51,17 @@ export function RevealPanel({
     onNextRef.current = onNext;
   });
   useEffect(() => {
-    const t = setTimeout(() => onNextRef.current(), AUTO_NEXT_MS);
+    const t = setTimeout(() => onNextRef.current(), waitMs);
     return () => clearTimeout(t);
-  }, []);
+  }, [waitMs]);
+
+  const headline = !solo
+    ? `The biggest hit of ${round.year}`
+    : soloPoints === POINTS.hit
+      ? `Correct! +${POINTS.hit} 🎉`
+      : soloPoints === POINTS.runnerUp
+        ? `So close — that's the #2 song! +${POINTS.runnerUp}`
+        : "Not quite!";
 
   return (
     <motion.div
@@ -43,43 +72,73 @@ export function RevealPanel({
       transition={{ type: "spring", damping: 24, stiffness: 220, delay: 0.25 }}
     >
       <div
-        className={`relative mx-auto flex max-w-3xl items-center gap-4 overflow-hidden rounded-3xl border p-4 shadow-2xl backdrop-blur-xl ${
-          correct ? "border-green-400/40 bg-green-950/80" : "border-red-400/40 bg-red-950/80"
-        }`}
+        className={`relative mx-auto max-w-3xl overflow-hidden rounded-3xl border p-4 shadow-2xl backdrop-blur-xl ${style.panel}`}
       >
         <motion.div
-          className={`absolute bottom-0 left-0 h-1 ${correct ? "bg-green-400" : "bg-red-400"}`}
+          className={`absolute bottom-0 left-0 h-1 ${style.bar}`}
           initial={{ width: "0%" }}
           animate={{ width: "100%" }}
-          transition={{ duration: AUTO_NEXT_MS / 1000, ease: "linear" }}
+          transition={{ duration: waitMs / 1000, ease: "linear" }}
         />
-        <motion.div
-          className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full sm:h-24 sm:w-24"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
-        >
-          {cover && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={cover} alt="" className="h-full w-full object-cover" />
-          )}
-          <span className="absolute inset-0 m-auto h-4 w-4 rounded-full bg-black ring-4 ring-white/30" />
-        </motion.div>
-        <div className="min-w-0 flex-1">
-          <p className={`text-lg font-extrabold ${correct ? "text-green-300" : "text-red-300"}`}>
-            {correct ? "Correct! 🎉" : "Not quite!"}
-          </p>
-          <p className="text-sm text-white/60">The biggest hit of {year}:</p>
-          <p className="truncate text-lg font-bold">
-            {hit.title} <span className="font-normal text-white/60">— {hit.artist}</span>
-          </p>
+        <div className="flex items-center gap-4">
+          <motion.div
+            className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full sm:h-24 sm:w-24"
+            animate={{ rotate: 360 }}
+            transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+          >
+            {cover && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={cover} alt="" className="h-full w-full object-cover" />
+            )}
+            <span className="absolute inset-0 m-auto h-4 w-4 rounded-full bg-black ring-4 ring-white/30" />
+          </motion.div>
+          <div className="min-w-0 flex-1">
+            <p className={`text-lg font-extrabold ${style.text}`}>{headline}</p>
+            {solo && <p className="text-sm text-white/60">The biggest hit of {round.year}:</p>}
+            <p className="truncate text-lg font-bold">
+              👑 {hit.title} <span className="font-normal text-white/60">— {hit.artist}</span>
+            </p>
+            {runnerUp && (
+              <p className="truncate text-sm text-white/60">
+                🥈 #2: {runnerUp.title} — {runnerUp.artist}
+              </p>
+            )}
+          </div>
+          <button
+            onClick={onNext}
+            autoFocus
+            className="shrink-0 rounded-full bg-white px-5 py-3 font-bold text-black transition hover:scale-105"
+          >
+            {isLast ? "Results" : `${round.year + 1} →`}
+          </button>
         </div>
-        <button
-          onClick={onNext}
-          autoFocus
-          className="shrink-0 rounded-full bg-white px-5 py-3 font-bold text-black transition hover:scale-105"
-        >
-          {isLast ? "Results" : `${year + 1} →`}
-        </button>
+
+        {/* points of this year, per player */}
+        {!solo && (
+          <div className="mt-3 flex flex-wrap gap-2 border-t border-white/10 pt-3">
+            {players.map((p, i) => {
+              const points = picks.find((x) => x.playerId === p.id)?.points ?? 0;
+              return (
+                <motion.span
+                  key={p.id}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.5 + i * 0.08 }}
+                  className="flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-semibold"
+                >
+                  <PlayerTag player={p} className="max-w-[8rem]" />
+                  <span
+                    className={
+                      points === POINTS.hit ? "text-green-300" : points === POINTS.runnerUp ? "text-amber-300" : "text-white/40"
+                    }
+                  >
+                    +{points}
+                  </span>
+                </motion.span>
+              );
+            })}
+          </div>
+        )}
       </div>
     </motion.div>
   );

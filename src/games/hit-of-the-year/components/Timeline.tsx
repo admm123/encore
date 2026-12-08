@@ -1,15 +1,20 @@
 "use client";
 import { motion } from "motion/react";
+import { POINTS } from "../config";
+import { bestPoints } from "../lib/scoring";
 import { ROUNDS } from "../rounds";
-import type { Answer } from "../types";
+import type { RoundResult } from "../types";
 
-/** One bar per year: green = right, red = wrong, accent = current. */
-export function Timeline({ index, answers, accent }: { index: number; answers: Answer[]; accent: string }) {
+const colorFor = (points: number) =>
+  points >= POINTS.hit ? "#22c55e" : points >= POINTS.runnerUp ? "#f59e0b" : "#ef4444";
+
+/** One bar per year: green = someone found the hit, amber = best was the #2 song, red = missed. */
+export function Timeline({ index, results, accent }: { index: number; results: RoundResult[]; accent: string }) {
   return (
     <div className="relative z-20 mx-auto mt-4 max-w-6xl px-4 sm:px-6">
       <div className="flex h-6 items-center gap-[3px]">
         {ROUNDS.map((r, i) => {
-          const answer = answers.find((a) => a.year === r.year);
+          const result = results.find((x) => x.year === r.year);
           const current = i === index;
           return (
             <div key={r.year} className="relative flex flex-1 justify-center">
@@ -20,10 +25,8 @@ export function Timeline({ index, answers, accent }: { index: number; answers: A
                 layout
                 className="h-2 w-full rounded-full"
                 animate={{
-                  backgroundColor: answer
-                    ? answer.correct
-                      ? "#22c55e"
-                      : "#ef4444"
+                  backgroundColor: result
+                    ? colorFor(bestPoints(result))
                     : current
                       ? accent
                       : "rgba(255,255,255,0.12)",

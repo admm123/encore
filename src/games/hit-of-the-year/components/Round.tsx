@@ -6,31 +6,39 @@ import { fetchTrackMeta } from "@/lib/deezer";
 import { shuffle } from "@/lib/random";
 import { SAFETY_SKIP_MS, SNIPPET_MS, SNIPPET_START } from "../config";
 import { themeFor } from "../lib/decade-theme";
-import type { Answer, Song, YearRound } from "../types";
+import type { Pick, Player, Song, YearRound } from "../types";
 import { RevealPanel } from "./RevealPanel";
 import { SongCard } from "./SongCard";
 
 /**
  * One year: the songs appear one by one, each playing a short snippet,
- * then the player picks the hit and the answer is revealed.
+ * then the players take turns picking the hit, and the answer is revealed.
  */
 export function Round({
   round,
+  players,
+  picks,
+  currentPlayer,
   revealed,
-  picked,
   player,
   onPick,
   onNext,
   isLast,
 }: {
   round: YearRound;
+  players: Player[];
+  /** picks made so far this year (all of them once revealed) */
+  picks: Pick[];
+  /** whose turn it is (null once everyone picked) */
+  currentPlayer: Player | null;
   revealed: boolean;
-  picked?: Answer;
   player: PreviewPlayer;
   onPick: (s: Song) => void;
   onNext: () => void;
   isLast: boolean;
 }) {
+  const solo = players.length === 1;
+  const byId = new Map(players.map((p) => [p.id, p]));
   const theme = themeFor(round.year);
   const songs = useMemo(() => shuffle(round.songs), [round]);
   // how many cards are on screen; during the intro they appear one by one
@@ -38,7 +46,7 @@ export function Round({
   // index of the song the intro sequence is playing (null = not running)
   const [sequenceIndex, setSequenceIndex] = useState<number | null>(0);
   const introDone = shown >= songs.length && sequenceIndex === null;
-  const hit = round.songs.find((s) => s.id === round.hitId)!;
+  const canPick = shown >= songs.length;
 
   // prefetch covers, artist photos and preview urls for this round
   useEffect(() => {
@@ -91,11 +99,14 @@ export function Round({
     setSequenceIndex(0);
   };
 
+  const listening = sequenceIndex !== null && !introDone && shown < songs.length;
   const hint = revealed
     ? "Click a song to hear it again."
-    : sequenceIndex !== null && !introDone && shown < songs.length
+    : listening
       ? "Listen… the songs arrive one by one."
-      : "Click a card to hear it again. When you're sure, press “This is the hit!”";
+      : solo
+        ? "Click a card to hear it again. When you're sure, press “This is the hit!”"
+        : "Click a card to hear it again. Picks stay visible — choose wisely.";
 
   return (
     <motion.main
@@ -135,6 +146,26 @@ export function Round({
       </div>
       <p className="mt-3 text-white/60">{hint}</p>
 
+      {/* whose turn it is (multiplayer) */}
+      <AnimatePresence mode="wait">
+        {!solo && !revealed && canPick && currentPlayer && (
+          <motion.div
+            key={currentPlayer.id}
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 20 }}
+            className="mt-4 inline-flex items-center gap-3 rounded-2xl border px-4 py-3"
+            style={{ borderColor: currentPlayer.color, backgroundColor: `${currentPlayer.color}1a` }}
+          >
+            <span className="h-3 w-3 animate-pulse rounded-full" style={{ backgroundColor: currentPlayer.color }} />
+            <span className="text-lg font-bold">{currentPlayer.name}&apos;s turn</span>
+            <span className="text-sm text-white/50">
+              pick {picks.length + 1} of {players.length}
+            </span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         <AnimatePresence>
           {songs.slice(0, shown).map((s, i) => (
@@ -145,9 +176,13 @@ export function Round({
               player={player}
               accent={theme.accent}
               revealed={revealed}
-              canPick={shown >= songs.length}
+              canPick={canPick && !!currentPlayer}
+              pickLabel={solo ? "This is the hit!" : "Pick"}
+              pickColor={currentPlayer?.color ?? theme.accent}
               isHit={s.id === round.hitId}
-              isPicked={picked?.pickedId === s.id}
+              isRunnerUp={s.id === round.runnerUpId}
+              pickedBy={picks.filter((p) => p.songId === s.id).map((p) => byId.get(p.playerId)!)}
+              solo={solo}
               isCurrent={sequenceIndex === i}
               onPlay={() => {
                 setSequenceIndex(null);
@@ -172,9 +207,7 @@ export function Round({
       </div>
 
       <AnimatePresence>
-        {revealed && picked && (
-          <RevealPanel hit={hit} correct={picked.correct} onNext={onNext} isLast={isLast} year={round.year} />
-        )}
+        {revealed && <RevealPanel round={round} players={players} picks={picks} onNext={onNext} isLast={isLast} />}
       </AnimatePresence>
     </motion.main>
   );

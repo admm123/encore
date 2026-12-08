@@ -1,5 +1,5 @@
 1970  HIT: Olympic – Dynamit
-              Karel Kryl – Lásko
+        #2:   Karel Kryl – Lásko
               Marta Kubišová – Tak Dej Se K Nám A Projdem Svět
               Marta Kubišová – Dobrodružství S Bohem Panem
               Pavol Hammel – Abraka Dabraka
@@ -9,7 +9,7 @@
         ~1969 Karel Kryl – Salome
         ~1969 Helena Vondráčková – Červená Řeka
 1971  HIT: Karel Gott – Lady Carneval
-              Karol Duchoň – Pieseň o decembri
+        #2:   Karol Duchoň – Pieseň o decembri
               Pavol Hammel – Kráľ slnečných hodín
               Pavol Hammel – V záhrade ružového zámku
         ~1969 Helena Vondráčková – Mám ráda cestu lesní
@@ -19,7 +19,7 @@
         ~1966 Olympic – Smutné Ráno
         ~1965 Waldemar Matuška – Růže Z Texasu
 1972  HIT: Waldemar Matuška – Čert ví, kdy kotvy zvednem
-              Pavol Hammel – ZRPŠ
+        #2:   Pavol Hammel – ZRPŠ
               Marie Rottrová – Kruh Světla
               Pavol Hammel – Medulienka
               Jiří Korn – Yvetta
@@ -29,7 +29,7 @@
         ~1965 Marta Kubišová – Loudá se půlměsíc
         ~1982 Miroslav Žbirka – Nezačínaj
 1973  HIT: Karel Gott – Kdepak, ty ptáčku, hnízdo máš?
-              Olympic – Slzy Tvý Mámy
+        #2:   Olympic – Slzy Tvý Mámy
               Pavol Hammel – Biely bocian
               Pavol Hammel – Komu sa neľúbi, ten nech si zatrúbi
         ~1974 Karol Duchoň – Odeta
@@ -39,7 +39,7 @@
         ~1983 Hana Zagorová – Nápad
         ~1983 Stanislav Hložek – Ty Nejsi Zralý
 1974  HIT: Helena Vondráčková – Malovaný Džbánku
-              Karol Duchoň – Šiel, šiel...
+        #2:   Karol Duchoň – Šiel, šiel...
               Karol Duchoň – Spýtať sa môžem
               Eva Máziková – Stratil sa bumerang
               Eva Máziková – Van Goghové slnečnice
@@ -49,7 +49,7 @@
         ~1982 Miroslav Žbirka – Dnes som ta videl...
         ~1982 Marika Gombitová – Územie zázrakov
 1975  HIT: Karol Duchoň – Čardáš dvoch sŕdc
-              Pavol Hammel – Učiteľka tanca
+        #2:   Pavol Hammel – Učiteľka tanca
               Karel Černoch – Večerníček
               Pavel Bobek – Veď Mě Dál, Cesto Má
               Pavol Hammel – Stretnutie s tichom
@@ -59,7 +59,7 @@
         ~1982 Helena Vondráčková – Sblížení
         ~1982 Miroslav Žbirka – Vstup do manželstva
 1976  HIT: Karol Duchoň – V slovenských dolinách
-              Karol Duchoň – Elena
+        #2:   Karol Duchoň – Elena
               Hana Zagorová – Řeka Zázraků
               Jiří Schelinger – Léto S Tebou
               Pavol Hammel – Papageno z Novej Vsi
@@ -69,7 +69,7 @@
         ~1982 Hana Zagorová – Biograf láska
         ~1982 Miroslav Žbirka – Drahá
 1977  HIT: Modus – Úsmev
-              Jiří Schelinger – Perfektní Ženich
+        #2:   Jiří Schelinger – Perfektní Ženich
               Jiří Schelinger – Já Jsem Vrchol Skromnosti
         ~1976 Pavol Hammel – Lalia polná
         ~1976 Pavol Hammel – V zelenej pamäti
@@ -79,7 +79,7 @@
         ~1982 Helena Vondráčková – Léto Je Léto
         ~1982 Miroslav Žbirka – Vodný mlyn
 1978  HIT: Marika Gombitová – Študentská láska
-              Ivan Mládek – Jožin Z Bažin
+        #2:   Ivan Mládek – Jožin Z Bažin
               Karol Duchoň – Hrám
               Hana Zagorová – Duhová Víla
               Jiří Schelinger – Jahody Mražený
@@ -89,7 +89,7 @@
         ~1975 Pavol Hammel – Podnájom
         ~1975 Pavol Hammel – Blší trh
 1979  HIT: Marika Gombitová – Vyznanie
-              Dara Rolins – Arabela
+        #2:   Dara Rolins – Arabela
               Jiří Schelinger – Šípková Růženka
               Marika Gombitová – Epilóg
         ~1980 Miroslav Žbirka – Klaun z domu číslo 6
@@ -99,7 +99,7 @@
         ~1981 Pavol Hammel – Chlapci z mesta
         ~1982 Elán – Netrpezliví
 1980  HIT: Olympic – Osmý Den
-              Elán – Kaskadér bez peňazí
+        #2:   Elán – Kaskadér bez peňazí
               Miroslav Žbirka – V slepých uličkách
               Miroslav Žbirka – Mám čierny deň
               Olympic – Vlak, Co Nikde Nestaví
@@ -109,7 +109,7 @@
         ~1979 Marika Gombitová – Napíš
         ~1981 Petr Rezek – Zákaz Předjíždění
 1981  HIT: Elán – Stužková
-              Elán – Zaľúbil sa chlapec
+        #2:   Elán – Zaľúbil sa chlapec
               Václav Neckář – Mýdlový Princ
               Olympic – Jasná Zpráva
               Hana Zagorová – Setkání
@@ -119,7 +119,7 @@
               Olympic – Okno Mé Lásky
               Hana Zagorová – Lásko, Amore
 1982  HIT: Petr Kotvald – Bílá Královna
-              Elán – Vymyslená
+        #2:   Elán – Vymyslená
               Miroslav Žbirka – Atlantida
               Helena Vondráčková – Já Půjdu Tam A Ty Tam
               Elán – Ulica
@@ -129,7 +129,7 @@
               Michal David – Chtel bych zit tak jak se ma
               Miroslav Žbirka – Cesta zakázanou rýchlosťou
 1983  HIT: Miroslav Žbirka – Biely kvet
-              Hana Zagorová – Proč Nejsi Větší
+        #2:   Hana Zagorová – Proč Nejsi Větší
               Marika Gombitová – Cukráreň na dlani námestia
               Helena Vondráčková – Málo Mám Lásky Tvé
               Michal Tučný – Pověste Ho Vejš
@@ -139,7 +139,7 @@
               Hana Zagorová – Diskohrátky
               Helena Vondráčková – Proč Mě Nikdo Nemá Rád
 1984  HIT: Elán – Bosorka
-              Miroslav Žbirka – 22 dní
+        #2:   Miroslav Žbirka – 22 dní
               Lenka Filipová – Venovani
               Peter Nagy – Kristínka iba spí
               Miroslav Žbirka – Poraď si sám
@@ -149,7 +149,7 @@
               Júlia Hečková – Spútaná láskou
         ~1985 Karel Gott – To Byl Vám Den
 1985  HIT: Lojzo – Učiteľka chémie
-              Elán – Dva a dva
+        #2:   Elán – Dva a dva
               Hana Zagorová – Nešlap, Nelámej
               Elán – Hodina slovenčiny
               Michal Tučný – Jak Chcete Žít Bez Koní
@@ -159,7 +159,7 @@
               Karol Duchoň – Smútok krásnych dievčat
               Michal Tučný – Všichni Jsou Už V Mexiku
 1986  HIT: Banket – Po schodoch
-              Vašo Patejdl – Ak nie si moja
+        #2:   Vašo Patejdl – Ak nie si moja
               Michal David – Každý Mi Tě, Lásko, Závidí
               Dalibor Janda – Oheň, Voda, Vítr
               Peter Nagy – Poďme sa zachrániť
@@ -169,7 +169,7 @@
               Vašo Patejdl – Dvojčatá
               Banket – Tlaková níž
 1987  HIT: Vašo Patejdl – Umenie žiť
-              Ján Lehotský – Slávnost úprimných slov
+        #2:   Ján Lehotský – Slávnost úprimných slov
               Tublatanka – Dnes
               Dalibor Janda – Tisíckrát Krásnější
               Michal David – Discopříběh
@@ -179,7 +179,7 @@
               Dalibor Janda – Kde Jsi
               Hana Hegerová – Potměšilý Host
 1988  HIT: Team – Reklama na ticho
-              Team – Malá nočná búrka
+        #2:   Team – Malá nočná búrka
               Tublatanka – Pravda víťazí
               Tublatanka – Môj starý dobrý kabát
               Pavel Bobek – Muj rodny dum
@@ -189,7 +189,7 @@
               Michal David – Co Mi Scházelo, Jsi Byla Ty
               Banket – Slovenské tango
 1989  HIT: Team – Jeden kabát, jedna koža, jedna tvár
-              Vašo Patejdl – Nepriznaná
+        #2:   Vašo Patejdl – Nepriznaná
               Jaromír Nohavica – Darmoděj
               Jiří Korn – Miss Moskva
               Elán – Od tatier k Dunaju
@@ -199,7 +199,7 @@
               Marika Gombitová – Neznámy pár
               Vašo Patejdl – Muzikantské byty
 1990  HIT: Team – Držím ti miesto
-              Lucie – Šrouby do hlavy
+        #2:   Lucie – Šrouby do hlavy
               Lucie – Dotknu se ohne
               Team – Severanka
               Jiří Zmožek – Už Mi, Lásko, Není Dvacet Let
@@ -209,7 +209,7 @@
               Beáta Dubasová – Za dverami mojej izby
               Mňága a Žďorp – Hodinový hotel
 1991  HIT: Helena Vondráčková – Časy Se Mění
-              Wanastowi Vjecy – Tak mi to teda nandey
+        #2:   Wanastowi Vjecy – Tak mi to teda nandey
               Michal Tučný – Blízko Little Big Hornu
               Lucie – Lucie
               Lucie – Zkamenely dite
@@ -219,7 +219,7 @@
               Karel Gott – Lásko Má
               Mňága a Žďorp – Made in Valmez
 1992  HIT: Wanastowi Vjecy – Sbirka zvadlejch ruzi
-              Helena Vondráčková – Já Už To Vím
+        #2:   Helena Vondráčková – Já Už To Vím
               Helena Vondráčková – Nač Vlastně V Půli Vzdávat Mač
               Richard Müller – Nebude to ľahké
               Janek Ledecký – Na ptáky jsme krátký
@@ -229,7 +229,7 @@
               Lucie – Troubit na trumpety by se nam libilo
               Lenka Filipová – Až Budem To Mít
 1993  HIT: Pavol Habera – Lovesong
-              Beáta Dubasová – Vrat mi tie hviezdy
+        #2:   Beáta Dubasová – Vrat mi tie hviezdy
               Kabát – Moderní děvče
               Kabát – Opilci v dějinách
               Janek Ledecký – Pěkná, pěkná, pěkná...
@@ -239,7 +239,7 @@
               Daniel Landa – Krysař
               Tři sestry – Kovárna III
 1994  HIT: Kabát – Colorado
-              Lucie – Amerika
+        #2:   Lucie – Amerika
               Michal Tučný – Báječná Ženská
               Janek Ledecký – Proklínám
               Vašo Patejdl – Miestna jednička
@@ -249,7 +249,7 @@
               Buty – Mám Jednu Ruku Dlouhou
               Kabát – Starej bar
 1995  HIT: Daniel Landa – Andílek
-              Kabát – Láďa
+        #2:   Kabát – Láďa
               Daniel Landa – Zombice
               Elán – Neviem byť sám
               Chinaski – Puncochace
@@ -259,7 +259,7 @@
               Hana Zagorová – Hany
               Lucie Vondráčková – Dziny
 1996  HIT: Janek Ledecký – Ryba rybě
-              Wanastowi Vjecy – Andele
+        #2:   Wanastowi Vjecy – Andele
               Michal David – Je To Blízko
               Daniel Landa – Sen
               Horkýže Slíže – Maštaľ
@@ -269,7 +269,7 @@
               Marie Rottrová – Večerem Zhýčkaná
               Ilona Csáková – Pink
 1997  HIT: Daniel Landa – Pozdrav z fronty
-              Kabát – Všechno bude jako dřív
+        #2:   Kabát – Všechno bude jako dřív
               Kabát – Čert na koze jel
               Daniel Landa – 1938
               IMT Smile – Nedá sa ujsť
@@ -279,7 +279,7 @@
               Chinaski – Stejne Jako Ja
               IMT Smile – Nepoznám
 1998  HIT: Jana Kirschner – Cas Sviecok
-              Elán – Nie sme zlí
+        #2:   Elán – Nie sme zlí
               Lucie – Medvidek
               Jaromír Nohavica – Tešínská
               Jaromír Nohavica – Mikymauz
@@ -289,7 +289,7 @@
               Helena Vondráčková – Můžeš Zůstat, Můžeš Jít
               Elán – Fero
 1999  HIT: Jana Kirschner – Modra
-              Kabát – Šaman
+        #2:   Kabát – Šaman
               Elán – Voda čo ma drží nad vodou
               Kabát – Ďábel a syn
               Buty – Nad Stadem Koni
@@ -299,7 +299,7 @@
               Leona Machálková – Dej Zpátky Čas
               Lenka Filipová – Za Všechno Může Čas
 2000  HIT: Kabát – Pohoda
-              Kabát – Na sever
+        #2:   Kabát – Na sever
               Mňága a Žďorp – Písnička pro tebe
               Buty – Jednou Rano
               Chinaski – Klara
@@ -309,7 +309,7 @@
               Iné Kafe – Úspešne zapojení
               Michal Tučný – Snídaně V Trávě
 2001  HIT: Mig 21 – Snadne je zit
-              Kabát – V pekle sudy válej
+        #2:   Kabát – V pekle sudy válej
               Divokej Bill – Svatá pravda
               Miroslav Žbirka – Nespalme to krasne v nas
               Iné Kafe – Ružová záhrada
@@ -319,7 +319,7 @@
               No Name – Nie alebo ano
               Miroslav Žbirka – Mam rad
 2002  HIT: Horkýže Slíže – Malá Žužu
-              Lucie – Daniela
+        #2:   Lucie – Daniela
               Richard Müller – Srdce jako knize Rohan
               Daniel Landa – Quantum tarantulí
               Mig 21 – Malotraktorem
@@ -329,7 +329,7 @@
               Miroslav Žbirka – Co boli to preboli
               Iveta Bartošová – Hej, Pane Diskžokej
 2003  HIT: Daniel Landa – Muži s padáky
-              Desmod – Hemeroidy
+        #2:   Desmod – Hemeroidy
               Iné Kafe – Spomienky na budúcnosť
               Daniel Landa – Ona
               Lucie – Chci zas v tobe spat
@@ -339,7 +339,7 @@
               Tři sestry – Modlitba pro partu
               Petr Spálený – Až Mě Andělé...
 2004  HIT: Elán – Laska moja
-              Aneta Langerová – Hrisna Tela, Kridla Motyli
+        #2:   Aneta Langerová – Hrisna Tela, Kridla Motyli
               Aneta Langerová – Skvělej nápad
               Kontrafakt – Príliš Veľa Vecí
               Kontrafakt – Keď Mám Slovo
@@ -349,7 +349,7 @@
               IMT Smile – Myslím, že môže byť
               Jitka Zelenková – Bez Lásky Láska Není
 2005  HIT: Zuzana Smatanová – Nech sa deje, co sa ma
-              Chinaski – Vrchlabi
+        #2:   Chinaski – Vrchlabi
               Chinaski – Tabacek
               Horkýže Slíže – A ja sprostá
               Vašo Patejdl – Kamarátka nádej
@@ -359,7 +359,7 @@
               Peha – Spomal
               Monika Absolonová – Teď Královnou Jsem Já
 2006  HIT: Peter Cmorik – Dazd
-              Kabát – Malá dáma
+        #2:   Kabát – Malá dáma
               Kabát – Burlaci
               Ewa Farna – Měls mě vůbec rád
               Richard Müller – Rozeznávám
@@ -369,7 +369,7 @@
               Marcela Laiferová – Slnko
               Ivan Mládek – Brno Je Zlatá Loď
 2007  HIT: Peter Cmorik – Nemusis sa bat
-              Karel Gott – Stále Mlád
+        #2:   Karel Gott – Stále Mlád
               Daniel Landa – Touha
               Horkýže Slíže – Silný refrén
               Helena Vondráčková – Sladké Mámení
@@ -379,7 +379,7 @@
               Kontrafakt – Bozk na rozlúčku
               Peter Nagy – Láska je tu s vami
 2008  HIT: Desmod – Lavíny
-              Tomáš Klus – Chybis mi
+        #2:   Tomáš Klus – Chybis mi
               Tomáš Klus – Marie
               H16 – Vitaj v meste
               Rytmus – Amen Savore
@@ -389,7 +389,7 @@
               Lucie Bílá – Most přes minulost
               Marek Ztracený – Ztracis
 2009  HIT: Jana Kirschner – Pokoj v dusi
-              Rytmus – Zlatokopky
+        #2:   Rytmus – Zlatokopky
               Kabát – Buldozerem
               Kabát – Dole v dole
               Rytmus – Šalalaj
@@ -399,7 +399,7 @@
               Tomáš Klus – Neklid
               Ewa Farna – Dmuchawce, Latawce, Wiatr
 2010  HIT: Kristína – Horehronie
-              Olga Lounová – Láska v housce
+        #2:   Olga Lounová – Láska v housce
               Michal David – Non Stop
               Kabát – Banditi di Praga
               Xindl X – Chemie
@@ -409,7 +409,7 @@
               Ewa Farna – Nie Zmieniajmy Nic
               IMT Smile – Bozk
 2011  HIT: Dara Rolins – Nebo Peklo Raj
-              Mandrage – Srouby a matice
+        #2:   Mandrage – Srouby a matice
               Tina – Sexxxy
               Rytmus – Deti Stratenej Generácie
               Rytmus – AKM
@@ -419,7 +419,7 @@
               Ewa Farna – Bez Lez
               Tomáš Klus – Trigorin
 2012  HIT: Ego – Žijeme len raz
-              Celeste Buckingham – Run Run Run
+        #2:   Celeste Buckingham – Run Run Run
               Kryštof – Inzerát
               Rytmus – Všetko Má Svoj Konec
               Rytmus – JEBE
@@ -429,7 +429,7 @@
               Darina Rolincová – Barefoot
               Tomi Popovič – Každý deň
 2013  HIT: Hex – Keď Sme Sami
-              Celeste Buckingham – I Was Wrong
+        #2:   Celeste Buckingham – I Was Wrong
               Daniel Landa – Morituri te salutant
               Lenka Dusilová – Proměny
               Rybičky 48 – My ještě nejsme starý
@@ -439,7 +439,7 @@
               Dominika Mirgová – Je koniec
               Billy Barman – Vrkoče
 2014  HIT: Michal Hrůza – Zakazane uvolneni
-              Mig 21 – Kalhotky si sundej
+        #2:   Mig 21 – Kalhotky si sundej
               Chinaski – Slovenský Klín
               Xindl X – Cudzinka v tvojej zemi
               Chinaski – Víno
@@ -449,7 +449,7 @@
               Aneta Langerová – Svatá Kordula
               Hana Zagorová – Rande U Zdi Nářků
 2015  HIT: Marek Ztracený – Snad Se Něco Stane
-              Kabát – Houby magický
+        #2:   Kabát – Houby magický
               IMT Smile – Cesty II. triedy
               Kabát – Valkýra
               Ewa Farna – Leporelo
@@ -459,7 +459,7 @@
               Mandrage – Ona se smála
               Adam Ďurica – Neľutujem
 2016  HIT: Rytmus – Povolanie Syn
-              Katarína Knechtová – Fea
+        #2:   Katarína Knechtová – Fea
               Kali – Dosnívané
               Tři sestry – Mexiko
               Adam Ďurica – Spolu
@@ -469,7 +469,7 @@
               Marta Kubišová – Cesta tvá má být tvůj cíl
               Tomáš Klus – Dobré Ráno
 2017  HIT: Mirai – Anděl
-              Tomáš Klus – Pocity
+        #2:   Tomáš Klus – Pocity
               Mirai – Když nemůžeš, tak přidej
               Pokáč – Mám doma kočku
               Kryštof – Zůstaň tu se mnou (Za sny)
@@ -479,7 +479,7 @@
               Divokej Bill – Tsunami
               Ben Cristovao – Poslední
 2018  HIT: Mikolas Josef – Lie to Me
-              Mikolas Josef – Me Gusta
+        #2:   Mikolas Josef – Me Gusta
               Chinaski – Každý Ráno
               IMT Smile – Poď So Mnou
               Marek Ztracený – Naše Cesty
@@ -489,7 +489,7 @@
               IMT Smile – Aj keby...
               Lucie – Nejlepší, Kterou Znám
 2019  HIT: Kontrafakt – J Lo
-              Mikolas Josef – Abu Dhabi
+        #2:   Mikolas Josef – Abu Dhabi
               Karel Gott – Srdce nehasnou
               Adam Ďurica – Zatancuj si so mnou
               Viktor Sheen – Až na měsíc
@@ -499,7 +499,7 @@
               Elán – Ľúbim ťa
               Mirai – CHCI TĚ MÍT DO RÁNA
 2020  HIT: Marek Ztracený – Stačí věřit
-              Viktor Sheen – Rozdělený světy
+        #2:   Viktor Sheen – Rozdělený světy
               IMT Smile – Hej, Sokoly!
               IMT Smile – Príliš osobná známosť
               Viktor Sheen – Mlha
@@ -509,7 +509,7 @@
               Mandrage – Na dlani
               Olympic – Nemám páru
 2021  HIT: Viktor Sheen – Virtuální drogy (feat. Calin)
-              Adam Ďurica – Naše hriechy
+        #2:   Adam Ďurica – Naše hriechy
               Viktor Sheen – Stíny
               Lucie Bílá – Dobrý kafe
               Mirai – Lítej (Davidovi)
@@ -519,7 +519,7 @@
               Kali – Si
               Pokáč – Dej mi pusu
 2022  HIT: Calin – Hannah Montana
-              Calin – Asgard (feat. STEIN27, Ben Cristovao & KOJO)
+        #2:   Calin – Asgard (feat. STEIN27, Ben Cristovao & KOJO)
               Pokáč – Rodinný typ
               Kali – Náhody
               Kali – Kým ťa mám
@@ -529,7 +529,7 @@
               Jana Kirschner – Lovestory (feat. Milan Ondrík)
               Chinaski – Smůla
 2023  HIT: Calin – Safír
-              Calin – Berlín
+        #2:   Calin – Berlín
               Ben Cristovao – Future Champ
               Separ – BEKSTEJDŽ
               Separ – Sunset
@@ -539,7 +539,7 @@
               Marek Ztracený – Moje milá
               Hex – Pomaranče z Kuby
 2024  HIT: Ben Cristovao – Brighter Day (Tout Ira Mieux)
-              Calin – Pistácie (feat. Sofian Medjmedj)
+        #2:   Calin – Pistácie (feat. Sofian Medjmedj)
               Calin – Vítej mezi náma (feat. STEIN27)
               Ego – Moravo
               Kateřina Marie Tichá – Plamen
@@ -549,7 +549,7 @@
               Polemic – Tancuj
               Annet X – TO JE MOJE HOLKA
 2025  HIT: Adam Mišík – DIAMANTY
-              Separ – nikto ako my
+        #2:   Separ – nikto ako my
               Pokáč – Ovce na pohovce
               Peter Bič Project – Perly
               Kali – Lúčim sa
@@ -559,7 +559,7 @@
               Lucie Bílá – Kompas
               Kali – Živijó
 2026  HIT: Ben Cristovao – Elastico
-              Ewa Farna – Neříkej, co má se stát
+        #2:   Ewa Farna – Neříkej, co má se stát
               Ewa Farna – Vzpomeneš si?
               Separ – Piráti na jachtách
               Separ – Celu noc

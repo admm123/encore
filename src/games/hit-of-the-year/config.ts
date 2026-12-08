@@ -1,5 +1,23 @@
 /** Timing of a round. */
 export const SNIPPET_MS = 5000; // each song plays this long in the intro sequence
 export const SNIPPET_START = 0.4; // intro snippets start ~12 s into the 30 s preview
-export const AUTO_NEXT_MS = 3000; // after picking, show the result this long, then go to the next year
 export const SAFETY_SKIP_MS = 8000; // move on if a preview never starts playing
+/** After everyone picked, show the result this long, then go to the next year. */
+export const AUTO_NEXT_MS = { solo: 3000, group: 6000 };
+
+/** Points per pick. */
+export const POINTS = { hit: 10, runnerUp: 5, miss: 0 } as const;
+
+export const MAX_PLAYERS = 8;
+export const MAX_NAME_LENGTH = 16;
+/** One colour per player seat. */
+export const PLAYER_COLORS = [
+  "#fbbf24", // amber
+  "#f472b6", // pink
+  "#22d3ee", // cyan
+  "#a3e635", // lime
+  "#a78bfa", // violet
+  "#fb923c", // orange
+  "#60a5fa", // blue
+  "#f87171", // red
+];

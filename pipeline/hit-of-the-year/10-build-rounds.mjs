@@ -84,15 +84,22 @@ for (const dist of [1, 2, 3, 5, 8, 10, 12]) for (const r of rounds) fill(r, dist
 for (const r of rounds) {
   if (!r.hit) r.hit = [...r.songs].filter(s => !s.offYear).sort((a, b) => b.rank - a.rank)[0] || r.songs[0];
 }
+// 4) runner-up (worth half points in multiplayer) = most streamed of the other songs from that exact year
+for (const r of rounds) {
+  const others = r.songs.filter(s => s !== r.hit).sort((a, b) => b.rank - a.rank);
+  r.runnerUp = others.find(s => !s.offYear) || others[0];
+}
 const out = rounds.map(r => ({
   year: r.year,
   hitId: r.hit.trackId,
+  runnerUpId: r.runnerUp.trackId,
   songs: r.songs.map(s => ({ id: s.trackId, artist: s.artist, title: s.title, country: s.country })),
 }));
 fs.writeFileSync(OUTPUT, JSON.stringify(out, null, 1));
 // readable report
 const lines = rounds.map(r => `${r.year}  HIT: ${r.hit.artist} – ${r.hit.title}\n` +
-  r.songs.filter(s => s !== r.hit).map(s => `        ${s.offYear ? "~" + s.year : "     "} ${s.artist} – ${s.title}`).join("\n"));
+  `        #2:   ${r.runnerUp.artist} – ${r.runnerUp.title}\n` +
+  r.songs.filter(s => s !== r.hit && s !== r.runnerUp).map(s => `        ${s.offYear ? "~" + s.year : "     "} ${s.artist} – ${s.title}`).join("\n"));
 fs.writeFileSync("data/report.txt", lines.join("\n"));
 console.log("rounds", out.length, "short:", out.filter(r => r.songs.length < 10).map(r => r.year).join(",") || "none",
   "off-year fillers:", rounds.reduce((n, r) => n + r.songs.filter(s => s.offYear).length, 0));

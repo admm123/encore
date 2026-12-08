@@ -1,30 +1,38 @@
 "use client";
 import { motion } from "motion/react";
+import { hitStreak, pointsOf } from "../lib/scoring";
+import type { Player, RoundResult } from "../types";
 
-/** Top bar during a game: back to the start screen, streak, score. */
+/**
+ * Top bar during a game. Alone: streak and points.
+ * With friends: every player's points, the one whose turn it is highlighted.
+ */
 export function GameBar({
   accent,
-  streak,
-  score,
-  answered,
+  players,
+  results,
+  currentPlayerId,
   onHome,
 }: {
   accent: string;
-  streak: number;
-  score: number;
-  answered: number;
+  players: Player[];
+  results: RoundResult[];
+  currentPlayerId: string | null;
   onHome: () => void;
 }) {
+  const solo = players.length === 1;
+  const streak = solo ? hitStreak(players[0].id, results) : 0;
+
   return (
-    <header className="relative z-20 mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 pt-4 sm:px-6">
+    <header className="relative z-20 mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 pt-4 sm:px-6">
       <button
         onClick={onHome}
         className="font-display text-lg font-extrabold tracking-tight opacity-90 hover:opacity-100"
       >
         Hit of the Year<span style={{ color: accent }}>.</span>
       </button>
-      <div className="flex items-center gap-2 text-sm">
-        {streak >= 2 && (
+      <div className="flex flex-wrap items-center justify-end gap-2 text-sm">
+        {solo && streak >= 2 && (
           <motion.span
             key={streak}
             initial={{ scale: 1.6, opacity: 0 }}
@@ -34,9 +42,22 @@ export function GameBar({
             🔥 {streak} in a row
           </motion.span>
         )}
-        <span className="rounded-full bg-white/10 px-3 py-1 font-semibold tabular-nums">
-          {score} / {answered}
-        </span>
+        {players.map((p) => {
+          const active = p.id === currentPlayerId;
+          return (
+            <motion.span
+              key={p.id}
+              animate={{ scale: active ? 1.08 : 1 }}
+              className="flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 font-semibold"
+              style={{ boxShadow: active ? `0 0 0 2px ${p.color}` : undefined }}
+            >
+              {!solo && <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: p.color }} />}
+              {!solo && <span className="max-w-[7rem] truncate">{p.name}</span>}
+              <span className="tabular-nums">{pointsOf(p.id, results)}</span>
+              {solo && <span className="text-white/50">pts</span>}
+            </motion.span>
+          );
+        })}
       </div>
     </header>
   );

@@ -5,7 +5,8 @@ import { Equalizer } from "@/components/ui/Equalizer";
 import { Spinner } from "@/components/ui/Spinner";
 import type { PreviewPlayer } from "@/lib/audio/usePreviewPlayer";
 import { fetchTrackMeta } from "@/lib/deezer";
-import type { Song } from "../types";
+import { POINTS } from "../config";
+import type { Player, Song } from "../types";
 
 const FLAGS: Record<Song["country"], string> = { SK: "🇸🇰", CZ: "🇨🇿" };
 
@@ -28,8 +29,12 @@ export function SongCard({
   accent,
   revealed,
   canPick,
+  pickLabel,
+  pickColor,
   isHit,
-  isPicked,
+  isRunnerUp,
+  pickedBy,
+  solo,
   isCurrent,
   onPlay,
   onPick,
@@ -40,8 +45,14 @@ export function SongCard({
   accent: string;
   revealed: boolean;
   canPick: boolean;
+  pickLabel: string;
+  /** colour of the pick button: the colour of the player whose turn it is */
+  pickColor: string;
   isHit: boolean;
-  isPicked: boolean;
+  isRunnerUp: boolean;
+  /** players who picked this song */
+  pickedBy: Player[];
+  solo: boolean;
   isCurrent: boolean;
   onPlay: () => void;
   onPick: () => void;
@@ -50,7 +61,9 @@ export function SongCard({
   const playing = player.playingId === song.id;
   const loading = player.loadingId === song.id;
   const failed = player.failed.has(song.id);
-  const wrongPick = revealed && isPicked && !isHit;
+  const picked = pickedBy.length > 0;
+  const wrongPick = revealed && picked && !isHit && !isRunnerUp;
+  const runnerUpShown = revealed && isRunnerUp;
 
   return (
     <motion.div
@@ -62,7 +75,9 @@ export function SongCard({
             ? { opacity: 1, y: 0, scale: [1, 1.04, 1.02], rotateX: 0 }
             : wrongPick
               ? { opacity: 1, y: 0, scale: 1, rotateX: 0, x: [0, -10, 10, -6, 6, 0] }
-              : { opacity: 0.35, y: 0, scale: 0.98, rotateX: 0 }
+              : runnerUpShown
+                ? { opacity: 1, y: 0, scale: 1, rotateX: 0 }
+                : { opacity: 0.35, y: 0, scale: 0.98, rotateX: 0 }
           : { opacity: 1, y: 0, scale: isCurrent ? 1.02 : 1, rotateX: 0 }
       }
       transition={{ type: "spring", damping: 20, stiffness: 200 }}
@@ -76,7 +91,9 @@ export function SongCard({
           ? "border-green-400/80 bg-green-500/15 shadow-[0_0_40px_rgba(34,197,94,0.35)]"
           : wrongPick
             ? "border-red-400/80 bg-red-500/15"
-            : playing
+            : runnerUpShown
+              ? "border-amber-400/70 bg-amber-500/10"
+              : playing
               ? "bg-white/12"
               : "border-white/10 bg-white/[0.06] hover:border-white/25 hover:bg-white/10"
       }`}
@@ -116,12 +133,29 @@ export function SongCard({
         <div className="flex items-center gap-2 text-xs font-semibold text-white/50">
           <span className="tabular-nums">#{number}</span>
           <span>{FLAGS[song.country]}</span>
-          {revealed && isHit && <span className="text-green-300">👑 Hit of the year</span>}
-          {wrongPick && <span className="text-red-300">Your pick</span>}
+          {revealed && isHit && <span className="text-green-300">👑 Hit of the year · {POINTS.hit} pts</span>}
+          {runnerUpShown && <span className="text-amber-300">🥈 #2 · {POINTS.runnerUp} pts</span>}
+          {solo && wrongPick && <span className="text-red-300">Your pick</span>}
           {failed && <span className="text-white/40">preview unavailable</span>}
         </div>
         <div className="truncate text-base font-bold leading-tight sm:text-lg">{song.title}</div>
         <div className="truncate text-sm text-white/60">{song.artist}</div>
+        {/* who picked this song (multiplayer: picks are visible to everyone) */}
+        {!solo && picked && (
+          <div className="mt-1 flex flex-wrap gap-1">
+            {pickedBy.map((p) => (
+              <motion.span
+                key={p.id}
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                className="rounded-full px-2 py-0.5 text-[11px] font-bold text-black"
+                style={{ backgroundColor: p.color }}
+              >
+                {p.name}
+              </motion.span>
+            ))}
+          </div>
+        )}
       </button>
 
       <AnimatePresence>
@@ -132,9 +166,9 @@ export function SongCard({
             exit={{ opacity: 0, scale: 0.6 }}
             onClick={onPick}
             className="relative shrink-0 rounded-full px-4 py-2 text-sm font-bold text-black transition hover:scale-105"
-            style={{ backgroundColor: accent }}
+            style={{ backgroundColor: pickColor }}
           >
-            This is the hit!
+            {pickLabel}
           </motion.button>
         )}
       </AnimatePresence>
