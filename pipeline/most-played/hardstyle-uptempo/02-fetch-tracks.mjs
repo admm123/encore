@@ -3,7 +3,6 @@
 // artists are merged (the most popular version wins). Remixes, bootlegs, live and mixed
 // versions are left out, and so is anything without a preview.
 import "./run-here.mjs";
-import fs from "node:fs";
 import { cached, deezer, norm, readJson, writeJson } from "../lib.mjs";
 
 const TOP_PER_ARTIST = 50;
