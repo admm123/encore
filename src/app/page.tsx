@@ -14,12 +14,22 @@ export const revalidate = 60;
  */
 export default async function Home() {
   const stats = await getPublicStats();
-  const plays = (slug: string) => (stats ? (stats.playsByGame[slug] ?? 0) : null);
+  const plays = (slug: string) =>
+    stats ? (stats.playsByGame[slug] ?? 0) : null;
 
   return (
     // at least one screen tall; content is sized to fit, so it only scrolls on very small screens
-    <main className="relative flex min-h-[calc(100dvh-var(--nav-h))] flex-col overflow-hidden">
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 mx-auto h-[34rem] max-w-4xl rounded-full bg-gradient-to-r from-amber-500/25 via-pink-500/25 to-cyan-500/25 blur-[120px]" />
+    <main className="relative isolate flex min-h-[calc(100dvh-var(--nav-h))] flex-col overflow-hidden">
+      {/* background: a dark rave (blurred and darkened beforehand), dimmed further towards the edges */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-20 bg-cover bg-center"
+        style={{ backgroundImage: "url(/images/landing-rave.webp)" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(7,7,12,0.45)_0%,rgba(7,7,12,0.8)_70%,#07070c_100%)]"
+      />
 
       <GamesTicker games={liveGames()} plays={plays} />
 
@@ -31,22 +41,55 @@ export default async function Home() {
           </div>
           <h1 className="font-display mt-8 text-7xl font-extrabold leading-none tracking-tight sm:text-8xl short:mt-5 short:sm:text-7xl">
             {SITE.name}
-            <span className="bg-gradient-to-r from-amber-300 via-pink-400 to-cyan-300 bg-clip-text text-transparent">.</span>
+            <span className="bg-gradient-to-r from-amber-300 via-pink-400 to-cyan-300 bg-clip-text text-transparent">
+              .
+            </span>
           </h1>
-          <p className="mt-4 text-sm font-semibold uppercase tracking-[0.3em] text-white/50">{SITE.tagline}</p>
+          <p className="mt-4 text-sm font-semibold uppercase tracking-[0.3em] text-white/50">
+            {SITE.tagline}
+          </p>
         </section>
 
         {stats && (
-          <section aria-label="Encore in numbers" className="grid w-full max-w-4xl grid-cols-2 gap-3 md:grid-cols-4">
-            <StatTile label="Visitors" value={stats.visitors} note="unique per day, all time" />
-            <StatTile label="Games played" value={stats.gamesPlayed} note="all time" delay={0.08} />
-            <StatTile label="Played today" value={stats.gamesToday} delay={0.16} />
-            <StatTile label="Right guesses" value={stats.hitsFound} note="songs picked right, all games" delay={0.24} />
+          <section
+            aria-label="Encore in numbers"
+            className="grid w-full max-w-4xl grid-cols-2 gap-3 md:grid-cols-4"
+          >
+            <StatTile
+              label="Visitors"
+              value={stats.visitors}
+              note="unique per day, all time"
+            />
+            <StatTile
+              label="Games played"
+              value={stats.gamesPlayed}
+              note="all time"
+              delay={0.08}
+            />
+            <StatTile
+              label="Played today"
+              value={stats.gamesToday}
+              delay={0.16}
+            />
+            <StatTile
+              label="Right guesses"
+              value={stats.hitsFound}
+              note="songs picked right, all games"
+              delay={0.24}
+            />
           </section>
         )}
       </div>
 
-      <p className="pb-4 text-center text-[11px] text-white/30 short:pb-2">{SITE.credits}</p>
+      <p className="pb-4 text-center text-[11px] text-white/30 short:pb-2">
+        {SITE.credits} · Photo:{" "}
+        <a
+          href="https://unsplash.com/photos/a-large-group-of-people-in-a-dark-room-eKIsnomxXYI"
+          className="hover:text-white/60"
+        >
+          Christian / Unsplash
+        </a>
+      </p>
     </main>
   );
 }
