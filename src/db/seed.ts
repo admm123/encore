@@ -10,8 +10,9 @@ import { sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import { EDITIONS } from "../games/hit-of-the-year/editions";
+import { GENRES } from "../games/most-played/genres";
 import { GAMES } from "../games/registry";
-import { editions, games, roundSongs, rounds, songs } from "./schema";
+import { editions, games, mostPlayedGenres, mostPlayedTracks, roundSongs, rounds, songs } from "./schema";
 
 type RoundFile = {
   year: number;
@@ -21,6 +22,16 @@ type RoundFile = {
 }[];
 
 const ROUNDS_DIR = path.join(process.cwd(), "pipeline/hit-of-the-year/output");
+const MOST_PLAYED_DIR = path.join(process.cwd(), "pipeline/most-played");
+
+type TrackFile = {
+  id: number;
+  artist: string;
+  title: string;
+  deezerRank: number;
+  lastfmPlays: number | null;
+  lastfmListeners: number | null;
+}[];
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 const db = drizzle({ client: pool });
@@ -68,8 +79,37 @@ async function main() {
       }
       console.log(`${edition.id}: ${data.length} rounds, ${allSongs.size} songs`);
     }
+
+    // Most Played: genres and their song pools (the pool is replaced as a whole)
+    for (const [sortOrder, g] of GENRES.entries()) {
+      const values = { ...g, sortOrder };
+      await tx.insert(mostPlayedGenres).values(values).onConflictDoUpdate({ target: mostPlayedGenres.id, set: values });
+    }
+    for (const genre of GENRES) {
+      const file = path.join(MOST_PLAYED_DIR, genre.id, "output", `tracks-${genre.id}.json`);
+      if (!fs.existsSync(file)) {
+        if (genre.status === "live") throw new Error(`live genre ${genre.id} has no ${file}`);
+        continue;
+      }
+      const tracks: TrackFile = JSON.parse(fs.readFileSync(file, "utf8"));
+      await tx.delete(mostPlayedTracks).where(sql`${mostPlayedTracks.genreId} = ${genre.id}`);
+      for (let i = 0; i < tracks.length; i += 1000) {
+        await tx.insert(mostPlayedTracks).values(
+          tracks.slice(i, i + 1000).map((t) => ({
+            genreId: genre.id,
+            trackId: t.id,
+            artist: t.artist,
+            title: t.title,
+            deezerRank: t.deezerRank,
+            lastfmPlays: t.lastfmPlays,
+            lastfmListeners: t.lastfmListeners,
+          })),
+        );
+      }
+      console.log(`${genre.id}: ${tracks.length} songs, ${tracks.filter((t) => t.lastfmPlays).length} with Last.fm plays`);
+    }
   });
-  console.log(`games: ${GAMES.length}, editions: ${EDITIONS.length}`);
+  console.log(`games: ${GAMES.length}, editions: ${EDITIONS.length}, genres: ${GENRES.length}`);
 }
 
 main()

@@ -2,7 +2,8 @@ import "server-only";
 import { and, eq, sql } from "drizzle-orm";
 import { db } from "@/db/client";
 import { editions, gameSessions, hitOfTheYearPicks, roundSongs, rounds } from "@/db/schema";
-import { MAX_PLAYERS, POINTS } from "@/games/shared/config";
+import { MAX_PLAYERS } from "@/games/shared/config";
+import { finalScores, pointsFor, validPicks, type PickInput } from "@/games/shared/server/picks";
 
 const GAME = "hit-of-the-year";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -20,7 +21,7 @@ export async function createSession(editionId: string, playerCount: number): Pro
     .where(eq(rounds.editionId, editionId));
   const [session] = await db
     .insert(gameSessions)
-    .values({ gameSlug: GAME, editionId, playerCount, roundsTotal: total })
+    .values({ gameSlug: GAME, editionId, variant: editionId, playerCount, roundsTotal: total })
     .returning({ id: gameSessions.id });
   return session.id;
 }
@@ -33,8 +34,6 @@ async function playingSession(sessionId: string) {
     .where(and(eq(gameSessions.id, sessionId), eq(gameSessions.gameSlug, GAME), eq(gameSessions.status, "playing")));
   return session ?? null;
 }
-
-export type PickInput = { seat: number; songId: number; turn: number };
 
 /**
  * Stores the picks of one year. Points are worked out here from the database, not taken
@@ -52,20 +51,7 @@ export async function recordRound(sessionId: string, year: number, picks: PickIn
   const songIds = new Set(
     (await db.select({ id: roundSongs.songId }).from(roundSongs).where(eq(roundSongs.roundId, round.id))).map((r) => r.id),
   );
-  const seats = new Set(picks.map((p) => p.seat));
-  const valid =
-    picks.length === session.playerCount &&
-    seats.size === picks.length &&
-    picks.every(
-      (p) =>
-        Number.isInteger(p.seat) && p.seat >= 0 && p.seat < session.playerCount &&
-        Number.isInteger(p.turn) && p.turn >= 0 && p.turn < session.playerCount &&
-        songIds.has(p.songId),
-    );
-  if (!valid) return "invalid";
-
-  const pointsFor = (songId: number) =>
-    songId === round.hitSongId ? POINTS.top : songId === round.runnerUpSongId ? POINTS.second : POINTS.miss;
+  if (!validPicks(picks, session.playerCount, songIds)) return "invalid";
 
   await db.transaction(async (tx) => {
     await tx
@@ -75,7 +61,7 @@ export async function recordRound(sessionId: string, year: number, picks: PickIn
           sessionId,
           roundId: round.id,
           songId: p.songId,
-          points: pointsFor(p.songId),
+          points: pointsFor(round.hitSongId, round.runnerUpSongId, p.songId),
           playerSeat: p.seat,
           turnPosition: p.turn,
         })),
@@ -101,10 +87,9 @@ export async function finishSession(sessionId: string): Promise<"ok" | "invalid"
     .from(hitOfTheYearPicks)
     .where(eq(hitOfTheYearPicks.sessionId, sessionId))
     .groupBy(hitOfTheYearPicks.playerSeat);
-  const scores = Array.from({ length: session.playerCount }, (_, seat) => totals.find((t) => t.seat === seat)?.points ?? 0);
   await db
     .update(gameSessions)
-    .set({ status: "finished", scores: scores.sort((a, b) => b - a), finishedAt: new Date(), lastActivityAt: new Date() })
+    .set({ status: "finished", scores: finalScores(session.playerCount, totals), finishedAt: new Date(), lastActivityAt: new Date() })
     .where(eq(gameSessions.id, sessionId));
   return "ok";
 }

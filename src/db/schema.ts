@@ -133,6 +133,8 @@ export const gameSessions = pgTable(
       .notNull()
       .references(() => games.slug),
     editionId: text("edition_id").references(() => editions.id),
+    /** what was played: edition of Hit of the Year, genre of Most Played, … */
+    variant: text("variant"),
     playerCount: smallint("player_count").notNull(),
     roundsTotal: smallint("rounds_total").notNull(),
     roundsPlayed: smallint("rounds_played").notNull().default(0),
@@ -182,4 +184,68 @@ export const previewFailures = pgTable(
     failures: integer("failures").notNull().default(0),
   },
   (t) => [primaryKey({ columns: [t.day, t.trackId] })],
+);
+
+/* ------------------------------------------------------------ Most Played */
+
+/** Genres of Most Played (synced from src/games/most-played/genres.ts by the seed). */
+export const mostPlayedGenres = pgTable("most_played_genres", {
+  id: text("id").primaryKey(), // e.g. "hardstyle-uptempo"
+  name: text("name").notNull(),
+  emoji: text("emoji").notNull(),
+  status: text("status", { enum: ["live", "coming-soon"] }).notNull(),
+  sortOrder: integer("sort_order").notNull().default(0),
+  createdAt: createdAt(),
+});
+
+/** The song pool of each genre, with both popularity numbers (from the pipeline). */
+export const mostPlayedTracks = pgTable(
+  "most_played_tracks",
+  {
+    genreId: text("genre_id")
+      .notNull()
+      .references(() => mostPlayedGenres.id),
+    trackId: bigint("track_id", { mode: "number" }).notNull(), // Deezer track id
+    artist: text("artist").notNull(),
+    title: text("title").notNull(),
+    deezerRank: integer("deezer_rank").notNull(),
+    lastfmPlays: bigint("lastfm_plays", { mode: "number" }),
+    lastfmListeners: bigint("lastfm_listeners", { mode: "number" }),
+  },
+  (t) => [primaryKey({ columns: [t.genreId, t.trackId] })],
+);
+
+/** The rounds a game was dealt (random per game), so picks can be checked on the server. */
+export const mostPlayedRounds = pgTable(
+  "most_played_rounds",
+  {
+    sessionId: uuid("session_id")
+      .notNull()
+      .references(() => gameSessions.id, { onDelete: "cascade" }),
+    roundNumber: smallint("round_number").notNull(), // 1-based
+    trackIds: bigint("track_ids", { mode: "number" }).array().notNull(),
+    topId: bigint("top_id", { mode: "number" }).notNull(),
+    secondId: bigint("second_id", { mode: "number" }).notNull(),
+    /** which number decided the round: Last.fm plays or Deezer popularity */
+    measure: text("measure", { enum: ["lastfm", "deezer"] }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.sessionId, t.roundNumber] })],
+);
+
+/** Every pick in Most Played. */
+export const mostPlayedPicks = pgTable(
+  "most_played_picks",
+  {
+    id: serial("id").primaryKey(),
+    sessionId: uuid("session_id")
+      .notNull()
+      .references(() => gameSessions.id, { onDelete: "cascade" }),
+    roundNumber: smallint("round_number").notNull(),
+    trackId: bigint("track_id", { mode: "number" }).notNull(),
+    points: smallint("points").notNull(),
+    playerSeat: smallint("player_seat").notNull(),
+    turnPosition: smallint("turn_position").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("mp_picks_session_round_seat").on(t.sessionId, t.roundNumber, t.playerSeat)],
 );

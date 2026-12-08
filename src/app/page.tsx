@@ -50,7 +50,7 @@ export default async function Home() {
             <StatTile label="Visitors" value={stats.visitors} note="unique per day, all time" />
             <StatTile label="Games played" value={stats.gamesPlayed} note="all time" delay={0.08} />
             <StatTile label="Played today" value={stats.gamesToday} delay={0.16} />
-            <StatTile label="Hits found" value={stats.hitsFound} note="years guessed right" delay={0.24} />
+            <StatTile label="Right guesses" value={stats.hitsFound} note="songs picked right, all games" delay={0.24} />
           </div>
         </section>
       )}

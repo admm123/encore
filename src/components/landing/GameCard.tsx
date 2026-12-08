@@ -16,7 +16,7 @@ export function GameCard({ game, plays, mostPlayed }: { game: GameInfo; plays: n
       <div className="relative flex items-start justify-between">
         <span className="text-5xl">{game.emoji}</span>
         {mostPlayed && (
-          <span className="rounded-full bg-amber-300 px-3 py-1 text-xs font-bold text-black">🔥 Most played</span>
+          <span className="rounded-full bg-amber-300 px-3 py-1 text-xs font-bold text-black">⭐ Fan favourite</span>
         )}
       </div>
       <h3 className="font-display relative mt-4 text-2xl font-bold">{game.title}</h3>

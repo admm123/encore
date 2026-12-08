@@ -66,6 +66,7 @@ export function useGuessGame<R extends GuessRound>({
   const goTo = useCallback(
     (i: number, from: number | null) => {
       player.stop();
+      window.scrollTo({ top: 0 }); // the intro or a long round may have left the page scrolled
       setPreviousIndex(from);
       setIndex(i);
       setPicks([]);

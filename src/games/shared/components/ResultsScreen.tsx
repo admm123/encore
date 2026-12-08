@@ -14,6 +14,8 @@ export type ResultLabels = {
   seconds: string;
   /** table column, e.g. "Hits" */
   topsShort: string;
+  /** small line above the score, e.g. "End of the journey" */
+  overline: string;
 };
 
 /**
@@ -89,10 +91,10 @@ function SoloSummary({
   return (
     <>
       <Vinyl size={140} spinning />
-      <p className="mt-8 text-sm font-semibold uppercase tracking-[0.3em] text-white/60">End of the journey</p>
+      <p className="mt-8 text-sm font-semibold uppercase tracking-[0.3em] text-white/60">{labels.overline}</p>
       <h2 className="font-display mt-2 text-8xl font-extrabold tracking-tighter">
         <CountUp to={standing.points} />
-        <span className="text-4xl text-white/30"> / {maxPoints} pts</span>
+        <span className="ml-2 text-4xl tracking-normal text-white/30">/ {maxPoints} pts</span>
       </h2>
       <p className="mt-3 text-white/60">
         👑 {standing.tops} {labels.tops} · 🥈 {standing.seconds} {labels.seconds}
@@ -115,7 +117,7 @@ function Podium({ table, labels }: { table: Standing[]; labels: ResultLabels }) 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
-        End of the journey
+        {labels.overline}
       </motion.p>
       <motion.h2
         className="font-display mt-2 text-5xl font-extrabold tracking-tight sm:text-7xl"

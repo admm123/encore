@@ -26,6 +26,16 @@ export const GAMES: GameInfo[] = [
     gradient: "from-amber-400 via-pink-500 to-cyan-400",
     status: "live",
   },
+  {
+    slug: "most-played",
+    title: "Most Played",
+    tagline: "Which of these 10 songs is played the most?",
+    description:
+      "Pick a genre, then guess the most played song out of 10. Fresh songs every game — alone or with friends.",
+    emoji: "🔥",
+    gradient: "from-red-500 via-fuchsia-500 to-violet-500",
+    status: "live",
+  },
 ];
 
 export const gameHref = (game: GameInfo) => `/games/${game.slug}`;

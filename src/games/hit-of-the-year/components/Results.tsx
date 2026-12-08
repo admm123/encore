@@ -35,7 +35,7 @@ export function Results({
       results={results}
       maxPoints={rounds.length * POINTS.top}
       verdictFor={verdictFor}
-      labels={{ tops: "hits", seconds: "second-biggest songs", topsShort: "Hits" }}
+      labels={{ tops: "hits", seconds: "second-biggest songs", topsShort: "Hits", overline: "End of the journey" }}
       onPlayAgain={onPlayAgain}
       onNewPlayers={onNewPlayers}
     >

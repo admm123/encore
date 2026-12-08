@@ -6,7 +6,7 @@ export function Footer() {
       <p>
         {SITE.name} · {SITE.tagline}
       </p>
-      <p className="mt-1">Song previews by Deezer · Release dates from MusicBrainz</p>
+      <p className="mt-1">Song previews and popularity by Deezer · Release dates from MusicBrainz · Play counts from Last.fm</p>
     </footer>
   );
 }
