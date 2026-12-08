@@ -1,4 +1,4 @@
-// Shared helpers for the Most Played pipelines (one folder per genre).
+// Shared helpers for the data pipelines (Deezer with rate limiting, JSON caches).
 import fs from "node:fs";
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

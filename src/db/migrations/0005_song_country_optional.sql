@@ -1,0 +1,1 @@
+ALTER TABLE "songs" ALTER COLUMN "country" DROP NOT NULL;

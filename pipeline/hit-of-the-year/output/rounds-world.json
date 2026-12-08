@@ -1,0 +1,3251 @@
+[
+ {
+  "year": 1970,
+  "hitId": 4188287,
+  "runnerUpId": 116348656,
+  "songs": [
+   {
+    "id": 4188287,
+    "artist": "The Jackson 5",
+    "title": "I Want You Back"
+   },
+   {
+    "id": 116348656,
+    "artist": "The Beatles",
+    "title": "Let It Be"
+   },
+   {
+    "id": 920082,
+    "artist": "The Jackson 5",
+    "title": "ABC"
+   },
+   {
+    "id": 60703394,
+    "artist": "Shocking Blue",
+    "title": "Venus"
+   },
+   {
+    "id": 673832662,
+    "artist": "Norman Greenbaum",
+    "title": "Spirit in the Sky"
+   },
+   {
+    "id": 538698692,
+    "artist": "B.B. King",
+    "title": "The Thrill Is Gone"
+   },
+   {
+    "id": 929222,
+    "artist": "Free",
+    "title": "All Right Now"
+   },
+   {
+    "id": 13174764,
+    "artist": "Simon & Garfunkel",
+    "title": "Bridge Over Troubled Water"
+   },
+   {
+    "id": 74790480,
+    "artist": "The Carpenters",
+    "title": "(They Long to Be) Close to You"
+   },
+   {
+    "id": 13174766,
+    "artist": "Simon & Garfunkel",
+    "title": "Cecilia"
+   }
+  ]
+ },
+ {
+  "year": 1971,
+  "hitId": 2312047,
+  "runnerUpId": 82697686,
+  "songs": [
+   {
+    "id": 2312047,
+    "artist": "Bill Withers",
+    "title": "Ain't No Sunshine"
+   },
+   {
+    "id": 82697686,
+    "artist": "John Denver",
+    "title": "Take Me Home, Country Roads"
+   },
+   {
+    "id": 65445466,
+    "artist": "The Doors",
+    "title": "Riders on the Storm"
+   },
+   {
+    "id": 2121813,
+    "artist": "The Who",
+    "title": "Won't Get Fooled Again"
+   },
+   {
+    "id": 902671822,
+    "artist": "Cat Stevens",
+    "title": "Wild World"
+   },
+   {
+    "id": 1133408852,
+    "artist": "Marvin Gaye",
+    "title": "What's Going On"
+   },
+   {
+    "id": 4125582,
+    "artist": "The Rolling Stones",
+    "title": "Brown Sugar"
+   },
+   {
+    "id": 69331513,
+    "artist": "Ike & Tina Turner",
+    "title": "Proud Mary"
+   },
+   {
+    "id": 549298332,
+    "artist": "Tom Jones",
+    "title": "She's a Lady"
+   },
+   {
+    "id": 1040945,
+    "artist": "Janis Joplin",
+    "title": "Me and Bobby McGee"
+   }
+  ]
+ },
+ {
+  "year": 1972,
+  "hitId": 1144863,
+  "runnerUpId": 727720,
+  "songs": [
+   {
+    "id": 1144863,
+    "artist": "Elton John",
+    "title": "Rocket Man"
+   },
+   {
+    "id": 727720,
+    "artist": "America",
+    "title": "A Horse with No Name"
+   },
+   {
+    "id": 3826694,
+    "artist": "Neil Young",
+    "title": "Heart of Gold"
+   },
+   {
+    "id": 97095572,
+    "artist": "Al Green",
+    "title": "Let's Stay Together"
+   },
+   {
+    "id": 366450991,
+    "artist": "The Moody Blues",
+    "title": "Nights in White Satin"
+   },
+   {
+    "id": 1175612,
+    "artist": "Derek and the Dominos",
+    "title": "Layla"
+   },
+   {
+    "id": 129231818,
+    "artist": "Elvis Presley",
+    "title": "Burning Love"
+   },
+   {
+    "id": 863911,
+    "artist": "Bill Withers",
+    "title": "Lean on Me"
+   },
+   {
+    "id": 3782948092,
+    "artist": "Gilbert O'Sullivan",
+    "title": "Alone Again (Naturally)"
+   },
+   {
+    "id": 1550811202,
+    "artist": "Cat Stevens",
+    "title": "Morning Has Broken"
+   }
+  ]
+ },
+ {
+  "year": 1973,
+  "hitId": 107465566,
+  "runnerUpId": 116914026,
+  "songs": [
+   {
+    "id": 107465566,
+    "artist": "David Bowie",
+    "title": "Space Oddity"
+   },
+   {
+    "id": 116914026,
+    "artist": "Pink Floyd",
+    "title": "Money"
+   },
+   {
+    "id": 60840057,
+    "artist": "Deep Purple",
+    "title": "Smoke on the Water"
+   },
+   {
+    "id": 596034702,
+    "artist": "Stevie Wonder",
+    "title": "Superstition"
+   },
+   {
+    "id": 14615242,
+    "artist": "Roberta Flack",
+    "title": "Killing Me Softly with His Song"
+   },
+   {
+    "id": 3616544,
+    "artist": "The Doobie Brothers",
+    "title": "Long Train Runnin'"
+   },
+   {
+    "id": 82321678,
+    "artist": "Billy Paul",
+    "title": "Me and Mrs. Jones"
+   },
+   {
+    "id": 2124880,
+    "artist": "The Rolling Stones",
+    "title": "Angie"
+   },
+   {
+    "id": 1124103,
+    "artist": "Elton John",
+    "title": "Crocodile Rock"
+   },
+   {
+    "id": 1577612,
+    "artist": "Stealers Wheel",
+    "title": "Stuck in the Middle with You"
+   }
+  ]
+ },
+ {
+  "year": 1974,
+  "hitId": 392284592,
+  "runnerUpId": 75859736,
+  "songs": [
+   {
+    "id": 392284592,
+    "artist": "Redbone",
+    "title": "Come and Get Your Love"
+   },
+   {
+    "id": 75859736,
+    "artist": "Elton John",
+    "title": "Goodbye Yellow Brick Road"
+   },
+   {
+    "id": 76376889,
+    "artist": "ABBA",
+    "title": "Waterloo"
+   },
+   {
+    "id": 3402413,
+    "artist": "Blue Swede",
+    "title": "Hooked on a Feeling"
+   },
+   {
+    "id": 75859735,
+    "artist": "Elton John",
+    "title": "Bennie and the Jets"
+   },
+   {
+    "id": 3785935112,
+    "artist": "Jim Croce",
+    "title": "Time in a Bottle"
+   },
+   {
+    "id": 82159934,
+    "artist": "Steve Miller Band",
+    "title": "The Joker"
+   },
+   {
+    "id": 115025002,
+    "artist": "Billy Preston",
+    "title": "Nothing from Nothing"
+   },
+   {
+    "id": 2319300,
+    "artist": "Stevie Wonder",
+    "title": "Don't You Worry 'bout a Thing"
+   },
+   {
+    "id": 7340163,
+    "artist": "Paul McCartney and Wings",
+    "title": "Band on the Run"
+   }
+  ]
+ },
+ {
+  "year": 1975,
+  "hitId": 1581601,
+  "runnerUpId": 4091936641,
+  "songs": [
+   {
+    "id": 1581601,
+    "artist": "10cc",
+    "title": "I'm Not in Love"
+   },
+   {
+    "id": 4091936641,
+    "artist": "Queen",
+    "title": "Killer Queen"
+   },
+   {
+    "id": 537988582,
+    "artist": "Barry White",
+    "title": "You're the First, the Last, My Everything"
+   },
+   {
+    "id": 3782909292,
+    "artist": "Carl Douglas",
+    "title": "Kung Fu Fighting"
+   },
+   {
+    "id": 3126330,
+    "artist": "Minnie Riperton",
+    "title": "Lovin' You"
+   },
+   {
+    "id": 732851,
+    "artist": "America",
+    "title": "Lonely People"
+   },
+   {
+    "id": 1079308,
+    "artist": "Labelle",
+    "title": "Lady Marmalade"
+   },
+   {
+    "id": 68094422,
+    "artist": "Eagles",
+    "title": "One of These Nights"
+   },
+   {
+    "id": 12164497,
+    "artist": "Average White Band",
+    "title": "Pick Up the Pieces"
+   },
+   {
+    "id": 3104712,
+    "artist": "Joe Cocker",
+    "title": "You Are So Beautiful"
+   }
+  ]
+ },
+ {
+  "year": 1976,
+  "hitId": 2431707315,
+  "runnerUpId": 1162676,
+  "songs": [
+   {
+    "id": 2431707315,
+    "artist": "Aerosmith",
+    "title": "Dream On"
+   },
+   {
+    "id": 1162676,
+    "artist": "Elton John & Kiki Dee",
+    "title": "Don't Go Breaking My Heart"
+   },
+   {
+    "id": 3616306,
+    "artist": "Chicago",
+    "title": "If You Leave Me Now"
+   },
+   {
+    "id": 75765949,
+    "artist": "The Bellamy Brothers",
+    "title": "Let Your Love Flow"
+   },
+   {
+    "id": 3124137,
+    "artist": "Cliff Richard",
+    "title": "Devil Woman"
+   },
+   {
+    "id": 350027741,
+    "artist": "Bee Gees",
+    "title": "You Should Be Dancing"
+   },
+   {
+    "id": 720737,
+    "artist": "Candi Staton",
+    "title": "Young Hearts Run Free"
+   },
+   {
+    "id": 3851861,
+    "artist": "Hot Chocolate",
+    "title": "You Sexy Thing"
+   },
+   {
+    "id": 6581143,
+    "artist": "Paul Simon",
+    "title": "50 Ways to Leave Your Lover"
+   },
+   {
+    "id": 664437,
+    "artist": "Fleetwood Mac",
+    "title": "Rhiannon"
+   }
+  ]
+ },
+ {
+  "year": 1977,
+  "hitId": 426703682,
+  "runnerUpId": 884025,
+  "songs": [
+   {
+    "id": 426703682,
+    "artist": "Eagles",
+    "title": "Hotel California"
+   },
+   {
+    "id": 884025,
+    "artist": "ABBA",
+    "title": "Dancing Queen"
+   },
+   {
+    "id": 63480987,
+    "artist": "Fleetwood Mac",
+    "title": "Dreams"
+   },
+   {
+    "id": 4091936611,
+    "artist": "Queen",
+    "title": "Somebody to Love"
+   },
+   {
+    "id": 63480990,
+    "artist": "Fleetwood Mac",
+    "title": "Go Your Own Way"
+   },
+   {
+    "id": 2503284,
+    "artist": "Supertramp",
+    "title": "Give a Little Bit"
+   },
+   {
+    "id": 1113840,
+    "artist": "Elton John",
+    "title": "Sorry Seems to Be the Hardest Word"
+   },
+   {
+    "id": 2061077777,
+    "artist": "Aerosmith",
+    "title": "Walk This Way"
+   },
+   {
+    "id": 4006895,
+    "artist": "Kansas",
+    "title": "Carry On Wayward Son"
+   },
+   {
+    "id": 3100130,
+    "artist": "Al Stewart",
+    "title": "Year of the Cat"
+   }
+  ]
+ },
+ {
+  "year": 1978,
+  "hitId": 139138743,
+  "runnerUpId": 781563062,
+  "songs": [
+   {
+    "id": 139138743,
+    "artist": "Bee Gees",
+    "title": "Stayin' Alive"
+   },
+   {
+    "id": 781563062,
+    "artist": "John Travolta & Olivia Newton-John",
+    "title": "You're the One That I Want"
+   },
+   {
+    "id": 855863,
+    "artist": "Kansas",
+    "title": "Dust in the Wind"
+   },
+   {
+    "id": 4092312801,
+    "artist": "Queen",
+    "title": "We Will Rock You / We Are the Champions"
+   },
+   {
+    "id": 350027751,
+    "artist": "Bee Gees",
+    "title": "How Deep Is Your Love"
+   },
+   {
+    "id": 13438425,
+    "artist": "Patti Smith Group",
+    "title": "Because the Night"
+   },
+   {
+    "id": 14458087,
+    "artist": "The Rolling Stones",
+    "title": "Miss You"
+   },
+   {
+    "id": 781563042,
+    "artist": "John Travolta & Olivia Newton-John",
+    "title": "Summer Nights"
+   },
+   {
+    "id": 3806167112,
+    "artist": "Bonnie Tyler",
+    "title": "It's a Heartache"
+   },
+   {
+    "id": 781563052,
+    "artist": "Olivia Newton-John",
+    "title": "Hopelessly Devoted to You"
+   }
+  ]
+ },
+ {
+  "year": 1979,
+  "hitId": 2263033,
+  "runnerUpId": 487484142,
+  "songs": [
+   {
+    "id": 2263033,
+    "artist": "Dire Straits",
+    "title": "Sultans of Swing"
+   },
+   {
+    "id": 487484142,
+    "artist": "Earth, Wind & Fire",
+    "title": "September"
+   },
+   {
+    "id": 15586296,
+    "artist": "Michael Jackson",
+    "title": "Don't Stop 'til You Get Enough"
+   },
+   {
+    "id": 2267042,
+    "artist": "Kiss",
+    "title": "I Was Made for Lovin' You"
+   },
+   {
+    "id": 1078779,
+    "artist": "Toto",
+    "title": "Hold the Line"
+   },
+   {
+    "id": 2503274,
+    "artist": "Supertramp",
+    "title": "The Logical Song"
+   },
+   {
+    "id": 27533081,
+    "artist": "Earth, Wind & Fire & The Emotions",
+    "title": "Boogie Wonderland"
+   },
+   {
+    "id": 4077573,
+    "artist": "Patrick Hernandez",
+    "title": "Born to Be Alive"
+   },
+   {
+    "id": 2550736,
+    "artist": "Rod Stewart",
+    "title": "Da Ya Think I'm Sexy?"
+   },
+   {
+    "id": 3121608,
+    "artist": "Blondie",
+    "title": "Heart of Glass"
+   }
+  ]
+ },
+ {
+  "year": 1980,
+  "hitId": 3104486,
+  "runnerUpId": 15586286,
+  "songs": [
+   {
+    "id": 3104486,
+    "artist": "Blondie",
+    "title": "Call Me"
+   },
+   {
+    "id": 15586286,
+    "artist": "Michael Jackson",
+    "title": "Rock with You"
+   },
+   {
+    "id": 5094396,
+    "artist": "George Benson",
+    "title": "Give Me the Night"
+   },
+   {
+    "id": 4677572,
+    "artist": "Diana Ross",
+    "title": "Upside Down"
+   },
+   {
+    "id": 4828150,
+    "artist": "Christopher Cross",
+    "title": "Sailing"
+   },
+   {
+    "id": 4091936691,
+    "artist": "Queen",
+    "title": "Crazy Little Thing Called Love"
+   },
+   {
+    "id": 4828148,
+    "artist": "Christopher Cross",
+    "title": "Ride Like the Wind"
+   },
+   {
+    "id": 2503278,
+    "artist": "Supertramp",
+    "title": "Take the Long Way Home"
+   },
+   {
+    "id": 2801132,
+    "artist": "Rupert Holmes",
+    "title": "Escape (The Piña Colada Song)"
+   },
+   {
+    "id": 906566,
+    "artist": "Lipps Inc.",
+    "title": "Funkytown"
+   }
+  ]
+ },
+ {
+  "year": 1981,
+  "hitId": 884035,
+  "runnerUpId": 4092324041,
+  "songs": [
+   {
+    "id": 884035,
+    "artist": "ABBA",
+    "title": "The Winner Takes It All"
+   },
+   {
+    "id": 4092324041,
+    "artist": "Queen",
+    "title": "Another One Bites the Dust"
+   },
+   {
+    "id": 3153065,
+    "artist": "Kim Carnes",
+    "title": "Bette Davis Eyes"
+   },
+   {
+    "id": 2814888,
+    "artist": "Foreigner",
+    "title": "Urgent"
+   },
+   {
+    "id": 3821992,
+    "artist": "Grover Washington, Jr. & Bill Withers",
+    "title": "Just the Two of Us"
+   },
+   {
+    "id": 625398,
+    "artist": "Barbra Streisand",
+    "title": "Woman in Love"
+   },
+   {
+    "id": 4677575,
+    "artist": "Diana Ross",
+    "title": "I'm Coming Out"
+   },
+   {
+    "id": 992937,
+    "artist": "Dolly Parton",
+    "title": "9 To 5"
+   },
+   {
+    "id": 546004,
+    "artist": "Daryl Hall & John Oates",
+    "title": "You Make My Dreams"
+   },
+   {
+    "id": 665711142,
+    "artist": "The Police",
+    "title": "Don't Stand So Close to Me"
+   }
+  ]
+ },
+ {
+  "year": 1982,
+  "hitId": 576431,
+  "runnerUpId": 625643,
+  "songs": [
+   {
+    "id": 576431,
+    "artist": "Survivor",
+    "title": "Eye of the Tiger"
+   },
+   {
+    "id": 625643,
+    "artist": "Journey",
+    "title": "Don't Stop Believin'"
+   },
+   {
+    "id": 1173622,
+    "artist": "Soft Cell",
+    "title": "Tainted Love"
+   },
+   {
+    "id": 328213571,
+    "artist": "The Alan Parsons Project",
+    "title": "Eye in the Sky"
+   },
+   {
+    "id": 27533911,
+    "artist": "Earth, Wind & Fire",
+    "title": "Let's Groove"
+   },
+   {
+    "id": 3795205892,
+    "artist": "Joan Jett & The Blackhearts",
+    "title": "I Love Rock 'n Roll"
+   },
+   {
+    "id": 72191377,
+    "artist": "Men at Work",
+    "title": "Who Can It Be Now?"
+   },
+   {
+    "id": 94556154,
+    "artist": "Kool & the Gang",
+    "title": "Get Down on It"
+   },
+   {
+    "id": 1079628,
+    "artist": "Toto",
+    "title": "Rosanna"
+   },
+   {
+    "id": 2891799832,
+    "artist": "Kim Wilde",
+    "title": "Kids in America"
+   }
+  ]
+ },
+ {
+  "year": 1983,
+  "hitId": 2525864,
+  "runnerUpId": 4603408,
+  "songs": [
+   {
+    "id": 2525864,
+    "artist": "The Police",
+    "title": "Every Breath You Take"
+   },
+   {
+    "id": 4603408,
+    "artist": "Michael Jackson",
+    "title": "Billie Jean"
+   },
+   {
+    "id": 4763165,
+    "artist": "Michael Jackson",
+    "title": "Beat It"
+   },
+   {
+    "id": 561836,
+    "artist": "Eurythmics",
+    "title": "Sweet Dreams (Are Made of This)"
+   },
+   {
+    "id": 1079668,
+    "artist": "Toto",
+    "title": "Africa"
+   },
+   {
+    "id": 1171163,
+    "artist": "Elton John",
+    "title": "I'm Still Standing"
+   },
+   {
+    "id": 532349,
+    "artist": "Bonnie Tyler",
+    "title": "Total Eclipse of the Heart"
+   },
+   {
+    "id": 1030221,
+    "artist": "Men at Work",
+    "title": "Down Under"
+   },
+   {
+    "id": 540168502,
+    "artist": "Michael Sembello",
+    "title": "Maniac"
+   },
+   {
+    "id": 62419007,
+    "artist": "Irene Cara",
+    "title": "Flashdance... What a Feeling"
+   }
+  ]
+ },
+ {
+  "year": 1984,
+  "hitId": 353398321,
+  "runnerUpId": 72194071,
+  "songs": [
+   {
+    "id": 353398321,
+    "artist": "Billy Idol",
+    "title": "Eyes Without a Face"
+   },
+   {
+    "id": 72194071,
+    "artist": "Cyndi Lauper",
+    "title": "Girls Just Want to Have Fun"
+   },
+   {
+    "id": 555639,
+    "artist": "Michael Jackson",
+    "title": "Thriller"
+   },
+   {
+    "id": 72194073,
+    "artist": "Cyndi Lauper",
+    "title": "Time After Time"
+   },
+   {
+    "id": 346967941,
+    "artist": "The Pointer Sisters",
+    "title": "I'm So Excited"
+   },
+   {
+    "id": 4288159,
+    "artist": "Laura Branigan",
+    "title": "Self Control"
+   },
+   {
+    "id": 134012978,
+    "artist": "Kenny Loggins",
+    "title": "Footloose"
+   },
+   {
+    "id": 1025659,
+    "artist": "Billy Joel",
+    "title": "Uptown Girl"
+   },
+   {
+    "id": 97098410,
+    "artist": "Van Halen",
+    "title": "Jump"
+   },
+   {
+    "id": 15586246,
+    "artist": "Bruce Springsteen",
+    "title": "Dancing in the Dark"
+   }
+  ]
+ },
+ {
+  "year": 1985,
+  "hitId": 664107,
+  "runnerUpId": 2514681,
+  "songs": [
+   {
+    "id": 664107,
+    "artist": "a-ha",
+    "title": "Take On Me"
+   },
+   {
+    "id": 2514681,
+    "artist": "Dire Straits",
+    "title": "Money for Nothing"
+   },
+   {
+    "id": 2234314,
+    "artist": "Tears for Fears",
+    "title": "Everybody Wants to Rule the World"
+   },
+   {
+    "id": 14525086,
+    "artist": "George Michael",
+    "title": "Careless Whisper"
+   },
+   {
+    "id": 10686127,
+    "artist": "Sade",
+    "title": "Smooth Operator"
+   },
+   {
+    "id": 102241218,
+    "artist": "Philip Bailey and Phil Collins",
+    "title": "Easy Lover"
+   },
+   {
+    "id": 88902737,
+    "artist": "Bryan Adams",
+    "title": "Heaven"
+   },
+   {
+    "id": 24967291,
+    "artist": "Stevie Wonder",
+    "title": "Part-Time Lover"
+   },
+   {
+    "id": 977948,
+    "artist": "Foreigner",
+    "title": "I Want to Know What Love Is"
+   },
+   {
+    "id": 15194531,
+    "artist": "Wham!",
+    "title": "Wake Me Up Before You Go-Go"
+   }
+  ]
+ },
+ {
+  "year": 1986,
+  "hitId": 2514683,
+  "runnerUpId": 856124,
+  "songs": [
+   {
+    "id": 2514683,
+    "artist": "Dire Straits",
+    "title": "Walk of Life"
+   },
+   {
+    "id": 856124,
+    "artist": "The Outfield",
+    "title": "Your Love"
+   },
+   {
+    "id": 577487242,
+    "artist": "Bon Jovi",
+    "title": "You Give Love a Bad Name"
+   },
+   {
+    "id": 664178,
+    "artist": "Prince and The Revolution",
+    "title": "Kiss"
+   },
+   {
+    "id": 7675055,
+    "artist": "Berlin",
+    "title": "Take My Breath Away"
+   },
+   {
+    "id": 2477001,
+    "artist": "Simply Red",
+    "title": "Holding Back the Years"
+   },
+   {
+    "id": 6067352,
+    "artist": "Cyndi Lauper",
+    "title": "True Colors"
+   },
+   {
+    "id": 3389903,
+    "artist": "Baltimora",
+    "title": "Tarzan Boy"
+   },
+   {
+    "id": 905697,
+    "artist": "Lionel Richie",
+    "title": "Say You, Say Me"
+   },
+   {
+    "id": 576423,
+    "artist": "Survivor",
+    "title": "Burning Heart"
+   }
+  ]
+ },
+ {
+  "year": 1987,
+  "hitId": 912486,
+  "runnerUpId": 678372,
+  "songs": [
+   {
+    "id": 912486,
+    "artist": "U2",
+    "title": "With or Without You"
+   },
+   {
+    "id": 678372,
+    "artist": "Madonna",
+    "title": "La Isla Bonita"
+   },
+   {
+    "id": 538660022,
+    "artist": "Bon Jovi",
+    "title": "Livin' on a Prayer"
+   },
+   {
+    "id": 912481,
+    "artist": "U2",
+    "title": "I Still Haven't Found What I'm Looking For"
+   },
+   {
+    "id": 59509531,
+    "artist": "Michael Jackson",
+    "title": "Bad"
+   },
+   {
+    "id": 136710424,
+    "artist": "Ben E. King",
+    "title": "Stand by Me"
+   },
+   {
+    "id": 3152709,
+    "artist": "Cutting Crew",
+    "title": "(I Just) Died in Your Arms"
+   },
+   {
+    "id": 75981528,
+    "artist": "Whitney Houston",
+    "title": "I Wanna Dance with Somebody (Who Loves Me)"
+   },
+   {
+    "id": 133577580,
+    "artist": "Crowded House",
+    "title": "Don't Dream It's Over"
+   },
+   {
+    "id": 1158202,
+    "artist": "Chris de Burgh",
+    "title": "The Lady in Red"
+   }
+  ]
+ },
+ {
+  "year": 1988,
+  "hitId": 59509611,
+  "runnerUpId": 518458172,
+  "songs": [
+   {
+    "id": 59509611,
+    "artist": "Michael Jackson",
+    "title": "Dirty Diana"
+   },
+   {
+    "id": 518458172,
+    "artist": "Guns N' Roses",
+    "title": "Sweet Child o' Mine"
+   },
+   {
+    "id": 2271563,
+    "artist": "Tracy Chapman",
+    "title": "Fast Car"
+   },
+   {
+    "id": 11282931,
+    "artist": "INXS",
+    "title": "Need You Tonight"
+   },
+   {
+    "id": 4603411,
+    "artist": "Michael Jackson",
+    "title": "Man in the Mirror"
+   },
+   {
+    "id": 3129568,
+    "artist": "UB40",
+    "title": "Red Red Wine"
+   },
+   {
+    "id": 13128241,
+    "artist": "Patrick Swayze featuring Wendy Fraser",
+    "title": "She's Like the Wind"
+   },
+   {
+    "id": 11282935,
+    "artist": "INXS",
+    "title": "Never Tear Us Apart"
+   },
+   {
+    "id": 8146779,
+    "artist": "George Michael",
+    "title": "Faith"
+   },
+   {
+    "id": 447552812,
+    "artist": "Def Leppard",
+    "title": "Love Bites"
+   }
+  ]
+ },
+ {
+  "year": 1989,
+  "hitId": 4603400,
+  "runnerUpId": 664507,
+  "songs": [
+   {
+    "id": 4603400,
+    "artist": "Michael Jackson",
+    "title": "Smooth Criminal"
+   },
+   {
+    "id": 664507,
+    "artist": "Madonna",
+    "title": "Like a Prayer"
+   },
+   {
+    "id": 518458092,
+    "artist": "Guns N' Roses",
+    "title": "Welcome to the Jungle"
+   },
+   {
+    "id": 608748,
+    "artist": "The Bangles",
+    "title": "Eternal Flame"
+   },
+   {
+    "id": 518458142,
+    "artist": "Guns N' Roses",
+    "title": "Paradise City"
+   },
+   {
+    "id": 3168937,
+    "artist": "Richard Marx",
+    "title": "Right Here Waiting"
+   },
+   {
+    "id": 1178372072,
+    "artist": "Fine Young Cannibals",
+    "title": "She Drives Me Crazy"
+   },
+   {
+    "id": 1663983562,
+    "artist": "Roxette",
+    "title": "Listen to Your Heart"
+   },
+   {
+    "id": 1143638,
+    "artist": "The Cure",
+    "title": "Lovesong"
+   },
+   {
+    "id": 3092167,
+    "artist": "Roxette",
+    "title": "The Look"
+   }
+  ]
+ },
+ {
+  "year": 1990,
+  "hitId": 68515055,
+  "runnerUpId": 134036248,
+  "songs": [
+   {
+    "id": 68515055,
+    "artist": "Depeche Mode",
+    "title": "Enjoy the Silence"
+   },
+   {
+    "id": 134036248,
+    "artist": "Phil Collins",
+    "title": "Another Day in Paradise"
+   },
+   {
+    "id": 3098301,
+    "artist": "Roxette",
+    "title": "It Must Have Been Love"
+   },
+   {
+    "id": 1787569267,
+    "artist": "Sinéad O'Connor",
+    "title": "Nothing Compares 2 U"
+   },
+   {
+    "id": 723903,
+    "artist": "Madonna",
+    "title": "Vogue"
+   },
+   {
+    "id": 2961498,
+    "artist": "Technotronic",
+    "title": "Pump Up the Jam"
+   },
+   {
+    "id": 134036250,
+    "artist": "Phil Collins",
+    "title": "I Wish It Would Rain Down"
+   },
+   {
+    "id": 674958,
+    "artist": "Alannah Myles",
+    "title": "Black Velvet"
+   },
+   {
+    "id": 3136389,
+    "artist": "MC Hammer",
+    "title": "U Can't Touch This"
+   },
+   {
+    "id": 2397026,
+    "artist": "Vanilla Ice",
+    "title": "Ice Ice Baby"
+   }
+  ]
+ },
+ {
+  "year": 1991,
+  "hitId": 136334560,
+  "runnerUpId": 788457,
+  "songs": [
+   {
+    "id": 136334560,
+    "artist": "R.E.M.",
+    "title": "Losing My Religion"
+   },
+   {
+    "id": 788457,
+    "artist": "Chris Isaak",
+    "title": "Wicked Game"
+   },
+   {
+    "id": 927900,
+    "artist": "Scorpions",
+    "title": "Wind of Change"
+   },
+   {
+    "id": 1182159,
+    "artist": "Bryan Adams",
+    "title": "(Everything I Do) I Do It for You"
+   },
+   {
+    "id": 3151232,
+    "artist": "Lenny Kravitz",
+    "title": "It Ain't Over 'til It's Over"
+   },
+   {
+    "id": 136339500,
+    "artist": "R.E.M.",
+    "title": "Shiny Happy People"
+   },
+   {
+    "id": 906621,
+    "artist": "Extreme",
+    "title": "More Than Words"
+   },
+   {
+    "id": 10392088,
+    "artist": "George Michael",
+    "title": "Freedom! '90"
+   },
+   {
+    "id": 4688231,
+    "artist": "Seal",
+    "title": "Crazy"
+   },
+   {
+    "id": 75070408,
+    "artist": "Deee-Lite",
+    "title": "Groove Is in the Heart"
+   }
+  ]
+ },
+ {
+  "year": 1992,
+  "hitId": 13791930,
+  "runnerUpId": 4091937401,
+  "songs": [
+   {
+    "id": 13791930,
+    "artist": "Nirvana",
+    "title": "Smells Like Teen Spirit"
+   },
+   {
+    "id": 4091937401,
+    "artist": "Queen",
+    "title": "Bohemian Rhapsody"
+   },
+   {
+    "id": 785176,
+    "artist": "Red Hot Chili Peppers",
+    "title": "Under the Bridge"
+   },
+   {
+    "id": 1169683,
+    "artist": "Guns N' Roses",
+    "title": "November Rain"
+   },
+   {
+    "id": 15593566,
+    "artist": "Michael Jackson",
+    "title": "Black or White"
+   },
+   {
+    "id": 15593563,
+    "artist": "Michael Jackson",
+    "title": "Remember the Time"
+   },
+   {
+    "id": 14343282,
+    "artist": "U2",
+    "title": "One"
+   },
+   {
+    "id": 14637544,
+    "artist": "Genesis",
+    "title": "I Can't Dance"
+   },
+   {
+    "id": 1123014,
+    "artist": "The Cure",
+    "title": "Friday I'm in Love"
+   },
+   {
+    "id": 1806786907,
+    "artist": "Charles & Eddie",
+    "title": "Would I Lie to You?"
+   }
+  ]
+ },
+ {
+  "year": 1993,
+  "hitId": 2184743,
+  "runnerUpId": 7675403,
+  "songs": [
+   {
+    "id": 2184743,
+    "artist": "4 Non Blondes",
+    "title": "What's Up?"
+   },
+   {
+    "id": 7675403,
+    "artist": "Whitney Houston",
+    "title": "I Will Always Love You"
+   },
+   {
+    "id": 7675404,
+    "artist": "Whitney Houston",
+    "title": "I Have Nothing"
+   },
+   {
+    "id": 3785942552,
+    "artist": "Snap!",
+    "title": "Rhythm Is a Dancer"
+   },
+   {
+    "id": 3130430,
+    "artist": "Duran Duran",
+    "title": "Ordinary World"
+   },
+   {
+    "id": 6628158,
+    "artist": "Robin S.",
+    "title": "Show Me Love"
+   },
+   {
+    "id": 3099876,
+    "artist": "Ice Cube",
+    "title": "It Was a Good Day"
+   },
+   {
+    "id": 2246520677,
+    "artist": "Aerosmith",
+    "title": "Cryin'"
+   },
+   {
+    "id": 1057312,
+    "artist": "Soul Asylum",
+    "title": "Runaway Train"
+   },
+   {
+    "id": 74628110,
+    "artist": "Bon Jovi",
+    "title": "Bed of Roses"
+   }
+  ]
+ },
+ {
+  "year": 1994,
+  "hitId": 3786149242,
+  "runnerUpId": 552942362,
+  "songs": [
+   {
+    "id": 3786149242,
+    "artist": "Haddaway",
+    "title": "What Is Love"
+   },
+   {
+    "id": 552942362,
+    "artist": "Bruce Springsteen",
+    "title": "Streets of Philadelphia"
+   },
+   {
+    "id": 94676692,
+    "artist": "Ace of Base",
+    "title": "All That She Wants"
+   },
+   {
+    "id": 15606414,
+    "artist": "Crash Test Dummies",
+    "title": "Mmm Mmm Mmm Mmm"
+   },
+   {
+    "id": 70627953,
+    "artist": "Celine Dion",
+    "title": "The Power of Love"
+   },
+   {
+    "id": 596015,
+    "artist": "Mariah Carey",
+    "title": "Hero"
+   },
+   {
+    "id": 17347911,
+    "artist": "Culture Beat",
+    "title": "Mr. Vain"
+   },
+   {
+    "id": 595920,
+    "artist": "Mariah Carey",
+    "title": "Without You / Never Forget You"
+   },
+   {
+    "id": 846215,
+    "artist": "Big Mountain",
+    "title": "Baby, I Love Your Way"
+   },
+   {
+    "id": 93851026,
+    "artist": "Ace of Base",
+    "title": "The Sign"
+   }
+  ]
+ },
+ {
+  "year": 1995,
+  "hitId": 3590282,
+  "runnerUpId": 3413806581,
+  "songs": [
+   {
+    "id": 3590282,
+    "artist": "The Pretenders",
+    "title": "I'll Stand by You"
+   },
+   {
+    "id": 3413806581,
+    "artist": "Corona",
+    "title": "The Rhythm of the Night"
+   },
+   {
+    "id": 538586982,
+    "artist": "Bon Jovi",
+    "title": "Always"
+   },
+   {
+    "id": 8164649,
+    "artist": "Michael Jackson",
+    "title": "You Are Not Alone"
+   },
+   {
+    "id": 3616650,
+    "artist": "The Notorious B.I.G.",
+    "title": "Big Poppa / Warning"
+   },
+   {
+    "id": 6587648,
+    "artist": "Luniz",
+    "title": "I Got 5 on It"
+   },
+   {
+    "id": 730428,
+    "artist": "Seal",
+    "title": "Kiss from a Rose"
+   },
+   {
+    "id": 419139102,
+    "artist": "Rednex",
+    "title": "Cotton Eye Joe"
+   },
+   {
+    "id": 2122526,
+    "artist": "Shaggy",
+    "title": "Boombastic / In the Summertime"
+   },
+   {
+    "id": 13211888,
+    "artist": "Ini Kamoze",
+    "title": "Here Comes the Hotstepper"
+   }
+  ]
+ },
+ {
+  "year": 1996,
+  "hitId": 985745702,
+  "runnerUpId": 1584416372,
+  "songs": [
+   {
+    "id": 985745702,
+    "artist": "Oasis",
+    "title": "Wonderwall"
+   },
+   {
+    "id": 1584416372,
+    "artist": "Coolio featuring L.V.",
+    "title": "Gangsta's Paradise"
+   },
+   {
+    "id": 2463249,
+    "artist": "Joan Osborne",
+    "title": "One of Us"
+   },
+   {
+    "id": 91348522,
+    "artist": "Robert Miles",
+    "title": "Children"
+   },
+   {
+    "id": 789250,
+    "artist": "Alanis Morissette",
+    "title": "Ironic"
+   },
+   {
+    "id": 4096754,
+    "artist": "La Bouche",
+    "title": "Be My Lover"
+   },
+   {
+    "id": 1013792,
+    "artist": "Mariah Carey",
+    "title": "Fantasy"
+   },
+   {
+    "id": 14552288,
+    "artist": "Celine Dion",
+    "title": "Because You Loved Me"
+   },
+   {
+    "id": 24246271,
+    "artist": "No Doubt",
+    "title": "Just a Girl"
+   },
+   {
+    "id": 68976286,
+    "artist": "The Smashing Pumpkins",
+    "title": "1979"
+   }
+  ]
+ },
+ {
+  "year": 1997,
+  "hitId": 3133738,
+  "runnerUpId": 3616651,
+  "songs": [
+   {
+    "id": 3133738,
+    "artist": "Spice Girls",
+    "title": "Wannabe"
+   },
+   {
+    "id": 3616651,
+    "artist": "The Notorious B.I.G.",
+    "title": "Hypnotize"
+   },
+   {
+    "id": 714269242,
+    "artist": "Celine Dion",
+    "title": "All by Myself"
+   },
+   {
+    "id": 1115044,
+    "artist": "Aqua",
+    "title": "Barbie Girl"
+   },
+   {
+    "id": 714269192,
+    "artist": "Celine Dion",
+    "title": "It's All Coming Back to Me Now"
+   },
+   {
+    "id": 916496,
+    "artist": "Blackstreet featuring Dr. Dre",
+    "title": "No Diggity"
+   },
+   {
+    "id": 922058,
+    "artist": "Sheryl Crow",
+    "title": "If It Makes You Happy"
+   },
+   {
+    "id": 3802592782,
+    "artist": "White Town",
+    "title": "Your Woman"
+   },
+   {
+    "id": 703748,
+    "artist": "Mark Morrison",
+    "title": "Return of the Mack"
+   },
+   {
+    "id": 67163992,
+    "artist": "Toni Braxton",
+    "title": "Un-Break My Heart"
+   }
+  ]
+ },
+ {
+  "year": 1998,
+  "hitId": 624823,
+  "runnerUpId": 15608663,
+  "songs": [
+   {
+    "id": 624823,
+    "artist": "Aerosmith",
+    "title": "I Don't Want to Miss a Thing"
+   },
+   {
+    "id": 15608663,
+    "artist": "Backstreet Boys",
+    "title": "Everybody (Backstreet's Back)"
+   },
+   {
+    "id": 14552280,
+    "artist": "Celine Dion",
+    "title": "My Heart Will Go On"
+   },
+   {
+    "id": 662355,
+    "artist": "Brandy and Monica",
+    "title": "The Boy Is Mine"
+   },
+   {
+    "id": 12901222,
+    "artist": "2Pac featuring Eric Williams",
+    "title": "Do for Love"
+   },
+   {
+    "id": 731732292,
+    "artist": "Shania Twain",
+    "title": "You're Still the One"
+   },
+   {
+    "id": 596046,
+    "artist": "Mariah Carey",
+    "title": "My All"
+   },
+   {
+    "id": 432946922,
+    "artist": "The Verve",
+    "title": "Bitter Sweet Symphony"
+   },
+   {
+    "id": 778758,
+    "artist": "Madonna",
+    "title": "Frozen"
+   },
+   {
+    "id": 706847,
+    "artist": "All Saints",
+    "title": "Never Ever"
+   }
+  ]
+ },
+ {
+  "year": 1999,
+  "hitId": 1075781,
+  "runnerUpId": 540175,
+  "songs": [
+   {
+    "id": 1075781,
+    "artist": "TLC",
+    "title": "No Scrubs"
+   },
+   {
+    "id": 540175,
+    "artist": "Britney Spears",
+    "title": "...Baby One More Time"
+   },
+   {
+    "id": 4290138,
+    "artist": "Goo Goo Dolls",
+    "title": "Iris"
+   },
+   {
+    "id": 725254,
+    "artist": "Red Hot Chili Peppers",
+    "title": "Scar Tissue"
+   },
+   {
+    "id": 13141170,
+    "artist": "Backstreet Boys",
+    "title": "I Want It That Way"
+   },
+   {
+    "id": 134116940,
+    "artist": "Sixpence None the Richer",
+    "title": "Kiss Me"
+   },
+   {
+    "id": 1038058,
+    "artist": "Will Smith",
+    "title": "Miami"
+   },
+   {
+    "id": 786717,
+    "artist": "Cher",
+    "title": "Believe"
+   },
+   {
+    "id": 15627386,
+    "artist": "Christina Aguilera",
+    "title": "Genie in a Bottle"
+   },
+   {
+    "id": 434625962,
+    "artist": "Lou Bega",
+    "title": "Mambo No. 5"
+   }
+  ]
+ },
+ {
+  "year": 2000,
+  "hitId": 580936,
+  "runnerUpId": 1109737,
+  "songs": [
+   {
+    "id": 580936,
+    "artist": "Destiny's Child",
+    "title": "Say My Name"
+   },
+   {
+    "id": 1109737,
+    "artist": "Eminem",
+    "title": "The Real Slim Shady"
+   },
+   {
+    "id": 725261,
+    "artist": "Red Hot Chili Peppers",
+    "title": "Otherside"
+   },
+   {
+    "id": 128743595,
+    "artist": "Dr. Dre featuring Snoop Dogg",
+    "title": "The Next Episode"
+   },
+   {
+    "id": 13142617,
+    "artist": "Britney Spears",
+    "title": "Oops!... I Did It Again"
+   },
+   {
+    "id": 89629797,
+    "artist": "Eiffel 65",
+    "title": "Blue (Da Ba Dee)"
+   },
+   {
+    "id": 632447,
+    "artist": "NSYNC",
+    "title": "Bye Bye Bye"
+   },
+   {
+    "id": 127354207,
+    "artist": "Blink-182",
+    "title": "All the Small Things"
+   },
+   {
+    "id": 82241406,
+    "artist": "Santana featuring The Product G&B",
+    "title": "Maria Maria"
+   },
+   {
+    "id": 2548870,
+    "artist": "Sisqó",
+    "title": "Thong Song"
+   }
+  ]
+ },
+ {
+  "year": 2001,
+  "hitId": 959183,
+  "runnerUpId": 963042,
+  "songs": [
+   {
+    "id": 959183,
+    "artist": "Alicia Keys",
+    "title": "Fallin'"
+   },
+   {
+    "id": 963042,
+    "artist": "Outkast",
+    "title": "Ms. Jackson"
+   },
+   {
+    "id": 2122532,
+    "artist": "Shaggy featuring Rikrok",
+    "title": "It Wasn't Me"
+   },
+   {
+    "id": 5817089,
+    "artist": "Destiny's Child",
+    "title": "Survivor"
+   },
+   {
+    "id": 2162742,
+    "artist": "U2",
+    "title": "Beautiful Day"
+   },
+   {
+    "id": 2438245,
+    "artist": "Christina Aguilera, Lil' Kim, Mýa and Pink",
+    "title": "Lady Marmalade"
+   },
+   {
+    "id": 969347,
+    "artist": "Usher",
+    "title": "U Remind Me"
+   },
+   {
+    "id": 14876844,
+    "artist": "Incubus",
+    "title": "Drive"
+   },
+   {
+    "id": 2511224,
+    "artist": "3 Doors Down",
+    "title": "Kryptonite"
+   },
+   {
+    "id": 3611374,
+    "artist": "Staind",
+    "title": "It's Been Awhile"
+   }
+  ]
+ },
+ {
+  "year": 2002,
+  "hitId": 676183,
+  "runnerUpId": 916424,
+  "songs": [
+   {
+    "id": 676183,
+    "artist": "Linkin Park",
+    "title": "In the End"
+   },
+   {
+    "id": 916424,
+    "artist": "Eminem",
+    "title": "Without Me"
+   },
+   {
+    "id": 71828723,
+    "artist": "Nickelback",
+    "title": "How You Remind Me"
+   },
+   {
+    "id": 1161679,
+    "artist": "Mary J. Blige",
+    "title": "Family Affair"
+   },
+   {
+    "id": 2447443,
+    "artist": "Nelly featuring Kelly Rowland",
+    "title": "Dilemma"
+   },
+   {
+    "id": 983832,
+    "artist": "Vanessa Carlton",
+    "title": "A Thousand Miles"
+   },
+   {
+    "id": 15587465,
+    "artist": "Avril Lavigne",
+    "title": "Complicated"
+   },
+   {
+    "id": 3098100,
+    "artist": "Kylie Minogue",
+    "title": "Can't Get You Out of My Head"
+   },
+   {
+    "id": 15211178,
+    "artist": "Shakira",
+    "title": "Whenever, Wherever"
+   },
+   {
+    "id": 994228,
+    "artist": "The Calling",
+    "title": "Wherever You Will Go"
+   }
+  ]
+ },
+ {
+  "year": 2003,
+  "hitId": 1109731,
+  "runnerUpId": 80274512,
+  "songs": [
+   {
+    "id": 1109731,
+    "artist": "Eminem",
+    "title": "Lose Yourself"
+   },
+   {
+    "id": 80274512,
+    "artist": "Evanescence featuring Paul McCoy",
+    "title": "Bring Me to Life"
+   },
+   {
+    "id": 1141668,
+    "artist": "50 Cent",
+    "title": "In da Club"
+   },
+   {
+    "id": 3098841,
+    "artist": "Coldplay",
+    "title": "Clocks"
+   },
+   {
+    "id": 1098059,
+    "artist": "Jay-Z featuring Beyoncé",
+    "title": "'03 Bonnie & Clyde"
+   },
+   {
+    "id": 1697351967,
+    "artist": "Black Eyed Peas",
+    "title": "Where Is the Love?"
+   },
+   {
+    "id": 1141674,
+    "artist": "50 Cent",
+    "title": "P.I.M.P."
+   },
+   {
+    "id": 969494,
+    "artist": "Justin Timberlake",
+    "title": "Cry Me a River"
+   },
+   {
+    "id": 15587475,
+    "artist": "Avril Lavigne",
+    "title": "I'm with You"
+   },
+   {
+    "id": 916427,
+    "artist": "Eminem",
+    "title": "Superman"
+   }
+  ]
+ },
+ {
+  "year": 2004,
+  "hitId": 677232,
+  "runnerUpId": 634445372,
+  "songs": [
+   {
+    "id": 677232,
+    "artist": "Linkin Park",
+    "title": "Numb"
+   },
+   {
+    "id": 634445372,
+    "artist": "Hoobastank",
+    "title": "The Reason"
+   },
+   {
+    "id": 13783449,
+    "artist": "Usher featuring Lil Jon and Ludacris",
+    "title": "Yeah!"
+   },
+   {
+    "id": 629466,
+    "artist": "Alicia Keys",
+    "title": "If I Ain't Got You"
+   },
+   {
+    "id": 15391618,
+    "artist": "Britney Spears",
+    "title": "Toxic"
+   },
+   {
+    "id": 677219,
+    "artist": "Linkin Park",
+    "title": "Breaking the Habit"
+   },
+   {
+    "id": 628266,
+    "artist": "OutKast",
+    "title": "Hey Ya!"
+   },
+   {
+    "id": 80274516,
+    "artist": "Evanescence",
+    "title": "My Immortal"
+   },
+   {
+    "id": 2654326,
+    "artist": "Dido",
+    "title": "White Flag"
+   },
+   {
+    "id": 1165301,
+    "artist": "Maroon 5",
+    "title": "This Love"
+   }
+  ]
+ },
+ {
+  "year": 2005,
+  "hitId": 1109739,
+  "runnerUpId": 953097,
+  "songs": [
+   {
+    "id": 1109739,
+    "artist": "Eminem",
+    "title": "Mockingbird"
+   },
+   {
+    "id": 953097,
+    "artist": "The Killers",
+    "title": "Mr. Brightside"
+   },
+   {
+    "id": 6611231,
+    "artist": "Green Day",
+    "title": "Boulevard of Broken Dreams"
+   },
+   {
+    "id": 78869181,
+    "artist": "Akon",
+    "title": "Lonely"
+   },
+   {
+    "id": 4586924,
+    "artist": "The Game featuring 50 Cent",
+    "title": "Hate It or Love It"
+   },
+   {
+    "id": 1165303,
+    "artist": "Maroon 5",
+    "title": "She Will Be Loved"
+   },
+   {
+    "id": 1161005,
+    "artist": "The Pussycat Dolls featuring Busta Rhymes",
+    "title": "Don't Cha"
+   },
+   {
+    "id": 773430,
+    "artist": "Green Day",
+    "title": "Wake Me Up When September Ends"
+   },
+   {
+    "id": 601626,
+    "artist": "Usher and Alicia Keys",
+    "title": "My Boo"
+   },
+   {
+    "id": 2953166,
+    "artist": "Rihanna",
+    "title": "Pon de Replay"
+   }
+  ]
+ },
+ {
+  "year": 2006,
+  "hitId": 3129407,
+  "runnerUpId": 7375556,
+  "songs": [
+   {
+    "id": 3129407,
+    "artist": "Gorillaz",
+    "title": "Feel Good Inc."
+   },
+   {
+    "id": 7375556,
+    "artist": "The Black Eyed Peas",
+    "title": "Pump It"
+   },
+   {
+    "id": 2430338,
+    "artist": "Nelly Furtado featuring Timbaland",
+    "title": "Promiscuous"
+   },
+   {
+    "id": 2794160,
+    "artist": "Gnarls Barkley",
+    "title": "Crazy"
+   },
+   {
+    "id": 3957322,
+    "artist": "Sean Paul featuring Keyshia Cole",
+    "title": "(When You Gonna) Give It Up to Me"
+   },
+   {
+    "id": 88897841,
+    "artist": "Shakira featuring Wyclef Jean",
+    "title": "Hips Don't Lie"
+   },
+   {
+    "id": 679217,
+    "artist": "Madonna",
+    "title": "Hung Up"
+   },
+   {
+    "id": 79976878,
+    "artist": "Cascada",
+    "title": "Everytime We Touch"
+   },
+   {
+    "id": 1240000812,
+    "artist": "Natasha Bedingfield",
+    "title": "Unwritten"
+   },
+   {
+    "id": 680516,
+    "artist": "Red Hot Chili Peppers",
+    "title": "Dani California"
+   }
+  ]
+ },
+ {
+  "year": 2007,
+  "hitId": 925106,
+  "runnerUpId": 7674865,
+  "songs": [
+   {
+    "id": 925106,
+    "artist": "Rihanna featuring Jay-Z",
+    "title": "Umbrella"
+   },
+   {
+    "id": 7674865,
+    "artist": "The Fray",
+    "title": "How to Save a Life"
+   },
+   {
+    "id": 921959412,
+    "artist": "Plain White T's",
+    "title": "Hey There Delilah"
+   },
+   {
+    "id": 676847,
+    "artist": "Linkin Park",
+    "title": "What I've Done"
+   },
+   {
+    "id": 680518,
+    "artist": "Red Hot Chili Peppers",
+    "title": "Snow (Hey Oh)"
+   },
+   {
+    "id": 1151147,
+    "artist": "Nelly Furtado",
+    "title": "Say It Right"
+   },
+   {
+    "id": 2176852,
+    "artist": "Amy Winehouse",
+    "title": "Rehab"
+   },
+   {
+    "id": 15489383,
+    "artist": "Justin Timberlake featuring Timbaland",
+    "title": "SexyBack"
+   },
+   {
+    "id": 15489385,
+    "artist": "Justin Timberlake featuring T.I.",
+    "title": "My Love"
+   },
+   {
+    "id": 979041,
+    "artist": "Akon featuring Eminem",
+    "title": "Smack That"
+   }
+  ]
+ },
+ {
+  "year": 2008,
+  "hitId": 925108,
+  "runnerUpId": 3169161,
+  "songs": [
+   {
+    "id": 925108,
+    "artist": "Rihanna",
+    "title": "Don't Stop the Music"
+   },
+   {
+    "id": 3169161,
+    "artist": "Katy Perry",
+    "title": "I Kissed a Girl"
+   },
+   {
+    "id": 4685514,
+    "artist": "Timbaland featuring Keri Hilson",
+    "title": "The Way I Are"
+   },
+   {
+    "id": 794020,
+    "artist": "Madonna featuring Justin Timberlake and Timbaland",
+    "title": "4 Minutes"
+   },
+   {
+    "id": 1855507607,
+    "artist": "Estelle featuring Kanye West",
+    "title": "American Boy"
+   },
+   {
+    "id": 916829,
+    "artist": "OneRepublic",
+    "title": "Apologize"
+   },
+   {
+    "id": 630827302,
+    "artist": "Kanye West featuring Dwele",
+    "title": "Flashing Lights"
+   },
+   {
+    "id": 2466262,
+    "artist": "Alicia Keys",
+    "title": "No One"
+   },
+   {
+    "id": 12270014,
+    "artist": "Natasha Bedingfield",
+    "title": "Pocketful of Sunshine"
+   },
+   {
+    "id": 676844,
+    "artist": "Linkin Park",
+    "title": "Shadow of the Day"
+   }
+  ]
+ },
+ {
+  "year": 2009,
+  "hitId": 925118,
+  "runnerUpId": 2553265,
+  "songs": [
+   {
+    "id": 925118,
+    "artist": "Rihanna",
+    "title": "Disturbia"
+   },
+   {
+    "id": 2553265,
+    "artist": "Beyoncé",
+    "title": "Halo"
+   },
+   {
+    "id": 4162078,
+    "artist": "Flo Rida",
+    "title": "Right Round"
+   },
+   {
+    "id": 2603558,
+    "artist": "Lady Gaga",
+    "title": "Poker Face"
+   },
+   {
+    "id": 82199332,
+    "artist": "Britney Spears",
+    "title": "Womanizer"
+   },
+   {
+    "id": 2686140,
+    "artist": "Jason Mraz",
+    "title": "I'm Yours"
+   },
+   {
+    "id": 3160142,
+    "artist": "Katy Perry",
+    "title": "Hot n Cold"
+   },
+   {
+    "id": 2675166,
+    "artist": "Akon",
+    "title": "Right Now (Na Na Na)"
+   },
+   {
+    "id": 2455091,
+    "artist": "Beyoncé",
+    "title": "If I Were a Boy"
+   },
+   {
+    "id": 82199334,
+    "artist": "Britney Spears",
+    "title": "Circus"
+   }
+  ]
+ },
+ {
+  "year": 2010,
+  "hitId": 673165762,
+  "runnerUpId": 90533119,
+  "songs": [
+   {
+    "id": 673165762,
+    "artist": "David Guetta featuring Akon",
+    "title": "Sexy Bitch"
+   },
+   {
+    "id": 90533119,
+    "artist": "Jay-Z featuring Alicia Keys",
+    "title": "Empire State of Mind"
+   },
+   {
+    "id": 4709950,
+    "artist": "Lady Gaga",
+    "title": "Paparazzi"
+   },
+   {
+    "id": 4601933,
+    "artist": "Lady Gaga",
+    "title": "Bad Romance"
+   },
+   {
+    "id": 4619466,
+    "artist": "The Black Eyed Peas",
+    "title": "I Gotta Feeling"
+   },
+   {
+    "id": 6461440,
+    "artist": "Eminem featuring Rihanna",
+    "title": "Love the Way You Lie"
+   },
+   {
+    "id": 4764905,
+    "artist": "Kesha",
+    "title": "Tik Tok"
+   },
+   {
+    "id": 17135110,
+    "artist": "Katy Perry featuring Snoop Dogg",
+    "title": "California Gurls"
+   },
+   {
+    "id": 5606967,
+    "artist": "Justin Bieber featuring Ludacris",
+    "title": "Baby"
+   },
+   {
+    "id": 5979887,
+    "artist": "B.o.B featuring Hayley Williams",
+    "title": "Airplanes"
+   }
+  ]
+ },
+ {
+  "year": 2011,
+  "hitId": 13529563,
+  "runnerUpId": 8086136,
+  "songs": [
+   {
+    "id": 13529563,
+    "artist": "Rihanna",
+    "title": "Only Girl (In the World)"
+   },
+   {
+    "id": 8086136,
+    "artist": "Adele",
+    "title": "Someone Like You"
+   },
+   {
+    "id": 13529559,
+    "artist": "Rihanna",
+    "title": "S&M"
+   },
+   {
+    "id": 8930372,
+    "artist": "Jennifer Lopez featuring Pitbull",
+    "title": "On the Floor"
+   },
+   {
+    "id": 15546830,
+    "artist": "Foster the People",
+    "title": "Pumped Up Kicks"
+   },
+   {
+    "id": 17135109,
+    "artist": "Katy Perry",
+    "title": "Last Friday Night (T.G.I.F.)"
+   },
+   {
+    "id": 8011850,
+    "artist": "Bruno Mars",
+    "title": "Just the Way You Are"
+   },
+   {
+    "id": 8011849,
+    "artist": "Bruno Mars",
+    "title": "Grenade"
+   },
+   {
+    "id": 10308117,
+    "artist": "Pitbull featuring Ne-Yo, Afrojack and Nayer",
+    "title": "Give Me Everything"
+   },
+   {
+    "id": 15597245,
+    "artist": "Usher featuring Pitbull",
+    "title": "DJ Got Us Fallin' in Love"
+   }
+  ]
+ },
+ {
+  "year": 2012,
+  "hitId": 8086130,
+  "runnerUpId": 17135114,
+  "songs": [
+   {
+    "id": 8086130,
+    "artist": "Adele",
+    "title": "Set Fire to the Rain"
+   },
+   {
+    "id": 17135114,
+    "artist": "Katy Perry",
+    "title": "The One That Got Away"
+   },
+   {
+    "id": 62847142,
+    "artist": "David Guetta featuring Sia",
+    "title": "Titanium"
+   },
+   {
+    "id": 14525574,
+    "artist": "Rihanna featuring Calvin Harris",
+    "title": "We Found Love"
+   },
+   {
+    "id": 8086126,
+    "artist": "Adele",
+    "title": "Rolling in the Deep"
+   },
+   {
+    "id": 14525573,
+    "artist": "Rihanna",
+    "title": "Where Have You Been"
+   },
+   {
+    "id": 14299589,
+    "artist": "Coldplay",
+    "title": "Paradise"
+   },
+   {
+    "id": 12724819,
+    "artist": "Maroon 5 featuring Christina Aguilera",
+    "title": "Moves like Jagger"
+   },
+   {
+    "id": 28852751,
+    "artist": "Nicki Minaj",
+    "title": "Starships"
+   },
+   {
+    "id": 16501728,
+    "artist": "Fun featuring Janelle Monáe",
+    "title": "We Are Young"
+   }
+  ]
+ },
+ {
+  "year": 2013,
+  "hitId": 37027991,
+  "runnerUpId": 61424044,
+  "songs": [
+   {
+    "id": 37027991,
+    "artist": "Justin Bieber featuring Nicki Minaj",
+    "title": "Beauty and a Beat"
+   },
+   {
+    "id": 61424044,
+    "artist": "Macklemore & Ryan Lewis featuring Ray Dalton",
+    "title": "Can't Hold Us"
+   },
+   {
+    "id": 62724015,
+    "artist": "Bruno Mars",
+    "title": "Locked Out of Heaven"
+   },
+   {
+    "id": 62376291,
+    "artist": "Rihanna featuring Mikky Ekko",
+    "title": "Stay"
+   },
+   {
+    "id": 60978718,
+    "artist": "Rihanna",
+    "title": "Diamonds"
+   },
+   {
+    "id": 66609426,
+    "artist": "Daft Punk featuring Pharrell Williams",
+    "title": "Get Lucky"
+   },
+   {
+    "id": 62724019,
+    "artist": "Bruno Mars",
+    "title": "When I Was Your Man"
+   },
+   {
+    "id": 62439051,
+    "artist": "Will.i.am featuring Britney Spears",
+    "title": "Scream & Shout"
+   },
+   {
+    "id": 63565179,
+    "artist": "Lil Wayne featuring Drake and Future",
+    "title": "Love Me"
+   },
+   {
+    "id": 61542462,
+    "artist": "Alicia Keys featuring Nicki Minaj",
+    "title": "Girl on Fire"
+   }
+  ]
+ },
+ {
+  "year": 2014,
+  "hitId": 66506871,
+  "runnerUpId": 63510361,
+  "songs": [
+   {
+    "id": 66506871,
+    "artist": "The Neighbourhood",
+    "title": "Sweater Weather"
+   },
+   {
+    "id": 63510361,
+    "artist": "Imagine Dragons",
+    "title": "Demons"
+   },
+   {
+    "id": 70079770,
+    "artist": "John Legend",
+    "title": "All of Me"
+   },
+   {
+    "id": 71645436,
+    "artist": "Katy Perry featuring Juicy J",
+    "title": "Dark Horse"
+   },
+   {
+    "id": 72160317,
+    "artist": "Eminem featuring Rihanna",
+    "title": "The Monster"
+   },
+   {
+    "id": 71403230,
+    "artist": "Pitbull featuring Kesha",
+    "title": "Timber"
+   },
+   {
+    "id": 701326562,
+    "artist": "Pharrell Williams",
+    "title": "Happy"
+   },
+   {
+    "id": 78527795,
+    "artist": "OneRepublic",
+    "title": "Counting Stars"
+   },
+   {
+    "id": 88936747,
+    "artist": "Calvin Harris",
+    "title": "Summer"
+   },
+   {
+    "id": 71645431,
+    "artist": "Katy Perry",
+    "title": "Roar"
+   }
+  ]
+ },
+ {
+  "year": 2015,
+  "hitId": 84791735,
+  "runnerUpId": 92734438,
+  "songs": [
+   {
+    "id": 84791735,
+    "artist": "Hozier",
+    "title": "Take Me to Church"
+   },
+   {
+    "id": 92734438,
+    "artist": "Mark Ronson featuring Bruno Mars",
+    "title": "Uptown Funk"
+   },
+   {
+    "id": 79587580,
+    "artist": "Sia",
+    "title": "Chandelier"
+   },
+   {
+    "id": 89077555,
+    "artist": "Taylor Swift",
+    "title": "Shake It Off"
+   },
+   {
+    "id": 83841464,
+    "artist": "Vance Joy",
+    "title": "Riptide"
+   },
+   {
+    "id": 83124206,
+    "artist": "Maroon 5",
+    "title": "Animals"
+   },
+   {
+    "id": 83844556,
+    "artist": "Ariana Grande and The Weeknd",
+    "title": "Love Me Harder"
+   },
+   {
+    "id": 90326361,
+    "artist": "Walk the Moon",
+    "title": "Shut Up and Dance"
+   },
+   {
+    "id": 90379179,
+    "artist": "James Newton Howard featuring Jennifer Lawrence",
+    "title": "The Hanging Tree"
+   },
+   {
+    "id": 111780380,
+    "artist": "Sam Smith",
+    "title": "I'm Not the Only One"
+   }
+  ]
+ },
+ {
+  "year": 2016,
+  "hitId": 124603270,
+  "runnerUpId": 99976952,
+  "songs": [
+   {
+    "id": 124603270,
+    "artist": "Drake featuring Wizkid and Kyla",
+    "title": "One Dance"
+   },
+   {
+    "id": 99976952,
+    "artist": "Twenty One Pilots",
+    "title": "Stressed Out"
+   },
+   {
+    "id": 114811546,
+    "artist": "Coldplay",
+    "title": "Hymn for the Weekend"
+   },
+   {
+    "id": 106506512,
+    "artist": "The Weeknd",
+    "title": "The Hills"
+   },
+   {
+    "id": 99976954,
+    "artist": "Twenty One Pilots",
+    "title": "Ride"
+   },
+   {
+    "id": 123883254,
+    "artist": "Calvin Harris featuring Rihanna",
+    "title": "This Is What You Came For"
+   },
+   {
+    "id": 113876568,
+    "artist": "Major Lazer and DJ Snake featuring MØ",
+    "title": "Lean On"
+   },
+   {
+    "id": 124603286,
+    "artist": "Drake",
+    "title": "Hotline Bling"
+   },
+   {
+    "id": 138545995,
+    "artist": "Adele",
+    "title": "Hello"
+   },
+   {
+    "id": 118986142,
+    "artist": "Sia featuring Sean Paul",
+    "title": "Cheap Thrills"
+   }
+  ]
+ },
+ {
+  "year": 2017,
+  "hitId": 136889400,
+  "runnerUpId": 360301951,
+  "songs": [
+   {
+    "id": 136889400,
+    "artist": "The Weeknd featuring Daft Punk",
+    "title": "Starboy"
+   },
+   {
+    "id": 360301951,
+    "artist": "Harry Styles",
+    "title": "Sign of the Times"
+   },
+   {
+    "id": 129632340,
+    "artist": "DJ Snake featuring Justin Bieber",
+    "title": "Let Me Love You"
+   },
+   {
+    "id": 136889434,
+    "artist": "The Weeknd featuring Daft Punk",
+    "title": "I Feel It Coming"
+   },
+   {
+    "id": 118190312,
+    "artist": "Rihanna",
+    "title": "Love on the Brain"
+   },
+   {
+    "id": 382428781,
+    "artist": "French Montana featuring Swae Lee",
+    "title": "Unforgettable"
+   },
+   {
+    "id": 351594981,
+    "artist": "Shawn Mendes",
+    "title": "Treat You Better"
+   },
+   {
+    "id": 132201196,
+    "artist": "Travis Scott",
+    "title": "Goosebumps"
+   },
+   {
+    "id": 351595631,
+    "artist": "Shawn Mendes",
+    "title": "There's Nothing Holdin' Me Back"
+   },
+   {
+    "id": 126884459,
+    "artist": "Twenty One Pilots",
+    "title": "Heathens"
+   }
+  ]
+ },
+ {
+  "year": 2018,
+  "hitId": 139470659,
+  "runnerUpId": 528330441,
+  "songs": [
+   {
+    "id": 139470659,
+    "artist": "Ed Sheeran",
+    "title": "Shape of You"
+   },
+   {
+    "id": 528330441,
+    "artist": "Imagine Dragons",
+    "title": "Believer"
+   },
+   {
+    "id": 533609232,
+    "artist": "Drake",
+    "title": "God's Plan"
+   },
+   {
+    "id": 142986206,
+    "artist": "Ed Sheeran",
+    "title": "Perfect"
+   },
+   {
+    "id": 477452252,
+    "artist": "The Weeknd",
+    "title": "Call Out My Name"
+   },
+   {
+    "id": 447098092,
+    "artist": "Camila Cabello featuring Young Thug",
+    "title": "Havana"
+   },
+   {
+    "id": 528330431,
+    "artist": "Imagine Dragons",
+    "title": "Whatever It Takes"
+   },
+   {
+    "id": 439864512,
+    "artist": "G-Eazy and Halsey",
+    "title": "Him & I"
+   },
+   {
+    "id": 446082632,
+    "artist": "Kendrick Lamar and SZA",
+    "title": "All the Stars"
+   },
+   {
+    "id": 472992592,
+    "artist": "XXXTentacion",
+    "title": "Moonlight"
+   }
+  ]
+ },
+ {
+  "year": 2019,
+  "hitId": 561856742,
+  "runnerUpId": 629899842,
+  "songs": [
+   {
+    "id": 561856742,
+    "artist": "Lady Gaga and Bradley Cooper",
+    "title": "Shallow"
+   },
+   {
+    "id": 629899842,
+    "artist": "Ariana Grande",
+    "title": "7 Rings"
+   },
+   {
+    "id": 655095962,
+    "artist": "Billie Eilish",
+    "title": "When the Party's Over"
+   },
+   {
+    "id": 602456552,
+    "artist": "Post Malone and Swae Lee",
+    "title": "Sunflower"
+   },
+   {
+    "id": 539562302,
+    "artist": "Ava Max",
+    "title": "Sweet but Psycho"
+   },
+   {
+    "id": 536421002,
+    "artist": "Travis Scott",
+    "title": "Sicko Mode"
+   },
+   {
+    "id": 629899852,
+    "artist": "Ariana Grande",
+    "title": "Thank U, Next"
+   },
+   {
+    "id": 516351532,
+    "artist": "Panic! at the Disco",
+    "title": "High Hopes"
+   },
+   {
+    "id": 518485472,
+    "artist": "Dean Lewis",
+    "title": "Be Alright"
+   },
+   {
+    "id": 608410332,
+    "artist": "Bad Bunny featuring Drake",
+    "title": "Mia"
+   }
+  ]
+ },
+ {
+  "year": 2020,
+  "hitId": 582143242,
+  "runnerUpId": 739870792,
+  "songs": [
+   {
+    "id": 582143242,
+    "artist": "Lewis Capaldi",
+    "title": "Someone You Loved"
+   },
+   {
+    "id": 739870792,
+    "artist": "Tones and I",
+    "title": "Dance Monkey"
+   },
+   {
+    "id": 830336922,
+    "artist": "Harry Styles",
+    "title": "Watermelon Sugar"
+   },
+   {
+    "id": 655095912,
+    "artist": "Billie Eilish",
+    "title": "Bad Guy"
+   },
+   {
+    "id": 803010392,
+    "artist": "Billie Eilish",
+    "title": "Everything I Wanted"
+   },
+   {
+    "id": 1400843202,
+    "artist": "Maroon 5",
+    "title": "Memories"
+   },
+   {
+    "id": 807205422,
+    "artist": "Lewis Capaldi",
+    "title": "Before You Go"
+   },
+   {
+    "id": 797228462,
+    "artist": "Doja Cat",
+    "title": "Say So"
+   },
+   {
+    "id": 767583072,
+    "artist": "Travis Scott",
+    "title": "Highest in the Room"
+   },
+   {
+    "id": 698905582,
+    "artist": "Shawn Mendes and Camila Cabello",
+    "title": "Señorita"
+   }
+  ]
+ },
+ {
+  "year": 2021,
+  "hitId": 908604612,
+  "runnerUpId": 1122450992,
+  "songs": [
+   {
+    "id": 908604612,
+    "artist": "The Weeknd",
+    "title": "Blinding Lights"
+   },
+   {
+    "id": 1122450992,
+    "artist": "Bad Bunny and Jhay Cortez",
+    "title": "Dakiti"
+   },
+   {
+    "id": 437046332,
+    "artist": "Måneskin",
+    "title": "Beggin'"
+   },
+   {
+    "id": 1378342612,
+    "artist": "Olivia Rodrigo",
+    "title": "Deja Vu"
+   },
+   {
+    "id": 1378342582,
+    "artist": "Olivia Rodrigo",
+    "title": "Traitor"
+   },
+   {
+    "id": 1144025002,
+    "artist": "Duncan Laurence",
+    "title": "Arcade"
+   },
+   {
+    "id": 1666877272,
+    "artist": "Silk Sonic (Bruno Mars and Anderson .Paak)",
+    "title": "Leave the Door Open"
+   },
+   {
+    "id": 1449740592,
+    "artist": "Billie Eilish",
+    "title": "Happier Than Ever"
+   },
+   {
+    "id": 929158322,
+    "artist": "Tate McRae",
+    "title": "You Broke Me First"
+   },
+   {
+    "id": 899198132,
+    "artist": "Ava Max",
+    "title": "Kings & Queens"
+   }
+  ]
+ },
+ {
+  "year": 2022,
+  "hitId": 1741494317,
+  "runnerUpId": 908604632,
+  "songs": [
+   {
+    "id": 1741494317,
+    "artist": "Bad Bunny",
+    "title": "Tití Me Preguntó"
+   },
+   {
+    "id": 908604632,
+    "artist": "The Weeknd and Ariana Grande",
+    "title": "Save Your Tears"
+   },
+   {
+    "id": 2173954687,
+    "artist": "Kate Bush",
+    "title": "Running Up That Hill (A Deal with God)"
+   },
+   {
+    "id": 1040154662,
+    "artist": "Glass Animals",
+    "title": "Heat Waves"
+   },
+   {
+    "id": 1425844092,
+    "artist": "The Kid Laroi and Justin Bieber",
+    "title": "Stay"
+   },
+   {
+    "id": 1522223672,
+    "artist": "Adele",
+    "title": "Easy on Me"
+   },
+   {
+    "id": 1535046792,
+    "artist": "Imagine Dragons and JID",
+    "title": "Enemy"
+   },
+   {
+    "id": 1764283667,
+    "artist": "OneRepublic",
+    "title": "I Ain't Worried"
+   },
+   {
+    "id": 1378342622,
+    "artist": "Olivia Rodrigo",
+    "title": "Good 4 U"
+   },
+   {
+    "id": 1410738042,
+    "artist": "Doja Cat",
+    "title": "Woman"
+   }
+  ]
+ },
+ {
+  "year": 2023,
+  "hitId": 1703487577,
+  "runnerUpId": 1873297197,
+  "songs": [
+   {
+    "id": 1703487577,
+    "artist": "Harry Styles",
+    "title": "As It Was"
+   },
+   {
+    "id": 1873297197,
+    "artist": "Rema and Selena Gomez",
+    "title": "Calm Down"
+   },
+   {
+    "id": 136889432,
+    "artist": "The Weeknd and Ariana Grande",
+    "title": "Die for You"
+   },
+   {
+    "id": 1925023707,
+    "artist": "Raye featuring 070 Shake",
+    "title": "Escapism"
+   },
+   {
+    "id": 2047662477,
+    "artist": "Metro Boomin, the Weeknd and 21 Savage",
+    "title": "Creepin"
+   },
+   {
+    "id": 3231101771,
+    "artist": "David Kushner",
+    "title": "Daylight"
+   },
+   {
+    "id": 7675649,
+    "artist": "Miguel",
+    "title": "Sure Thing"
+   },
+   {
+    "id": 2154046487,
+    "artist": "Karol G and Shakira",
+    "title": "TQG"
+   },
+   {
+    "id": 1905751117,
+    "artist": "Sam Smith and Kim Petras",
+    "title": "Unholy"
+   },
+   {
+    "id": 764420732,
+    "artist": "Chris Brown",
+    "title": "Under the Influence"
+   }
+  ]
+ },
+ {
+  "year": 2024,
+  "hitId": 2105158337,
+  "runnerUpId": 2440763155,
+  "songs": [
+   {
+    "id": 2105158337,
+    "artist": "Miley Cyrus",
+    "title": "Flowers"
+   },
+   {
+    "id": 2440763155,
+    "artist": "Olivia Rodrigo",
+    "title": "Vampire"
+   },
+   {
+    "id": 2444176345,
+    "artist": "Tate McRae",
+    "title": "Greedy"
+   },
+   {
+    "id": 2638201552,
+    "artist": "FloyyMenor and Cris MJ",
+    "title": "Gata Only"
+   },
+   {
+    "id": 2366043655,
+    "artist": "Billie Eilish",
+    "title": "What Was I Made For?"
+   },
+   {
+    "id": 2525537871,
+    "artist": "Dua Lipa",
+    "title": "Houdini"
+   },
+   {
+    "id": 737967292,
+    "artist": "Taylor Swift",
+    "title": "Cruel Summer"
+   },
+   {
+    "id": 2658723742,
+    "artist": "Beyoncé",
+    "title": "Texas Hold 'Em"
+   },
+   {
+    "id": 2496106371,
+    "artist": "Bad Bunny",
+    "title": "Monaco"
+   },
+   {
+    "id": 2706736172,
+    "artist": "Artemas",
+    "title": "I Like the Way You Kiss Me"
+   }
+  ]
+ },
+ {
+  "year": 2025,
+  "hitId": 2947516331,
+  "runnerUpId": 2755315691,
+  "songs": [
+   {
+    "id": 2947516331,
+    "artist": "Lady Gaga and Bruno Mars",
+    "title": "Die with a Smile"
+   },
+   {
+    "id": 2755315691,
+    "artist": "Ravyn Lenae",
+    "title": "Love Me Not"
+   },
+   {
+    "id": 3171002981,
+    "artist": "Bad Bunny",
+    "title": "Nuevayol"
+   },
+   {
+    "id": 3012786851,
+    "artist": "Gigi Perez",
+    "title": "Sailor Song"
+   },
+   {
+    "id": 3171003001,
+    "artist": "Bad Bunny",
+    "title": "Baile Inolvidable"
+   },
+   {
+    "id": 2815968782,
+    "artist": "Lola Young",
+    "title": "Messy"
+   },
+   {
+    "id": 2801558062,
+    "artist": "Billie Eilish",
+    "title": "Wildflower"
+   },
+   {
+    "id": 2728070371,
+    "artist": "Chappell Roan",
+    "title": "Good Luck, Babe!"
+   },
+   {
+    "id": 2610711672,
+    "artist": "Benson Boone",
+    "title": "Beautiful Things"
+   },
+   {
+    "id": 2801558052,
+    "artist": "Billie Eilish",
+    "title": "Birds of a Feather"
+   }
+  ]
+ },
+ {
+  "year": 2026,
+  "hitId": 3579685431,
+  "runnerUpId": 1899060227,
+  "songs": [
+   {
+    "id": 3579685431,
+    "artist": "Taylor Swift",
+    "title": "The Fate of Ophelia"
+   },
+   {
+    "id": 1899060227,
+    "artist": "Djo",
+    "title": "End of Beginning"
+   },
+   {
+    "id": 4045817471,
+    "artist": "Ariana Grande",
+    "title": "Hate That I Made You Love Me"
+   },
+   {
+    "id": 3548216281,
+    "artist": "Raye",
+    "title": "Where Is My Husband!"
+   },
+   {
+    "id": 3503857201,
+    "artist": "Olivia Dean",
+    "title": "Man I Need"
+   },
+   {
+    "id": 4015341011,
+    "artist": "Shakira and Burna Boy",
+    "title": "Dai Dai"
+   },
+   {
+    "id": 3931143901,
+    "artist": "Teddy Swims",
+    "title": "Mr. Know It All"
+   },
+   {
+    "id": 3210709941,
+    "artist": "Alex Warren",
+    "title": "Ordinary"
+   },
+   {
+    "id": 144389048,
+    "artist": "Zara Larsson",
+    "title": "Lush Life"
+   },
+   {
+    "id": 564326662,
+    "artist": "Dominic Fike",
+    "title": "Babydoll"
+   }
+  ]
+ }
+]

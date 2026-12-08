@@ -2,7 +2,7 @@
 // (load it with `npm run db:seed`), plus a readable report in data/report.txt.
 import "./run-here.mjs";
 import fs from "node:fs";
-import { readJson, writeJson } from "../lib.mjs";
+import { readJson, writeJson } from "../../lib.mjs";
 
 const POOL_SIZE = 4000; // most popular songs on Deezer; further down they get too obscure to guess
 

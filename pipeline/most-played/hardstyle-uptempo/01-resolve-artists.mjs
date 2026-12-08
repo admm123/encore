@@ -7,7 +7,7 @@
 // drift into neighbouring genres like French hardtek). artists-exclude.txt removes known strays.
 import "./run-here.mjs";
 import fs from "node:fs";
-import { cached, deezer, norm, writeJson } from "../lib.mjs";
+import { cached, deezer, norm, writeJson } from "../../lib.mjs";
 
 const MIN_LINKS = 1;
 const DISCOVER_LINKS = 3; // a newcomer must be related to this many accepted artists

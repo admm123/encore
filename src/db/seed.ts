@@ -18,7 +18,7 @@ type RoundFile = {
   year: number;
   hitId: number;
   runnerUpId: number;
-  songs: { id: number; artist: string; title: string; country: string }[];
+  songs: { id: number; artist: string; title: string; country?: string | null }[];
 }[];
 
 const ROUNDS_DIR = path.join(process.cwd(), "pipeline/hit-of-the-year/output");
@@ -49,6 +49,13 @@ async function main() {
       const values = { ...e, gameSlug: "hit-of-the-year", sortOrder };
       await tx.insert(editions).values(values).onConflictDoUpdate({ target: editions.id, set: values });
     }
+    // editions taken out of editions.ts (only possible while nothing was played in them)
+    const keep = EDITIONS.map((e) => e.id);
+    const removed = await tx
+      .delete(editions)
+      .where(sql`${editions.gameSlug} = 'hit-of-the-year' and ${editions.id} <> all(${sql.raw(`array['${keep.join("','")}']`)})`)
+      .returning({ id: editions.id });
+    if (removed.length) console.log(`removed editions: ${removed.map((e) => e.id).join(", ")}`);
 
     for (const edition of EDITIONS) {
       const file = path.join(ROUNDS_DIR, `rounds-${edition.id}.json`);
@@ -61,7 +68,7 @@ async function main() {
       const allSongs = new Map(data.flatMap((r) => r.songs).map((s) => [s.id, s]));
       await tx
         .insert(songs)
-        .values([...allSongs.values()])
+        .values([...allSongs.values()].map((s) => ({ ...s, country: s.country ?? null })))
         .onConflictDoUpdate({
           target: songs.id,
           set: { artist: sql`excluded.artist`, title: sql`excluded.title`, country: sql`excluded.country` },

@@ -50,7 +50,7 @@ export const songs = pgTable("songs", {
   id: bigint("id", { mode: "number" }).primaryKey(), // Deezer track id
   artist: text("artist").notNull(),
   title: text("title").notNull(),
-  country: text("country").notNull(), // ISO code
+  country: text("country"), // ISO code; null when unknown (World edition)
   createdAt: createdAt(),
 });
 

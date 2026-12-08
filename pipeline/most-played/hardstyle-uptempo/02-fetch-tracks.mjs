@@ -3,7 +3,7 @@
 // artists are merged (the most popular version wins). Remixes, bootlegs, live and mixed
 // versions are left out, and so is anything without a preview.
 import "./run-here.mjs";
-import { cached, deezer, norm, readJson, writeJson } from "../lib.mjs";
+import { cached, deezer, norm, readJson, writeJson } from "../../lib.mjs";
 
 const TOP_PER_ARTIST = 50;
 const SKIP = /\b(remix|rmx|bootleg|rework|re-?edit|live|mixed|mix cut|continuous|intro|outro|instrumental|acapella|a capella|karaoke|cover|sped up|slowed|nightcore)\b/i;

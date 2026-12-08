@@ -6,7 +6,7 @@
 // because the game asks which *song* is played the most. Everything is cached in data/, so a
 // rerun only does new songs. MusicBrainz allows 1 request per second: the first run takes ~30 min.
 import "./run-here.mjs";
-import { cached, deezer, norm, readJson, sleep, writeJson } from "../lib.mjs";
+import { cached, deezer, norm, readJson, sleep, writeJson } from "../../lib.mjs";
 
 const LOOKUPS = 4000; // the game's pool (step 4) uses the 4,000 most popular songs
 const ISRC_BATCH = 20;

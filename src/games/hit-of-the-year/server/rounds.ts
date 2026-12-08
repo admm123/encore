@@ -28,7 +28,7 @@ export async function getRounds(editionId: string): Promise<YearRound[]> {
     secondId: r.runnerUpSongId,
     songs: songRows
       .filter((s) => s.roundId === r.id)
-      .map(({ id, artist, title, country }) => ({ id, artist, title, country })),
+      .map(({ id, artist, title, country }) => ({ id, artist, title, ...(country ? { country } : {}) })),
   }));
 }
 
