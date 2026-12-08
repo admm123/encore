@@ -1,6 +1,10 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { fetchTrackMeta } from "@/lib/deezer";
+import { reportPreviewFailure } from "@/lib/tracking/client";
+
+/** Errors that mean "the browser refused or we interrupted", not "this preview is broken". */
+const NOT_A_BROKEN_PREVIEW = new Set(["NotAllowedError", "AbortError"]);
 
 /** One shared player for Deezer previews: only one preview plays at a time. */
 export function usePreviewPlayer() {
@@ -56,6 +60,7 @@ export function usePreviewPlayer() {
       const meta = await fetchTrackMeta(id);
       if (token !== reqToken.current) return false;
       if (!meta.preview) {
+        reportPreviewFailure(id);
         setLoadingId(null);
         setFailed((f) => new Set(f).add(id));
         onEnded?.();
@@ -80,7 +85,8 @@ export function usePreviewPlayer() {
         setLoadingId(null);
         setPlayingId(id);
         return true;
-      } catch {
+      } catch (error) {
+        if (!NOT_A_BROKEN_PREVIEW.has((error as Error)?.name)) reportPreviewFailure(id);
         if (token === reqToken.current) {
           setLoadingId(null);
           setFailed((f) => new Set(f).add(id));

@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence } from "motion/react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { GlowBackdrop } from "@/components/ui/GlowBackdrop";
 import { usePreviewPlayer } from "@/lib/audio/usePreviewPlayer";
 import { GameBar } from "./components/GameBar";
@@ -14,6 +14,7 @@ import { themeFor } from "./lib/decade-theme";
 import { finalizePlayers, loadRememberedNames, makePlayer, rememberNames } from "./lib/players";
 import { clearOldSaves, loadSavedGame, storeSavedGame, type SavedGame } from "./lib/saved-game";
 import { pointsFor, standings, turnOrder } from "./lib/scoring";
+import { finishSession, recordRound, startSession } from "./lib/session-tracking";
 import { RoundsProvider, useRounds } from "./lib/rounds-context";
 import type { Pick, Player, RoundResult, Song, YearRound } from "./types";
 
@@ -43,6 +44,15 @@ function Game() {
   const [saved, setSaved] = useState<SavedGame | null>(null);
   const [previousYear, setPreviousYear] = useState<number | null>(null);
   const player = usePreviewPlayer();
+  /** anonymous stats session of the running game: created in the background, so a promise + its result */
+  const session = useRef<Promise<string | null>>(Promise.resolve(null));
+  const sessionId = useRef<string | null>(null);
+  /** stats events are sent one after another, so "finished" never overtakes the last year */
+  const sendQueue = useRef<Promise<unknown>>(Promise.resolve());
+  const send = (event: (id: string) => Promise<unknown>) => {
+    const pending = session.current;
+    sendQueue.current = sendQueue.current.then(() => pending).then((id) => (id ? event(id) : null));
+  };
 
   useEffect(() => {
     clearOldSaves();
@@ -76,7 +86,16 @@ function Game() {
     rememberNames(final);
     setPlayers(final);
     setResults([]);
-    storeSavedGame({ editionId, index: 0, players: final, results: [] });
+    sessionId.current = null;
+    storeSavedGame({ editionId, sessionId: null, index: 0, players: final, results: [] });
+    const started = startSession(editionId, final.length).then((id) => {
+      if (session.current !== started) return id; // a newer game was started meanwhile
+      sessionId.current = id;
+      const s = loadSavedGame(editionId);
+      if (id && s && !s.sessionId) storeSavedGame({ ...s, sessionId: id }); // so "continue" keeps the session
+      return id;
+    });
+    session.current = started;
     goTo(0, null);
   };
 
@@ -84,6 +103,8 @@ function Game() {
     if (!saved) return;
     setPlayers(saved.players);
     setResults(saved.results);
+    sessionId.current = saved.sessionId;
+    session.current = Promise.resolve(saved.sessionId);
     goTo(saved.index, null);
   };
 
@@ -98,7 +119,9 @@ function Game() {
     const nextResults = [...results, { year: round.year, picks: yearPicks }];
     setPicks(yearPicks);
     setResults(nextResults);
-    storeSavedGame({ editionId, index: index + 1, players, results: nextResults });
+    storeSavedGame({ editionId, sessionId: sessionId.current, index: index + 1, players, results: nextResults });
+    const year = round.year;
+    send((id) => recordRound(id, year, players, yearPicks));
     setScreen("reveal");
     player.play(round.hitId);
   };
@@ -108,6 +131,7 @@ function Game() {
     if (index + 1 >= rounds.length) {
       player.stop();
       storeSavedGame(null);
+      send(finishSession);
       setScreen("results");
     } else goTo(index + 1, round.year);
   };

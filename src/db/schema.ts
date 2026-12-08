@@ -2,7 +2,20 @@
  * Database tables. Change this file, then `npm run db:generate` (writes a migration)
  * and `npm run db:migrate` (applies it).
  */
-import { bigint, index, integer, pgTable, primaryKey, serial, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
+import {
+  bigint,
+  date,
+  index,
+  integer,
+  pgTable,
+  primaryKey,
+  serial,
+  smallint,
+  text,
+  timestamp,
+  uniqueIndex,
+  uuid,
+} from "drizzle-orm/pg-core";
 
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
 
@@ -74,4 +87,99 @@ export const roundSongs = pgTable(
     position: integer("position").notNull(),
   },
   (t) => [primaryKey({ columns: [t.roundId, t.songId] }), index("round_songs_song").on(t.songId)],
+);
+
+/* --------------------------------------------- anonymous usage statistics */
+/*
+ * No cookies, no IP addresses, no nicknames are stored. A visitor is counted per day by a
+ * hash of (IP + browser + a random salt of that day). The salt is deleted when the day ends,
+ * so a hash can't be traced back or linked to the same person on another day.
+ */
+
+/** The random salt of each day; only today's row is kept. */
+export const dailySalts = pgTable("daily_salts", {
+  day: date("day").primaryKey(),
+  salt: text("salt").notNull(),
+});
+
+/** One row per anonymous visitor per day (count rows = unique visitors). */
+export const dailyVisitors = pgTable(
+  "daily_visitors",
+  {
+    day: date("day").notNull(),
+    visitorHash: text("visitor_hash").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [primaryKey({ columns: [t.day, t.visitorHash] })],
+);
+
+/** Page views per page per day. */
+export const dailyPageViews = pgTable(
+  "daily_page_views",
+  {
+    day: date("day").notNull(),
+    path: text("path").notNull(),
+    views: integer("views").notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.day, t.path] })],
+);
+
+/** One game played (any game of the hub). Scores are kept without names. */
+export const gameSessions = pgTable(
+  "game_sessions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    gameSlug: text("game_slug")
+      .notNull()
+      .references(() => games.slug),
+    editionId: text("edition_id").references(() => editions.id),
+    playerCount: smallint("player_count").notNull(),
+    roundsTotal: smallint("rounds_total").notNull(),
+    roundsPlayed: smallint("rounds_played").notNull().default(0),
+    status: text("status", { enum: ["playing", "finished"] }).notNull().default("playing"),
+    /** final points per player, highest first */
+    scores: integer("scores").array(),
+    startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
+    lastActivityAt: timestamp("last_activity_at", { withTimezone: true }).notNull().defaultNow(),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+  },
+  (t) => [index("game_sessions_game_started").on(t.gameSlug, t.startedAt)],
+);
+
+/** Every pick in Hit of the Year: shows which years are hard and which songs confuse people. */
+export const hitOfTheYearPicks = pgTable(
+  "hit_of_the_year_picks",
+  {
+    id: serial("id").primaryKey(),
+    sessionId: uuid("session_id")
+      .notNull()
+      .references(() => gameSessions.id, { onDelete: "cascade" }),
+    roundId: integer("round_id")
+      .notNull()
+      .references(() => rounds.id),
+    songId: bigint("song_id", { mode: "number" })
+      .notNull()
+      .references(() => songs.id),
+    points: smallint("points").notNull(),
+    /** 0-based seat of the player (order on the setup screen) */
+    playerSeat: smallint("player_seat").notNull(),
+    /** 0 = picked first that year */
+    turnPosition: smallint("turn_position").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    uniqueIndex("picks_session_round_seat").on(t.sessionId, t.roundId, t.playerSeat),
+    index("picks_round").on(t.roundId),
+  ],
+);
+
+/** Deezer previews that failed to play, per track per day: songs to replace. */
+export const previewFailures = pgTable(
+  "preview_failures",
+  {
+    day: date("day").notNull(),
+    trackId: bigint("track_id", { mode: "number" }).notNull(),
+    failures: integer("failures").notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.day, t.trackId] })],
 );

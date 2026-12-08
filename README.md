@@ -27,6 +27,22 @@ Postgres runs in Docker (`docker-compose.yml`); tables are defined in `src/db/sc
 
 Song data is built by `pipeline/hit-of-the-year` (see its README), then loaded with `db:seed`.
 
+## Anonymous stats
+
+No logins, no cookies, no personal data. What is stored:
+
+- **Visitors:** one row per visitor per day, identified by `hash(IP + browser + salt of the day)`. The salt is
+  deleted when the day ends, so hashes can't be traced back or linked across days. IPs are never stored.
+- **Page views** per page per day (only real pages; bots and test browsers are ignored).
+- **Games:** each game played: edition, number of players, years played, final scores (no nicknames;
+  players are seat numbers), and every pick with its points (points are calculated on the server).
+- **Broken previews:** songs whose Deezer preview is really gone (checked with Deezer before counting).
+
+Tracking endpoints are rate-limited (120 events per minute per visitor).
+
+**Admin page:** `/admin/stats`, protected by `ADMIN_PASSWORD` from `.env` (any user name). It shows traffic,
+games, and data problems: hardest years, wrong songs picked most, broken previews, points by turn.
+
 Other scripts: `npm run build`, `npm run lint`, `npm run typecheck`.
 
 ## Layout
