@@ -1,0 +1,253 @@
+# Starting list of Hardstyle / Uptempo artists.
+# Sources: own knowledge, Wikipedia (en: Hardstyle musicians, Dutch/Australian hardstyle musicians,
+# Frenchcore musicians; nl: Hardstyle-dj, Hardcore house). Mainstream EDM acts that only touched the
+# genre (Hardwell, Yellow Claw, Timmy Trumpet, Tony Junior) are left out on purpose.
+# Every name is checked on Deezer: it only counts if its related artists are hardstyle/hardcore too.
+# Lines starting with "!" are anchors: unmistakable names the genre check starts from.
+
+# --- classic & euphoric hardstyle
+!Headhunterz
+!Wildstylez
+!Noisecontrollers
+!Brennan Heart
+!Coone
+!Da Tweekaz
+!Frontliner
+!D-Block & S-te-Fan
+!Atmozfears
+!Sound Rush
+!Code Black
+!Audiotricz
+!Zatox
+!Psyko Punkz
+!Ran-D
+!Showtek
+Adaro
+The Prophet
+Technoboy
+Tuneboy
+Isaac
+DJ Isaac
+Josh & Wesz
+Hard Driver
+Phuture Noize
+Wasted Penguinz
+Sub Zero Project
+Audiofreq
+Toneshifterz
+Max Enforcer
+Blutonium Boy
+Southstylers
+Zany
+DJ Zany
+Donkey Rollers
+Pavo
+Deepack
+Project One
+Gunz for Hire
+Bass Modulators
+Mark With a K
+Devin Wild
+Galactixx
+Primeshock
+Demi Kanon
+KELTEK
+Sylence
+Clockartz
+Jason Payne
+Rebourne
+Jay Reeve
+Ecstatic
+Vertile
+Aftershock
+Stormerz
+Tatanka
+Alpha Twins
+Frequencerz
+DJ Thera
+Digital Punk
+Crypsis
+B-Front
+Regain
+A-lusion
+Dana van Dreven
+Daniele Mondello
+Jack of Sound
+The Pitcher
+Activator
+Bass Chaserz
+Refuzion
+Firelite
+Hardstyle Mafia
+Dr. Rude
+Delete
+Outbreak
+Restricted
+Denza
+Boaz van de Beatz
+Ruthless
+Element
+Invector
+Ncrypta
+Avi8
+Exproz
+Level One
+Riot Shift
+Imperatorz
+Physika
+Adrenalize
+Atmozfears
+Max Enforcer
+Endymion
+Sefa
+Hysta
+D-Attack
+Cyber
+Dual Damage
+Rejecta
+Mutilator
+Unresolved
+Bloodlust
+Rooler
+Malice
+Act of Rage
+Warface
+Radical Redemption
+E-Force
+Sickmode
+Kronos
+D-Sturb
+Kruelty
+Vasto
+Aversion
+Cryex
+Revolve
+Fraw
+Anderex
+Vertex
+Spitnoise
+Envine
+Deetox
+Dr. Phunk
+Stoltenhoff
+Mandy
+Neroz
+Darren Styles
+Gostosa
+Luminite
+Scarra
+Rebelion
+Chain Reaction
+Synthsoldier
+Prefix & Densa
+Pherato
+Zany
+Wildstylez
+Bright Visions
+Lady Faith
+Nightcall
+Sub Sonik
+Uncaged
+Retaliation
+Cyclone
+Atmos
+Furyan
+Jebroer
+Lekkerfaces
+
+# --- uptempo, hardcore & frenchcore
+!Angerfist
+!Miss K8
+!Dr. Peacock
+!Partyraiser
+!Korsakoff
+!Neophyte
+!Evil Activities
+!Mad Dog
+!Destructive Tendencies
+!Never Surrender
+Unexist
+Nosferatu
+Tha Playah
+Outblast
+Noize Suppressor
+Art of Fighters
+The Viper
+Paul Elstak
+Dyprax
+Bulletproof
+Re-Style
+Deadly Guns
+D-Fence
+DaY-már
+Juliex
+Cryogenic
+AniMe
+Restrained
+Sei2ure
+Dimitri K
+Barber
+Major Conspiracy
+Mind Compressor
+Billx
+Spiady
+Vandal!sm
+N-Vitral
+Thyron
+Igneon System
+Satirax
+Drokz
+Tieum
+Akira
+F. Noize
+Remzcore
+Mutante
+Andy The Core
+MBK
+Unicorn on K
+Komprex
+The Spurge
+Le Bask
+Hellfish
+Tha Watcher
+Panic
+Lenny Dee
+Charly Lownoise & Mental Theo
+The Stunned Guys
+DJ Promo
+Catscream
+Broken Minds
+Ophidian
+Detest
+Bryan Fury
+Alex B
+Bass D & King Matthew
+Hong Kong Violence
+Holy Noise
+Darkraver
+The Dreamteam
+Rotterdam Terror Corps
+Placid K
+Tommyknocker
+Ruffneck
+Amada
+Predator
+Mental Theo
+Stormtrooper
+Daisy
+Sickddellz
+Vazard
+Cruelty
+Insane
+GPF
+Spitfire
+Nolz
+Radium
+Hyrule War
+Abaddon
+Peacock
+Sepher
+Imperial
+Cyber Inc
+Endymion
+Noisecontrollers

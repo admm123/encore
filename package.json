@@ -16,7 +16,8 @@
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "tsx --env-file=.env src/db/seed.ts",
     "db:setup": "npm run db:up && npm run db:migrate && npm run db:seed",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "pipeline:most-played": "node pipeline/most-played/hardstyle-uptempo/03-lastfm-playcounts.mjs && node pipeline/most-played/hardstyle-uptempo/04-build-output.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",

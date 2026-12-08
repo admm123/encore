@@ -1,0 +1,337 @@
+ACCEPTED 299 (anchor 26, list 176, discovered 97)
+anchor      1327285  Showtek
+anchor       328351  Headhunterz
+anchor       223823  Noisecontrollers
+anchor       212233  Angerfist
+anchor       158555  Brennan Heart
+anchor       151537  Coone
+anchor       134276  Wildstylez
+anchor       115204  Dr. Peacock
+anchor        77532  Korsakoff
+anchor        73515  Da Tweekaz
+anchor        70389  D-block & S-te-fan
+anchor        63674  Zatox
+anchor        61724  Miss K8
+anchor        60201  Ran-D
+list          59156  Billx
+discovered    49473  DJ MAD DOG
+anchor        44816  Psyko Punkz
+list          43711  Radical Redemption
+anchor        43453  Frontliner
+list          42843  The Prophet
+list          42205  Sub Zero Project
+list          41281  Jebroer
+list          39393  Radium
+discovered    38733  DJ Paul Elstak
+list          37358  Le Bask
+list          36748  Sefa
+anchor        35050  Atmozfears
+list          34863  Mark With A K
+anchor        34504  Evil Activities
+list          33005  Noize Suppressor
+list          32967  Technoboy
+list          31720  Dj Isaac
+anchor        31585  Code Black
+anchor        29665  Neophyte
+list          29393  Frequencerz
+list          26736  Art of Fighters
+list          25550  B-Front
+list          25114  Hard Driver
+list          24558  Bass Modulators
+list          24034  Tatanka
+list          24008  Warface
+list          22772  Endymion
+list          22641  Tha Playah
+list          22542  Gunz For Hire
+anchor        22326  Partyraiser
+discovered    21134  JDX
+list          20244  Wasted Penguinz
+list          19542  D-Sturb
+list          19330  E-force
+list          18115  Digital Punk
+list          17632  Toneshifterz
+list          17594  D-Fence
+anchor        17065  Sound Rush
+list          16822  N-Vitral
+list          16589  Rooler
+discovered    16266  The Sickest Squad
+list          16145  Anime
+list          15936  Deadly Guns
+discovered    15529  Outsiders
+list          15404  Phuture Noize
+anchor        15282  Audiotricz
+list          15265  Cyber
+list          14705  Outblast
+list          14461  Deepack
+list          14150  Sickmode
+list          14088  Rebelión
+list          13972  Act of Rage
+list          13849  Tuneboy
+list          13591  Re-Style
+list          13552  Darren Styles
+list          13446  Remzcore
+list          13115  Zany
+discovered    12783  D-Frek
+list          12763  Crypsis
+discovered    12127  Lil Texas
+list          11802  The Viper
+list          11485  The Pitcher
+discovered    11233  The Dark Horror
+list          10994  Audiofreq
+list          10645  Max Enforcer
+list          10418  Adrenalize
+list          10375  Tommyknocker
+discovered     9719  Minus Militia
+list           9424  Hysta
+discovered     9328  Noisekick
+list           9320  Adaro
+list           9276  KELTEK
+list           9011  Deetox
+list           8911  Unexist
+list           8313  Donkey Rollers
+list           8258  Ophidian
+list           8030  F. Noize
+discovered     7910  LNY TNZ
+list           7842  Element
+discovered     7785  Krowdexx
+discovered     7775  Wild Motherfuckers
+list           7713  Stormtrooper
+list           7603  Dr Phunk
+list           7526  Delete
+list           7436  The Stunned Guys
+anchor         7407  Destructive Tendencies
+list           7312  Andy The Core
+list           7299  Rotterdam Terror Corps
+discovered     7188  TNT
+discovered     7005  Scope DJ
+list           6810  Chain Reaction
+list           6592  Dr. Rude
+list           6316  Lenny Dee
+list           6247  Devin Wild
+list           6150  Rejecta
+list           6056  A-Lusion
+list           5902  Dimitri K
+discovered     5885  Amnesys
+discovered     5875  Alpha²
+list           5686  Furyan
+list           5644  Dj Thera
+discovered     5574  Fant4stik
+list           5552  Nolz
+list           5522  GPF
+list           5386  Vertile
+list           5366  Sub Sonik
+list           5340  Tieum
+list           5320  Unresolved
+list           5191  Regain
+discovered     5147  Dither
+discovered     5120  Lady Dammage
+list           4904  Lady Faith
+list           4790  Broken Minds
+list           4717  Dual Damage
+discovered     4575  The Outside Agency
+anchor         4509  MAD DOG
+discovered     4474  DR Rude
+discovered     4409  Wasted Mind
+list           4406  Bulletproof
+list           4221  Refuzion
+discovered     4185  Yoshiko
+discovered     4116  Promo
+list           3977  Spitnoise
+list           3956  Dyprax
+list           3695  Rebourne
+list           3648  Project One
+discovered     3645  Catscan
+list           3610  Bloodlust
+discovered     3570  Angernoizer
+discovered     3560  Sephyx
+discovered     3527  Killshot
+discovered     3494  B-Freqz
+list           3410  Demi Kanon
+list           3406  Mutilator
+list           3345  Akira
+discovered     3339  JKLL
+discovered     3242  Dutch Master
+list           3217  Ncrypta
+discovered     3179  Greazy Puzzy Fuckerz
+discovered     3178  MYST
+list           3176  Riot Shift
+list           3154  Activator
+discovered     3145  Davide Sonar
+list           3140  Dj Promo
+list           3125  Thyron
+anchor         2974  Never Surrender
+discovered     2947  Degos & Re-Done
+list           2946  Outbreak
+discovered     2878  The Straikerz
+list           2828  MBK
+list           2806  CRYOGENiC
+discovered     2768  Rob Gee
+list           2762  Aversion
+list           2703  Blutonium Boy
+list           2668  Major Conspiracy
+list           2622  Luminite
+list           2568  Fraw
+discovered     2531  The Purge
+list           2526  Lekkerfaces
+discovered     2476  3 Steps Ahead
+discovered     2447  Unproven
+discovered     2443  SRB
+list           2441  Anderex
+list           2433  Aftershock
+list           2428  Josh & Wesz
+discovered     2397  Odium
+list           2381  Kronos
+list           2313  Mental Theo
+discovered     2301  Ransom
+discovered     2248  Chaotic Hostility
+list           2245  Dj Zany
+list           2217  Jack of Sound
+discovered     2170  Pinotello
+list           2164  Detest
+list           2113  Abaddon
+discovered     2049  Dj Buzz Fuzz
+list           2029  Bass Chaserz
+list           2011  Spitfire
+list           2006  Drokz
+list           1962  Hellfish
+list           1961  Barber
+discovered     1945  Bioweapon
+discovered     1907  So Juice
+discovered     1880  Hardstyle Masterz
+discovered     1821  Irradiate
+discovered     1811  The Melodyst
+list           1796  Vertex
+discovered     1775  Adjuzt
+list           1753  Cryex
+list           1714  Kruelty
+discovered     1708  The Whistlers
+list           1673  Igneon System
+discovered     1640  Toza
+list           1632  Physika
+discovered     1621  Drs
+discovered     1611  Deezl
+list           1587  Hardstyle Mafia
+discovered     1578  EQUAL2
+list           1501  Clockartz
+list           1492  Hyrule War
+discovered     1489  The Satan
+list           1448  Panic
+list           1441  Predator
+discovered     1360  Masters Of Ceremony
+list           1357  Restrained
+discovered     1355  Unsenses
+discovered     1352  LunaKorpz
+discovered     1347  ANDY SVGE
+discovered     1321  D-Stroyer
+discovered     1314  Trespassed
+list           1285  Ecstatic
+list           1285  Neroz
+list           1262  Day-Mar
+discovered     1237  Mr. Ivex
+discovered     1234  Noxiouz
+discovered     1211  Energyzed
+discovered     1187  JNXD
+list           1178  Galactixx
+list           1159  Placid k
+list           1138  IsaAc
+discovered     1136  The Dope Doctor
+discovered     1130  Soulblast
+list           1084  Sickddellz
+discovered     1084  Rayzen
+discovered     1083  Md&a
+list           1076  Primeshock
+list           1072  Sei2ure
+list           1070  Mind Compressor
+list           1029  Firelite
+list           1025  Sylence
+discovered     1004  Cyber Gunz
+discovered      991  Satirized
+discovered      973  Mr. Bassmeister
+discovered      962  Crypton
+list            961  Juliex
+discovered      961  reflexx
+list            946  Denza
+list            942  Pherato
+discovered      940  Painbringer
+discovered      939  Crystal Lake
+discovered      938  Psiko
+discovered      930  DJ Chosen Few
+list            897  Imperial
+list            863  Vasto
+discovered      857  The Masochist
+discovered      797  RVAGE
+list            793  Scarra
+list            790  Jay Reeve
+discovered      790  Sirio
+list            757  Envine
+discovered      732  D-Charged
+discovered      727  Manifest Destiny
+discovered      708  DJ Sim
+list            695  Jason Payne
+list            695  Stormerz
+discovered      692  Tears Of Fury
+discovered      689  Crude Intentions
+list            687  Imperatorz
+discovered      649  Revealer
+discovered      649  HET POMPSTATION
+list            641  Invector
+list            641  Unicorn On K
+discovered      641  Sakyra
+discovered      622  Hyperverb
+discovered      599  DJ Duro
+list            593  Exproz
+discovered      575  Deluzion
+list            549  Vazard
+list            537  Avi8
+discovered      508  Concept Art
+list            484  Synthsoldier
+list            457  Vandal!sm
+list            454  Retaliation
+list            436  D-Attack
+list            376  Malice
+list            369  Level One
+list            339  Revolve
+list            337  Uncaged
+list            285  Mandy
+list            278  Spiady
+list            219  Southstylers
+list            139  Gostosa
+list            130  Bryan Fury
+list            100  Komprex
+
+NOT ACCEPTED 35 (not on Deezer, too few fans, or related artists aren't hardstyle):
+Pavo
+Alpha Twins
+Dana van Dreven
+Daniele Mondello
+Restricted
+Boaz van de Beatz
+Ruthless
+Stoltenhoff
+Prefix & Densa
+Bright Visions
+Nightcall
+Cyclone
+Atmos
+Nosferatu
+Paul Elstak
+Satirax
+Mutante
+The Spurge
+Tha Watcher
+Charly Lownoise & Mental Theo
+Catscream
+Alex B
+Bass D & King Matthew
+Hong Kong Violence
+Holy Noise
+Darkraver
+The Dreamteam
+Ruffneck
+Amada
+Daisy
+Cruelty
+Insane
+Peacock
+Sepher
+Cyber Inc

@@ -1,0 +1,14 @@
+# Artists the Deezer "related" graph pulls in that are not Hardstyle / Uptempo.
+# Mainstream EDM / pop
+Tony Junior
+Potato
+Cosy Nghtmre
+Javi Boss
+Francesco Zeta
+Hidup
+# French hardtek / tekno (a neighbouring scene, not hardstyle)
+Darktek
+Maissouille
+Floxytek
+Mat Weasel Busters
+Venom Hardtek
