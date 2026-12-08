@@ -8,20 +8,20 @@ export function GameCard({ game, plays, mostPlayed }: { game: GameInfo; plays: n
   return (
     <Link
       href={gameHref(game)}
-      className="group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-6 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.07]"
+      className="group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-6 short:p-5 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.07]"
     >
       <div
         className={`absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gradient-to-br ${game.gradient} opacity-30 blur-2xl transition group-hover:opacity-50`}
       />
       <div className="relative flex items-start justify-between">
-        <span className="text-5xl">{game.emoji}</span>
+        <span className="text-5xl short:text-4xl">{game.emoji}</span>
         {mostPlayed && (
           <span className="rounded-full bg-amber-300 px-3 py-1 text-xs font-bold text-black">⭐ Fan favourite</span>
         )}
       </div>
-      <h3 className="font-display relative mt-4 text-2xl font-bold">{game.title}</h3>
+      <h3 className="font-display relative mt-4 text-2xl font-bold short:mt-3">{game.title}</h3>
       <p className="relative mt-2 flex-1 text-white/60">{game.description}</p>
-      <div className="relative mt-6 flex items-center justify-between gap-3">
+      <div className="relative mt-6 flex items-center justify-between gap-3 short:mt-4">
         <span className="rounded-full bg-white px-5 py-2 text-sm font-bold text-black transition group-hover:scale-105">
           Play →
         </span>

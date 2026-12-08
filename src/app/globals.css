@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 /* fonts are self-hosted from npm (@fontsource-variable), imported in app/layout.tsx */
+/* screens with little height (laptops): the one-screen home page gets more compact */
+@custom-variant short (@media (max-height: 820px));
+
 @theme {
   --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-display: "Bricolage Grotesque Variable", "Inter Variable", sans-serif;
@@ -34,5 +37,26 @@ body {
   }
   .btn-glass {
     @apply rounded-full border border-white/20 bg-white/5 px-5 py-3 font-semibold backdrop-blur transition hover:bg-white/15;
+  }
+}
+
+/* landing page: the strip of games that runs from right to left */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 45s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
   }
 }
