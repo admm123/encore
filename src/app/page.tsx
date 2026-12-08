@@ -24,7 +24,7 @@ export default async function Home() {
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-20 bg-cover bg-center"
-        style={{ backgroundImage: "url(/images/landing-rave.webp)" }}
+        style={{ backgroundImage: "url(/images/landing-stage.webp)" }}
       />
       <div
         aria-hidden
@@ -84,10 +84,10 @@ export default async function Home() {
       <p className="pb-4 text-center text-[11px] text-white/30 short:pb-2">
         {SITE.credits} · Photo:{" "}
         <a
-          href="https://unsplash.com/photos/a-large-group-of-people-in-a-dark-room-eKIsnomxXYI"
+          href="https://unsplash.com/photos/purple-and-red-led-lights-XH2JH5U3fe0"
           className="hover:text-white/60"
         >
-          Christian / Unsplash
+          Hanny Naibaho / Unsplash
         </a>
       </p>
     </main>
