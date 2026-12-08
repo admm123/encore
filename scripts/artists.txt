@@ -1,0 +1,104 @@
+# Slovak artists (one per line). Deezer name must match exactly (diacritics ignored).
+Karol Duchoň
+Eva Kostolányiová
+Marcela Laiferová
+Eva Máziková
+Jana Kocianová
+Marika Gombitová
+Modus
+Miroslav Žbirka
+Elán
+Prúdy
+Pavol Hammel
+Collegium Musicum
+Marián Varga
+Dežo Ursiny
+Peter Nagy
+Vašo Patejdl
+Tublatanka
+Team
+Robo Grigorov
+Banket
+Richard Müller
+Lojzo
+Darina Rolincová
+Peter Lipa
+Jožo Ráž
+Ján Lehotský
+Peter Stašák
+Mirka Brezovská
+Júlia Hečková
+Berco Balogh
+Martin Ďurinda
+Fermáta
+Pavol Habera
+IMT Smile
+Horkýže Slíže
+No Name
+Iné Kafe
+Hex
+Gladiator
+Polemic
+Jana Kirschner
+Misha
+Peter Cmorik
+Barbara Haščáková
+Beáta Dubasová
+Zuzana Smatanová
+Ivan Tásler
+Vidiek
+Money Factor
+Metalinda
+Desmod
+Peha
+Katarína Knechtová
+Tina
+Kristína
+Dara Rolins
+Ego
+Majk Spirit
+H16
+Kontrafakt
+Rytmus
+Separ
+Kali
+Peter Bič Project
+Emma Drobná
+Mária Čírová
+Celeste Buckingham
+Sima Martausová
+Peter Bažík
+Tomi Popovič
+Adam Ďurica
+Smola a Hrušky
+Kandráčovci
+Komajota
+Lavagance
+Robert Burian
+Peter Pann
+Billy Barman
+Zóna A
+Thomas Puskailer
+Dominika Mirgová
+Strapo
+Pil C
+Gleb
+Laci Strike
+Kuly
+Zdenka Predná
+Nela Pocisková
+Kamil Mikulčík
+Peter Konček
+Jozef Vajda
+Ivan Hoffman
+Milan Lasica
+Julo Satinský
+Zuzana Mojžišová
+Karin Ann
+Senzus
+Twiggy
+Ann Bettie
+Mirka Miškechová
+Le Payaco
+Marcel Palonder
+Andrea Zimányiová

@@ -1,0 +1,3764 @@
+[
+ {
+  "year": 1970,
+  "hitId": 501095722,
+  "songs": [
+   {
+    "id": 501095722,
+    "artist": "Olympic",
+    "title": "Dynamit",
+    "country": "CZ"
+   },
+   {
+    "id": 496375332,
+    "artist": "Karel Kryl",
+    "title": "Lásko",
+    "country": "CZ"
+   },
+   {
+    "id": 501185122,
+    "artist": "Marta Kubišová",
+    "title": "Tak Dej Se K Nám A Projdem Svět",
+    "country": "CZ"
+   },
+   {
+    "id": 501185112,
+    "artist": "Marta Kubišová",
+    "title": "Dobrodružství S Bohem Panem",
+    "country": "CZ"
+   },
+   {
+    "id": 1091366202,
+    "artist": "Pavol Hammel",
+    "title": "Abraka Dabraka",
+    "country": "SK"
+   },
+   {
+    "id": 1091366272,
+    "artist": "Pavol Hammel",
+    "title": "Mechanická bábika",
+    "country": "SK"
+   },
+   {
+    "id": 520920072,
+    "artist": "Olympic",
+    "title": "Otázky",
+    "country": "CZ"
+   },
+   {
+    "id": 3025618801,
+    "artist": "Václav Neckář",
+    "title": "Nautilus",
+    "country": "CZ"
+   },
+   {
+    "id": 496381792,
+    "artist": "Karel Kryl",
+    "title": "Salome",
+    "country": "CZ"
+   },
+   {
+    "id": 502315412,
+    "artist": "Helena Vondráčková",
+    "title": "Červená Řeka",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 1971,
+  "hitId": 2280818197,
+  "songs": [
+   {
+    "id": 2280818197,
+    "artist": "Karel Gott",
+    "title": "Lady Carneval",
+    "country": "CZ"
+   },
+   {
+    "id": 1037897282,
+    "artist": "Karol Duchoň",
+    "title": "Pieseň o decembri",
+    "country": "SK"
+   },
+   {
+    "id": 1091366282,
+    "artist": "Pavol Hammel",
+    "title": "Kráľ slnečných hodín",
+    "country": "SK"
+   },
+   {
+    "id": 4249281601,
+    "artist": "Pavol Hammel",
+    "title": "V záhrade ružového zámku",
+    "country": "SK"
+   },
+   {
+    "id": 1844635647,
+    "artist": "Helena Vondráčková",
+    "title": "Mám ráda cestu lesní",
+    "country": "CZ"
+   },
+   {
+    "id": 500320962,
+    "artist": "Olympic",
+    "title": "Pták Rosomák",
+    "country": "CZ"
+   },
+   {
+    "id": 501270482,
+    "artist": "Václav Neckář",
+    "title": "Dobrá Zpráva",
+    "country": "CZ"
+   },
+   {
+    "id": 500587912,
+    "artist": "Václav Neckář",
+    "title": "Lady Jane",
+    "country": "CZ"
+   },
+   {
+    "id": 501087972,
+    "artist": "Olympic",
+    "title": "Smutné Ráno",
+    "country": "CZ"
+   },
+   {
+    "id": 500262402,
+    "artist": "Waldemar Matuška",
+    "title": "Růže Z Texasu",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 1972,
+  "hitId": 1844641707,
+  "songs": [
+   {
+    "id": 1844641707,
+    "artist": "Waldemar Matuška",
+    "title": "Čert ví, kdy kotvy zvednem",
+    "country": "CZ"
+   },
+   {
+    "id": 1091243842,
+    "artist": "Pavol Hammel",
+    "title": "ZRPŠ",
+    "country": "SK"
+   },
+   {
+    "id": 504347412,
+    "artist": "Marie Rottrová",
+    "title": "Kruh Světla",
+    "country": "CZ"
+   },
+   {
+    "id": 1091372062,
+    "artist": "Pavol Hammel",
+    "title": "Medulienka",
+    "country": "SK"
+   },
+   {
+    "id": 501198542,
+    "artist": "Jiří Korn",
+    "title": "Yvetta",
+    "country": "CZ"
+   },
+   {
+    "id": 501270412,
+    "artist": "Václav Neckář",
+    "title": "Lékořice",
+    "country": "CZ"
+   },
+   {
+    "id": 501474012,
+    "artist": "Waldemar Matuška",
+    "title": "Jó, Třešně Zrály",
+    "country": "CZ"
+   },
+   {
+    "id": 500321082,
+    "artist": "Olympic",
+    "title": "Dej Mi Víc Své Lásky",
+    "country": "CZ"
+   },
+   {
+    "id": 782349622,
+    "artist": "Marta Kubišová",
+    "title": "Loudá se půlměsíc",
+    "country": "CZ"
+   },
+   {
+    "id": 1091401332,
+    "artist": "Miroslav Žbirka",
+    "title": "Nezačínaj",
+    "country": "SK"
+   }
+  ]
+ },
+ {
+  "year": 1973,
+  "hitId": 2280818367,
+  "songs": [
+   {
+    "id": 2280818367,
+    "artist": "Karel Gott",
+    "title": "Kdepak, ty ptáčku, hnízdo máš?",
+    "country": "CZ"
+   },
+   {
+    "id": 500321062,
+    "artist": "Olympic",
+    "title": "Slzy Tvý Mámy",
+    "country": "CZ"
+   },
+   {
+    "id": 4455989622,
+    "artist": "Pavol Hammel",
+    "title": "Biely bocian",
+    "country": "SK"
+   },
+   {
+    "id": 4455989652,
+    "artist": "Pavol Hammel",
+    "title": "Komu sa neľúbi, ten nech si zatrúbi",
+    "country": "SK"
+   },
+   {
+    "id": 1091408432,
+    "artist": "Karol Duchoň",
+    "title": "Odeta",
+    "country": "SK"
+   },
+   {
+    "id": 1091546982,
+    "artist": "Eva Máziková",
+    "title": "Obyčajné dni",
+    "country": "SK"
+   },
+   {
+    "id": 1091316822,
+    "artist": "Dežo Ursiny",
+    "title": "Tebe",
+    "country": "SK"
+   },
+   {
+    "id": 511532842,
+    "artist": "Helena Vondráčková",
+    "title": "To Se Nikdo Nedoví",
+    "country": "CZ"
+   },
+   {
+    "id": 1981709607,
+    "artist": "Hana Zagorová",
+    "title": "Nápad",
+    "country": "CZ"
+   },
+   {
+    "id": 501476092,
+    "artist": "Stanislav Hložek",
+    "title": "Ty Nejsi Zralý",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 1974,
+  "hitId": 523075742,
+  "songs": [
+   {
+    "id": 523075742,
+    "artist": "Helena Vondráčková",
+    "title": "Malovaný Džbánku",
+    "country": "CZ"
+   },
+   {
+    "id": 1037897332,
+    "artist": "Karol Duchoň",
+    "title": "Šiel, šiel...",
+    "country": "SK"
+   },
+   {
+    "id": 1037897342,
+    "artist": "Karol Duchoň",
+    "title": "Spýtať sa môžem",
+    "country": "SK"
+   },
+   {
+    "id": 1091547032,
+    "artist": "Eva Máziková",
+    "title": "Stratil sa bumerang",
+    "country": "SK"
+   },
+   {
+    "id": 1091547002,
+    "artist": "Eva Máziková",
+    "title": "Van Goghové slnečnice",
+    "country": "SK"
+   },
+   {
+    "id": 4455989602,
+    "artist": "Pavol Hammel",
+    "title": "Nechceme šľahačku",
+    "country": "SK"
+   },
+   {
+    "id": 4455989542,
+    "artist": "Pavol Hammel",
+    "title": "Úvod",
+    "country": "SK"
+   },
+   {
+    "id": 1091401312,
+    "artist": "Miroslav Žbirka",
+    "title": "Kino Úsmev",
+    "country": "SK"
+   },
+   {
+    "id": 1091401252,
+    "artist": "Miroslav Žbirka",
+    "title": "Dnes som ta videl...",
+    "country": "SK"
+   },
+   {
+    "id": 1091366402,
+    "artist": "Marika Gombitová",
+    "title": "Územie zázrakov",
+    "country": "SK"
+   }
+  ]
+ },
+ {
+  "year": 1975,
+  "hitId": 1037897812,
+  "songs": [
+   {
+    "id": 1037897812,
+    "artist": "Karol Duchoň",
+    "title": "Čardáš dvoch sŕdc",
+    "country": "SK"
+   },
+   {
+    "id": 1091358292,
+    "artist": "Pavol Hammel",
+    "title": "Učiteľka tanca",
+    "country": "SK"
+   },
+   {
+    "id": 3885978811,
+    "artist": "Karel Černoch",
+    "title": "Večerníček",
+    "country": "CZ"
+   },
+   {
+    "id": 496385782,
+    "artist": "Pavel Bobek",
+    "title": "Veď Mě Dál, Cesto Má",
+    "country": "CZ"
+   },
+   {
+    "id": 1091538482,
+    "artist": "Pavol Hammel",
+    "title": "Stretnutie s tichom",
+    "country": "SK"
+   },
+   {
+    "id": 556503722,
+    "artist": "Karel Gott",
+    "title": "Léta Prázdnin",
+    "country": "CZ"
+   },
+   {
+    "id": 1659863522,
+    "artist": "Elán",
+    "title": "Kamaráti",
+    "country": "SK"
+   },
+   {
+    "id": 1091401292,
+    "artist": "Miroslav Žbirka",
+    "title": "Bažant na víne",
+    "country": "SK"
+   },
+   {
+    "id": 509539962,
+    "artist": "Helena Vondráčková",
+    "title": "Sblížení",
+    "country": "CZ"
+   },
+   {
+    "id": 1091401272,
+    "artist": "Miroslav Žbirka",
+    "title": "Vstup do manželstva",
+    "country": "SK"
+   }
+  ]
+ },
+ {
+  "year": 1976,
+  "hitId": 1037897582,
+  "songs": [
+   {
+    "id": 1037897582,
+    "artist": "Karol Duchoň",
+    "title": "V slovenských dolinách",
+    "country": "SK"
+   },
+   {
+    "id": 1037897352,
+    "artist": "Karol Duchoň",
+    "title": "Elena",
+    "country": "SK"
+   },
+   {
+    "id": 512643072,
+    "artist": "Hana Zagorová",
+    "title": "Řeka Zázraků",
+    "country": "CZ"
+   },
+   {
+    "id": 501482772,
+    "artist": "Jiří Schelinger",
+    "title": "Léto S Tebou",
+    "country": "CZ"
+   },
+   {
+    "id": 1091608172,
+    "artist": "Pavol Hammel",
+    "title": "Papageno z Novej Vsi",
+    "country": "SK"
+   },
+   {
+    "id": 1091608112,
+    "artist": "Pavol Hammel",
+    "title": "Na druhom programe sna",
+    "country": "SK"
+   },
+   {
+    "id": 509528112,
+    "artist": "Jiří Schelinger",
+    "title": "Lásky Splín",
+    "country": "CZ"
+   },
+   {
+    "id": 1091371532,
+    "artist": "Marika Gombitová",
+    "title": "Kufor a šál",
+    "country": "SK"
+   },
+   {
+    "id": 73262109,
+    "artist": "Hana Zagorová",
+    "title": "Biograf láska",
+    "country": "CZ"
+   },
+   {
+    "id": 1091401322,
+    "artist": "Miroslav Žbirka",
+    "title": "Drahá",
+    "country": "SK"
+   }
+  ]
+ },
+ {
+  "year": 1977,
+  "hitId": 1091501712,
+  "songs": [
+   {
+    "id": 1091501712,
+    "artist": "Modus",
+    "title": "Úsmev",
+    "country": "SK"
+   },
+   {
+    "id": 509528172,
+    "artist": "Jiří Schelinger",
+    "title": "Perfektní Ženich",
+    "country": "CZ"
+   },
+   {
+    "id": 509528182,
+    "artist": "Jiří Schelinger",
+    "title": "Já Jsem Vrchol Skromnosti",
+    "country": "CZ"
+   },
+   {
+    "id": 1091608162,
+    "artist": "Pavol Hammel",
+    "title": "Lalia polná",
+    "country": "SK"
+   },
+   {
+    "id": 1091608182,
+    "artist": "Pavol Hammel",
+    "title": "V zelenej pamäti",
+    "country": "SK"
+   },
+   {
+    "id": 1091371562,
+    "artist": "Marika Gombitová",
+    "title": "Výpredaj",
+    "country": "SK"
+   },
+   {
+    "id": 1091371542,
+    "artist": "Marika Gombitová",
+    "title": "Kráľ smiech",
+    "country": "SK"
+   },
+   {
+    "id": 514645352,
+    "artist": "Helena Vondráčková",
+    "title": "Dvě Malá Křídla Tu Nejsou",
+    "country": "CZ"
+   },
+   {
+    "id": 501266802,
+    "artist": "Helena Vondráčková",
+    "title": "Léto Je Léto",
+    "country": "CZ"
+   },
+   {
+    "id": 1091401302,
+    "artist": "Miroslav Žbirka",
+    "title": "Vodný mlyn",
+    "country": "SK"
+   }
+  ]
+ },
+ {
+  "year": 1978,
+  "hitId": 1091342292,
+  "songs": [
+   {
+    "id": 1091342292,
+    "artist": "Marika Gombitová",
+    "title": "Študentská láska",
+    "country": "SK"
+   },
+   {
+    "id": 496376792,
+    "artist": "Ivan Mládek",
+    "title": "Jožin Z Bažin",
+    "country": "CZ"
+   },
+   {
+    "id": 1091501922,
+    "artist": "Karol Duchoň",
+    "title": "Hrám",
+    "country": "SK"
+   },
+   {
+    "id": 74471545,
+    "artist": "Hana Zagorová",
+    "title": "Duhová Víla",
+    "country": "CZ"
+   },
+   {
+    "id": 501453142,
+    "artist": "Jiří Schelinger",
+    "title": "Jahody Mražený",
+    "country": "CZ"
+   },
+   {
+    "id": 496378012,
+    "artist": "Hana Hegerová",
+    "title": "Já Ráda Vzpomínám",
+    "country": "CZ"
+   },
+   {
+    "id": 1091371502,
+    "artist": "Marika Gombitová",
+    "title": "Studňa",
+    "country": "SK"
+   },
+   {
+    "id": 509528162,
+    "artist": "Jiří Schelinger",
+    "title": "Lucrezia Borgia",
+    "country": "CZ"
+   },
+   {
+    "id": 4249281671,
+    "artist": "Pavol Hammel",
+    "title": "Podnájom",
+    "country": "SK"
+   },
+   {
+    "id": 1091358302,
+    "artist": "Pavol Hammel",
+    "title": "Blší trh",
+    "country": "SK"
+   }
+  ]
+ },
+ {
+  "year": 1979,
+  "hitId": 1091371572,
+  "songs": [
+   {
+    "id": 1091371572,
+    "artist": "Marika Gombitová",
+    "title": "Vyznanie",
+    "country": "SK"
+   },
+   {
+    "id": 2622372012,
+    "artist": "Dara Rolins",
+    "title": "Arabela",
+    "country": "SK"
+   },
+   {
+    "id": 500313742,
+    "artist": "Jiří Schelinger",
+    "title": "Šípková Růženka",
+    "country": "CZ"
+   },
+   {
+    "id": 1091371582,
+    "artist": "Marika Gombitová",
+    "title": "Epilóg",
+    "country": "SK"
+   },
+   {
+    "id": 1091358622,
+    "artist": "Miroslav Žbirka",
+    "title": "Klaun z domu číslo 6",
+    "country": "SK"
+   },
+   {
+    "id": 1659860412,
+    "artist": "Elán",
+    "title": "Čakám ťa láska",
+    "country": "SK"
+   },
+   {
+    "id": 4244743511,
+    "artist": "Miroslav Žbirka",
+    "title": "The Love Song",
+    "country": "SK"
+   },
+   {
+    "id": 3014747061,
+    "artist": "Václav Neckář",
+    "title": "Mademoiselle Giselle",
+    "country": "CZ"
+   },
+   {
+    "id": 1091243782,
+    "artist": "Pavol Hammel",
+    "title": "Chlapci z mesta",
+    "country": "SK"
+   },
+   {
+    "id": 1659863562,
+    "artist": "Elán",
+    "title": "Netrpezliví",
+    "country": "SK"
+   }
+  ]
+ },
+ {
+  "year": 1980,
+  "hitId": 500321022,
+  "songs": [
+   {
+    "id": 500321022,
+    "artist": "Olympic",
+    "title": "Osmý Den",
+    "country": "CZ"
+   },
+   {
+    "id": 1659767052,
+    "artist": "Elán",
+    "title": "Kaskadér bez peňazí",
+    "country": "SK"
+   },
+   {
+    "id": 1091358642,
+    "artist": "Miroslav Žbirka",
+    "title": "V slepých uličkách",
+    "country": "SK"
+   },
+   {
+    "id": 1091358652,
+    "artist": "Miroslav Žbirka",
+    "title": "Mám čierny deň",
+    "country": "SK"
+   },
+   {
+    "id": 500321072,
+    "artist": "Olympic",
+    "title": "Vlak, Co Nikde Nestaví",
+    "country": "CZ"
+   },
+   {
+    "id": 564450252,
+    "artist": "Václav Neckář",
+    "title": "Podej Mi Ruku A Projdem Václavák",
+    "country": "CZ"
+   },
+   {
+    "id": 1659767042,
+    "artist": "Elán",
+    "title": "Kráľovná bielych tenisiek",
+    "country": "SK"
+   },
+   {
+    "id": 1091371512,
+    "artist": "Marika Gombitová",
+    "title": "Nostalgia",
+    "country": "SK"
+   },
+   {
+    "id": 1091371492,
+    "artist": "Marika Gombitová",
+    "title": "Napíš",
+    "country": "SK"
+   },
+   {
+    "id": 502286072,
+    "artist": "Petr Rezek",
+    "title": "Zákaz Předjíždění",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 1981,
+  "hitId": 1659767032,
+  "songs": [
+   {
+    "id": 1659767032,
+    "artist": "Elán",
+    "title": "Stužková",
+    "country": "SK"
+   },
+   {
+    "id": 1659766962,
+    "artist": "Elán",
+    "title": "Zaľúbil sa chlapec",
+    "country": "SK"
+   },
+   {
+    "id": 501270552,
+    "artist": "Václav Neckář",
+    "title": "Mýdlový Princ",
+    "country": "CZ"
+   },
+   {
+    "id": 500321092,
+    "artist": "Olympic",
+    "title": "Jasná Zpráva",
+    "country": "CZ"
+   },
+   {
+    "id": 512642152,
+    "artist": "Hana Zagorová",
+    "title": "Setkání",
+    "country": "CZ"
+   },
+   {
+    "id": 502338332,
+    "artist": "Marie Rottrová",
+    "title": "Muž Č. 1",
+    "country": "CZ"
+   },
+   {
+    "id": 7455760,
+    "artist": "Lenka Filipová",
+    "title": "Entertainer (Barbara)",
+    "country": "CZ"
+   },
+   {
+    "id": 501266672,
+    "artist": "Helena Vondráčková",
+    "title": "A Ty Se Ptáš, Co Já",
+    "country": "CZ"
+   },
+   {
+    "id": 500321042,
+    "artist": "Olympic",
+    "title": "Okno Mé Lásky",
+    "country": "CZ"
+   },
+   {
+    "id": 1981709567,
+    "artist": "Hana Zagorová",
+    "title": "Lásko, Amore",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 1982,
+  "hitId": 502317352,
+  "songs": [
+   {
+    "id": 502317352,
+    "artist": "Petr Kotvald",
+    "title": "Bílá Královna",
+    "country": "CZ"
+   },
+   {
+    "id": 1659863592,
+    "artist": "Elán",
+    "title": "Vymyslená",
+    "country": "SK"
+   },
+   {
+    "id": 14175525,
+    "artist": "Miroslav Žbirka",
+    "title": "Atlantida",
+    "country": "SK"
+   },
+   {
+    "id": 501058362,
+    "artist": "Helena Vondráčková",
+    "title": "Já Půjdu Tam A Ty Tam",
+    "country": "CZ"
+   },
+   {
+    "id": 1659863532,
+    "artist": "Elán",
+    "title": "Ulica",
+    "country": "SK"
+   },
+   {
+    "id": 65152020,
+    "artist": "Helena Vondráčková",
+    "title": "Lasko ma, ja stunu",
+    "country": "CZ"
+   },
+   {
+    "id": 1091358342,
+    "artist": "Pavol Hammel",
+    "title": "Mladosť",
+    "country": "SK"
+   },
+   {
+    "id": 500578712,
+    "artist": "Věra Špinarová",
+    "title": "Bílá Jawa 250",
+    "country": "CZ"
+   },
+   {
+    "id": 61406191,
+    "artist": "Michal David",
+    "title": "Chtel bych zit tak jak se ma",
+    "country": "CZ"
+   },
+   {
+    "id": 1091401282,
+    "artist": "Miroslav Žbirka",
+    "title": "Cesta zakázanou rýchlosťou",
+    "country": "SK"
+   }
+  ]
+ },
+ {
+  "year": 1983,
+  "hitId": 1091401242,
+  "songs": [
+   {
+    "id": 1091401242,
+    "artist": "Miroslav Žbirka",
+    "title": "Biely kvet",
+    "country": "SK"
+   },
+   {
+    "id": 501476072,
+    "artist": "Hana Zagorová",
+    "title": "Proč Nejsi Větší",
+    "country": "CZ"
+   },
+   {
+    "id": 1091366352,
+    "artist": "Marika Gombitová",
+    "title": "Cukráreň na dlani námestia",
+    "country": "SK"
+   },
+   {
+    "id": 522625362,
+    "artist": "Helena Vondráčková",
+    "title": "Málo Mám Lásky Tvé",
+    "country": "CZ"
+   },
+   {
+    "id": 629254802,
+    "artist": "Michal Tučný",
+    "title": "Pověste Ho Vejš",
+    "country": "CZ"
+   },
+   {
+    "id": 1660048902,
+    "artist": "Elán",
+    "title": "Človečina",
+    "country": "SK"
+   },
+   {
+    "id": 501270512,
+    "artist": "Václav Neckář",
+    "title": "Kdo Vchází Do Tvých Snů / Má Lásko/",
+    "country": "CZ"
+   },
+   {
+    "id": 1660100242,
+    "artist": "Elán",
+    "title": "Slobodná",
+    "country": "SK"
+   },
+   {
+    "id": 1981709547,
+    "artist": "Hana Zagorová",
+    "title": "Diskohrátky",
+    "country": "CZ"
+   },
+   {
+    "id": 503871712,
+    "artist": "Helena Vondráčková",
+    "title": "Proč Mě Nikdo Nemá Rád",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 1984,
+  "hitId": 1659851382,
+  "songs": [
+   {
+    "id": 1659851382,
+    "artist": "Elán",
+    "title": "Bosorka",
+    "country": "SK"
+   },
+   {
+    "id": 1091316502,
+    "artist": "Miroslav Žbirka",
+    "title": "22 dní",
+    "country": "SK"
+   },
+   {
+    "id": 7455765,
+    "artist": "Lenka Filipová",
+    "title": "Venovani",
+    "country": "CZ"
+   },
+   {
+    "id": 3441618351,
+    "artist": "Peter Nagy",
+    "title": "Kristínka iba spí",
+    "country": "SK"
+   },
+   {
+    "id": 1091316512,
+    "artist": "Miroslav Žbirka",
+    "title": "Poraď si sám",
+    "country": "SK"
+   },
+   {
+    "id": 501380192,
+    "artist": "Helena Vondráčková",
+    "title": "Čas Je Proti Nám",
+    "country": "CZ"
+   },
+   {
+    "id": 501058172,
+    "artist": "Helena Vondráčková",
+    "title": "To Pan Chopin",
+    "country": "CZ"
+   },
+   {
+    "id": 500587092,
+    "artist": "Stanislav Hložek",
+    "title": "Láska Je Živá",
+    "country": "CZ"
+   },
+   {
+    "id": 1696729277,
+    "artist": "Júlia Hečková",
+    "title": "Spútaná láskou",
+    "country": "SK"
+   },
+   {
+    "id": 503296162,
+    "artist": "Karel Gott",
+    "title": "To Byl Vám Den",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 1985,
+  "hitId": 1091463292,
+  "songs": [
+   {
+    "id": 1091463292,
+    "artist": "Lojzo",
+    "title": "Učiteľka chémie",
+    "country": "SK"
+   },
+   {
+    "id": 1659766972,
+    "artist": "Elán",
+    "title": "Dva a dva",
+    "country": "SK"
+   },
+   {
+    "id": 74471547,
+    "artist": "Hana Zagorová",
+    "title": "Nešlap, Nelámej",
+    "country": "CZ"
+   },
+   {
+    "id": 1659766952,
+    "artist": "Elán",
+    "title": "Hodina slovenčiny",
+    "country": "SK"
+   },
+   {
+    "id": 629254782,
+    "artist": "Michal Tučný",
+    "title": "Jak Chcete Žít Bez Koní",
+    "country": "CZ"
+   },
+   {
+    "id": 501482872,
+    "artist": "Iveta Bartošová",
+    "title": "Červenám",
+    "country": "CZ"
+   },
+   {
+    "id": 1091447972,
+    "artist": "Tublatanka",
+    "title": "Šlabikár",
+    "country": "SK"
+   },
+   {
+    "id": 1091502012,
+    "artist": "Karol Duchoň",
+    "title": "Vzdialená",
+    "country": "SK"
+   },
+   {
+    "id": 1091502002,
+    "artist": "Karol Duchoň",
+    "title": "Smútok krásnych dievčat",
+    "country": "SK"
+   },
+   {
+    "id": 520507662,
+    "artist": "Michal Tučný",
+    "title": "Všichni Jsou Už V Mexiku",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 1986,
+  "hitId": 1091481282,
+  "songs": [
+   {
+    "id": 1091481282,
+    "artist": "Banket",
+    "title": "Po schodoch",
+    "country": "SK"
+   },
+   {
+    "id": 1660165762,
+    "artist": "Vašo Patejdl",
+    "title": "Ak nie si moja",
+    "country": "SK"
+   },
+   {
+    "id": 496390332,
+    "artist": "Michal David",
+    "title": "Každý Mi Tě, Lásko, Závidí",
+    "country": "CZ"
+   },
+   {
+    "id": 506718192,
+    "artist": "Dalibor Janda",
+    "title": "Oheň, Voda, Vítr",
+    "country": "CZ"
+   },
+   {
+    "id": 1091363282,
+    "artist": "Peter Nagy",
+    "title": "Poďme sa zachrániť",
+    "country": "SK"
+   },
+   {
+    "id": 501270582,
+    "artist": "Václav Neckář",
+    "title": "Je Ráno, Anno",
+    "country": "CZ"
+   },
+   {
+    "id": 1659673852,
+    "artist": "Elán",
+    "title": "Tanečnice z Lúčnice",
+    "country": "SK"
+   },
+   {
+    "id": 496390292,
+    "artist": "Michal David",
+    "title": "Děti Ráje",
+    "country": "CZ"
+   },
+   {
+    "id": 1091327522,
+    "artist": "Vašo Patejdl",
+    "title": "Dvojčatá",
+    "country": "SK"
+   },
+   {
+    "id": 1091481262,
+    "artist": "Banket",
+    "title": "Tlaková níž",
+    "country": "SK"
+   }
+  ]
+ },
+ {
+  "year": 1987,
+  "hitId": 1091450322,
+  "songs": [
+   {
+    "id": 1091450322,
+    "artist": "Vašo Patejdl",
+    "title": "Umenie žiť",
+    "country": "SK"
+   },
+   {
+    "id": 2450837325,
+    "artist": "Ján Lehotský",
+    "title": "Slávnost úprimných slov",
+    "country": "SK"
+   },
+   {
+    "id": 1091418872,
+    "artist": "Tublatanka",
+    "title": "Dnes",
+    "country": "SK"
+   },
+   {
+    "id": 506718242,
+    "artist": "Dalibor Janda",
+    "title": "Tisíckrát Krásnější",
+    "country": "CZ"
+   },
+   {
+    "id": 496384482,
+    "artist": "Michal David",
+    "title": "Discopříběh",
+    "country": "CZ"
+   },
+   {
+    "id": 1091450332,
+    "artist": "Vašo Patejdl",
+    "title": "Voňavky dievčat",
+    "country": "SK"
+   },
+   {
+    "id": 503094642,
+    "artist": "Iveta Bartošová",
+    "title": "Víš, Lásko",
+    "country": "CZ"
+   },
+   {
+    "id": 3547629421,
+    "artist": "Robo Grigorov",
+    "title": "Edo",
+    "country": "SK"
+   },
+   {
+    "id": 506718282,
+    "artist": "Dalibor Janda",
+    "title": "Kde Jsi",
+    "country": "CZ"
+   },
+   {
+    "id": 496378162,
+    "artist": "Hana Hegerová",
+    "title": "Potměšilý Host",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 1988,
+  "hitId": 1091546692,
+  "songs": [
+   {
+    "id": 1091546692,
+    "artist": "Team",
+    "title": "Reklama na ticho",
+    "country": "SK"
+   },
+   {
+    "id": 1091546732,
+    "artist": "Team",
+    "title": "Malá nočná búrka",
+    "country": "SK"
+   },
+   {
+    "id": 1091342632,
+    "artist": "Tublatanka",
+    "title": "Pravda víťazí",
+    "country": "SK"
+   },
+   {
+    "id": 1091342692,
+    "artist": "Tublatanka",
+    "title": "Môj starý dobrý kabát",
+    "country": "SK"
+   },
+   {
+    "id": 75593924,
+    "artist": "Pavel Bobek",
+    "title": "Muj rodny dum",
+    "country": "CZ"
+   },
+   {
+    "id": 1091350972,
+    "artist": "Vidiek",
+    "title": "Vidiečan",
+    "country": "SK"
+   },
+   {
+    "id": 1091350902,
+    "artist": "Vidiek",
+    "title": "Nechajte si ju!",
+    "country": "SK"
+   },
+   {
+    "id": 496384602,
+    "artist": "Michal David",
+    "title": "Když Jsou Doma Galeje",
+    "country": "CZ"
+   },
+   {
+    "id": 496384612,
+    "artist": "Michal David",
+    "title": "Co Mi Scházelo, Jsi Byla Ty",
+    "country": "CZ"
+   },
+   {
+    "id": 414761412,
+    "artist": "Banket",
+    "title": "Slovenské tango",
+    "country": "SK"
+   }
+  ]
+ },
+ {
+  "year": 1989,
+  "hitId": 1091453632,
+  "songs": [
+   {
+    "id": 1091453632,
+    "artist": "Team",
+    "title": "Jeden kabát, jedna koža, jedna tvár",
+    "country": "SK"
+   },
+   {
+    "id": 1091311022,
+    "artist": "Vašo Patejdl",
+    "title": "Nepriznaná",
+    "country": "SK"
+   },
+   {
+    "id": 67118339,
+    "artist": "Jaromír Nohavica",
+    "title": "Darmoděj",
+    "country": "CZ"
+   },
+   {
+    "id": 496383382,
+    "artist": "Jiří Korn",
+    "title": "Miss Moskva",
+    "country": "CZ"
+   },
+   {
+    "id": 1659798522,
+    "artist": "Elán",
+    "title": "Od tatier k Dunaju",
+    "country": "SK"
+   },
+   {
+    "id": 67118346,
+    "artist": "Jaromír Nohavica",
+    "title": "Přítel",
+    "country": "CZ"
+   },
+   {
+    "id": 501182382,
+    "artist": "Petra Janů",
+    "title": "Už Nejsem Volná",
+    "country": "CZ"
+   },
+   {
+    "id": 1660165642,
+    "artist": "Elán",
+    "title": "Smrtka na pražskom orloji",
+    "country": "SK"
+   },
+   {
+    "id": 1091366042,
+    "artist": "Marika Gombitová",
+    "title": "Neznámy pár",
+    "country": "SK"
+   },
+   {
+    "id": 1091311042,
+    "artist": "Vašo Patejdl",
+    "title": "Muzikantské byty",
+    "country": "SK"
+   }
+  ]
+ },
+ {
+  "year": 1990,
+  "hitId": 1091386972,
+  "songs": [
+   {
+    "id": 1091386972,
+    "artist": "Team",
+    "title": "Držím ti miesto",
+    "country": "SK"
+   },
+   {
+    "id": 68385809,
+    "artist": "Lucie",
+    "title": "Šrouby do hlavy",
+    "country": "CZ"
+   },
+   {
+    "id": 73128955,
+    "artist": "Lucie",
+    "title": "Dotknu se ohne",
+    "country": "CZ"
+   },
+   {
+    "id": 1091386962,
+    "artist": "Team",
+    "title": "Severanka",
+    "country": "SK"
+   },
+   {
+    "id": 506588222,
+    "artist": "Jiří Zmožek",
+    "title": "Už Mi, Lásko, Není Dvacet Let",
+    "country": "CZ"
+   },
+   {
+    "id": 4429809681,
+    "artist": "Darina Rolincová",
+    "title": "Proužek světla",
+    "country": "SK"
+   },
+   {
+    "id": 496383342,
+    "artist": "Petr Kotvald",
+    "title": "Gejzír",
+    "country": "CZ"
+   },
+   {
+    "id": 1091365912,
+    "artist": "Metalinda",
+    "title": "Ján Amos Džínový",
+    "country": "SK"
+   },
+   {
+    "id": 1091286332,
+    "artist": "Beáta Dubasová",
+    "title": "Za dverami mojej izby",
+    "country": "SK"
+   },
+   {
+    "id": 62345263,
+    "artist": "Mňága a Žďorp",
+    "title": "Hodinový hotel",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 1991,
+  "hitId": 503871692,
+  "songs": [
+   {
+    "id": 503871692,
+    "artist": "Helena Vondráčková",
+    "title": "Časy Se Mění",
+    "country": "CZ"
+   },
+   {
+    "id": 7432626,
+    "artist": "Wanastowi Vjecy",
+    "title": "Tak mi to teda nandey",
+    "country": "CZ"
+   },
+   {
+    "id": 509549872,
+    "artist": "Michal Tučný",
+    "title": "Blízko Little Big Hornu",
+    "country": "CZ"
+   },
+   {
+    "id": 73128973,
+    "artist": "Lucie",
+    "title": "Lucie",
+    "country": "CZ"
+   },
+   {
+    "id": 73128960,
+    "artist": "Lucie",
+    "title": "Zkamenely dite",
+    "country": "CZ"
+   },
+   {
+    "id": 501552682,
+    "artist": "Karel Gott",
+    "title": "Je Jaká Je",
+    "country": "CZ"
+   },
+   {
+    "id": 1956906287,
+    "artist": "Pavol Habera",
+    "title": "Je to vo hviezdach",
+    "country": "SK"
+   },
+   {
+    "id": 1956906237,
+    "artist": "Team",
+    "title": "Čo s tým?",
+    "country": "SK"
+   },
+   {
+    "id": 509539632,
+    "artist": "Karel Gott",
+    "title": "Lásko Má",
+    "country": "CZ"
+   },
+   {
+    "id": 62345282,
+    "artist": "Mňága a Žďorp",
+    "title": "Made in Valmez",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 1992,
+  "hitId": 7432628,
+  "songs": [
+   {
+    "id": 7432628,
+    "artist": "Wanastowi Vjecy",
+    "title": "Sbirka zvadlejch ruzi",
+    "country": "CZ"
+   },
+   {
+    "id": 505854552,
+    "artist": "Helena Vondráčková",
+    "title": "Já Už To Vím",
+    "country": "CZ"
+   },
+   {
+    "id": 509539952,
+    "artist": "Helena Vondráčková",
+    "title": "Nač Vlastně V Půli Vzdávat Mač",
+    "country": "CZ"
+   },
+   {
+    "id": 414761472,
+    "artist": "Richard Müller",
+    "title": "Nebude to ľahké",
+    "country": "SK"
+   },
+   {
+    "id": 509703442,
+    "artist": "Janek Ledecký",
+    "title": "Na ptáky jsme krátký",
+    "country": "CZ"
+   },
+   {
+    "id": 68385870,
+    "artist": "Lucie",
+    "title": "Cerni andele",
+    "country": "CZ"
+   },
+   {
+    "id": 1896152457,
+    "artist": "Vlasta Redl",
+    "title": "Sbohem galánečko",
+    "country": "CZ"
+   },
+   {
+    "id": 500313662,
+    "artist": "Jiří Schelinger",
+    "title": "Švihák Lázeňský",
+    "country": "CZ"
+   },
+   {
+    "id": 73128946,
+    "artist": "Lucie",
+    "title": "Troubit na trumpety by se nam libilo",
+    "country": "CZ"
+   },
+   {
+    "id": 501477592,
+    "artist": "Lenka Filipová",
+    "title": "Až Budem To Mít",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 1993,
+  "hitId": 1962902897,
+  "songs": [
+   {
+    "id": 1962902897,
+    "artist": "Pavol Habera",
+    "title": "Lovesong",
+    "country": "SK"
+   },
+   {
+    "id": 63226114,
+    "artist": "Beáta Dubasová",
+    "title": "Vrat mi tie hviezdy",
+    "country": "SK"
+   },
+   {
+    "id": 3517661,
+    "artist": "Kabát",
+    "title": "Moderní děvče",
+    "country": "CZ"
+   },
+   {
+    "id": 3517646,
+    "artist": "Kabát",
+    "title": "Opilci v dějinách",
+    "country": "CZ"
+   },
+   {
+    "id": 502753522,
+    "artist": "Janek Ledecký",
+    "title": "Pěkná, pěkná, pěkná...",
+    "country": "CZ"
+   },
+   {
+    "id": 1962902907,
+    "artist": "Pavol Habera",
+    "title": "Láska šialená",
+    "country": "SK"
+   },
+   {
+    "id": 501270422,
+    "artist": "Helena Vondráčková",
+    "title": "Stín Katedrál",
+    "country": "CZ"
+   },
+   {
+    "id": 507692312,
+    "artist": "Michal Tučný",
+    "title": "Poslední Kovboj",
+    "country": "CZ"
+   },
+   {
+    "id": 3430549,
+    "artist": "Daniel Landa",
+    "title": "Krysař",
+    "country": "CZ"
+   },
+   {
+    "id": 3067947711,
+    "artist": "Tři sestry",
+    "title": "Kovárna III",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 1994,
+  "hitId": 3517605,
+  "songs": [
+   {
+    "id": 3517605,
+    "artist": "Kabát",
+    "title": "Colorado",
+    "country": "CZ"
+   },
+   {
+    "id": 73128939,
+    "artist": "Lucie",
+    "title": "Amerika",
+    "country": "CZ"
+   },
+   {
+    "id": 507692322,
+    "artist": "Michal Tučný",
+    "title": "Báječná Ženská",
+    "country": "CZ"
+   },
+   {
+    "id": 516452612,
+    "artist": "Janek Ledecký",
+    "title": "Proklínám",
+    "country": "CZ"
+   },
+   {
+    "id": 1091327512,
+    "artist": "Vašo Patejdl",
+    "title": "Miestna jednička",
+    "country": "SK"
+   },
+   {
+    "id": 65040280,
+    "artist": "Horkýže Slíže",
+    "title": "Osemnásť",
+    "country": "SK"
+   },
+   {
+    "id": 556506262,
+    "artist": "Žlutý pes",
+    "title": "Sametová",
+    "country": "CZ"
+   },
+   {
+    "id": 3501780,
+    "artist": "Jaromír Nohavica",
+    "title": "Tři čuníci",
+    "country": "CZ"
+   },
+   {
+    "id": 15823675,
+    "artist": "Buty",
+    "title": "Mám Jednu Ruku Dlouhou",
+    "country": "CZ"
+   },
+   {
+    "id": 3517604,
+    "artist": "Kabát",
+    "title": "Starej bar",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 1995,
+  "hitId": 3430488,
+  "songs": [
+   {
+    "id": 3430488,
+    "artist": "Daniel Landa",
+    "title": "Andílek",
+    "country": "CZ"
+   },
+   {
+    "id": 3240140,
+    "artist": "Kabát",
+    "title": "Láďa",
+    "country": "CZ"
+   },
+   {
+    "id": 3430490,
+    "artist": "Daniel Landa",
+    "title": "Zombice",
+    "country": "CZ"
+   },
+   {
+    "id": 1660088382,
+    "artist": "Elán",
+    "title": "Neviem byť sám",
+    "country": "SK"
+   },
+   {
+    "id": 70376421,
+    "artist": "Chinaski",
+    "title": "Puncochace",
+    "country": "CZ"
+   },
+   {
+    "id": 3240129,
+    "artist": "Kabát",
+    "title": "Už mě bijou",
+    "country": "CZ"
+   },
+   {
+    "id": 70376420,
+    "artist": "Chinaski",
+    "title": "Podleham",
+    "country": "CZ"
+   },
+   {
+    "id": 118187238,
+    "artist": "Pavol Habera",
+    "title": "Keď sa baba zblázni",
+    "country": "SK"
+   },
+   {
+    "id": 4249220781,
+    "artist": "Hana Zagorová",
+    "title": "Hany",
+    "country": "CZ"
+   },
+   {
+    "id": 7432671,
+    "artist": "Lucie Vondráčková",
+    "title": "Dziny",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 1996,
+  "hitId": 4431343861,
+  "songs": [
+   {
+    "id": 4431343861,
+    "artist": "Janek Ledecký",
+    "title": "Ryba rybě",
+    "country": "CZ"
+   },
+   {
+    "id": 7432641,
+    "artist": "Wanastowi Vjecy",
+    "title": "Andele",
+    "country": "CZ"
+   },
+   {
+    "id": 496384522,
+    "artist": "Michal David",
+    "title": "Je To Blízko",
+    "country": "CZ"
+   },
+   {
+    "id": 3430561,
+    "artist": "Daniel Landa",
+    "title": "Sen",
+    "country": "CZ"
+   },
+   {
+    "id": 65040279,
+    "artist": "Horkýže Slíže",
+    "title": "Maštaľ",
+    "country": "SK"
+   },
+   {
+    "id": 520919942,
+    "artist": "Olympic",
+    "title": "Trezor",
+    "country": "CZ"
+   },
+   {
+    "id": 501231332,
+    "artist": "Hana Zagorová",
+    "title": "Černý Páv",
+    "country": "CZ"
+   },
+   {
+    "id": 496384332,
+    "artist": "Michal David",
+    "title": "My Máme Prima Rodiče",
+    "country": "CZ"
+   },
+   {
+    "id": 502285662,
+    "artist": "Marie Rottrová",
+    "title": "Večerem Zhýčkaná",
+    "country": "CZ"
+   },
+   {
+    "id": 76427854,
+    "artist": "Ilona Csáková",
+    "title": "Pink",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 1997,
+  "hitId": 3430536,
+  "songs": [
+   {
+    "id": 3430536,
+    "artist": "Daniel Landa",
+    "title": "Pozdrav z fronty",
+    "country": "CZ"
+   },
+   {
+    "id": 3517642,
+    "artist": "Kabát",
+    "title": "Všechno bude jako dřív",
+    "country": "CZ"
+   },
+   {
+    "id": 3517629,
+    "artist": "Kabát",
+    "title": "Čert na koze jel",
+    "country": "CZ"
+   },
+   {
+    "id": 3430496,
+    "artist": "Daniel Landa",
+    "title": "1938",
+    "country": "CZ"
+   },
+   {
+    "id": 134077708,
+    "artist": "IMT Smile",
+    "title": "Nedá sa ujsť",
+    "country": "SK"
+   },
+   {
+    "id": 1091673622,
+    "artist": "Hex",
+    "title": "Mato a Linda",
+    "country": "SK"
+   },
+   {
+    "id": 610309522,
+    "artist": "Iné Kafe",
+    "title": "Dobrá Rada",
+    "country": "SK"
+   },
+   {
+    "id": 500324302,
+    "artist": "Michal David",
+    "title": "Poupata",
+    "country": "CZ"
+   },
+   {
+    "id": 70376414,
+    "artist": "Chinaski",
+    "title": "Stejne Jako Ja",
+    "country": "CZ"
+   },
+   {
+    "id": 134077780,
+    "artist": "IMT Smile",
+    "title": "Nepoznám",
+    "country": "SK"
+   }
+  ]
+ },
+ {
+  "year": 1998,
+  "hitId": 15190657,
+  "songs": [
+   {
+    "id": 15190657,
+    "artist": "Jana Kirschner",
+    "title": "Cas Sviecok",
+    "country": "SK"
+   },
+   {
+    "id": 1659863622,
+    "artist": "Elán",
+    "title": "Nie sme zlí",
+    "country": "SK"
+   },
+   {
+    "id": 73128954,
+    "artist": "Lucie",
+    "title": "Medvidek",
+    "country": "CZ"
+   },
+   {
+    "id": 3501742,
+    "artist": "Jaromír Nohavica",
+    "title": "Tešínská",
+    "country": "CZ"
+   },
+   {
+    "id": 43011271,
+    "artist": "Jaromír Nohavica",
+    "title": "Mikymauz",
+    "country": "CZ"
+   },
+   {
+    "id": 501089072,
+    "artist": "Petr Kotvald",
+    "title": "Holky Z Naší Školky",
+    "country": "CZ"
+   },
+   {
+    "id": 509557192,
+    "artist": "Ivan Mládek",
+    "title": "Rychlík Jede Do Prahy",
+    "country": "CZ"
+   },
+   {
+    "id": 1091365382,
+    "artist": "Pavol Hammel",
+    "title": "Margaréta Steiffová",
+    "country": "SK"
+   },
+   {
+    "id": 1524414632,
+    "artist": "Helena Vondráčková",
+    "title": "Můžeš Zůstat, Můžeš Jít",
+    "country": "CZ"
+   },
+   {
+    "id": 1659673872,
+    "artist": "Elán",
+    "title": "Fero",
+    "country": "SK"
+   }
+  ]
+ },
+ {
+  "year": 1999,
+  "hitId": 6945797,
+  "songs": [
+   {
+    "id": 6945797,
+    "artist": "Jana Kirschner",
+    "title": "Modra",
+    "country": "SK"
+   },
+   {
+    "id": 3517688,
+    "artist": "Kabát",
+    "title": "Šaman",
+    "country": "CZ"
+   },
+   {
+    "id": 132714172,
+    "artist": "Elán",
+    "title": "Voda čo ma drží nad vodou",
+    "country": "SK"
+   },
+   {
+    "id": 3517681,
+    "artist": "Kabát",
+    "title": "Ďábel a syn",
+    "country": "CZ"
+   },
+   {
+    "id": 15823658,
+    "artist": "Buty",
+    "title": "Nad Stadem Koni",
+    "country": "CZ"
+   },
+   {
+    "id": 111780064,
+    "artist": "Jana Kirschner",
+    "title": "Líška",
+    "country": "SK"
+   },
+   {
+    "id": 70376451,
+    "artist": "Chinaski",
+    "title": "1.Signalni",
+    "country": "CZ"
+   },
+   {
+    "id": 76427849,
+    "artist": "Ilona Csáková",
+    "title": "Tornero",
+    "country": "CZ"
+   },
+   {
+    "id": 500580812,
+    "artist": "Leona Machálková",
+    "title": "Dej Zpátky Čas",
+    "country": "CZ"
+   },
+   {
+    "id": 501618912,
+    "artist": "Lenka Filipová",
+    "title": "Za Všechno Může Čas",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 2000,
+  "hitId": 1913661157,
+  "songs": [
+   {
+    "id": 1913661157,
+    "artist": "Kabát",
+    "title": "Pohoda",
+    "country": "CZ"
+   },
+   {
+    "id": 3517589,
+    "artist": "Kabát",
+    "title": "Na sever",
+    "country": "CZ"
+   },
+   {
+    "id": 62345270,
+    "artist": "Mňága a Žďorp",
+    "title": "Písnička pro tebe",
+    "country": "CZ"
+   },
+   {
+    "id": 15823669,
+    "artist": "Buty",
+    "title": "Jednou Rano",
+    "country": "CZ"
+   },
+   {
+    "id": 70376433,
+    "artist": "Chinaski",
+    "title": "Klara",
+    "country": "CZ"
+   },
+   {
+    "id": 15402303,
+    "artist": "Polemic",
+    "title": "Komplikovana",
+    "country": "SK"
+   },
+   {
+    "id": 2280818727,
+    "artist": "Karel Gott",
+    "title": "Čau, lásko",
+    "country": "CZ"
+   },
+   {
+    "id": 6973713,
+    "artist": "No Name",
+    "title": "Zily",
+    "country": "SK"
+   },
+   {
+    "id": 1091304612,
+    "artist": "Iné Kafe",
+    "title": "Úspešne zapojení",
+    "country": "SK"
+   },
+   {
+    "id": 629254722,
+    "artist": "Michal Tučný",
+    "title": "Snídaně V Trávě",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 2001,
+  "hitId": 4678700,
+  "songs": [
+   {
+    "id": 4678700,
+    "artist": "Mig 21",
+    "title": "Snadne je zit",
+    "country": "CZ"
+   },
+   {
+    "id": 3517588,
+    "artist": "Kabát",
+    "title": "V pekle sudy válej",
+    "country": "CZ"
+   },
+   {
+    "id": 114338928,
+    "artist": "Divokej Bill",
+    "title": "Svatá pravda",
+    "country": "CZ"
+   },
+   {
+    "id": 6980556,
+    "artist": "Miroslav Žbirka",
+    "title": "Nespalme to krasne v nas",
+    "country": "SK"
+   },
+   {
+    "id": 1091511562,
+    "artist": "Iné Kafe",
+    "title": "Ružová záhrada",
+    "country": "SK"
+   },
+   {
+    "id": 17100363,
+    "artist": "Ilona Csáková",
+    "title": "Zavři oči, když se červenám",
+    "country": "CZ"
+   },
+   {
+    "id": 4678702,
+    "artist": "Mig 21",
+    "title": "Slepic pirka",
+    "country": "CZ"
+   },
+   {
+    "id": 6943565,
+    "artist": "Pavol Habera",
+    "title": "Kym pri mne spis",
+    "country": "SK"
+   },
+   {
+    "id": 6972371,
+    "artist": "No Name",
+    "title": "Nie alebo ano",
+    "country": "SK"
+   },
+   {
+    "id": 6980570,
+    "artist": "Miroslav Žbirka",
+    "title": "Mam rad",
+    "country": "SK"
+   }
+  ]
+ },
+ {
+  "year": 2002,
+  "hitId": 65040297,
+  "songs": [
+   {
+    "id": 65040297,
+    "artist": "Horkýže Slíže",
+    "title": "Malá Žužu",
+    "country": "SK"
+   },
+   {
+    "id": 68385751,
+    "artist": "Lucie",
+    "title": "Daniela",
+    "country": "CZ"
+   },
+   {
+    "id": 6974779,
+    "artist": "Richard Müller",
+    "title": "Srdce jako knize Rohan",
+    "country": "SK"
+   },
+   {
+    "id": 3430558,
+    "artist": "Daniel Landa",
+    "title": "Quantum tarantulí",
+    "country": "CZ"
+   },
+   {
+    "id": 7457608,
+    "artist": "Mig 21",
+    "title": "Malotraktorem",
+    "country": "CZ"
+   },
+   {
+    "id": 65040299,
+    "artist": "Horkýže Slíže",
+    "title": "L.A.G. Song",
+    "country": "SK"
+   },
+   {
+    "id": 13975468,
+    "artist": "Elán",
+    "title": "Zalubeni",
+    "country": "SK"
+   },
+   {
+    "id": 7432642,
+    "artist": "Wanastowi Vjecy",
+    "title": "Kouzlo",
+    "country": "CZ"
+   },
+   {
+    "id": 6980571,
+    "artist": "Miroslav Žbirka",
+    "title": "Co boli to preboli",
+    "country": "SK"
+   },
+   {
+    "id": 509546882,
+    "artist": "Iveta Bartošová",
+    "title": "Hej, Pane Diskžokej",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 2003,
+  "hitId": 3430497,
+  "songs": [
+   {
+    "id": 3430497,
+    "artist": "Daniel Landa",
+    "title": "Muži s padáky",
+    "country": "CZ"
+   },
+   {
+    "id": 15405557,
+    "artist": "Desmod",
+    "title": "Hemeroidy",
+    "country": "SK"
+   },
+   {
+    "id": 1091547172,
+    "artist": "Iné Kafe",
+    "title": "Spomienky na budúcnosť",
+    "country": "SK"
+   },
+   {
+    "id": 3430551,
+    "artist": "Daniel Landa",
+    "title": "Ona",
+    "country": "CZ"
+   },
+   {
+    "id": 78671490,
+    "artist": "Lucie",
+    "title": "Chci zas v tobe spat",
+    "country": "CZ"
+   },
+   {
+    "id": 3517559,
+    "artist": "Kabát",
+    "title": "Kdo si nechce hubu spálit",
+    "country": "CZ"
+   },
+   {
+    "id": 509549952,
+    "artist": "Michal Tučný",
+    "title": "El Paso",
+    "country": "CZ"
+   },
+   {
+    "id": 61875128,
+    "artist": "Horkýže Slíže",
+    "title": "Banda tupých hláv",
+    "country": "SK"
+   },
+   {
+    "id": 3067947811,
+    "artist": "Tři sestry",
+    "title": "Modlitba pro partu",
+    "country": "CZ"
+   },
+   {
+    "id": 500567162,
+    "artist": "Petr Spálený",
+    "title": "Až Mě Andělé...",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 2004,
+  "hitId": 2103000,
+  "songs": [
+   {
+    "id": 2103000,
+    "artist": "Elán",
+    "title": "Laska moja",
+    "country": "SK"
+   },
+   {
+    "id": 1002707,
+    "artist": "Aneta Langerová",
+    "title": "Hrisna Tela, Kridla Motyli",
+    "country": "CZ"
+   },
+   {
+    "id": 1002693,
+    "artist": "Aneta Langerová",
+    "title": "Skvělej nápad",
+    "country": "CZ"
+   },
+   {
+    "id": 3135375031,
+    "artist": "Kontrafakt",
+    "title": "Príliš Veľa Vecí",
+    "country": "SK"
+   },
+   {
+    "id": 3135375041,
+    "artist": "Kontrafakt",
+    "title": "Keď Mám Slovo",
+    "country": "SK"
+   },
+   {
+    "id": 69501183,
+    "artist": "Daniel Landa",
+    "title": "Protestsong",
+    "country": "CZ"
+   },
+   {
+    "id": 75090513,
+    "artist": "Jaromír Nohavica",
+    "title": "Pane Prezidente",
+    "country": "CZ"
+   },
+   {
+    "id": 114338882,
+    "artist": "Divokej Bill",
+    "title": "Znamení",
+    "country": "CZ"
+   },
+   {
+    "id": 118187212,
+    "artist": "IMT Smile",
+    "title": "Myslím, že môže byť",
+    "country": "SK"
+   },
+   {
+    "id": 521380272,
+    "artist": "Jitka Zelenková",
+    "title": "Bez Lásky Láska Není",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 2005,
+  "hitId": 15419062,
+  "songs": [
+   {
+    "id": 15419062,
+    "artist": "Zuzana Smatanová",
+    "title": "Nech sa deje, co sa ma",
+    "country": "SK"
+   },
+   {
+    "id": 70376453,
+    "artist": "Chinaski",
+    "title": "Vrchlabi",
+    "country": "CZ"
+   },
+   {
+    "id": 70376434,
+    "artist": "Chinaski",
+    "title": "Tabacek",
+    "country": "CZ"
+   },
+   {
+    "id": 65040307,
+    "artist": "Horkýže Slíže",
+    "title": "A ja sprostá",
+    "country": "SK"
+   },
+   {
+    "id": 1091311012,
+    "artist": "Vašo Patejdl",
+    "title": "Kamarátka nádej",
+    "country": "SK"
+   },
+   {
+    "id": 3308342,
+    "artist": "Petr Muk",
+    "title": "Bon soir, mademoiselle Paris",
+    "country": "CZ"
+   },
+   {
+    "id": 7455715,
+    "artist": "Peha",
+    "title": "Za tebou",
+    "country": "SK"
+   },
+   {
+    "id": 3525378,
+    "artist": "Kryštof",
+    "title": "Lolita",
+    "country": "CZ"
+   },
+   {
+    "id": 7455719,
+    "artist": "Peha",
+    "title": "Spomal",
+    "country": "SK"
+   },
+   {
+    "id": 500312072,
+    "artist": "Monika Absolonová",
+    "title": "Teď Královnou Jsem Já",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 2006,
+  "hitId": 2103472,
+  "songs": [
+   {
+    "id": 2103472,
+    "artist": "Peter Cmorik",
+    "title": "Dazd",
+    "country": "SK"
+   },
+   {
+    "id": 2317520485,
+    "artist": "Kabát",
+    "title": "Malá dáma",
+    "country": "CZ"
+   },
+   {
+    "id": 2317520455,
+    "artist": "Kabát",
+    "title": "Burlaci",
+    "country": "CZ"
+   },
+   {
+    "id": 7431917,
+    "artist": "Ewa Farna",
+    "title": "Měls mě vůbec rád",
+    "country": "CZ"
+   },
+   {
+    "id": 1524524742,
+    "artist": "Richard Müller",
+    "title": "Rozeznávám",
+    "country": "SK"
+   },
+   {
+    "id": 568123742,
+    "artist": "Ready Kirken",
+    "title": "1+1",
+    "country": "CZ"
+   },
+   {
+    "id": 4633096,
+    "artist": "No Name",
+    "title": "Prva",
+    "country": "SK"
+   },
+   {
+    "id": 3180549,
+    "artist": "Tina",
+    "title": "Viem, že povieš áno",
+    "country": "SK"
+   },
+   {
+    "id": 1091387752,
+    "artist": "Marcela Laiferová",
+    "title": "Slnko",
+    "country": "SK"
+   },
+   {
+    "id": 496376832,
+    "artist": "Ivan Mládek",
+    "title": "Brno Je Zlatá Loď",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 2007,
+  "hitId": 13344298,
+  "songs": [
+   {
+    "id": 13344298,
+    "artist": "Peter Cmorik",
+    "title": "Nemusis sa bat",
+    "country": "SK"
+   },
+   {
+    "id": 500581462,
+    "artist": "Karel Gott",
+    "title": "Stále Mlád",
+    "country": "CZ"
+   },
+   {
+    "id": 67629310,
+    "artist": "Daniel Landa",
+    "title": "Touha",
+    "country": "CZ"
+   },
+   {
+    "id": 65040324,
+    "artist": "Horkýže Slíže",
+    "title": "Silný refrén",
+    "country": "SK"
+   },
+   {
+    "id": 501380302,
+    "artist": "Helena Vondráčková",
+    "title": "Sladké Mámení",
+    "country": "CZ"
+   },
+   {
+    "id": 2280818547,
+    "artist": "Karel Gott",
+    "title": "Jdi za štěstím",
+    "country": "CZ"
+   },
+   {
+    "id": 1352849362,
+    "artist": "Divokej Bill",
+    "title": "Čmelák",
+    "country": "CZ"
+   },
+   {
+    "id": 3525726,
+    "artist": "Kryštof",
+    "title": "Atentát",
+    "country": "CZ"
+   },
+   {
+    "id": 3525207,
+    "artist": "Kontrafakt",
+    "title": "Bozk na rozlúčku",
+    "country": "SK"
+   },
+   {
+    "id": 1091349662,
+    "artist": "Peter Nagy",
+    "title": "Láska je tu s vami",
+    "country": "SK"
+   }
+  ]
+ },
+ {
+  "year": 2008,
+  "hitId": 73535307,
+  "songs": [
+   {
+    "id": 73535307,
+    "artist": "Desmod",
+    "title": "Lavíny",
+    "country": "SK"
+   },
+   {
+    "id": 4300972,
+    "artist": "Tomáš Klus",
+    "title": "Chybis mi",
+    "country": "CZ"
+   },
+   {
+    "id": 2102544,
+    "artist": "Tomáš Klus",
+    "title": "Marie",
+    "country": "CZ"
+   },
+   {
+    "id": 1270902712,
+    "artist": "H16",
+    "title": "Vitaj v meste",
+    "country": "SK"
+   },
+   {
+    "id": 3026299631,
+    "artist": "Rytmus",
+    "title": "Amen Savore",
+    "country": "SK"
+   },
+   {
+    "id": 2437805045,
+    "artist": "Mária Čírová",
+    "title": "Búrka",
+    "country": "SK"
+   },
+   {
+    "id": 3058482351,
+    "artist": "Rytmus",
+    "title": "Pravdivý príbeh",
+    "country": "SK"
+   },
+   {
+    "id": 4432091631,
+    "artist": "Helena Vondráčková",
+    "title": "Chviličku spát",
+    "country": "CZ"
+   },
+   {
+    "id": 68898524,
+    "artist": "Lucie Bílá",
+    "title": "Most přes minulost",
+    "country": "CZ"
+   },
+   {
+    "id": 13357559,
+    "artist": "Marek Ztracený",
+    "title": "Ztracis",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 2009,
+  "hitId": 1091666532,
+  "songs": [
+   {
+    "id": 1091666532,
+    "artist": "Jana Kirschner",
+    "title": "Pokoj v dusi",
+    "country": "SK"
+   },
+   {
+    "id": 2945659701,
+    "artist": "Rytmus",
+    "title": "Zlatokopky",
+    "country": "SK"
+   },
+   {
+    "id": 2317520515,
+    "artist": "Kabát",
+    "title": "Buldozerem",
+    "country": "CZ"
+   },
+   {
+    "id": 3517548,
+    "artist": "Kabát",
+    "title": "Dole v dole",
+    "country": "CZ"
+   },
+   {
+    "id": 2945659761,
+    "artist": "Rytmus",
+    "title": "Šalalaj",
+    "country": "SK"
+   },
+   {
+    "id": 74052904,
+    "artist": "Jaromír Nohavica",
+    "title": "Mám Jizvu Na Rtu",
+    "country": "CZ"
+   },
+   {
+    "id": 6952242,
+    "artist": "Helena Vondráčková",
+    "title": "Dlouhá noc",
+    "country": "CZ"
+   },
+   {
+    "id": 3833498,
+    "artist": "Petr Muk",
+    "title": "Mou víru zná",
+    "country": "CZ"
+   },
+   {
+    "id": 4300959,
+    "artist": "Tomáš Klus",
+    "title": "Neklid",
+    "country": "CZ"
+   },
+   {
+    "id": 17084095,
+    "artist": "Ewa Farna",
+    "title": "Dmuchawce, Latawce, Wiatr",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 2010,
+  "hitId": 7600283,
+  "songs": [
+   {
+    "id": 7600283,
+    "artist": "Kristína",
+    "title": "Horehronie",
+    "country": "SK"
+   },
+   {
+    "id": 781073552,
+    "artist": "Olga Lounová",
+    "title": "Láska v housce",
+    "country": "CZ"
+   },
+   {
+    "id": 496384312,
+    "artist": "Michal David",
+    "title": "Non Stop",
+    "country": "CZ"
+   },
+   {
+    "id": 14773114,
+    "artist": "Kabát",
+    "title": "Banditi di Praga",
+    "country": "CZ"
+   },
+   {
+    "id": 783484612,
+    "artist": "Xindl X",
+    "title": "Chemie",
+    "country": "CZ"
+   },
+   {
+    "id": 7600280,
+    "artist": "Kristína",
+    "title": "V sieti ta mam",
+    "country": "SK"
+   },
+   {
+    "id": 496384502,
+    "artist": "Michal David",
+    "title": "Vidím Tě Všude",
+    "country": "CZ"
+   },
+   {
+    "id": 7290431,
+    "artist": "IMT Smile",
+    "title": "Ta Ktorej Niet (Ona)",
+    "country": "SK"
+   },
+   {
+    "id": 29582691,
+    "artist": "Ewa Farna",
+    "title": "Nie Zmieniajmy Nic",
+    "country": "CZ"
+   },
+   {
+    "id": 7290433,
+    "artist": "IMT Smile",
+    "title": "Bozk",
+    "country": "SK"
+   }
+  ]
+ },
+ {
+  "year": 2011,
+  "hitId": 1599398832,
+  "songs": [
+   {
+    "id": 1599398832,
+    "artist": "Dara Rolins",
+    "title": "Nebo Peklo Raj",
+    "country": "SK"
+   },
+   {
+    "id": 14930680,
+    "artist": "Mandrage",
+    "title": "Srouby a matice",
+    "country": "CZ"
+   },
+   {
+    "id": 15122717,
+    "artist": "Tina",
+    "title": "Sexxxy",
+    "country": "SK"
+   },
+   {
+    "id": 2945660031,
+    "artist": "Rytmus",
+    "title": "Deti Stratenej Generácie",
+    "country": "SK"
+   },
+   {
+    "id": 2945660281,
+    "artist": "Rytmus",
+    "title": "AKM",
+    "country": "SK"
+   },
+   {
+    "id": 13927539,
+    "artist": "Tomáš Klus",
+    "title": "Panubohudooken",
+    "country": "CZ"
+   },
+   {
+    "id": 14930678,
+    "artist": "Mandrage",
+    "title": "Frantiskovy Lazne",
+    "country": "CZ"
+   },
+   {
+    "id": 3430484,
+    "artist": "Daniel Landa",
+    "title": "Přízraky",
+    "country": "CZ"
+   },
+   {
+    "id": 29582581,
+    "artist": "Ewa Farna",
+    "title": "Bez Lez",
+    "country": "CZ"
+   },
+   {
+    "id": 13927546,
+    "artist": "Tomáš Klus",
+    "title": "Trigorin",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 2012,
+  "hitId": 2015303577,
+  "songs": [
+   {
+    "id": 2015303577,
+    "artist": "Ego",
+    "title": "Žijeme len raz",
+    "country": "SK"
+   },
+   {
+    "id": 75678975,
+    "artist": "Celeste Buckingham",
+    "title": "Run Run Run",
+    "country": "SK"
+   },
+   {
+    "id": 60958604,
+    "artist": "Kryštof",
+    "title": "Inzerát",
+    "country": "CZ"
+   },
+   {
+    "id": 2945659811,
+    "artist": "Rytmus",
+    "title": "Všetko Má Svoj Konec",
+    "country": "SK"
+   },
+   {
+    "id": 3028526411,
+    "artist": "Rytmus",
+    "title": "JEBE",
+    "country": "SK"
+   },
+   {
+    "id": 500316182,
+    "artist": "Marek Ztracený",
+    "title": "Sex S Ex",
+    "country": "CZ"
+   },
+   {
+    "id": 17920152,
+    "artist": "Smola a Hrušky",
+    "title": "Honey Honey (feat. Zdenka Predna)",
+    "country": "SK"
+   },
+   {
+    "id": 4430043911,
+    "artist": "Darina Rolincová",
+    "title": "I Can Feel The Breeze",
+    "country": "SK"
+   },
+   {
+    "id": 4430043891,
+    "artist": "Darina Rolincová",
+    "title": "Barefoot",
+    "country": "SK"
+   },
+   {
+    "id": 2063714737,
+    "artist": "Tomi Popovič",
+    "title": "Každý deň",
+    "country": "SK"
+   }
+  ]
+ },
+ {
+  "year": 2013,
+  "hitId": 2174072867,
+  "songs": [
+   {
+    "id": 2174072867,
+    "artist": "Hex",
+    "title": "Keď Sme Sami",
+    "country": "SK"
+   },
+   {
+    "id": 75678971,
+    "artist": "Celeste Buckingham",
+    "title": "I Was Wrong",
+    "country": "SK"
+   },
+   {
+    "id": 3430461,
+    "artist": "Daniel Landa",
+    "title": "Morituri te salutant",
+    "country": "CZ"
+   },
+   {
+    "id": 6956420,
+    "artist": "Lenka Dusilová",
+    "title": "Proměny",
+    "country": "CZ"
+   },
+   {
+    "id": 1195796182,
+    "artist": "Rybičky 48",
+    "title": "My ještě nejsme starý",
+    "country": "CZ"
+   },
+   {
+    "id": 3128198641,
+    "artist": "Kontrafakt",
+    "title": "Stokujeme vonku",
+    "country": "SK"
+   },
+   {
+    "id": 3128198581,
+    "artist": "Kontrafakt",
+    "title": "Kým Neskapem",
+    "country": "SK"
+   },
+   {
+    "id": 77770715,
+    "artist": "Michal Hrůza",
+    "title": "Duse do vesmiru",
+    "country": "CZ"
+   },
+   {
+    "id": 2571815342,
+    "artist": "Dominika Mirgová",
+    "title": "Je koniec",
+    "country": "SK"
+   },
+   {
+    "id": 3902305751,
+    "artist": "Billy Barman",
+    "title": "Vrkoče",
+    "country": "SK"
+   }
+  ]
+ },
+ {
+  "year": 2014,
+  "hitId": 77770714,
+  "songs": [
+   {
+    "id": 77770714,
+    "artist": "Michal Hrůza",
+    "title": "Zakazane uvolneni",
+    "country": "CZ"
+   },
+   {
+    "id": 1601993082,
+    "artist": "Mig 21",
+    "title": "Kalhotky si sundej",
+    "country": "CZ"
+   },
+   {
+    "id": 373744721,
+    "artist": "Chinaski",
+    "title": "Slovenský Klín",
+    "country": "CZ"
+   },
+   {
+    "id": 76943981,
+    "artist": "Xindl X",
+    "title": "Cudzinka v tvojej zemi",
+    "country": "CZ"
+   },
+   {
+    "id": 373744701,
+    "artist": "Chinaski",
+    "title": "Víno",
+    "country": "CZ"
+   },
+   {
+    "id": 76943979,
+    "artist": "Xindl X",
+    "title": "V blbym veku",
+    "country": "CZ"
+   },
+   {
+    "id": 1601993122,
+    "artist": "Mig 21",
+    "title": "Chci Ti říct",
+    "country": "CZ"
+   },
+   {
+    "id": 2639979482,
+    "artist": "Kristína",
+    "title": "Ta ne",
+    "country": "SK"
+   },
+   {
+    "id": 505815742,
+    "artist": "Aneta Langerová",
+    "title": "Svatá Kordula",
+    "country": "CZ"
+   },
+   {
+    "id": 501268432,
+    "artist": "Hana Zagorová",
+    "title": "Rande U Zdi Nářků",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 2015,
+  "hitId": 1562663302,
+  "songs": [
+   {
+    "id": 1562663302,
+    "artist": "Marek Ztracený",
+    "title": "Snad Se Něco Stane",
+    "country": "CZ"
+   },
+   {
+    "id": 2056816407,
+    "artist": "Kabát",
+    "title": "Houby magický",
+    "country": "CZ"
+   },
+   {
+    "id": 95680140,
+    "artist": "IMT Smile",
+    "title": "Cesty II. triedy",
+    "country": "SK"
+   },
+   {
+    "id": 2056816367,
+    "artist": "Kabát",
+    "title": "Valkýra",
+    "country": "CZ"
+   },
+   {
+    "id": 88641505,
+    "artist": "Ewa Farna",
+    "title": "Leporelo",
+    "country": "CZ"
+   },
+   {
+    "id": 102027567,
+    "artist": "Kryštof",
+    "title": "Ty a já",
+    "country": "CZ"
+   },
+   {
+    "id": 501453022,
+    "artist": "Barbora Poláková",
+    "title": "Nafrněná",
+    "country": "CZ"
+   },
+   {
+    "id": 507699732,
+    "artist": "Olga Lounová",
+    "title": "Jsem Optimista",
+    "country": "CZ"
+   },
+   {
+    "id": 113411064,
+    "artist": "Mandrage",
+    "title": "Ona se smála",
+    "country": "CZ"
+   },
+   {
+    "id": 102186844,
+    "artist": "Adam Ďurica",
+    "title": "Neľutujem",
+    "country": "SK"
+   }
+  ]
+ },
+ {
+  "year": 2016,
+  "hitId": 2945659371,
+  "songs": [
+   {
+    "id": 2945659371,
+    "artist": "Rytmus",
+    "title": "Povolanie Syn",
+    "country": "SK"
+   },
+   {
+    "id": 136453478,
+    "artist": "Katarína Knechtová",
+    "title": "Fea",
+    "country": "SK"
+   },
+   {
+    "id": 1878394817,
+    "artist": "Kali",
+    "title": "Dosnívané",
+    "country": "SK"
+   },
+   {
+    "id": 3184560,
+    "artist": "Tři sestry",
+    "title": "Mexiko",
+    "country": "CZ"
+   },
+   {
+    "id": 134955634,
+    "artist": "Adam Ďurica",
+    "title": "Spolu",
+    "country": "SK"
+   },
+   {
+    "id": 68899245,
+    "artist": "Tři sestry",
+    "title": "Venda",
+    "country": "CZ"
+   },
+   {
+    "id": 132626548,
+    "artist": "Xindl X",
+    "title": "Popelka",
+    "country": "CZ"
+   },
+   {
+    "id": 134955636,
+    "artist": "Adam Ďurica",
+    "title": "Dovtedy",
+    "country": "SK"
+   },
+   {
+    "id": 782349782,
+    "artist": "Marta Kubišová",
+    "title": "Cesta tvá má být tvůj cíl",
+    "country": "CZ"
+   },
+   {
+    "id": 507700062,
+    "artist": "Tomáš Klus",
+    "title": "Dobré Ráno",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 2017,
+  "hitId": 417342152,
+  "songs": [
+   {
+    "id": 417342152,
+    "artist": "Mirai",
+    "title": "Anděl",
+    "country": "CZ"
+   },
+   {
+    "id": 2102538,
+    "artist": "Tomáš Klus",
+    "title": "Pocity",
+    "country": "CZ"
+   },
+   {
+    "id": 417342102,
+    "artist": "Mirai",
+    "title": "Když nemůžeš, tak přidej",
+    "country": "CZ"
+   },
+   {
+    "id": 355832941,
+    "artist": "Pokáč",
+    "title": "Mám doma kočku",
+    "country": "CZ"
+   },
+   {
+    "id": 373973561,
+    "artist": "Kryštof",
+    "title": "Zůstaň tu se mnou (Za sny)",
+    "country": "CZ"
+   },
+   {
+    "id": 2102540,
+    "artist": "Tomáš Klus",
+    "title": "Az...",
+    "country": "CZ"
+   },
+   {
+    "id": 361125351,
+    "artist": "Michal Hrůza",
+    "title": "Pro Emu",
+    "country": "CZ"
+   },
+   {
+    "id": 138691699,
+    "artist": "Desmod",
+    "title": "Chýbanie",
+    "country": "SK"
+   },
+   {
+    "id": 495475482,
+    "artist": "Divokej Bill",
+    "title": "Tsunami",
+    "country": "CZ"
+   },
+   {
+    "id": 2237097737,
+    "artist": "Ben Cristovao",
+    "title": "Poslední",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 2018,
+  "hitId": 482235912,
+  "songs": [
+   {
+    "id": 482235912,
+    "artist": "Mikolas Josef",
+    "title": "Lie to Me",
+    "country": "CZ"
+   },
+   {
+    "id": 561459302,
+    "artist": "Mikolas Josef",
+    "title": "Me Gusta",
+    "country": "CZ"
+   },
+   {
+    "id": 373744661,
+    "artist": "Chinaski",
+    "title": "Každý Ráno",
+    "country": "CZ"
+   },
+   {
+    "id": 1878494017,
+    "artist": "IMT Smile",
+    "title": "Poď So Mnou",
+    "country": "SK"
+   },
+   {
+    "id": 504927612,
+    "artist": "Marek Ztracený",
+    "title": "Naše Cesty",
+    "country": "CZ"
+   },
+   {
+    "id": 504927632,
+    "artist": "Marek Ztracený",
+    "title": "To Se Mi Líbí",
+    "country": "CZ"
+   },
+   {
+    "id": 1878493947,
+    "artist": "Kali",
+    "title": "Uvolni Sa",
+    "country": "SK"
+   },
+   {
+    "id": 1878493907,
+    "artist": "Kali",
+    "title": "Nejsom Ten Pravý",
+    "country": "SK"
+   },
+   {
+    "id": 571880802,
+    "artist": "IMT Smile",
+    "title": "Aj keby...",
+    "country": "SK"
+   },
+   {
+    "id": 575012022,
+    "artist": "Lucie",
+    "title": "Nejlepší, Kterou Znám",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 2019,
+  "hitId": 3128051271,
+  "songs": [
+   {
+    "id": 3128051271,
+    "artist": "Kontrafakt",
+    "title": "J Lo",
+    "country": "SK"
+   },
+   {
+    "id": 617859992,
+    "artist": "Mikolas Josef",
+    "title": "Abu Dhabi",
+    "country": "CZ"
+   },
+   {
+    "id": 672992522,
+    "artist": "Karel Gott",
+    "title": "Srdce nehasnou",
+    "country": "CZ"
+   },
+   {
+    "id": 564968652,
+    "artist": "Adam Ďurica",
+    "title": "Zatancuj si so mnou",
+    "country": "SK"
+   },
+   {
+    "id": 1611345402,
+    "artist": "Viktor Sheen",
+    "title": "Až na měsíc",
+    "country": "CZ"
+   },
+   {
+    "id": 686763462,
+    "artist": "Pokáč",
+    "title": "V lese",
+    "country": "CZ"
+   },
+   {
+    "id": 760435002,
+    "artist": "Mirai",
+    "title": "I PŘES TO VŠECHNO",
+    "country": "CZ"
+   },
+   {
+    "id": 1611345482,
+    "artist": "Viktor Sheen",
+    "title": "Mráz",
+    "country": "CZ"
+   },
+   {
+    "id": 485631042,
+    "artist": "Elán",
+    "title": "Ľúbim ťa",
+    "country": "SK"
+   },
+   {
+    "id": 1026706002,
+    "artist": "Mirai",
+    "title": "CHCI TĚ MÍT DO RÁNA",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 2020,
+  "hitId": 824610662,
+  "songs": [
+   {
+    "id": 824610662,
+    "artist": "Marek Ztracený",
+    "title": "Stačí věřit",
+    "country": "CZ"
+   },
+   {
+    "id": 1108456232,
+    "artist": "Viktor Sheen",
+    "title": "Rozdělený světy",
+    "country": "CZ"
+   },
+   {
+    "id": 371500451,
+    "artist": "IMT Smile",
+    "title": "Hej, Sokoly!",
+    "country": "SK"
+   },
+   {
+    "id": 795153952,
+    "artist": "IMT Smile",
+    "title": "Príliš osobná známosť",
+    "country": "SK"
+   },
+   {
+    "id": 1108456222,
+    "artist": "Viktor Sheen",
+    "title": "Mlha",
+    "country": "CZ"
+   },
+   {
+    "id": 1091458092,
+    "artist": "Ego",
+    "title": "Zatmenie",
+    "country": "SK"
+   },
+   {
+    "id": 1091017132,
+    "artist": "Kateřina Marie Tichá",
+    "title": "Zničená zem",
+    "country": "CZ"
+   },
+   {
+    "id": 71979275,
+    "artist": "Mandrage",
+    "title": "Tanci dokud muzes",
+    "country": "CZ"
+   },
+   {
+    "id": 71979271,
+    "artist": "Mandrage",
+    "title": "Na dlani",
+    "country": "CZ"
+   },
+   {
+    "id": 1082381382,
+    "artist": "Olympic",
+    "title": "Nemám páru",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 2021,
+  "hitId": 1547618432,
+  "songs": [
+   {
+    "id": 1547618432,
+    "artist": "Viktor Sheen",
+    "title": "Virtuální drogy (feat. Calin)",
+    "country": "CZ"
+   },
+   {
+    "id": 1508055422,
+    "artist": "Adam Ďurica",
+    "title": "Naše hriechy",
+    "country": "SK"
+   },
+   {
+    "id": 1547618412,
+    "artist": "Viktor Sheen",
+    "title": "Stíny",
+    "country": "CZ"
+   },
+   {
+    "id": 1461629992,
+    "artist": "Lucie Bílá",
+    "title": "Dobrý kafe",
+    "country": "CZ"
+   },
+   {
+    "id": 1543523862,
+    "artist": "Mirai",
+    "title": "Lítej (Davidovi)",
+    "country": "CZ"
+   },
+   {
+    "id": 1543523832,
+    "artist": "Mirai",
+    "title": "Vlci",
+    "country": "CZ"
+   },
+   {
+    "id": 762343532,
+    "artist": "Chinaski",
+    "title": "Kapradí",
+    "country": "CZ"
+   },
+   {
+    "id": 1878327927,
+    "artist": "Kali",
+    "title": "Miliónkrát",
+    "country": "SK"
+   },
+   {
+    "id": 1878476087,
+    "artist": "Kali",
+    "title": "Si",
+    "country": "SK"
+   },
+   {
+    "id": 1344974692,
+    "artist": "Pokáč",
+    "title": "Dej mi pusu",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 2022,
+  "hitId": 1677783497,
+  "songs": [
+   {
+    "id": 1677783497,
+    "artist": "Calin",
+    "title": "Hannah Montana",
+    "country": "CZ"
+   },
+   {
+    "id": 1677783507,
+    "artist": "Calin",
+    "title": "Asgard (feat. STEIN27, Ben Cristovao & KOJO)",
+    "country": "CZ"
+   },
+   {
+    "id": 1801583807,
+    "artist": "Pokáč",
+    "title": "Rodinný typ",
+    "country": "CZ"
+   },
+   {
+    "id": 1784126847,
+    "artist": "Kali",
+    "title": "Náhody",
+    "country": "SK"
+   },
+   {
+    "id": 1784126787,
+    "artist": "Kali",
+    "title": "Kým ťa mám",
+    "country": "SK"
+   },
+   {
+    "id": 1963268597,
+    "artist": "Kabát",
+    "title": "Oni",
+    "country": "CZ"
+   },
+   {
+    "id": 1963268477,
+    "artist": "Kabát",
+    "title": "El Presidento",
+    "country": "CZ"
+   },
+   {
+    "id": 1328727662,
+    "artist": "IMT Smile",
+    "title": "MIESTO",
+    "country": "SK"
+   },
+   {
+    "id": 1942949897,
+    "artist": "Jana Kirschner",
+    "title": "Lovestory (feat. Milan Ondrík)",
+    "country": "SK"
+   },
+   {
+    "id": 1901787977,
+    "artist": "Chinaski",
+    "title": "Smůla",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 2023,
+  "hitId": 2121744587,
+  "songs": [
+   {
+    "id": 2121744587,
+    "artist": "Calin",
+    "title": "Safír",
+    "country": "CZ"
+   },
+   {
+    "id": 2121744547,
+    "artist": "Calin",
+    "title": "Berlín",
+    "country": "CZ"
+   },
+   {
+    "id": 2022012437,
+    "artist": "Ben Cristovao",
+    "title": "Future Champ",
+    "country": "CZ"
+   },
+   {
+    "id": 2492692691,
+    "artist": "Separ",
+    "title": "BEKSTEJDŽ",
+    "country": "SK"
+   },
+   {
+    "id": 2173710927,
+    "artist": "Separ",
+    "title": "Sunset",
+    "country": "SK"
+   },
+   {
+    "id": 2481449311,
+    "artist": "Rytmus",
+    "title": "Zmrzlina",
+    "country": "SK"
+   },
+   {
+    "id": 1141237382,
+    "artist": "Marek Ztracený",
+    "title": "Vítr do plachet",
+    "country": "CZ"
+   },
+   {
+    "id": 1575959932,
+    "artist": "Pokáč",
+    "title": "Už za pár dní (feat. Nikol Štíbrová)",
+    "country": "CZ"
+   },
+   {
+    "id": 1409185192,
+    "artist": "Marek Ztracený",
+    "title": "Moje milá",
+    "country": "CZ"
+   },
+   {
+    "id": 2218817207,
+    "artist": "Hex",
+    "title": "Pomaranče z Kuby",
+    "country": "SK"
+   }
+  ]
+ },
+ {
+  "year": 2024,
+  "hitId": 2435099715,
+  "songs": [
+   {
+    "id": 2435099715,
+    "artist": "Ben Cristovao",
+    "title": "Brighter Day (Tout Ira Mieux)",
+    "country": "CZ"
+   },
+   {
+    "id": 3118211151,
+    "artist": "Calin",
+    "title": "Pistácie (feat. Sofian Medjmedj)",
+    "country": "CZ"
+   },
+   {
+    "id": 3118211111,
+    "artist": "Calin",
+    "title": "Vítej mezi náma (feat. STEIN27)",
+    "country": "CZ"
+   },
+   {
+    "id": 3034914031,
+    "artist": "Ego",
+    "title": "Moravo",
+    "country": "SK"
+   },
+   {
+    "id": 2466028555,
+    "artist": "Kateřina Marie Tichá",
+    "title": "Plamen",
+    "country": "CZ"
+   },
+   {
+    "id": 2738153821,
+    "artist": "Mirai",
+    "title": "easy",
+    "country": "CZ"
+   },
+   {
+    "id": 2594787382,
+    "artist": "Jana Kirschner",
+    "title": "Struny",
+    "country": "SK"
+   },
+   {
+    "id": 3060585001,
+    "artist": "Kali",
+    "title": "Zdanie klame",
+    "country": "SK"
+   },
+   {
+    "id": 3275485531,
+    "artist": "Polemic",
+    "title": "Tancuj",
+    "country": "SK"
+   },
+   {
+    "id": 3043968111,
+    "artist": "Annet X",
+    "title": "TO JE MOJE HOLKA",
+    "country": "CZ"
+   }
+  ]
+ },
+ {
+  "year": 2025,
+  "hitId": 3552721671,
+  "songs": [
+   {
+    "id": 3552721671,
+    "artist": "Adam Mišík",
+    "title": "DIAMANTY",
+    "country": "CZ"
+   },
+   {
+    "id": 3391410491,
+    "artist": "Separ",
+    "title": "nikto ako my",
+    "country": "SK"
+   },
+   {
+    "id": 3381870031,
+    "artist": "Pokáč",
+    "title": "Ovce na pohovce",
+    "country": "CZ"
+   },
+   {
+    "id": 2738152291,
+    "artist": "Peter Bič Project",
+    "title": "Perly",
+    "country": "SK"
+   },
+   {
+    "id": 3487880511,
+    "artist": "Kali",
+    "title": "Lúčim sa",
+    "country": "SK"
+   },
+   {
+    "id": 3381869991,
+    "artist": "Pokáč",
+    "title": "Tančící hroch",
+    "country": "CZ"
+   },
+   {
+    "id": 3601337122,
+    "artist": "Barbora Poláková",
+    "title": "všechno mě to zajímá",
+    "country": "CZ"
+   },
+   {
+    "id": 3601337102,
+    "artist": "Barbora Poláková",
+    "title": "Drak",
+    "country": "CZ"
+   },
+   {
+    "id": 3602375372,
+    "artist": "Lucie Bílá",
+    "title": "Kompas",
+    "country": "CZ"
+   },
+   {
+    "id": 3487880531,
+    "artist": "Kali",
+    "title": "Živijó",
+    "country": "SK"
+   }
+  ]
+ },
+ {
+  "year": 2026,
+  "hitId": 3763871442,
+  "songs": [
+   {
+    "id": 3763871442,
+    "artist": "Ben Cristovao",
+    "title": "Elastico",
+    "country": "CZ"
+   },
+   {
+    "id": 4074463491,
+    "artist": "Ewa Farna",
+    "title": "Neříkej, co má se stát",
+    "country": "CZ"
+   },
+   {
+    "id": 3928293051,
+    "artist": "Ewa Farna",
+    "title": "Vzpomeneš si?",
+    "country": "CZ"
+   },
+   {
+    "id": 4110279711,
+    "artist": "Separ",
+    "title": "Piráti na jachtách",
+    "country": "SK"
+   },
+   {
+    "id": 4110279721,
+    "artist": "Separ",
+    "title": "Celu noc",
+    "country": "SK"
+   },
+   {
+    "id": 4201092552,
+    "artist": "Horkýže Slíže",
+    "title": "Stará dievka",
+    "country": "SK"
+   },
+   {
+    "id": 4201092532,
+    "artist": "Horkýže Slíže",
+    "title": "Bonžúr",
+    "country": "SK"
+   },
+   {
+    "id": 2887259592,
+    "artist": "Ben Cristovao",
+    "title": "FIRE",
+    "country": "CZ"
+   },
+   {
+    "id": 4323338382,
+    "artist": "Kryštof",
+    "title": "Sedmikrás",
+    "country": "CZ"
+   },
+   {
+    "id": 113411058,
+    "artist": "Mandrage",
+    "title": "Brouci",
+    "country": "CZ"
+   }
+  ]
+ }
+]
