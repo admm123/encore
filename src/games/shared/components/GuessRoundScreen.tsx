@@ -78,7 +78,11 @@ export function GuessRoundScreen({
     // small pause so the card can animate in before the music starts
     const startTimer = setTimeout(() => {
       player
-        .play(songs[sequenceIndex].id, { startAt: SNIPPET_START, playFor: SNIPPET_MS, onEnded: next })
+        .play(songs[sequenceIndex].id, {
+          startAt: SNIPPET_START,
+          playFor: SNIPPET_MS,
+          onEnded: next,
+        })
         .then((started) => {
           if (started) clearTimeout(safety);
         });
@@ -103,6 +107,15 @@ export function GuessRoundScreen({
     setSequenceIndex(0);
   };
 
+  /** During the intro, a click on empty space (not a card or a button) skips to the next song. */
+  const skipOnEmptyClick = (e: React.MouseEvent) => {
+    if (sequenceIndex === null || held || revealed) return;
+    if ((e.target as HTMLElement).closest("button, a, input, [data-song-card]"))
+      return;
+    player.stop();
+    setSequenceIndex((i) => (i === null ? null : i + 1));
+  };
+
   /** A click on a card: pause / resume it, or play it (during the intro the rest still arrives). */
   const toggleSong = (i: number) => {
     const id = songs[i].id;
@@ -119,114 +132,141 @@ export function GuessRoundScreen({
     void player.play(id);
   };
 
-  const listening = sequenceIndex !== null && !introDone && shown < songs.length;
+  const listening =
+    sequenceIndex !== null && !introDone && shown < songs.length;
   const hint = revealed
     ? "Click a song to hear it again."
     : listening
-      ? "Listen… the songs arrive one by one."
+      ? "Listen… the songs arrive one by one. Click beside the cards to skip a song."
       : solo
         ? `Click a card to hear it again. When you're sure, press “${texts.soloPick}”`
         : "Click a card to hear it again. Picks stay visible — choose wisely.";
 
   return (
     <motion.main
-      className="relative z-10 mx-auto max-w-6xl px-4 pt-6 pb-40 sm:px-6"
+      // full width and height, so a click anywhere beside the cards can skip an intro song
+      className="relative z-10 min-h-[calc(100dvh-var(--nav-h)-5rem)] px-4 pt-6 pb-40 sm:px-6"
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -30, filter: "blur(6px)" }}
       transition={{ duration: 0.45 }}
+      onClick={skipOnEmptyClick}
     >
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.25em]" style={{ color: theme.accent }}>
-            {texts.overline}
-          </p>
-          <h2 className="font-display text-7xl font-extrabold leading-none tracking-tighter sm:text-8xl">
-            {texts.heading}
-          </h2>
-        </div>
-        {!revealed && (
-          <div className="flex items-center gap-3">
-            {sequenceIndex !== null ? (
-              <>
-                <span className="text-sm tabular-nums text-white/60">
-                  Song {Math.min(sequenceIndex + 1, songs.length)} / {songs.length}
-                </span>
-                <button onClick={skipIntro} className="btn-glass">
-                  Skip ⏭
-                </button>
-              </>
-            ) : (
-              <button onClick={replayAll} className="btn-glass">
-                ↻ Play all again
-              </button>
-            )}
-          </div>
-        )}
-      </div>
-      <p className="mt-3 text-white/60">{hint}</p>
-
-      {/* whose turn it is (multiplayer) */}
-      <AnimatePresence mode="wait">
-        {!solo && !revealed && canPick && currentPlayer && (
-          <motion.div
-            key={currentPlayer.id}
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 20 }}
-            className="mt-4 inline-flex items-center gap-3 rounded-2xl border px-4 py-3"
-            style={{ borderColor: currentPlayer.color, backgroundColor: `${currentPlayer.color}1a` }}
-          >
-            <span className="h-3 w-3 animate-pulse rounded-full" style={{ backgroundColor: currentPlayer.color }} />
-            <span className="text-lg font-bold">{currentPlayer.name}&apos;s turn</span>
-            <span className="text-sm text-white/50">
-              pick {picks.length + 1} of {players.length}
-            </span>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <div className="mt-6 grid gap-3 sm:grid-cols-2">
-        <AnimatePresence>
-          {songs.slice(0, shown).map((s, i) => (
-            <SongCard
-              key={s.id}
-              number={i + 1}
-              song={s}
-              player={player}
-              accent={theme.accent}
-              revealed={revealed}
-              canPick={canPick && !!currentPlayer}
-              pickLabel={solo ? texts.soloPick : "Pick"}
-              pickColor={currentPlayer?.color ?? theme.accent}
-              isHit={s.id === round.topId}
-              isRunnerUp={s.id === round.secondId}
-              topBadge={`${texts.topBadge} · ${POINTS.top} pts`}
-              secondBadge={`${texts.secondBadge} · ${POINTS.second} pts`}
-              note={texts.songNote?.(s)}
-              pickedBy={picks.filter((p) => p.songId === s.id).map((p) => byId.get(p.playerId)!)}
-              solo={solo}
-              isCurrent={sequenceIndex === i}
-              onPlay={() => toggleSong(i)}
-              onPick={() => onPick(s)}
-            />
-          ))}
-        </AnimatePresence>
-        {/* placeholders for songs still to come */}
-        {!revealed &&
-          songs.slice(shown).map((s) => (
-            <div
-              key={`placeholder-${s.id}`}
-              className="flex h-[92px] items-center justify-center rounded-2xl border border-dashed border-white/10 text-2xl text-white/15"
+      <div className="mx-auto max-w-6xl">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p
+              className="text-sm font-semibold uppercase tracking-[0.25em]"
+              style={{ color: theme.accent }}
             >
-              ♪
+              {texts.overline}
+            </p>
+            <h2 className="font-display text-7xl font-extrabold leading-none tracking-tighter sm:text-8xl">
+              {texts.heading}
+            </h2>
+          </div>
+          {!revealed && (
+            <div className="flex items-center gap-3">
+              {sequenceIndex !== null ? (
+                <>
+                  <span className="text-sm tabular-nums text-white/60">
+                    Song {Math.min(sequenceIndex + 1, songs.length)} /{" "}
+                    {songs.length}
+                  </span>
+                  <button onClick={skipIntro} className="btn-glass">
+                    Skip ⏭
+                  </button>
+                </>
+              ) : (
+                <button onClick={replayAll} className="btn-glass">
+                  ↻ Play all again
+                </button>
+              )}
             </div>
-          ))}
-      </div>
+          )}
+        </div>
+        <p className="mt-3 text-white/60">{hint}</p>
 
-      <AnimatePresence>
-        {revealed && <RevealPanel round={round} texts={texts} players={players} picks={picks} onNext={onNext} />}
-      </AnimatePresence>
+        {/* whose turn it is (multiplayer) */}
+        <AnimatePresence mode="wait">
+          {!solo && !revealed && canPick && currentPlayer && (
+            <motion.div
+              key={currentPlayer.id}
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 20 }}
+              className="mt-4 inline-flex items-center gap-3 rounded-2xl border px-4 py-3"
+              style={{
+                borderColor: currentPlayer.color,
+                backgroundColor: `${currentPlayer.color}1a`,
+              }}
+            >
+              <span
+                className="h-3 w-3 animate-pulse rounded-full"
+                style={{ backgroundColor: currentPlayer.color }}
+              />
+              <span className="text-lg font-bold">
+                {currentPlayer.name}&apos;s turn
+              </span>
+              <span className="text-sm text-white/50">
+                pick {picks.length + 1} of {players.length}
+              </span>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <AnimatePresence>
+            {songs.slice(0, shown).map((s, i) => (
+              <SongCard
+                key={s.id}
+                number={i + 1}
+                song={s}
+                player={player}
+                accent={theme.accent}
+                revealed={revealed}
+                canPick={canPick && !!currentPlayer}
+                pickLabel={solo ? texts.soloPick : "Pick"}
+                pickColor={currentPlayer?.color ?? theme.accent}
+                isHit={s.id === round.topId}
+                isRunnerUp={s.id === round.secondId}
+                topBadge={`${texts.topBadge} · ${POINTS.top} pts`}
+                secondBadge={`${texts.secondBadge} · ${POINTS.second} pts`}
+                note={texts.songNote?.(s)}
+                pickedBy={picks
+                  .filter((p) => p.songId === s.id)
+                  .map((p) => byId.get(p.playerId)!)}
+                solo={solo}
+                isCurrent={sequenceIndex === i}
+                onPlay={() => toggleSong(i)}
+                onPick={() => onPick(s)}
+              />
+            ))}
+          </AnimatePresence>
+          {/* placeholders for songs still to come */}
+          {!revealed &&
+            songs.slice(shown).map((s) => (
+              <div
+                key={`placeholder-${s.id}`}
+                className="flex h-[92px] items-center justify-center rounded-2xl border border-dashed border-white/10 text-2xl text-white/15"
+              >
+                ♪
+              </div>
+            ))}
+        </div>
+
+        <AnimatePresence>
+          {revealed && (
+            <RevealPanel
+              round={round}
+              texts={texts}
+              players={players}
+              picks={picks}
+              onNext={onNext}
+            />
+          )}
+        </AnimatePresence>
+      </div>
     </motion.main>
   );
 }

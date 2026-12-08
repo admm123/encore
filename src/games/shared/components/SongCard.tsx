@@ -73,6 +73,7 @@ export function SongCard({
 
   return (
     <motion.div
+      data-song-card
       layout
       initial={{ opacity: 0, y: 40, scale: 0.9, rotateX: -35 }}
       animate={
