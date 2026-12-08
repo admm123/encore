@@ -2,10 +2,11 @@
 import { motion } from "motion/react";
 import { pointsOf, topStreak } from "../lib/scoring";
 import type { Player, RoundResult } from "../types";
+import { VolumeControl } from "./VolumeControl";
 
 /**
  * Top bar during a game. Alone: streak and points.
- * With friends: every player's points, the one whose turn it is highlighted.
+ * With friends: every player's points, the one whose turn it is highlighted. Volume on the left.
  */
 export function GameBar({
   title,
@@ -13,6 +14,8 @@ export function GameBar({
   players,
   results,
   currentPlayerId,
+  volume,
+  onVolumeChange,
   onHome,
 }: {
   title: string;
@@ -20,6 +23,8 @@ export function GameBar({
   players: Player[];
   results: RoundResult[];
   currentPlayerId: string | null;
+  volume: number;
+  onVolumeChange: (volume: number) => void;
   onHome: () => void;
 }) {
   const solo = players.length === 1;
@@ -27,10 +32,13 @@ export function GameBar({
 
   return (
     <header className="relative z-20 mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 pt-4 sm:px-6">
-      <button onClick={onHome} className="font-display text-lg font-extrabold tracking-tight opacity-90 hover:opacity-100">
-        {title}
-        <span style={{ color: accent }}>.</span>
-      </button>
+      <div className="flex items-center gap-3">
+        <button onClick={onHome} className="font-display text-lg font-extrabold tracking-tight opacity-90 hover:opacity-100">
+          {title}
+          <span style={{ color: accent }}>.</span>
+        </button>
+        <VolumeControl volume={volume} onChange={onVolumeChange} accent={accent} />
+      </div>
       <div className="flex flex-wrap items-center justify-end gap-2 text-sm">
         {solo && streak >= 2 && (
           <motion.span

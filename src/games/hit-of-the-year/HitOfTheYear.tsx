@@ -71,6 +71,8 @@ function Game({ editions }: { editions: EditionOption[] }) {
             players={players}
             results={game.results}
             currentPlayerId={game.currentPlayer?.id ?? null}
+            volume={game.player.volume}
+            onVolumeChange={game.player.setVolume}
             onHome={game.backToIntro}
           />
           <Timeline

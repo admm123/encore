@@ -56,7 +56,7 @@ export default function MostPlayed({ genres, genreId }: { genres: GenreOption[];
     topBadge: "🔥 Most played",
     secondBadge: "🥈 #2",
     soloPick: "Most played!",
-    revealTitle: r.measure === "lastfm" ? "The most played song" : "The most popular song",
+    revealTitle: r.measure === "listenbrainz" ? "The most played song" : "The most popular song",
     next: game.isLast ? "Results" : `Round ${r.key + 1} →`,
     songNote: (s) => formatValue(r.measure, r.values[s.id]),
   });
@@ -73,6 +73,8 @@ export default function MostPlayed({ genres, genreId }: { genres: GenreOption[];
             players={players}
             results={game.results}
             currentPlayerId={game.currentPlayer?.id ?? null}
+            volume={game.player.volume}
+            onVolumeChange={game.player.setVolume}
             onHome={game.backToIntro}
           />
           <Timeline rounds={game.rounds} index={game.index} results={game.results} accent={theme.accent} marker={() => null} />
