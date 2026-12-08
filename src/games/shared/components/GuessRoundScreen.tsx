@@ -54,9 +54,13 @@ export function GuessRoundScreen({
     round.songs.forEach((s) => fetchTrackMeta(s.id));
   }, [round]);
 
-  // the intro sequence: show card i, play it for SNIPPET_MS, then move on
+  // an earlier song is being listened to during the intro: the intro waits until it ends
+  const [held, setHeld] = useState(false);
+
+  // the intro sequence: show card i, play it for SNIPPET_MS (of playing time, so pausing it
+  // doesn't skip ahead), then move on to the next one
   useEffect(() => {
-    if (sequenceIndex === null || revealed) return;
+    if (sequenceIndex === null || revealed || held) return;
     if (sequenceIndex >= songs.length) {
       setSequenceIndex(null);
       player.stop();
@@ -69,35 +73,50 @@ export function GuessRoundScreen({
       done = true;
       setSequenceIndex((i) => (i === null ? null : i + 1));
     };
-    let cancelFade = () => {};
     // safety net if the audio never starts (slow network or missing preview)
     const safety = setTimeout(next, SAFETY_SKIP_MS);
     // small pause so the card can animate in before the music starts
     const startTimer = setTimeout(() => {
-      // count the snippet time from when sound actually starts
-      player.play(songs[sequenceIndex].id, next, SNIPPET_START).then((started) => {
-        if (!started || done) return;
-        clearTimeout(safety);
-        cancelFade = player.fadeOutAfter(SNIPPET_MS, next);
-      });
+      player
+        .play(songs[sequenceIndex].id, { startAt: SNIPPET_START, playFor: SNIPPET_MS, onEnded: next })
+        .then((started) => {
+          if (started) clearTimeout(safety);
+        });
     }, 350);
     return () => {
       done = true;
       clearTimeout(startTimer);
       clearTimeout(safety);
-      cancelFade();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sequenceIndex, revealed]);
+  }, [sequenceIndex, revealed, held]);
 
   const skipIntro = () => {
+    setHeld(false);
     setSequenceIndex(null);
     setShown(songs.length);
     player.stop();
   };
   const replayAll = () => {
     player.stop();
+    setHeld(false);
     setSequenceIndex(0);
+  };
+
+  /** A click on a card: pause / resume it, or play it (during the intro the rest still arrives). */
+  const toggleSong = (i: number) => {
+    const id = songs[i].id;
+    if (player.playingId === id) return player.pause();
+    if (player.pausedId === id) return void player.resume();
+    if (sequenceIndex !== null) {
+      // the intro's current song isn't playing (e.g. it was held): carry on with the intro
+      if (i === sequenceIndex) return setHeld(false);
+      // an earlier song: play it in full, then the intro continues
+      setHeld(true);
+      void player.play(id, { onEnded: () => setHeld(false) });
+      return;
+    }
+    void player.play(id);
   };
 
   const listening = sequenceIndex !== null && !introDone && shown < songs.length;
@@ -188,12 +207,7 @@ export function GuessRoundScreen({
               pickedBy={picks.filter((p) => p.songId === s.id).map((p) => byId.get(p.playerId)!)}
               solo={solo}
               isCurrent={sequenceIndex === i}
-              onPlay={() => {
-                setSequenceIndex(null);
-                setShown((n) => Math.max(n, i + 1));
-                if (player.playingId === s.id) player.stop();
-                else player.play(s.id);
-              }}
+              onPlay={() => toggleSong(i)}
               onPick={() => onPick(s)}
             />
           ))}

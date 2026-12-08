@@ -64,6 +64,7 @@ export function SongCard({
 }) {
   const img = useArtistImage(song.id);
   const playing = player.playingId === song.id;
+  const paused = player.pausedId === song.id;
   const loading = player.loadingId === song.id;
   const failed = player.failed.has(song.id);
   const picked = pickedBy.length > 0;
@@ -110,7 +111,7 @@ export function SongCard({
               : "border-white/10 bg-white/[0.06] hover:border-white/25 hover:bg-white/10"
       }`}
     >
-      {playing && (
+      {(playing || paused) && (
         <div
           className="absolute bottom-0 left-0 h-[3px]"
           style={{ width: `${player.progress * 100}%`, backgroundColor: accent }}
@@ -120,7 +121,7 @@ export function SongCard({
       <button
         onClick={onPlay}
         className="relative h-[68px] w-[68px] shrink-0 overflow-hidden rounded-full bg-white/10 ring-2 ring-white/10"
-        aria-label={playing ? "Stop" : "Play preview"}
+        aria-label={playing ? "Pause" : paused ? "Resume" : "Play preview"}
       >
         {img && (
           <motion.img
@@ -134,10 +135,10 @@ export function SongCard({
         )}
         <span
           className={`absolute inset-0 flex items-center justify-center bg-black/40 text-2xl transition-opacity ${
-            playing || loading ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+            playing || paused || loading ? "opacity-100" : "opacity-0 group-hover:opacity-100"
           }`}
         >
-          {loading ? <Spinner /> : playing ? <Equalizer /> : failed ? "🔇" : "▶"}
+          {loading ? <Spinner /> : playing ? <Equalizer /> : paused ? "▶" : failed ? "🔇" : "▶"}
         </span>
       </button>
 
