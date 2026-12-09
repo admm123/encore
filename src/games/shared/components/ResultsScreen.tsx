@@ -91,20 +91,31 @@ function SoloSummary({
   return (
     <>
       <Vinyl size={140} spinning />
-      <p className="mt-8 text-sm font-semibold uppercase tracking-[0.3em] text-white/60">{labels.overline}</p>
+      <p className="mt-8 text-sm font-semibold uppercase tracking-[0.3em] text-white/60">
+        {labels.overline}
+      </p>
       <h2 className="font-display mt-2 text-8xl font-extrabold tracking-tighter">
         <CountUp to={standing.points} />
-        <span className="ml-2 text-4xl tracking-normal text-white/30">/ {maxPoints} pts</span>
+        <span className="ml-2 text-4xl tracking-normal text-white/30">
+          / {maxPoints} pts
+        </span>
       </h2>
       <p className="mt-3 text-white/60">
-        👑 {standing.tops} {labels.tops} · 🥈 {standing.seconds} {labels.seconds}
+        👑 {standing.tops} {labels.tops} · 🥈 {standing.seconds}{" "}
+        {labels.seconds}
       </p>
       <p className="mt-4 text-xl">{verdict}</p>
     </>
   );
 }
 
-function Podium({ table, labels }: { table: Standing[]; labels: ResultLabels }) {
+function Podium({
+  table,
+  labels,
+}: {
+  table: Standing[];
+  labels: ResultLabels;
+}) {
   const winners = table.filter((s) => s.rank === 1);
   // podium order on screen: 2nd, 1st, 3rd
   const top = [table[1], table[0], table[2]].filter(Boolean);
@@ -125,7 +136,9 @@ function Podium({ table, labels }: { table: Standing[]; labels: ResultLabels }) 
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: "spring", delay: 0.2 }}
       >
-        {winners.length > 1 ? "It's a tie! 🤝" : `🏆 ${winners[0].player.name} wins!`}
+        {winners.length > 1
+          ? "It's a tie! 🤝"
+          : `🏆 ${winners[0].player.name} wins!`}
       </motion.h2>
 
       <div className="mt-10 flex items-end justify-center gap-3">
@@ -166,7 +179,10 @@ function Podium({ table, labels }: { table: Standing[]; labels: ResultLabels }) 
             <tr key={s.player.id} className="border-t border-white/10">
               <td className="py-2 text-white/50">{s.rank}.</td>
               <td>
-                <PlayerTag player={s.player} className="max-w-[10rem] font-semibold" />
+                <PlayerTag
+                  player={s.player}
+                  className="max-w-[10rem] font-semibold"
+                />
               </td>
               <td className="text-right tabular-nums">{s.tops}</td>
               <td className="text-right tabular-nums">{s.seconds}</td>

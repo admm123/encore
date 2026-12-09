@@ -36,7 +36,8 @@ export function Intro({
   onStart: () => void;
   onResume: () => void;
 }) {
-  const canResume = saved && saved.index > 0 && saved.index < saved.rounds.length;
+  const canResume =
+    saved && saved.index > 0 && saved.index < saved.rounds.length;
   const duplicate = hasDuplicateNames(players);
   const appear = (delay: number) => ({
     initial: { y: 20, opacity: 0 },
@@ -61,7 +62,10 @@ export function Intro({
       >
         {genre.emoji}
       </motion.div>
-      <motion.p className="mt-6 text-sm font-semibold uppercase tracking-[0.3em] text-red-300" {...appear(0.2)}>
+      <motion.p
+        className="mt-6 text-sm font-semibold uppercase tracking-[0.3em] text-red-300"
+        {...appear(0.2)}
+      >
         {genre.name}
       </motion.p>
       <motion.h1
@@ -73,12 +77,20 @@ export function Intro({
           Played
         </span>
       </motion.h1>
-      <motion.p className="mt-5 max-w-xl text-lg text-white/70" {...appear(0.45)}>
-        10 songs, one question: which one has been played the most? Every game deals new songs
-        {genre.songCount ? ` from ${genre.songCount.toLocaleString("en")}` : ""}.
+      <motion.p
+        className="mt-5 max-w-xl text-lg text-white/70"
+        {...appear(0.45)}
+      >
+        10 songs, one question: which one has been played the most? Every game
+        deals new songs
+        {genre.songCount ? ` from ${genre.songCount.toLocaleString("en")}` : ""}
+        .
       </motion.p>
 
-      <motion.div className="mt-8 flex w-full flex-col items-center gap-6" {...appear(0.55)}>
+      <motion.div
+        className="mt-8 flex w-full flex-col items-center gap-6"
+        {...appear(0.55)}
+      >
         <GenrePicker genres={genres} selectedId={genre.id} />
         <LengthPicker value={roundCount} onChange={onRoundCountChange} />
         <PlayerSetup
@@ -88,11 +100,19 @@ export function Intro({
         />
       </motion.div>
 
-      <motion.div className="mt-6 flex flex-col items-center gap-3" {...appear(0.65)}>
+      <motion.div
+        className="mt-6 flex flex-col items-center gap-3"
+        {...appear(0.65)}
+      >
         <div className="flex flex-col gap-3 sm:flex-row">
           {canResume && (
-            <button onClick={onResume} disabled={dealing} className="btn-primary px-8">
-              Continue — round {saved!.rounds[saved!.index].key} of {saved!.rounds.length}
+            <button
+              onClick={onResume}
+              disabled={dealing}
+              className="btn-primary px-8"
+            >
+              Continue — round {saved!.rounds[saved!.index].key} of{" "}
+              {saved!.rounds.length}
             </button>
           )}
           <button
@@ -101,17 +121,29 @@ export function Intro({
             className={`${canResume ? "btn-ghost px-8" : "btn-primary px-10"} inline-flex items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100`}
           >
             {dealing && <Spinner />}
-            {dealing ? "Dealing songs…" : canResume ? "New game" : `Start — ${roundCount} rounds`}
+            {dealing
+              ? "Dealing songs…"
+              : canResume
+                ? "New game"
+                : `Start — ${roundCount} rounds`}
           </button>
         </div>
-        {canResume && <p className="text-xs text-white/40">Saved game: {saved!.players.map((p) => p.name).join(", ")}</p>}
-        {duplicate && <p className="text-sm text-red-300">Two players have the same name.</p>}
+        {canResume && (
+          <p className="text-xs text-white/40">
+            Saved game: {saved!.players.map((p) => p.name).join(", ")}
+          </p>
+        )}
+        {duplicate && (
+          <p className="text-sm text-red-300">
+            Two players have the same name.
+          </p>
+        )}
         {error && <p className="text-sm text-red-300">{error}</p>}
       </motion.div>
 
       <p className="mt-8 max-w-lg text-xs text-white/40">
-        Song previews and popularity: Deezer · Play counts: ListenBrainz (when every song in a round has one, otherwise
-        Deezer popularity decides)
+        Song previews and popularity: Deezer · Play counts: ListenBrainz (when
+        every song in a round has one, otherwise Deezer popularity decides)
       </p>
     </motion.main>
   );

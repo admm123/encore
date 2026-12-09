@@ -18,13 +18,21 @@ export function PlayerSetup({
   rules: string;
 }) {
   const rename = (id: string, name: string) =>
-    onChange(players.map((p) => (p.id === id ? { ...p, name: name.slice(0, MAX_NAME_LENGTH) } : p)));
+    onChange(
+      players.map((p) =>
+        p.id === id ? { ...p, name: name.slice(0, MAX_NAME_LENGTH) } : p,
+      ),
+    );
   const remove = (id: string) => onChange(players.filter((p) => p.id !== id));
   const add = () => {
     // give the new player a colour nobody else has
     const used = new Set(players.map((p) => p.color));
     let seat = players.length;
-    for (let i = 0; i < MAX_PLAYERS; i++) if (!used.has(makePlayer(i).color)) { seat = i; break; }
+    for (let i = 0; i < MAX_PLAYERS; i++)
+      if (!used.has(makePlayer(i).color)) {
+        seat = i;
+        break;
+      }
     onChange([...players, makePlayer(seat)]);
   };
 
@@ -56,7 +64,12 @@ export function PlayerSetup({
               <input
                 value={p.name}
                 onChange={(e) => rename(p.id, e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && players.length < MAX_PLAYERS && i === players.length - 1 && add()}
+                onKeyDown={(e) =>
+                  e.key === "Enter" &&
+                  players.length < MAX_PLAYERS &&
+                  i === players.length - 1 &&
+                  add()
+                }
                 placeholder={`Player ${i + 1}`}
                 maxLength={MAX_NAME_LENGTH}
                 aria-label={`Nickname of player ${i + 1}`}
@@ -84,7 +97,9 @@ export function PlayerSetup({
         </button>
       )}
       <p className="mt-3 px-1 text-xs leading-relaxed text-white/50">
-        {players.length > 1 ? "Players take turns picking a song each round. " : "Playing alone? Add friends to compete. "}
+        {players.length > 1
+          ? "Players take turns picking a song each round. "
+          : "Playing alone? Add friends to compete. "}
         {rules}
       </p>
     </div>

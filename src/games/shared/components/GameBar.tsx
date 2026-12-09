@@ -2,11 +2,10 @@
 import { motion } from "motion/react";
 import { pointsOf, topStreak } from "../lib/scoring";
 import type { Player, RoundResult } from "../types";
-import { VolumeControl } from "./VolumeControl";
 
 /**
  * Top bar during a game. Alone: streak and points.
- * With friends: every player's points, the one whose turn it is highlighted. Volume on the left.
+ * With friends: every player's points, the one whose turn it is highlighted.
  */
 export function GameBar({
   title,
@@ -14,8 +13,6 @@ export function GameBar({
   players,
   results,
   currentPlayerId,
-  volume,
-  onVolumeChange,
   onHome,
 }: {
   title: string;
@@ -23,8 +20,6 @@ export function GameBar({
   players: Player[];
   results: RoundResult[];
   currentPlayerId: string | null;
-  volume: number;
-  onVolumeChange: (volume: number) => void;
   onHome: () => void;
 }) {
   const solo = players.length === 1;
@@ -33,11 +28,13 @@ export function GameBar({
   return (
     <header className="relative z-20 mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 pt-4 sm:px-6">
       <div className="flex items-center gap-3">
-        <button onClick={onHome} className="font-display text-lg font-extrabold tracking-tight opacity-90 hover:opacity-100">
+        <button
+          onClick={onHome}
+          className="font-display text-lg font-extrabold tracking-tight opacity-90 hover:opacity-100"
+        >
           {title}
           <span style={{ color: accent }}>.</span>
         </button>
-        <VolumeControl volume={volume} onChange={onVolumeChange} accent={accent} />
       </div>
       <div className="flex flex-wrap items-center justify-end gap-2 text-sm">
         {solo && streak >= 2 && (
@@ -59,7 +56,12 @@ export function GameBar({
               className="flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 font-semibold"
               style={{ boxShadow: active ? `0 0 0 2px ${p.color}` : undefined }}
             >
-              {!solo && <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: p.color }} />}
+              {!solo && (
+                <span
+                  className="h-2.5 w-2.5 rounded-full"
+                  style={{ backgroundColor: p.color }}
+                />
+              )}
               {!solo && <span className="max-w-[7rem] truncate">{p.name}</span>}
               <span className="tabular-nums">{pointsOf(p.id, results)}</span>
               {solo && <span className="text-white/50">pts</span>}

@@ -1,19 +1,44 @@
 import "server-only";
 import { and, eq, sql } from "drizzle-orm";
 import { db } from "@/db/client";
-import { editions, gameSessions, hitOfTheYearPicks, roundSongs, rounds } from "@/db/schema";
+import {
+  editions,
+  gameSessions,
+  hitOfTheYearPicks,
+  roundSongs,
+  rounds,
+} from "@/db/schema";
 import { MAX_PLAYERS } from "@/games/shared/config";
-import { finalScores, pointsFor, validPicks, type PickInput } from "@/games/shared/server/picks";
+import {
+  finalScores,
+  pointsFor,
+  validPicks,
+  type PickInput,
+} from "@/games/shared/server/picks";
 
 const GAME = "hit-of-the-year";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export async function createSession(editionId: string, playerCount: number): Promise<string | null> {
-  if (!Number.isInteger(playerCount) || playerCount < 1 || playerCount > MAX_PLAYERS) return null;
+export async function createSession(
+  editionId: string,
+  playerCount: number,
+): Promise<string | null> {
+  if (
+    !Number.isInteger(playerCount) ||
+    playerCount < 1 ||
+    playerCount > MAX_PLAYERS
+  )
+    return null;
   const [edition] = await db
     .select({ id: editions.id })
     .from(editions)
-    .where(and(eq(editions.id, editionId), eq(editions.gameSlug, GAME), eq(editions.status, "live")));
+    .where(
+      and(
+        eq(editions.id, editionId),
+        eq(editions.gameSlug, GAME),
+        eq(editions.status, "live"),
+      ),
+    );
   if (!edition) return null;
   const [{ total }] = await db
     .select({ total: sql<number>`count(*)::int` })
@@ -21,7 +46,13 @@ export async function createSession(editionId: string, playerCount: number): Pro
     .where(eq(rounds.editionId, editionId));
   const [session] = await db
     .insert(gameSessions)
-    .values({ gameSlug: GAME, editionId, variant: editionId, playerCount, roundsTotal: total })
+    .values({
+      gameSlug: GAME,
+      editionId,
+      variant: editionId,
+      playerCount,
+      roundsTotal: total,
+    })
     .returning({ id: gameSessions.id });
   return session.id;
 }
@@ -31,7 +62,13 @@ async function playingSession(sessionId: string) {
   const [session] = await db
     .select()
     .from(gameSessions)
-    .where(and(eq(gameSessions.id, sessionId), eq(gameSessions.gameSlug, GAME), eq(gameSessions.status, "playing")));
+    .where(
+      and(
+        eq(gameSessions.id, sessionId),
+        eq(gameSessions.gameSlug, GAME),
+        eq(gameSessions.status, "playing"),
+      ),
+    );
   return session ?? null;
 }
 
@@ -39,7 +76,11 @@ async function playingSession(sessionId: string) {
  * Stores the picks of one year. Points are worked out here from the database, not taken
  * from the browser. Sending the same year twice changes nothing.
  */
-export async function recordRound(sessionId: string, year: number, picks: PickInput[]): Promise<"ok" | "invalid"> {
+export async function recordRound(
+  sessionId: string,
+  year: number,
+  picks: PickInput[],
+): Promise<"ok" | "invalid"> {
   const session = await playingSession(sessionId);
   if (!session?.editionId || !Number.isInteger(year)) return "invalid";
   const [round] = await db
@@ -49,7 +90,12 @@ export async function recordRound(sessionId: string, year: number, picks: PickIn
   if (!round) return "invalid";
 
   const songIds = new Set(
-    (await db.select({ id: roundSongs.songId }).from(roundSongs).where(eq(roundSongs.roundId, round.id))).map((r) => r.id),
+    (
+      await db
+        .select({ id: roundSongs.songId })
+        .from(roundSongs)
+        .where(eq(roundSongs.roundId, round.id))
+    ).map((r) => r.id),
   );
   if (!validPicks(picks, session.playerCount, songIds)) return "invalid";
 
@@ -79,17 +125,27 @@ export async function recordRound(sessionId: string, year: number, picks: PickIn
 }
 
 /** Marks a game finished and stores the final scores (no names), worked out from the stored picks. */
-export async function finishSession(sessionId: string): Promise<"ok" | "invalid"> {
+export async function finishSession(
+  sessionId: string,
+): Promise<"ok" | "invalid"> {
   const session = await playingSession(sessionId);
   if (!session) return "invalid";
   const totals = await db
-    .select({ seat: hitOfTheYearPicks.playerSeat, points: sql<number>`sum(${hitOfTheYearPicks.points})::int` })
+    .select({
+      seat: hitOfTheYearPicks.playerSeat,
+      points: sql<number>`sum(${hitOfTheYearPicks.points})::int`,
+    })
     .from(hitOfTheYearPicks)
     .where(eq(hitOfTheYearPicks.sessionId, sessionId))
     .groupBy(hitOfTheYearPicks.playerSeat);
   await db
     .update(gameSessions)
-    .set({ status: "finished", scores: finalScores(session.playerCount, totals), finishedAt: new Date(), lastActivityAt: new Date() })
+    .set({
+      status: "finished",
+      scores: finalScores(session.playerCount, totals),
+      finishedAt: new Date(),
+      lastActivityAt: new Date(),
+    })
     .where(eq(gameSessions.id, sessionId));
   return "ok";
 }

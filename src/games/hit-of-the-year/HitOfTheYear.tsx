@@ -3,6 +3,7 @@
 import { AnimatePresence } from "motion/react";
 import { GlowBackdrop } from "@/components/ui/GlowBackdrop";
 import { GameBar } from "@/games/shared/components/GameBar";
+import { DeezerDock } from "@/games/shared/components/DeezerDock";
 import { GuessRoundScreen } from "@/games/shared/components/GuessRoundScreen";
 import { Timeline } from "@/games/shared/components/Timeline";
 import { standings } from "@/games/shared/lib/scoring";
@@ -42,12 +43,19 @@ function Game({ editions }: { editions: EditionOption[] }) {
   });
   const { screen, round, players } = game;
 
-  const year = screen === "intro" ? firstYear : screen === "results" ? lastYear : (round?.key ?? lastYear);
+  const year =
+    screen === "intro"
+      ? firstYear
+      : screen === "results"
+        ? lastYear
+        : (round?.key ?? lastYear);
   const theme = themeFor(year);
   const inGame = screen !== "intro" && screen !== "results";
 
   const startGame = (gamePlayers = game.players) =>
-    game.start(gamePlayers, editionRounds, () => startSession(editionId, gamePlayers.length));
+    game.start(gamePlayers, editionRounds, () =>
+      startSession(editionId, gamePlayers.length),
+    );
 
   const texts = (r: YearRound): RoundTexts => ({
     overline: themeFor(r.key).label,
@@ -66,14 +74,13 @@ function Game({ editions }: { editions: EditionOption[] }) {
 
       {inGame && (
         <>
+          <DeezerDock player={game.player} />
           <GameBar
             title="Hit of the Year"
             accent={theme.accent}
             players={players}
             results={game.results}
             currentPlayerId={game.currentPlayer?.id ?? null}
-            volume={game.player.volume}
-            onVolumeChange={game.player.setVolume}
             onHome={game.backToIntro}
           />
           <Timeline
@@ -102,9 +109,17 @@ function Game({ editions }: { editions: EditionOption[] }) {
         {screen === "transition" && round && (
           <YearTransition
             key={`transition-${round.key}`}
-            from={game.previousIndex !== null ? game.rounds[game.previousIndex].key : null}
+            from={
+              game.previousIndex !== null
+                ? game.rounds[game.previousIndex].key
+                : null
+            }
             to={round.key}
-            standings={!game.solo && game.results.length > 0 ? standings(players, game.results) : undefined}
+            standings={
+              !game.solo && game.results.length > 0
+                ? standings(players, game.results)
+                : undefined
+            }
             onDone={game.showRound}
           />
         )}

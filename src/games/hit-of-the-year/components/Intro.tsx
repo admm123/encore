@@ -59,12 +59,18 @@ export function Intro({
           {firstYear}–{lastYear}
         </span>
       </motion.h1>
-      <motion.p className="mt-5 max-w-xl text-lg text-white/70" {...appear(0.45)}>
-        Travel through time, year by year. Each year plays 10 songs — guess which one was the
-        biggest hit.
+      <motion.p
+        className="mt-5 max-w-xl text-lg text-white/70"
+        {...appear(0.45)}
+      >
+        Travel through time, year by year. Each year plays 10 songs — guess
+        which one was the biggest hit.
       </motion.p>
 
-      <motion.div className="mt-8 flex w-full flex-col items-center gap-6" {...appear(0.55)}>
+      <motion.div
+        className="mt-8 flex w-full flex-col items-center gap-6"
+        {...appear(0.55)}
+      >
         <EditionPicker editions={editions} selectedId={editionId} />
         <PlayerSetup
           players={players}
@@ -73,7 +79,10 @@ export function Intro({
         />
       </motion.div>
 
-      <motion.div className="mt-6 flex flex-col items-center gap-3" {...appear(0.65)}>
+      <motion.div
+        className="mt-6 flex flex-col items-center gap-3"
+        {...appear(0.65)}
+      >
         <div className="flex flex-col gap-3 sm:flex-row">
           {canResume && (
             <button onClick={onResume} className="btn-primary px-8">
@@ -89,13 +98,20 @@ export function Intro({
           </button>
         </div>
         {canResume && (
-          <p className="text-xs text-white/40">Saved game: {saved!.players.map((p) => p.name).join(", ")}</p>
+          <p className="text-xs text-white/40">
+            Saved game: {saved!.players.map((p) => p.name).join(", ")}
+          </p>
         )}
-        {duplicate && <p className="text-sm text-red-300">Two players have the same name.</p>}
+        {duplicate && (
+          <p className="text-sm text-red-300">
+            Two players have the same name.
+          </p>
+        )}
       </motion.div>
 
       <p className="mt-8 text-xs text-white/40">
-        Song previews: Deezer · Popularity: Deezer plays · Release years: MusicBrainz
+        Song previews: Deezer · Popularity: Deezer plays · Release years:
+        MusicBrainz
       </p>
     </motion.main>
   );

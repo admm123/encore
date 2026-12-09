@@ -1,7 +1,12 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePreviewPlayer } from "@/lib/audio/usePreviewPlayer";
-import { finalizePlayers, loadRememberedNames, makePlayer, rememberNames } from "./lib/players";
+import {
+  finalizePlayers,
+  loadRememberedNames,
+  makePlayer,
+  rememberNames,
+} from "./lib/players";
 import { savedGameStore, type SavedGame } from "./lib/saved-game";
 import { pointsFor, turnOrder } from "./lib/scoring";
 import { picksForStats, type StatsApi } from "./lib/stats";
@@ -30,7 +35,9 @@ export function useGuessGame<R extends GuessRound>({
   const [screen, setScreen] = useState<Screen>("intro");
   const [index, setIndex] = useState(0);
   /** players being set up on the intro screen */
-  const [setupPlayers, setSetupPlayers] = useState<Player[]>(() => [makePlayer(0)]);
+  const [setupPlayers, setSetupPlayers] = useState<Player[]>(() => [
+    makePlayer(0),
+  ]);
   /** players of the running game */
   const [players, setPlayers] = useState<Player[]>([]);
   const [rounds, setRounds] = useState<R[]>([]);
@@ -48,19 +55,25 @@ export function useGuessGame<R extends GuessRound>({
   const sendQueue = useRef<Promise<unknown>>(Promise.resolve());
   const send = (event: (id: string) => Promise<unknown>) => {
     const pending = session.current;
-    sendQueue.current = sendQueue.current.then(() => pending).then((id) => (id ? event(id) : null));
+    sendQueue.current = sendQueue.current
+      .then(() => pending)
+      .then((id) => (id ? event(id) : null));
   };
 
   useEffect(() => {
     setSaved(store.load(variantId));
     const names = loadRememberedNames();
-    if (names.length) setSetupPlayers(names.map((name, seat) => makePlayer(seat, name)));
+    if (names.length)
+      setSetupPlayers(names.map((name, seat) => makePlayer(seat, name)));
   }, [store, variantId]);
 
   const round: R | undefined = rounds[index];
   const solo = players.length === 1;
   const order = players.length ? turnOrder(players, index) : [];
-  const currentPlayer = screen === "round" && picks.length < order.length ? order[picks.length] : null;
+  const currentPlayer =
+    screen === "round" && picks.length < order.length
+      ? order[picks.length]
+      : null;
   const isLast = index + 1 >= rounds.length;
 
   const goTo = useCallback(
@@ -76,14 +89,25 @@ export function useGuessGame<R extends GuessRound>({
   );
 
   /** Start a new game with these players and rounds; `startSession` creates the stats session. */
-  const start = (gamePlayers: Player[], gameRounds: R[], startSession: () => Promise<string | null>) => {
+  const start = (
+    gamePlayers: Player[],
+    gameRounds: R[],
+    startSession: () => Promise<string | null>,
+  ) => {
     const final = finalizePlayers(gamePlayers);
     rememberNames(final);
     setPlayers(final);
     setRounds(gameRounds);
     setResults([]);
     sessionId.current = null;
-    store.store({ variantId, sessionId: null, rounds: gameRounds, index: 0, players: final, results: [] });
+    store.store({
+      variantId,
+      sessionId: null,
+      rounds: gameRounds,
+      index: 0,
+      players: final,
+      results: [],
+    });
     const started = startSession().then((id) => {
       if (session.current !== started) return id; // a newer game was started meanwhile
       sessionId.current = id;
@@ -107,7 +131,14 @@ export function useGuessGame<R extends GuessRound>({
 
   const pick = (song: Song) => {
     if (screen !== "round" || !currentPlayer || !round) return;
-    const roundPicks = [...picks, { playerId: currentPlayer.id, songId: song.id, points: pointsFor(round, song.id) }];
+    const roundPicks = [
+      ...picks,
+      {
+        playerId: currentPlayer.id,
+        songId: song.id,
+        points: pointsFor(round, song.id),
+      },
+    ];
     if (roundPicks.length < players.length) {
       setPicks(roundPicks); // next player's turn
       return;
@@ -116,7 +147,14 @@ export function useGuessGame<R extends GuessRound>({
     const nextResults = [...results, { key: round.key, picks: roundPicks }];
     setPicks(roundPicks);
     setResults(nextResults);
-    store.store({ variantId, sessionId: sessionId.current, rounds, index: index + 1, players, results: nextResults });
+    store.store({
+      variantId,
+      sessionId: sessionId.current,
+      rounds,
+      index: index + 1,
+      players,
+      results: nextResults,
+    });
     const key = round.key;
     send((id) => stats.round(id, key, picksForStats(players, roundPicks)));
     setScreen("reveal");
@@ -166,4 +204,6 @@ export function useGuessGame<R extends GuessRound>({
   };
 }
 
-export type GuessGame<R extends GuessRound> = ReturnType<typeof useGuessGame<R>>;
+export type GuessGame<R extends GuessRound> = ReturnType<
+  typeof useGuessGame<R>
+>;

@@ -7,4 +7,5 @@ const THEMES: Record<string, RoundTheme> = {
   "pop-rock": { a: "#f59e0b", b: "#db2777", accent: "#fbbf24" },
 };
 
-export const themeForGenre = (genreId: string): RoundTheme => THEMES[genreId] ?? THEMES["hardstyle-uptempo"];
+export const themeForGenre = (genreId: string): RoundTheme =>
+  THEMES[genreId] ?? THEMES["hardstyle-uptempo"];

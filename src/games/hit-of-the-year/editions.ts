@@ -14,7 +14,13 @@ export type EditionInfo = {
 export const DEFAULT_EDITION = "cz-sk";
 
 export const EDITIONS: EditionInfo[] = [
-  { id: "cz-sk", name: "Czech & Slovak", flag: "🇨🇿🇸🇰", countries: ["CZ", "SK"], status: "live" },
+  {
+    id: "cz-sk",
+    name: "Czech & Slovak",
+    flag: "🇨🇿🇸🇰",
+    countries: ["CZ", "SK"],
+    status: "live",
+  },
   // the biggest songs worldwide: each year's Billboard Year-End Hot 100, ranked by today's popularity
   { id: "world", name: "World", flag: "🌍", countries: [], status: "live" },
 ];

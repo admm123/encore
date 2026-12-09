@@ -1,5 +1,10 @@
 /** Colours and label of each decade: the page background shifts as you travel through time. */
-export type DecadeTheme = { label: string; a: string; b: string; accent: string };
+export type DecadeTheme = {
+  label: string;
+  a: string;
+  b: string;
+  accent: string;
+};
 
 const THEMES: Record<number, DecadeTheme> = {
   1970: { label: "The '70s", a: "#f59e0b", b: "#9a3412", accent: "#fbbf24" },

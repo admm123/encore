@@ -5,7 +5,11 @@ import { bestPoints } from "../lib/scoring";
 import type { GuessRound, RoundResult } from "../types";
 
 const colorFor = (points: number) =>
-  points >= POINTS.top ? "#22c55e" : points >= POINTS.second ? "#f59e0b" : "#ef4444";
+  points >= POINTS.top
+    ? "#22c55e"
+    : points >= POINTS.second
+      ? "#f59e0b"
+      : "#ef4444";
 
 /**
  * One bar per round: green = someone found the top song, amber = best was the #2, red = missed.
@@ -33,12 +37,20 @@ export function Timeline({
           const label = marker?.(r, i);
           return (
             <div key={r.key} className="relative flex flex-1 justify-center">
-              {label && <span className="absolute -top-4 text-[10px] font-semibold text-white/40">{label}</span>}
+              {label && (
+                <span className="absolute -top-4 text-[10px] font-semibold text-white/40">
+                  {label}
+                </span>
+              )}
               <motion.div
                 layout
                 className="h-2 w-full rounded-full"
                 animate={{
-                  backgroundColor: result ? colorFor(bestPoints(result)) : current ? accent : "rgba(255,255,255,0.12)",
+                  backgroundColor: result
+                    ? colorFor(bestPoints(result))
+                    : current
+                      ? accent
+                      : "rgba(255,255,255,0.12)",
                   scaleY: current ? 2 : 1,
                 }}
                 transition={{ duration: 0.4 }}

@@ -18,6 +18,9 @@ export async function getGenres(): Promise<GenreOption[]> {
 }
 
 export async function isLiveGenre(id: string): Promise<boolean> {
-  const [g] = await db.select({ status: mostPlayedGenres.status }).from(mostPlayedGenres).where(eq(mostPlayedGenres.id, id));
+  const [g] = await db
+    .select({ status: mostPlayedGenres.status })
+    .from(mostPlayedGenres)
+    .where(eq(mostPlayedGenres.id, id));
   return g?.status === "live";
 }

@@ -20,10 +20,14 @@ export function YearTransition({
   onDone: () => void;
 }) {
   const theme = themeFor(to);
-  const newDecade = from === null || Math.floor(from / 10) !== Math.floor(to / 10);
+  const newDecade =
+    from === null || Math.floor(from / 10) !== Math.floor(to / 10);
   useEffect(() => {
     const showsStandings = !!standings?.length;
-    const t = setTimeout(onDone, (newDecade ? 2100 : 1500) + (showsStandings ? 800 : 0));
+    const t = setTimeout(
+      onDone,
+      (newDecade ? 2100 : 1500) + (showsStandings ? 800 : 0),
+    );
     return () => clearTimeout(t);
   }, [onDone, newDecade, standings]);
 
@@ -63,7 +67,11 @@ export function YearTransition({
         {digits.map((d, i) => {
           const changed = fromDigits[i] !== d;
           return (
-            <span key={i} className="relative inline-block overflow-hidden" style={{ height: "1em" }}>
+            <span
+              key={i}
+              className="relative inline-block overflow-hidden"
+              style={{ height: "1em" }}
+            >
               {changed ? (
                 <>
                   {fromDigits[i] && (
@@ -71,7 +79,11 @@ export function YearTransition({
                       className="absolute inset-0 text-white/40"
                       initial={{ y: "0%" }}
                       animate={{ y: "-110%" }}
-                      transition={{ delay: 0.15 + i * 0.08, duration: 0.55, ease: [0.7, 0, 0.3, 1] }}
+                      transition={{
+                        delay: 0.15 + i * 0.08,
+                        duration: 0.55,
+                        ease: [0.7, 0, 0.3, 1],
+                      }}
                     >
                       {fromDigits[i]}
                     </motion.span>
@@ -80,7 +92,11 @@ export function YearTransition({
                     className="inline-block"
                     initial={{ y: "110%" }}
                     animate={{ y: "0%" }}
-                    transition={{ delay: 0.15 + i * 0.08, duration: 0.55, ease: [0.7, 0, 0.3, 1] }}
+                    transition={{
+                      delay: 0.15 + i * 0.08,
+                      duration: 0.55,
+                      ease: [0.7, 0, 0.3, 1],
+                    }}
                   >
                     {d}
                   </motion.span>

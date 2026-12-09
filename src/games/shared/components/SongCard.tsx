@@ -12,7 +12,9 @@ function useArtistImage(trackId: number) {
   const [img, setImg] = useState<string | null>(null);
   useEffect(() => {
     let live = true;
-    fetchTrackMeta(trackId).then((m) => live && setImg(m.artistPic || m.cover || null));
+    fetchTrackMeta(trackId).then(
+      (m) => live && setImg(m.artistPic || m.cover || null),
+    );
     return () => {
       live = false;
     };
@@ -81,7 +83,13 @@ export function SongCard({
           ? isHit
             ? { opacity: 1, y: 0, scale: [1, 1.04, 1.02], rotateX: 0 }
             : wrongPick
-              ? { opacity: 1, y: 0, scale: 1, rotateX: 0, x: [0, -10, 10, -6, 6, 0] }
+              ? {
+                  opacity: 1,
+                  y: 0,
+                  scale: 1,
+                  rotateX: 0,
+                  x: [0, -10, 10, -6, 6, 0],
+                }
               : runnerUpShown
                 ? { opacity: 1, y: 0, scale: 1, rotateX: 0 }
                 : { opacity: 0.35, y: 0, scale: 0.98, rotateX: 0 }
@@ -108,14 +116,17 @@ export function SongCard({
             : runnerUpShown
               ? "border-amber-400/70 bg-amber-500/10"
               : playing
-              ? "bg-white/12"
-              : "border-white/10 bg-white/[0.06] hover:border-white/25 hover:bg-white/10"
+                ? "bg-white/12"
+                : "border-white/10 bg-white/[0.06] hover:border-white/25 hover:bg-white/10"
       }`}
     >
       {(playing || paused) && (
         <div
           className="absolute bottom-0 left-0 h-[3px]"
-          style={{ width: `${player.progress * 100}%`, backgroundColor: accent }}
+          style={{
+            width: `${player.progress * 100}%`,
+            backgroundColor: accent,
+          }}
         />
       )}
 
@@ -136,25 +147,49 @@ export function SongCard({
         )}
         <span
           className={`absolute inset-0 flex items-center justify-center bg-black/40 text-2xl transition-opacity ${
-            playing || paused || loading ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+            playing || paused || loading
+              ? "opacity-100"
+              : "opacity-0 group-hover:opacity-100"
           }`}
         >
-          {loading ? <Spinner /> : playing ? <Equalizer /> : paused ? "▶" : failed ? "🔇" : "▶"}
+          {loading ? (
+            <Spinner />
+          ) : playing ? (
+            <Equalizer />
+          ) : paused ? (
+            "▶"
+          ) : failed ? (
+            "🔇"
+          ) : (
+            "▶"
+          )}
         </span>
       </button>
 
       <button onClick={onPlay} className="relative min-w-0 flex-1 text-left">
         <div className="flex items-center gap-2 text-xs font-semibold text-white/50">
           <span className="tabular-nums">#{number}</span>
-          {song.country && <span title={song.country}>{flagOf(song.country)}</span>}
-          {revealed && isHit && <span className="text-green-300">{topBadge}</span>}
-          {runnerUpShown && <span className="text-amber-300">{secondBadge}</span>}
+          {song.country && (
+            <span title={song.country}>{flagOf(song.country)}</span>
+          )}
+          {revealed && isHit && (
+            <span className="text-green-300">{topBadge}</span>
+          )}
+          {runnerUpShown && (
+            <span className="text-amber-300">{secondBadge}</span>
+          )}
           {solo && wrongPick && <span className="text-red-300">Your pick</span>}
           {failed && <span className="text-white/40">preview unavailable</span>}
         </div>
-        <div className="truncate text-base font-bold leading-tight sm:text-lg">{song.title}</div>
+        <div className="truncate text-base font-bold leading-tight sm:text-lg">
+          {song.title}
+        </div>
         <div className="truncate text-sm text-white/60">{song.artist}</div>
-        {revealed && note && <div className="mt-0.5 text-xs font-semibold text-white/80">{note}</div>}
+        {revealed && note && (
+          <div className="mt-0.5 text-xs font-semibold text-white/80">
+            {note}
+          </div>
+        )}
         {/* who picked this song (multiplayer: picks are visible to everyone) */}
         {!solo && picked && (
           <div className="mt-1 flex flex-wrap gap-1">
@@ -172,6 +207,17 @@ export function SongCard({
           </div>
         )}
       </button>
+
+      {revealed && (
+        <a
+          href={`https://www.deezer.com/track/${song.id}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="shrink-0 rounded-full border border-white/15 px-3 py-1.5 text-xs font-semibold text-white/70 transition hover:border-white/40 hover:text-white"
+        >
+          Listen on Deezer ↗
+        </a>
+      )}
 
       <AnimatePresence>
         {!revealed && canPick && (

@@ -2,18 +2,32 @@ import "server-only";
 import { and, eq, sql } from "drizzle-orm";
 import { db } from "@/db/client";
 import { gameSessions, mostPlayedPicks, mostPlayedRounds } from "@/db/schema";
-import { finalScores, pointsFor, validPicks, type PickInput } from "@/games/shared/server/picks";
+import {
+  finalScores,
+  pointsFor,
+  validPicks,
+  type PickInput,
+} from "@/games/shared/server/picks";
 import type { MostPlayedRound } from "../types";
 
 const GAME = "most-played";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** Stores a new game with the rounds it was dealt, so picks can be checked later. */
-export async function createSession(genreId: string, playerCount: number, rounds: MostPlayedRound[]): Promise<string> {
+export async function createSession(
+  genreId: string,
+  playerCount: number,
+  rounds: MostPlayedRound[],
+): Promise<string> {
   return db.transaction(async (tx) => {
     const [session] = await tx
       .insert(gameSessions)
-      .values({ gameSlug: GAME, variant: genreId, playerCount, roundsTotal: rounds.length })
+      .values({
+        gameSlug: GAME,
+        variant: genreId,
+        playerCount,
+        roundsTotal: rounds.length,
+      })
       .returning({ id: gameSessions.id });
     await tx.insert(mostPlayedRounds).values(
       rounds.map((r) => ({
@@ -34,19 +48,38 @@ async function playingSession(sessionId: string) {
   const [session] = await db
     .select()
     .from(gameSessions)
-    .where(and(eq(gameSessions.id, sessionId), eq(gameSessions.gameSlug, GAME), eq(gameSessions.status, "playing")));
+    .where(
+      and(
+        eq(gameSessions.id, sessionId),
+        eq(gameSessions.gameSlug, GAME),
+        eq(gameSessions.status, "playing"),
+      ),
+    );
   return session ?? null;
 }
 
 /** Stores the picks of one round; points come from the dealt round, not from the browser. */
-export async function recordRound(sessionId: string, roundNumber: number, picks: PickInput[]): Promise<"ok" | "invalid"> {
+export async function recordRound(
+  sessionId: string,
+  roundNumber: number,
+  picks: PickInput[],
+): Promise<"ok" | "invalid"> {
   const session = await playingSession(sessionId);
   if (!session || !Number.isInteger(roundNumber)) return "invalid";
   const [round] = await db
     .select()
     .from(mostPlayedRounds)
-    .where(and(eq(mostPlayedRounds.sessionId, sessionId), eq(mostPlayedRounds.roundNumber, roundNumber)));
-  if (!round || !validPicks(picks, session.playerCount, new Set(round.trackIds))) return "invalid";
+    .where(
+      and(
+        eq(mostPlayedRounds.sessionId, sessionId),
+        eq(mostPlayedRounds.roundNumber, roundNumber),
+      ),
+    );
+  if (
+    !round ||
+    !validPicks(picks, session.playerCount, new Set(round.trackIds))
+  )
+    return "invalid";
 
   await db.transaction(async (tx) => {
     await tx
@@ -73,17 +106,27 @@ export async function recordRound(sessionId: string, roundNumber: number, picks:
   return "ok";
 }
 
-export async function finishSession(sessionId: string): Promise<"ok" | "invalid"> {
+export async function finishSession(
+  sessionId: string,
+): Promise<"ok" | "invalid"> {
   const session = await playingSession(sessionId);
   if (!session) return "invalid";
   const totals = await db
-    .select({ seat: mostPlayedPicks.playerSeat, points: sql<number>`sum(${mostPlayedPicks.points})::int` })
+    .select({
+      seat: mostPlayedPicks.playerSeat,
+      points: sql<number>`sum(${mostPlayedPicks.points})::int`,
+    })
     .from(mostPlayedPicks)
     .where(eq(mostPlayedPicks.sessionId, sessionId))
     .groupBy(mostPlayedPicks.playerSeat);
   await db
     .update(gameSessions)
-    .set({ status: "finished", scores: finalScores(session.playerCount, totals), finishedAt: new Date(), lastActivityAt: new Date() })
+    .set({
+      status: "finished",
+      scores: finalScores(session.playerCount, totals),
+      finishedAt: new Date(),
+      lastActivityAt: new Date(),
+    })
     .where(eq(gameSessions.id, sessionId));
   return "ok";
 }

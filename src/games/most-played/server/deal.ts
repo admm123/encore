@@ -6,7 +6,13 @@ import { shuffle } from "@/lib/random";
 import { SONGS_PER_ROUND } from "../config";
 import type { Measure, MostPlayedRound } from "../types";
 
-type PoolTrack = { id: number; artist: string; title: string; deezerRank: number; listens: number | null };
+type PoolTrack = {
+  id: number;
+  artist: string;
+  title: string;
+  deezerRank: number;
+  listens: number | null;
+};
 
 // The pool of a genre changes only when the seed runs: keep it in memory for a few minutes.
 const POOL_TTL_MS = 5 * 60_000;
@@ -48,10 +54,15 @@ const mainArtist = (t: PoolTrack) => t.artist.split(" & ")[0].toLowerCase();
  * A round is ranked by ListenBrainz listens when all 10 songs have them, otherwise by Deezer popularity,
  * and only rounds with a clear #1 and #2 (no ties) are used.
  */
-export async function dealRounds(genreId: string, count: number, recentlySeen: number[]): Promise<MostPlayedRound[]> {
+export async function dealRounds(
+  genreId: string,
+  count: number,
+  recentlySeen: number[],
+): Promise<MostPlayedRound[]> {
   const all = await pool(genreId);
   const needed = count * SONGS_PER_ROUND;
-  if (all.length < needed * 2) throw new Error(`genre ${genreId} has too few songs`);
+  if (all.length < needed * 2)
+    throw new Error(`genre ${genreId} has too few songs`);
 
   // Real play counts beat popularity scores: when enough songs have ListenBrainz listens, deal
   // only those, so every round can be ranked by listens (a round needs them for all 10 songs).
@@ -65,19 +76,29 @@ export async function dealRounds(genreId: string, count: number, recentlySeen: n
 
   const tiers = TIERS.map((tier, i) => {
     const from = Math.floor((i === 0 ? 0 : TIERS[i - 1].upTo) * usable.length);
-    return { take: tier.take, tracks: shuffle(usable.slice(from, Math.floor(tier.upTo * usable.length))) };
+    return {
+      take: tier.take,
+      tracks: shuffle(
+        usable.slice(from, Math.floor(tier.upTo * usable.length)),
+      ),
+    };
   });
   const used = new Set<number>();
 
   const rounds: MostPlayedRound[] = [];
-  for (let attempt = 0; rounds.length < count && attempt < count * 20; attempt++) {
+  for (
+    let attempt = 0;
+    rounds.length < count && attempt < count * 20;
+    attempt++
+  ) {
     const artists = new Set<string>();
     const songs: PoolTrack[] = [];
     for (const tier of tiers) {
       let taken = 0;
       for (const t of tier.tracks) {
         if (taken === tier.take) break;
-        if (used.has(t.id) || songs.includes(t) || artists.has(mainArtist(t))) continue;
+        if (used.has(t.id) || songs.includes(t) || artists.has(mainArtist(t)))
+          continue;
         songs.push(t);
         artists.add(mainArtist(t));
         taken++;
@@ -85,10 +106,16 @@ export async function dealRounds(genreId: string, count: number, recentlySeen: n
     }
     if (songs.length < SONGS_PER_ROUND) break;
 
-    const measure: Measure = songs.every((s) => s.listens) ? "listenbrainz" : "deezer";
-    const value = (s: PoolTrack) => (measure === "listenbrainz" ? s.listens! : s.deezerRank);
+    const measure: Measure = songs.every((s) => s.listens)
+      ? "listenbrainz"
+      : "deezer";
+    const value = (s: PoolTrack) =>
+      measure === "listenbrainz" ? s.listens! : s.deezerRank;
     const ranked = [...songs].sort((a, b) => value(b) - value(a));
-    if (value(ranked[0]) === value(ranked[1]) || value(ranked[1]) === value(ranked[2])) {
+    if (
+      value(ranked[0]) === value(ranked[1]) ||
+      value(ranked[1]) === value(ranked[2])
+    ) {
       // a tie: put the songs back in a different order and try again
       for (const tier of tiers) tier.tracks = shuffle(tier.tracks);
       continue;
@@ -96,13 +123,18 @@ export async function dealRounds(genreId: string, count: number, recentlySeen: n
     for (const s of songs) used.add(s.id);
     rounds.push({
       key: rounds.length + 1,
-      songs: shuffle(songs).map((s) => ({ id: s.id, artist: s.artist, title: s.title })),
+      songs: shuffle(songs).map((s) => ({
+        id: s.id,
+        artist: s.artist,
+        title: s.title,
+      })),
       topId: ranked[0].id,
       secondId: ranked[1].id,
       measure,
       values: Object.fromEntries(songs.map((s) => [s.id, value(s)])),
     });
   }
-  if (rounds.length < count) throw new Error(`could only deal ${rounds.length}/${count} rounds`);
+  if (rounds.length < count)
+    throw new Error(`could only deal ${rounds.length}/${count} rounds`);
   return rounds;
 }

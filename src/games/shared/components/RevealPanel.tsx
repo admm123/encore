@@ -8,10 +8,26 @@ import type { GuessRound, Pick, Player } from "../types";
 import { PlayerTag } from "./PlayerTag";
 
 const STYLES = {
-  hit: { panel: "border-green-400/40 bg-green-950/80", bar: "bg-green-400", text: "text-green-300" },
-  runnerUp: { panel: "border-amber-400/40 bg-amber-950/80", bar: "bg-amber-400", text: "text-amber-300" },
-  miss: { panel: "border-red-400/40 bg-red-950/80", bar: "bg-red-400", text: "text-red-300" },
-  group: { panel: "border-white/15 bg-[#121220]/90", bar: "bg-white/60", text: "text-white" },
+  hit: {
+    panel: "border-green-400/40 bg-green-950/80",
+    bar: "bg-green-400",
+    text: "text-green-300",
+  },
+  runnerUp: {
+    panel: "border-amber-400/40 bg-amber-950/80",
+    bar: "bg-amber-400",
+    text: "text-amber-300",
+  },
+  miss: {
+    panel: "border-red-400/40 bg-red-950/80",
+    bar: "bg-red-400",
+    text: "text-red-300",
+  },
+  group: {
+    panel: "border-white/15 bg-[#121220]/90",
+    bar: "bg-white/60",
+    text: "text-white",
+  },
 };
 
 /** Slides up once everyone picked: the round's top song, who scored what, then moves on by itself. */
@@ -43,7 +59,9 @@ export function RevealPanel({
 
   const [cover, setCover] = useState<string | null>(null);
   useEffect(() => {
-    fetchTrackMeta(hit.id).then((m) => setCover(m.coverBig || m.cover || m.artistPic || null));
+    fetchTrackMeta(hit.id).then((m) =>
+      setCover(m.coverBig || m.cover || m.artistPic || null),
+    );
   }, [hit.id]);
 
   // move on to the next round automatically; unmounting cancels the timer
@@ -97,15 +115,26 @@ export function RevealPanel({
           </motion.div>
           <div className="min-w-0 flex-1">
             <p className={`text-lg font-extrabold ${style.text}`}>{headline}</p>
-            {solo && <p className="text-sm text-white/60">{texts.revealTitle}:</p>}
+            {solo && (
+              <p className="text-sm text-white/60">{texts.revealTitle}:</p>
+            )}
             <p className="truncate text-lg font-bold">
-              👑 {hit.title} <span className="font-normal text-white/60">— {hit.artist}</span>
-              {hitNote && <span className="ml-2 text-sm font-semibold text-white/80">{hitNote}</span>}
+              👑 {hit.title}{" "}
+              <span className="font-normal text-white/60">— {hit.artist}</span>
+              {hitNote && (
+                <span className="ml-2 text-sm font-semibold text-white/80">
+                  {hitNote}
+                </span>
+              )}
             </p>
             {runnerUp && (
               <p className="truncate text-sm text-white/60">
                 🥈 #2: {runnerUp.title} — {runnerUp.artist}
-                {runnerUpNote && <span className="ml-2 font-semibold text-white/70">{runnerUpNote}</span>}
+                {runnerUpNote && (
+                  <span className="ml-2 font-semibold text-white/70">
+                    {runnerUpNote}
+                  </span>
+                )}
               </p>
             )}
           </div>
@@ -122,7 +151,8 @@ export function RevealPanel({
         {!solo && (
           <div className="mt-3 flex flex-wrap gap-2 border-t border-white/10 pt-3">
             {players.map((p, i) => {
-              const points = picks.find((x) => x.playerId === p.id)?.points ?? 0;
+              const points =
+                picks.find((x) => x.playerId === p.id)?.points ?? 0;
               return (
                 <motion.span
                   key={p.id}
@@ -134,7 +164,11 @@ export function RevealPanel({
                   <PlayerTag player={p} className="max-w-[8rem]" />
                   <span
                     className={
-                      points === POINTS.top ? "text-green-300" : points === POINTS.second ? "text-amber-300" : "text-white/40"
+                      points === POINTS.top
+                        ? "text-green-300"
+                        : points === POINTS.second
+                          ? "text-amber-300"
+                          : "text-white/40"
                     }
                   >
                     +{points}

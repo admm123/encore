@@ -33,7 +33,9 @@ export function RoundsProvider({
     }),
     [editionId, rounds],
   );
-  return <RoundsContext.Provider value={value}>{children}</RoundsContext.Provider>;
+  return (
+    <RoundsContext.Provider value={value}>{children}</RoundsContext.Provider>
+  );
 }
 
 export function useRounds(): RoundsData {

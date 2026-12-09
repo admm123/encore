@@ -4,6 +4,7 @@ import { AnimatePresence } from "motion/react";
 import { useState } from "react";
 import { GlowBackdrop } from "@/components/ui/GlowBackdrop";
 import { GameBar } from "@/games/shared/components/GameBar";
+import { DeezerDock } from "@/games/shared/components/DeezerDock";
 import { GuessRoundScreen } from "@/games/shared/components/GuessRoundScreen";
 import { Timeline } from "@/games/shared/components/Timeline";
 import { standings } from "@/games/shared/lib/scoring";
@@ -84,14 +85,13 @@ export default function MostPlayed({
 
       {inGame && (
         <>
+          <DeezerDock player={game.player} />
           <GameBar
             title="Most Played"
             accent={theme.accent}
             players={players}
             results={game.results}
             currentPlayerId={game.currentPlayer?.id ?? null}
-            volume={game.player.volume}
-            onVolumeChange={game.player.setVolume}
             onHome={game.backToIntro}
           />
           <Timeline

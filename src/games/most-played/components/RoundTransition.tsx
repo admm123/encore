@@ -48,7 +48,9 @@ export function RoundTransition({
         transition={{ type: "spring", damping: 14, stiffness: 160, delay: 0.1 }}
       >
         <span style={{ textShadow: `0 0 60px ${theme.accent}` }}>{round}</span>
-        <span className="ml-5 text-[8vw] tracking-normal text-white/30 sm:text-6xl">/ {total}</span>
+        <span className="ml-5 text-[8vw] tracking-normal text-white/30 sm:text-6xl">
+          / {total}
+        </span>
       </motion.div>
       <motion.p
         className="mt-4 text-white/60"

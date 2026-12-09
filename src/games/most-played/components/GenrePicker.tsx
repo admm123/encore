@@ -3,14 +3,27 @@ import Link from "next/link";
 import type { GenreOption } from "../types";
 
 /** The genre to play. Choosing one reloads the page with ?genre=<id>; genres without songs show as "soon". */
-export function GenrePicker({ genres, selectedId }: { genres: GenreOption[]; selectedId: string }) {
+export function GenrePicker({
+  genres,
+  selectedId,
+}: {
+  genres: GenreOption[];
+  selectedId: string;
+}) {
   return (
     <div className="w-full max-w-xl">
-      <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white/40">Genre</p>
-      <div className="mt-3 flex flex-wrap justify-center gap-2" role="radiogroup" aria-label="Genre">
+      <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white/40">
+        Genre
+      </p>
+      <div
+        className="mt-3 flex flex-wrap justify-center gap-2"
+        role="radiogroup"
+        aria-label="Genre"
+      >
         {genres.map((g) => {
           const selected = g.id === selectedId;
-          const base = "flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition";
+          const base =
+            "flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition";
           const body = (
             <>
               <span className="text-base">{g.emoji}</span>
@@ -45,7 +58,9 @@ export function GenrePicker({ genres, selectedId }: { genres: GenreOption[]; sel
               role="radio"
               aria-checked={selected}
               className={`${base} ${
-                selected ? "border-white bg-white text-black" : "border-white/20 text-white/80 hover:border-white/50 hover:text-white"
+                selected
+                  ? "border-white bg-white text-black"
+                  : "border-white/20 text-white/80 hover:border-white/50 hover:text-white"
               }`}
             >
               {body}

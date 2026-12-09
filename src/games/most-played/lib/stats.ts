@@ -5,7 +5,12 @@ import type { Deal } from "../types";
 const BASE = "/api/games/most-played";
 
 /** Deals a fresh game. Unlike stats calls this one must work: it throws when it can't. */
-export async function deal(genreId: string, rounds: number, playerCount: number, recentlySeen: number[]): Promise<Deal> {
+export async function deal(
+  genreId: string,
+  rounds: number,
+  playerCount: number,
+  recentlySeen: number[],
+): Promise<Deal> {
   const res = await fetch(`${BASE}/deal`, {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -17,6 +22,7 @@ export async function deal(genreId: string, rounds: number, playerCount: number,
 
 /** Anonymous stats of Most Played (round key = round number). */
 export const mostPlayedStats: StatsApi = {
-  round: (sessionId, round, picks) => postEvent(`${BASE}/sessions/${sessionId}/rounds`, { round, picks }),
+  round: (sessionId, round, picks) =>
+    postEvent(`${BASE}/sessions/${sessionId}/rounds`, { round, picks }),
   finish: (sessionId) => postEvent(`${BASE}/sessions/${sessionId}/finish`, {}),
 };

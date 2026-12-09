@@ -1,154 +1,81 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { fetchTrackMeta } from "@/lib/deezer";
 import { reportPreviewFailure } from "@/lib/tracking/client";
 
-/** Errors that mean "the browser refused or we interrupted", not "this preview is broken". */
-const NOT_A_BROKEN_PREVIEW = new Set(["NotAllowedError", "AbortError"]);
-
-/** The player's volume (0–1) is remembered in the browser, for every game. */
-const VOLUME_KEY = "encore:volume";
-const DEFAULT_VOLUME = 0.8;
-const FADE_STEPS = 10;
-const FADE_STEP_MS = 50;
-
-function loadVolume(): number {
-  try {
-    const v = Number(localStorage.getItem(VOLUME_KEY));
-    return localStorage.getItem(VOLUME_KEY) !== null && v >= 0 && v <= 1 ? v : DEFAULT_VOLUME;
-  } catch {
-    return DEFAULT_VOLUME;
-  }
-}
+/**
+ * One shared player for Deezer's 30 s previews, played through the official Deezer Widget
+ * (Deezer's terms only allow sound through their widget). The widget is shown by
+ * <DeezerDock player={…} />; this hook drives it:
+ * - a new song = a new widget with autoplay (allowed once the visitor clicked something on the page)
+ * - pause / resume = the widget's own postMessage commands ({action: "play" | "pause"})
+ * - the widget reports {action: "play"} / {action: "pause"}; a pause near the end of the 30 s means
+ *   the preview finished. The widget can't seek or change volume, so every song starts at its
+ *   beginning, and playing time is counted here.
+ */
+export const WIDGET_ORIGIN = "https://widget.deezer.com";
+const PREVIEW_MS = 30_000;
+/** a pause reported this close to the end of the preview = the song finished */
+const END_MARGIN_MS = 2_000;
+/** a widget that hasn't started playing by then won't (no preview, or the browser blocked it) */
+const START_TIMEOUT_MS = 8_000;
 
 export type PlayOptions = {
-  /** where to start, as a fraction of the 30 s clip (0 = beginning, 0.4 = middle-ish) */
+  /** kept for callers; the widget can't start in the middle, so songs always start at the beginning */
   startAt?: number;
-  /** play only this long (counted in playing time, so a pause doesn't use it up), then fade out */
+  /** play only this long (playing time: a pause doesn't use it up), then stop */
   playFor?: number;
   /** called when the song finishes (end of the preview, or end of `playFor`) */
   onEnded?: () => void;
 };
 
-/**
- * One shared player for Deezer previews: only one preview plays at a time.
- * A song can be paused and resumed where it was (`pausedId`).
- */
+type Current = {
+  id: number;
+  onEnded: (() => void) | null;
+  playFor: number | null;
+  /** ms played before the last (re)start */
+  playedBefore: number;
+  /** when it last started playing (Date.now()), null while not playing */
+  startedAt: number | null;
+  /** resolves play()'s promise once sound starts (or with false if it doesn't) */
+  onStart: ((started: boolean) => void) | null;
+};
+
 export function usePreviewPlayer() {
-  const audio = useRef<HTMLAudioElement | null>(null);
+  const frame = useRef<HTMLIFrameElement | null>(null);
+  /** the song in the widget; `nonce` makes a fresh widget even for the same song */
+  const [widget, setWidget] = useState<{
+    trackId: number;
+    nonce: number;
+  } | null>(null);
   const [playingId, setPlayingId] = useState<number | null>(null);
   const [pausedId, setPausedId] = useState<number | null>(null);
   const [loadingId, setLoadingId] = useState<number | null>(null);
   const [progress, setProgress] = useState(0);
   const [failed, setFailed] = useState<Set<number>>(new Set());
-  const reqToken = useRef(0);
-  const [volume, setVolumeState] = useState(DEFAULT_VOLUME);
-  /** the volume the user chose (a fade-out lowers the audio element's volume only for a moment) */
-  const volumeRef = useRef(DEFAULT_VOLUME);
-  /** what the current song does when it ends, and where its `playFor` clip ends (seconds) */
-  const current = useRef<{ onEnded: (() => void) | null; clipEnd: number | null; fading: boolean }>({
-    onEnded: null,
-    clipEnd: null,
-    fading: false,
-  });
+  const current = useRef<Current | null>(null);
+  const nonce = useRef(0);
+  const startTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const setVolume = useCallback((v: number) => {
-    const next = Math.min(1, Math.max(0, v));
-    volumeRef.current = next;
-    setVolumeState(next);
-    if (audio.current) audio.current.volume = next;
-    try {
-      localStorage.setItem(VOLUME_KEY, String(next));
-    } catch {}
-  }, []);
-
-  /** The current song is over: reset and tell whoever started it. */
-  const finish = useCallback(() => {
-    const done = current.current.onEnded;
-    current.current = { onEnded: null, clipEnd: null, fading: false };
-    setPlayingId(null);
-    setPausedId(null);
-    setProgress(0);
-    done?.();
-  }, []);
-
-  useEffect(() => {
-    const a = new Audio();
-    const saved = loadVolume();
-    volumeRef.current = saved;
-    setVolumeState(saved);
-    a.volume = saved;
-    audio.current = a;
-    const onTime = () => {
-      setProgress(a.duration ? a.currentTime / a.duration : 0);
-      const c = current.current;
-      if (c.clipEnd === null || c.fading || a.currentTime < c.clipEnd) return;
-      // end of the clip: fade out, then stop
-      c.fading = true;
-      const token = reqToken.current;
-      let step = 0;
-      const iv = setInterval(() => {
-        if (token !== reqToken.current) {
-          // something else started meanwhile
-          clearInterval(iv);
-          a.volume = volumeRef.current;
-          return;
-        }
-        step++;
-        a.volume = Math.max(0, volumeRef.current * (1 - step / FADE_STEPS));
-        if (step >= FADE_STEPS) {
-          clearInterval(iv);
-          a.pause();
-          a.volume = volumeRef.current;
-          finish();
-        }
-      }, FADE_STEP_MS);
-    };
-    const onEnd = () => finish();
-    a.addEventListener("timeupdate", onTime);
-    a.addEventListener("ended", onEnd);
-    return () => {
-      a.pause();
-      a.removeEventListener("timeupdate", onTime);
-      a.removeEventListener("ended", onEnd);
-    };
-  }, [finish]);
-
-  const stop = useCallback(() => {
-    reqToken.current++;
-    current.current = { onEnded: null, clipEnd: null, fading: false };
-    const a = audio.current;
-    if (a) {
-      a.pause();
-      a.volume = volumeRef.current;
-    }
-    setPlayingId(null);
-    setPausedId(null);
-    setLoadingId(null);
-    setProgress(0);
-  }, []);
-
-  /** Pause the playing song; `resume` continues it where it was. */
-  const pause = useCallback(() => {
-    const a = audio.current;
-    if (!a || playingId === null || current.current.fading) return;
-    a.pause();
-    setPausedId(playingId);
-    setPlayingId(null);
-  }, [playingId]);
-
-  const resume = useCallback(async () => {
-    const a = audio.current;
-    if (!a || pausedId === null) return;
-    const id = pausedId;
-    setPausedId(null);
-    try {
-      await a.play();
-      setPlayingId(id);
-    } catch {
-      setPausedId(id); // the browser refused: stay paused
-    }
-  }, [pausedId]);
+  const send = useCallback(
+    (action: "play" | "pause") =>
+      frame.current?.contentWindow?.postMessage({ action }, WIDGET_ORIGIN),
+    [],
+  );
+  /**
+   * Pause the widget, and again shortly after: the widget reports "play" a moment before its sound
+   * really starts, and a pause in that moment is overridden when it does. `stillWanted` says
+   * whether we still want silence by then.
+   */
+  const silence = useCallback(
+    (stillWanted: () => boolean) => {
+      send("pause");
+      for (const ms of [400, 1200])
+        setTimeout(() => stillWanted() && send("pause"), ms);
+    },
+    [send],
+  );
+  const played = (c: Current) =>
+    c.playedBefore + (c.startedAt === null ? 0 : Date.now() - c.startedAt);
 
   const markFailed = useCallback((id: number, isFailed: boolean) => {
     setFailed((f) => {
@@ -160,72 +87,149 @@ export function usePreviewPlayer() {
     });
   }, []);
 
+  /** Forget the current song (without calling its onEnded); the widget stays, paused. */
+  const reset = useCallback(() => {
+    if (startTimer.current) clearTimeout(startTimer.current);
+    current.current?.onStart?.(false);
+    current.current = null;
+    setPlayingId(null);
+    setPausedId(null);
+    setLoadingId(null);
+    setProgress(0);
+  }, []);
+
+  /** The current song is over: reset and tell whoever started it. */
+  const finish = useCallback(() => {
+    const done = current.current?.onEnded;
+    const after = nonce.current;
+    silence(() => current.current === null && nonce.current === after);
+    reset();
+    done?.();
+  }, [reset, silence]);
+
+  // messages from the widget
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (
+        e.origin !== WIDGET_ORIGIN ||
+        e.source !== frame.current?.contentWindow
+      )
+        return;
+      const c = current.current;
+      if (!c) return;
+      const action = (e.data as { action?: string } | null)?.action;
+      if (action === "play" && c.startedAt === null) {
+        if (startTimer.current) clearTimeout(startTimer.current);
+        c.startedAt = Date.now();
+        c.onStart?.(true);
+        c.onStart = null;
+        setLoadingId(null);
+        setPausedId(null);
+        setPlayingId(c.id);
+        markFailed(c.id, false);
+      } else if (action === "pause" && c.startedAt !== null) {
+        const ms = played(c);
+        c.playedBefore = ms;
+        c.startedAt = null;
+        if (ms >= PREVIEW_MS - END_MARGIN_MS) return finish();
+        // paused with the widget's own button
+        setPlayingId(null);
+        setPausedId(c.id);
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [finish, markFailed]);
+
+  // progress, and the end of a `playFor` clip (counted in playing time)
+  useEffect(() => {
+    if (playingId === null) return;
+    const iv = setInterval(() => {
+      const c = current.current;
+      if (!c || c.startedAt === null) return;
+      const ms = played(c);
+      setProgress(Math.min(1, ms / (c.playFor ?? PREVIEW_MS)));
+      if (c.playFor !== null && ms >= c.playFor) finish();
+    }, 200);
+    return () => clearInterval(iv);
+  }, [playingId, finish]);
+
+  const stop = useCallback(() => {
+    const after = nonce.current;
+    silence(() => current.current === null && nonce.current === after);
+    reset();
+  }, [reset, silence]);
+
+  /** Pause the playing song; `resume` continues it where it was. */
+  const pause = useCallback(() => {
+    const c = current.current;
+    if (!c || c.startedAt === null) return;
+    c.playedBefore = played(c);
+    c.startedAt = null;
+    silence(() => current.current === c && c.startedAt === null);
+    setPlayingId(null);
+    setPausedId(c.id);
+  }, [silence]);
+
+  const resume = useCallback(async () => {
+    const c = current.current;
+    if (!c || pausedId === null) return;
+    // the widget doesn't confirm commands from the page (only clicks on its own buttons)
+    send("play");
+    c.startedAt = Date.now();
+    setPausedId(null);
+    setPlayingId(c.id);
+  }, [pausedId, send]);
+
   /**
-   * Play a song's preview from the start (or from `startAt`).
-   * Resolves to true once sound actually starts (false if it failed or was superseded).
-   * A link that doesn't load (e.g. expired) is fetched fresh from Deezer and tried once more.
+   * Play a song's preview from its beginning in a fresh widget.
+   * Resolves to true once sound actually starts (false if it didn't or was superseded).
    */
   const play = useCallback(
-    async (id: number, { startAt = 0, playFor, onEnded }: PlayOptions = {}): Promise<boolean> => {
-      const a = audio.current;
-      if (!a) return false;
-      const token = ++reqToken.current;
-      a.pause();
-      a.volume = volumeRef.current;
-      current.current = { onEnded: null, clipEnd: null, fading: false };
-      setPlayingId(null);
-      setPausedId(null);
-      setProgress(0);
-      setLoadingId(id);
-
-      let lastError: unknown = null;
-      for (let attempt = 0; attempt < 2; attempt++) {
-        const meta = await fetchTrackMeta(id, { fresh: attempt > 0 });
-        if (token !== reqToken.current) return false;
-        if (!meta.preview) continue; // no link (or Deezer was busy): ask again with a fresh request
-        a.src = meta.preview;
-        try {
-          // need the duration to start in the middle of the clip or to know where the clip ends
-          if ((startAt > 0 || playFor) && a.readyState < 1) {
-            await new Promise<void>((res, rej) => {
-              a.addEventListener("loadedmetadata", () => res(), { once: true });
-              a.addEventListener("error", () => rej(new Error("load failed")), { once: true });
-            });
-          }
-          if (token !== reqToken.current) return false;
-          const from = startAt > 0 && isFinite(a.duration) ? a.duration * startAt : 0;
-          if (from) a.currentTime = from;
-          current.current = { onEnded: onEnded ?? null, clipEnd: playFor ? from + playFor / 1000 : null, fading: false };
-          await a.play();
-          if (token !== reqToken.current) return false;
+    (id: number, { playFor, onEnded }: PlayOptions = {}): Promise<boolean> => {
+      reset();
+      return new Promise<boolean>((resolve) => {
+        const c: Current = {
+          id,
+          onEnded: onEnded ?? null,
+          playFor: playFor ?? null,
+          playedBefore: 0,
+          startedAt: null,
+          onStart: resolve,
+        };
+        current.current = c;
+        setLoadingId(id);
+        setWidget({ trackId: id, nonce: ++nonce.current });
+        startTimer.current = setTimeout(() => {
+          if (current.current !== c || c.startedAt !== null) return;
+          // never started: no preview for this song (or the browser blocked sound before any click)
+          c.onStart = null;
+          resolve(false);
           setLoadingId(null);
-          setPlayingId(id);
-          markFailed(id, false);
-          return true;
-        } catch (error) {
-          if (token !== reqToken.current) return false;
-          current.current = { onEnded: null, clipEnd: null, fading: false };
-          // the browser blocked autoplay, or another song interrupted this one: not a broken preview
-          if (NOT_A_BROKEN_PREVIEW.has((error as Error)?.name)) {
-            setLoadingId(null);
-            return false;
+          if (navigator.userActivation?.hasBeenActive ?? true) {
+            reportPreviewFailure(id);
+            markFailed(id, true);
           }
-          lastError = error;
-        }
-      }
-
-      // no working preview, even with a fresh link
-      if (token !== reqToken.current) return false;
-      reportPreviewFailure(id);
-      setLoadingId(null);
-      markFailed(id, true);
-      if (!lastError) onEnded?.(); // no link at all: let an auto-play sequence move on
-      return false;
+          current.current = null;
+        }, START_TIMEOUT_MS);
+      });
     },
-    [markFailed],
+    [reset, markFailed],
   );
 
-  return { play, pause, resume, stop, playingId, pausedId, loadingId, progress, failed, volume, setVolume };
+  return {
+    play,
+    pause,
+    resume,
+    stop,
+    playingId,
+    pausedId,
+    loadingId,
+    progress,
+    failed,
+    widget,
+    frame,
+  };
 }
 
 export type PreviewPlayer = ReturnType<typeof usePreviewPlayer>;

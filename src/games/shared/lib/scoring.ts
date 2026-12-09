@@ -8,12 +8,23 @@ export function pointsFor(round: GuessRound, songId: number): number {
 }
 
 /** `tops` = picks that found the round's top song, `seconds` = picks of the runner-up. */
-export type Standing = { player: Player; points: number; tops: number; seconds: number; rank: number };
+export type Standing = {
+  player: Player;
+  points: number;
+  tops: number;
+  seconds: number;
+  rank: number;
+};
 
 /** Players sorted by points (then by top picks); equal points and tops share a rank. */
-export function standings(players: Player[], results: RoundResult[]): Standing[] {
+export function standings(
+  players: Player[],
+  results: RoundResult[],
+): Standing[] {
   const rows = players.map((player) => {
-    const picks = results.flatMap((r) => r.picks.filter((p) => p.playerId === player.id));
+    const picks = results.flatMap((r) =>
+      r.picks.filter((p) => p.playerId === player.id),
+    );
     return {
       player,
       points: picks.reduce((sum, p) => sum + p.points, 0),
@@ -25,13 +36,20 @@ export function standings(players: Player[], results: RoundResult[]): Standing[]
   rows.sort((a, b) => b.points - a.points || b.tops - a.tops);
   rows.forEach((row, i) => {
     const prev = rows[i - 1];
-    row.rank = prev && prev.points === row.points && prev.tops === row.tops ? prev.rank : i + 1;
+    row.rank =
+      prev && prev.points === row.points && prev.tops === row.tops
+        ? prev.rank
+        : i + 1;
   });
   return rows;
 }
 
 export function pointsOf(playerId: string, results: RoundResult[]): number {
-  return results.reduce((sum, r) => sum + (r.picks.find((p) => p.playerId === playerId)?.points ?? 0), 0);
+  return results.reduce(
+    (sum, r) =>
+      sum + (r.picks.find((p) => p.playerId === playerId)?.points ?? 0),
+    0,
+  );
 }
 
 /** Best result anyone got in a round: used to colour the timeline. */
@@ -43,7 +61,11 @@ export function bestPoints(result: RoundResult): number {
 export function topStreak(playerId: string, results: RoundResult[]): number {
   let streak = 0;
   for (let i = results.length - 1; i >= 0; i--) {
-    if (results[i].picks.find((p) => p.playerId === playerId)?.points !== POINTS.top) break;
+    if (
+      results[i].picks.find((p) => p.playerId === playerId)?.points !==
+      POINTS.top
+    )
+      break;
     streak++;
   }
   return streak;

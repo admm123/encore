@@ -6,11 +6,23 @@ import type { EditionOption } from "../types";
  * "Songs from": the song set of the game. Choosing one reloads the page with ?edition=<id>,
  * so the server loads that edition's rounds. Editions without songs yet show as "soon".
  */
-export function EditionPicker({ editions, selectedId }: { editions: EditionOption[]; selectedId: string }) {
+export function EditionPicker({
+  editions,
+  selectedId,
+}: {
+  editions: EditionOption[];
+  selectedId: string;
+}) {
   return (
     <div className="w-full max-w-xl">
-      <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white/40">Songs from</p>
-      <div className="mt-3 flex flex-wrap justify-center gap-2" role="radiogroup" aria-label="Songs from">
+      <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white/40">
+        Songs from
+      </p>
+      <div
+        className="mt-3 flex flex-wrap justify-center gap-2"
+        role="radiogroup"
+        aria-label="Songs from"
+      >
         {editions.map((e) => {
           const selected = e.id === selectedId;
           const live = e.status === "live";
@@ -25,7 +37,8 @@ export function EditionPicker({ editions, selectedId }: { editions: EditionOptio
               )}
             </>
           );
-          const base = "flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition";
+          const base =
+            "flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition";
           if (!live) {
             return (
               <span

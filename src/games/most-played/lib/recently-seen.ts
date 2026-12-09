@@ -17,7 +17,10 @@ export function loadRecentlySeen(genreId: string): number[] {
 
 export function addRecentlySeen(genreId: string, ids: number[]) {
   try {
-    const next = [...loadRecentlySeen(genreId).filter((id) => !ids.includes(id)), ...ids].slice(-RECENTLY_SEEN_LIMIT);
+    const next = [
+      ...loadRecentlySeen(genreId).filter((id) => !ids.includes(id)),
+      ...ids,
+    ].slice(-RECENTLY_SEEN_LIMIT);
     localStorage.setItem(key(genreId), JSON.stringify(next));
   } catch {
     // storage full or blocked: the game still deals random songs

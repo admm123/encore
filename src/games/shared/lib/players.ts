@@ -7,14 +7,22 @@ const NAMES_KEY = "encore:player-names";
 export const newPlayerId = () => Math.random().toString(36).slice(2, 10);
 
 export function makePlayer(seat: number, name = ""): Player {
-  return { id: newPlayerId(), name, color: PLAYER_COLORS[seat % PLAYER_COLORS.length] };
+  return {
+    id: newPlayerId(),
+    name,
+    color: PLAYER_COLORS[seat % PLAYER_COLORS.length],
+  };
 }
 
-export const cleanName = (name: string) => name.replace(/\s+/g, " ").trim().slice(0, MAX_NAME_LENGTH);
+export const cleanName = (name: string) =>
+  name.replace(/\s+/g, " ").trim().slice(0, MAX_NAME_LENGTH);
 
 /** Empty names become "Player 1", "Player 2", … */
 export function finalizePlayers(players: Player[]): Player[] {
-  return players.map((p, i) => ({ ...p, name: cleanName(p.name) || `Player ${i + 1}` }));
+  return players.map((p, i) => ({
+    ...p,
+    name: cleanName(p.name) || `Player ${i + 1}`,
+  }));
 }
 
 export function hasDuplicateNames(players: Player[]): boolean {
@@ -26,7 +34,9 @@ export function hasDuplicateNames(players: Player[]): boolean {
 export function loadRememberedNames(): string[] {
   try {
     const names = JSON.parse(localStorage.getItem(NAMES_KEY) ?? "[]");
-    return Array.isArray(names) ? names.filter((n) => typeof n === "string") : [];
+    return Array.isArray(names)
+      ? names.filter((n) => typeof n === "string")
+      : [];
   } catch {
     return [];
   }
