@@ -1,6 +1,7 @@
 "use client";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { FullscreenButton } from "@/components/ui/FullscreenButton";
 import { GlowBackdrop } from "@/components/ui/GlowBackdrop";
 import { Vinyl } from "@/components/ui/Vinyl";
 import { GenrePicker } from "@/games/most-played/components/GenrePicker";
@@ -180,12 +181,15 @@ export default function HigherLower({
           <main className="relative z-10 mx-auto max-w-5xl px-4 pt-5 pb-16 sm:px-6">
             {/* bar: title, streak, best */}
             <div className="flex items-center justify-between gap-3">
-              <button
-                onClick={backToIntro}
-                className="font-display text-lg font-bold hover:text-white/70"
-              >
-                Higher or Lower<span className="text-emerald-400">.</span>
-              </button>
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={backToIntro}
+                  className="font-display text-lg font-bold hover:text-white/70"
+                >
+                  Higher or Lower<span className="text-emerald-400">.</span>
+                </button>
+                <FullscreenButton />
+              </div>
               <div className="flex items-center gap-2 text-sm">
                 <span className="rounded-full border border-white/10 bg-black/40 px-3 py-1">
                   Best <strong>{Math.max(best, streak)}</strong>

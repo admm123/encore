@@ -1,5 +1,6 @@
 "use client";
 import { motion } from "motion/react";
+import { FullscreenButton } from "@/components/ui/FullscreenButton";
 import { pointsOf, topStreak } from "../lib/scoring";
 import type { Player, RoundResult } from "../types";
 
@@ -35,6 +36,7 @@ export function GameBar({
           {title}
           <span style={{ color: accent }}>.</span>
         </button>
+        <FullscreenButton />
       </div>
       <div className="flex flex-wrap items-center justify-end gap-2 text-sm">
         {solo && streak >= 2 && (
