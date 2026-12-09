@@ -6,7 +6,7 @@
 /** Points per pick: the round's top song, the runner-up, anything else. */
 export const POINTS = { top: 10, second: 5, miss: 0 } as const;
 
-export const SNIPPET_MS = 5000; // each song plays this long in the intro sequence
+export const SNIPPET_MS = 10_000; // each song plays this long in the intro sequence (Hit of the Year)
 export const SNIPPET_START = 0.4; // intro snippets start ~12 s into the 30 s preview
 export const SAFETY_SKIP_MS = 8000; // move on if a preview never starts playing
 /** After everyone picked, show the result this long, then go to the next round. */

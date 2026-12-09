@@ -16,7 +16,17 @@ import { reportPreviewFailure } from "@/lib/tracking/client";
 export const WIDGET_ORIGIN = "https://widget.deezer.com";
 const PREVIEW_MS = 30_000;
 /** a pause reported this close to the end of the preview = the song finished */
-const END_MARGIN_MS = 2_000;
+const END_MARGIN_MS = 5_000;
+/**
+ * The widget reports "play" before its sound starts: it only then fetches the preview. That gap
+ * grows with the connection, like the time the widget took to load, so the playing clock starts
+ * this long after the report: a share of the load time, within limits (better a little late than
+ * cutting the snippet short). On phones the song is started by a tap, so a fixed guess is used.
+ */
+const SOUND_DELAY_SHARE = 0.8;
+const SOUND_DELAY_MIN_MS = 1_000;
+const SOUND_DELAY_MAX_MS = 6_000;
+const SOUND_DELAY_AFTER_TAP_MS = 1_500;
 /** a widget that hasn't started playing by then won't (no preview, or the browser blocked it) */
 const START_TIMEOUT_MS = 8_000;
 
@@ -35,6 +45,8 @@ type Current = {
   playFor: number | null;
   /** ms played before the last (re)start */
   playedBefore: number;
+  /** when the widget for this song was created (Date.now()) */
+  createdAt: number;
   /** when it last started playing (Date.now()), null while not playing */
   startedAt: number | null;
   /** resolves play()'s promise once sound starts (or with false if it doesn't) */
@@ -93,7 +105,8 @@ export function usePreviewPlayer() {
     [send],
   );
   const played = (c: Current) =>
-    c.playedBefore + (c.startedAt === null ? 0 : Date.now() - c.startedAt);
+    c.playedBefore +
+    (c.startedAt === null ? 0 : Math.max(0, Date.now() - c.startedAt));
 
   const markFailed = useCallback((id: number, isFailed: boolean) => {
     setFailed((f) => {
@@ -144,7 +157,17 @@ export function usePreviewPlayer() {
           return;
         }
         if (startTimer.current) clearTimeout(startTimer.current);
-        c.startedAt = Date.now();
+        // the sound itself starts a little later (see SOUND_DELAY_*)
+        const delay = tapToPlay
+          ? SOUND_DELAY_AFTER_TAP_MS
+          : Math.min(
+              SOUND_DELAY_MAX_MS,
+              Math.max(
+                SOUND_DELAY_MIN_MS,
+                SOUND_DELAY_SHARE * (Date.now() - c.createdAt),
+              ),
+            );
+        c.startedAt = c.playedBefore > 0 ? Date.now() : Date.now() + delay;
         c.onStart?.(true);
         c.onStart = null;
         setWaitingForTap(null);
@@ -164,7 +187,7 @@ export function usePreviewPlayer() {
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [finish, markFailed, send]);
+  }, [finish, markFailed, send, tapToPlay]);
 
   // progress, and the end of a `playFor` clip (counted in playing time)
   useEffect(() => {
@@ -221,6 +244,7 @@ export function usePreviewPlayer() {
           onEnded: onEnded ?? null,
           playFor: playFor ?? null,
           playedBefore: 0,
+          createdAt: Date.now(),
           pausedByUsAt: null,
           startedAt: null,
           onStart: resolve,
