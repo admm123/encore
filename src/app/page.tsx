@@ -1,3 +1,4 @@
+import { HomeMusic } from "@/components/HomeMusic";
 import { GamesTicker } from "@/components/landing/GamesTicker";
 import { StatTile } from "@/components/landing/StatTile";
 import { Vinyl } from "@/components/ui/Vinyl";
@@ -31,6 +32,7 @@ export default async function Home() {
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(7,7,12,0.45)_0%,rgba(7,7,12,0.8)_70%,#07070c_100%)]"
       />
 
+      <HomeMusic />
       <GamesTicker games={liveGames()} plays={plays} />
 
       <div className="flex flex-1 flex-col items-center justify-center gap-12 px-4 py-10 sm:px-6 short:gap-8 short:py-6">

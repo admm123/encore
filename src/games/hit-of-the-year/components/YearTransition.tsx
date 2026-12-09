@@ -78,7 +78,6 @@ export function YearTransition({
                   )}
                   <motion.span
                     className="inline-block"
-                    style={{ textShadow: `0 0 60px ${theme.accent}` }}
                     initial={{ y: "110%" }}
                     animate={{ y: "0%" }}
                     transition={{ delay: 0.15 + i * 0.08, duration: 0.55, ease: [0.7, 0, 0.3, 1] }}
