@@ -49,6 +49,7 @@ export function usePreviewPlayer() {
   const [widget, setWidget] = useState<{
     trackId: number;
     nonce: number;
+    autoplay: boolean;
   } | null>(null);
   const [playingId, setPlayingId] = useState<number | null>(null);
   const [pausedId, setPausedId] = useState<number | null>(null);
@@ -58,6 +59,20 @@ export function usePreviewPlayer() {
   const current = useRef<Current | null>(null);
   const nonce = useRef(0);
   const startTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /**
+   * Phones and tablets don't let an embedded player start sound by itself, and the widget still
+   * reports "play" when that fails. So on touch screens the widget never autoplays: the game waits
+   * until the visitor taps ▶ in the widget (which phones allow), and `waitingForTap` says so.
+   */
+  const [tapToPlay, setTapToPlay] = useState(false);
+  useEffect(
+    () =>
+      setTapToPlay(
+        window.matchMedia("(hover: none) and (pointer: coarse)").matches,
+      ),
+    [],
+  );
+  const [waitingForTap, setWaitingForTap] = useState<number | null>(null);
 
   const send = useCallback(
     (action: "play" | "pause") =>
@@ -98,6 +113,7 @@ export function usePreviewPlayer() {
     setPlayingId(null);
     setPausedId(null);
     setLoadingId(null);
+    setWaitingForTap(null);
     setProgress(0);
   }, []);
 
@@ -131,6 +147,7 @@ export function usePreviewPlayer() {
         c.startedAt = Date.now();
         c.onStart?.(true);
         c.onStart = null;
+        setWaitingForTap(null);
         setLoadingId(null);
         setPausedId(null);
         setPlayingId(c.id);
@@ -210,7 +227,16 @@ export function usePreviewPlayer() {
         };
         current.current = c;
         setLoadingId(id);
-        setWidget({ trackId: id, nonce: ++nonce.current });
+        setWidget({
+          trackId: id,
+          nonce: ++nonce.current,
+          autoplay: !tapToPlay,
+        });
+        if (tapToPlay) {
+          // wait for the visitor's tap on ▶ in the widget (no timeout: they may take their time)
+          setWaitingForTap(id);
+          return;
+        }
         startTimer.current = setTimeout(() => {
           if (current.current !== c || c.startedAt !== null) return;
           // never started: no preview for this song (or the browser blocked sound before any click)
@@ -225,7 +251,7 @@ export function usePreviewPlayer() {
         }, START_TIMEOUT_MS);
       });
     },
-    [reset, markFailed],
+    [reset, markFailed, tapToPlay],
   );
 
   return {
@@ -240,6 +266,8 @@ export function usePreviewPlayer() {
     failed,
     widget,
     frame,
+    tapToPlay,
+    waitingForTap,
   };
 }
 

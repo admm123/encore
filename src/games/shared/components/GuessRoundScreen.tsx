@@ -81,8 +81,11 @@ export function GuessRoundScreen({
       done = true;
       setSequenceIndex((i) => (i === null ? null : i + 1));
     };
-    // safety net if the audio never starts (slow network or missing preview)
-    const safety = setTimeout(next, SAFETY_SKIP_MS);
+    // safety net if the audio never starts (slow network or missing preview); not on phones,
+    // where the game waits for a tap on ▶ in the Deezer player
+    const safety = player.tapToPlay
+      ? undefined
+      : setTimeout(next, SAFETY_SKIP_MS);
     // small pause so the card can animate in before the music starts
     const startTimer = setTimeout(() => {
       player
