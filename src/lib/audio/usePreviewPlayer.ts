@@ -38,6 +38,8 @@ type Current = {
   startedAt: number | null;
   /** resolves play()'s promise once sound starts (or with false if it doesn't) */
   onStart: ((started: boolean) => void) | null;
+  /** when we last paused it (Date.now()): a "play" report right after is the widget's late start */
+  pausedByUsAt: number | null;
 };
 
 export function usePreviewPlayer() {
@@ -119,6 +121,11 @@ export function usePreviewPlayer() {
       if (!c) return;
       const action = (e.data as { action?: string } | null)?.action;
       if (action === "play" && c.startedAt === null) {
+        if (c.pausedByUsAt !== null && Date.now() - c.pausedByUsAt < 2_000) {
+          // paused while it was still loading: its sound only starts now — keep it paused
+          send("pause");
+          return;
+        }
         if (startTimer.current) clearTimeout(startTimer.current);
         c.startedAt = Date.now();
         c.onStart?.(true);
@@ -139,7 +146,7 @@ export function usePreviewPlayer() {
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [finish, markFailed]);
+  }, [finish, markFailed, send]);
 
   // progress, and the end of a `playFor` clip (counted in playing time)
   useEffect(() => {
@@ -165,6 +172,7 @@ export function usePreviewPlayer() {
     const c = current.current;
     if (!c || c.startedAt === null) return;
     c.playedBefore = played(c);
+    c.pausedByUsAt = Date.now();
     c.startedAt = null;
     silence(() => current.current === c && c.startedAt === null);
     setPlayingId(null);
@@ -194,6 +202,7 @@ export function usePreviewPlayer() {
           onEnded: onEnded ?? null,
           playFor: playFor ?? null,
           playedBefore: 0,
+          pausedByUsAt: null,
           startedAt: null,
           onStart: resolve,
         };

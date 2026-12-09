@@ -8,6 +8,7 @@ import { POINTS, SAFETY_SKIP_MS, SNIPPET_MS, SNIPPET_START } from "../config";
 import type { RoundTexts } from "../texts";
 import type { GuessRound, Pick, Player, RoundTheme, Song } from "../types";
 import { CoverBackdrop } from "./CoverBackdrop";
+import { DeezerDock } from "./DeezerDock";
 import { RevealPanel } from "./RevealPanel";
 import { SongCard } from "./SongCard";
 
@@ -181,28 +182,31 @@ export function GuessRoundScreen({
                 {texts.heading}
               </h2>
             </div>
-            {!revealed && (
-              <div className="flex items-center gap-3">
-                {sequenceIndex !== null ? (
-                  <>
-                    <span className="text-sm tabular-nums text-white/60">
-                      Song {Math.min(sequenceIndex + 1, songs.length)} /{" "}
-                      {songs.length}
-                    </span>
-                    <button onClick={nextSong} className="btn-glass">
-                      Next song →
+            <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:items-end">
+              <DeezerDock player={player} />
+              {!revealed && (
+                <div className="flex items-center gap-3">
+                  {sequenceIndex !== null ? (
+                    <>
+                      <span className="text-sm tabular-nums text-white/60">
+                        Song {Math.min(sequenceIndex + 1, songs.length)} /{" "}
+                        {songs.length}
+                      </span>
+                      <button onClick={nextSong} className="btn-glass">
+                        Next song →
+                      </button>
+                      <button onClick={skipIntro} className="btn-glass">
+                        Skip all ⏭
+                      </button>
+                    </>
+                  ) : (
+                    <button onClick={replayAll} className="btn-glass">
+                      ↻ Play all again
                     </button>
-                    <button onClick={skipIntro} className="btn-glass">
-                      Skip all ⏭
-                    </button>
-                  </>
-                ) : (
-                  <button onClick={replayAll} className="btn-glass">
-                    ↻ Play all again
-                  </button>
-                )}
-              </div>
-            )}
+                  )}
+                </div>
+              )}
+            </div>
           </div>
           <p className="mt-3 text-white/60">{hint}</p>
 

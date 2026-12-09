@@ -3,7 +3,6 @@
 import { AnimatePresence } from "motion/react";
 import { GlowBackdrop } from "@/components/ui/GlowBackdrop";
 import { GameBar } from "@/games/shared/components/GameBar";
-import { DeezerDock } from "@/games/shared/components/DeezerDock";
 import { GuessRoundScreen } from "@/games/shared/components/GuessRoundScreen";
 import { Timeline } from "@/games/shared/components/Timeline";
 import { standings } from "@/games/shared/lib/scoring";
@@ -74,7 +73,6 @@ function Game({ editions }: { editions: EditionOption[] }) {
 
       {inGame && (
         <>
-          <DeezerDock player={game.player} />
           <GameBar
             title="Hit of the Year"
             accent={theme.accent}
