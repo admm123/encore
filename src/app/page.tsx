@@ -21,7 +21,10 @@ export default async function Home() {
 
   return (
     // at least one screen tall; content is sized to fit, so it only scrolls on very small screens
-    <main className="relative isolate flex min-h-[calc(100dvh-var(--nav-h))] flex-col overflow-hidden">
+    <main
+      data-home
+      className="relative isolate flex min-h-[calc(100dvh-var(--nav-h))] flex-col overflow-hidden"
+    >
       {/* background: a dark rave (blurred and darkened beforehand), dimmed further towards the edges */}
       <div
         aria-hidden

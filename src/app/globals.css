@@ -81,3 +81,8 @@ body {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* the home page shows the credits itself: no site footer there */
+body:has(main[data-home]) .site-footer {
+  display: none;
+}
