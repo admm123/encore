@@ -4,6 +4,7 @@ import { AnimatePresence } from "motion/react";
 import { useState } from "react";
 import { GlowBackdrop } from "@/components/ui/GlowBackdrop";
 import { GameBar } from "@/games/shared/components/GameBar";
+import { useDeezerConsent } from "@/games/shared/components/DeezerConsent";
 import { GuessRoundScreen } from "@/games/shared/components/GuessRoundScreen";
 import { Timeline } from "@/games/shared/components/Timeline";
 import { standings } from "@/games/shared/lib/scoring";
@@ -29,6 +30,7 @@ export default function MostPlayed({
   genreId: string;
 }) {
   const genre = genres.find((g) => g.id === genreId)!;
+  const consent = useDeezerConsent();
   const game = useGuessGame<MostPlayedRound>({
     storageKey: "encore:most-played:v1",
     variantId: genreId,
@@ -81,6 +83,7 @@ export default function MostPlayed({
   return (
     <div className="relative min-h-[calc(100dvh-var(--nav-h))] overflow-hidden">
       <GlowBackdrop a={theme.a} b={theme.b} />
+      {consent.dialog}
 
       {inGame && (
         <>
@@ -115,8 +118,10 @@ export default function MostPlayed({
             onRoundCountChange={setRoundCount}
             dealing={dealing}
             error={error}
-            onStart={() => startGame(game.setupPlayers, roundCount)}
-            onResume={game.resume}
+            onStart={() =>
+              consent.ask(() => startGame(game.setupPlayers, roundCount))
+            }
+            onResume={() => consent.ask(game.resume)}
           />
         )}
 
@@ -159,7 +164,9 @@ export default function MostPlayed({
             players={players}
             rounds={game.rounds}
             results={game.results}
-            onPlayAgain={() => startGame(players, game.rounds.length)}
+            onPlayAgain={() =>
+              consent.ask(() => startGame(players, game.rounds.length))
+            }
             onNewPlayers={game.backToIntro}
           />
         )}

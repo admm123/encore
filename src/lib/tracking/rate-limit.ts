@@ -14,7 +14,8 @@ export function allow(key: string, perMinute: number): boolean {
     hits.set(key, { windowStart: now, count: 1 });
     if (hits.size > 10_000) {
       // drop expired entries so the map can't grow forever
-      for (const [k, v] of hits) if (now - v.windowStart >= WINDOW_MS) hits.delete(k);
+      for (const [k, v] of hits)
+        if (now - v.windowStart >= WINDOW_MS) hits.delete(k);
     }
     return true;
   }

@@ -7,7 +7,12 @@ async function rows<T>(query: ReturnType<typeof sql>): Promise<T[]> {
   return (await db.execute(query)).rows as T[];
 }
 
-export type DayRow = { day: string; visitors: number; views: number; games: number };
+export type DayRow = {
+  day: string;
+  visitors: number;
+  views: number;
+  games: number;
+};
 
 /** The last `days` days, including days with no traffic. */
 export const trafficByDay = (days = 30) =>
@@ -49,7 +54,14 @@ export const topPages = () =>
     where day > current_date - 30 group by path order by views desc limit 15`);
 
 export const gamesSummary = () =>
-  rows<{ game: string; started: number; finished: number; avgPlayers: number; avgRounds: number; bestScore: number | null }>(sql`
+  rows<{
+    game: string;
+    started: number;
+    finished: number;
+    avgPlayers: number;
+    avgRounds: number;
+    bestScore: number | null;
+  }>(sql`
     select g.title as game,
       count(s.id)::int as started,
       count(s.id) filter (where s.status = 'finished')::int as finished,
@@ -66,7 +78,13 @@ export const playerCounts = () =>
 
 /** Years where players score least: candidates for wrong data or just very hard years. */
 export const hardestYears = () =>
-  rows<{ edition: string; year: number; picks: number; avgPoints: number; hitRate: number }>(sql`
+  rows<{
+    edition: string;
+    year: number;
+    picks: number;
+    avgPoints: number;
+    hitRate: number;
+  }>(sql`
     select r.edition_id as edition, r.year, count(*)::int as picks,
       round(avg(p.points), 1)::float as "avgPoints",
       round(100.0 * count(*) filter (where p.points = 10) / count(*))::int as "hitRate"
@@ -75,7 +93,13 @@ export const hardestYears = () =>
 
 /** Wrong songs picked most often: maybe they really were the bigger hit. */
 export const confusedSongs = () =>
-  rows<{ year: number; artist: string; title: string; wrongPicks: number; hit: string }>(sql`
+  rows<{
+    year: number;
+    artist: string;
+    title: string;
+    wrongPicks: number;
+    hit: string;
+  }>(sql`
     select r.year, s.artist, s.title, count(*)::int as "wrongPicks", h.artist || ' – ' || h.title as hit
     from hit_of_the_year_picks p
     join rounds r on r.id = p.round_id
@@ -96,7 +120,13 @@ export const pointsByTurn = () =>
     where s.player_count > 1 group by turn_position order by turn_position`);
 
 export const brokenPreviews = () =>
-  rows<{ trackId: number; artist: string | null; title: string | null; failures: number; lastDay: string }>(sql`
+  rows<{
+    trackId: number;
+    artist: string | null;
+    title: string | null;
+    failures: number;
+    lastDay: string;
+  }>(sql`
     with names as (
       select id as track_id, artist, title from songs
       union select distinct on (track_id) track_id, artist, title from most_played_tracks
@@ -111,7 +141,13 @@ export const brokenPreviews = () =>
 
 /** Games per genre and length. */
 export const mostPlayedGames = () =>
-  rows<{ genre: string; rounds: number; started: number; finished: number; avgShare: number | null }>(sql`
+  rows<{
+    genre: string;
+    rounds: number;
+    started: number;
+    finished: number;
+    avgShare: number | null;
+  }>(sql`
     select g.name as genre, s.rounds_total::int as rounds, count(*)::int as started,
       count(*) filter (where s.status = 'finished')::int as finished,
       round(100.0 * avg(s.scores[1]::float / (s.rounds_total * 10)) filter (where s.status = 'finished'))::int as "avgShare"
@@ -121,7 +157,13 @@ export const mostPlayedGames = () =>
 
 /** How often players find the #1, by what decided the round: tells if Deezer-ranked rounds are fair. */
 export const mostPlayedByMeasure = () =>
-  rows<{ measure: string; rounds: number; picks: number; topRate: number; avgPoints: number }>(sql`
+  rows<{
+    measure: string;
+    rounds: number;
+    picks: number;
+    topRate: number;
+    avgPoints: number;
+  }>(sql`
     select r.measure, count(distinct (r.session_id, r.round_number))::int as rounds, count(p.id)::int as picks,
       coalesce(round(100.0 * count(*) filter (where p.points = 10) / nullif(count(p.id), 0)), 0)::int as "topRate",
       coalesce(round(avg(p.points), 1), 0)::float as "avgPoints"

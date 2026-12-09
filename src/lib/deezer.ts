@@ -20,14 +20,24 @@ function expiresSoon(meta: TrackMeta): boolean {
  * Track info, cached for the page's lifetime, except: a link that is about to expire is fetched
  * again, failed requests are not remembered (the next call retries), and `fresh` skips the cache.
  */
-export async function fetchTrackMeta(trackId: number, { fresh = false } = {}): Promise<TrackMeta> {
+export async function fetchTrackMeta(
+  trackId: number,
+  { fresh = false } = {},
+): Promise<TrackMeta> {
   const cached = cache.get(trackId);
   if (cached && !fresh) {
     const meta = await cached;
     if (!expiresSoon(meta)) return meta;
   }
-  const request = fetch(`/api/deezer/track/${trackId}`, fresh ? { cache: "no-store" } : undefined)
-    .then((r) => (r.ok ? (r.json() as Promise<TrackMeta>) : Promise.reject(new Error(String(r.status)))))
+  const request = fetch(
+    `/api/deezer/track/${trackId}`,
+    fresh ? { cache: "no-store" } : undefined,
+  )
+    .then((r) =>
+      r.ok
+        ? (r.json() as Promise<TrackMeta>)
+        : Promise.reject(new Error(String(r.status))),
+    )
     .catch(() => {
       cache.delete(trackId);
       return EMPTY;

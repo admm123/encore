@@ -2,7 +2,10 @@
  * Browser side of the anonymous stats. Every call is fire-and-forget:
  * if tracking fails, the game must not notice.
  */
-export async function postEvent<T = void>(url: string, body: unknown): Promise<T | null> {
+export async function postEvent<T = void>(
+  url: string,
+  body: unknown,
+): Promise<T | null> {
   try {
     const res = await fetch(url, {
       method: "POST",

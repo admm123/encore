@@ -10,10 +10,13 @@ const EVENTS_PER_MINUTE = 120;
  * Common checks for every tracking endpoint. Returns the visitor hash,
  * or a response to send back (bots and floods are quietly ignored with 204).
  */
-export async function guardTracking(req: Request): Promise<{ visitor: string } | { response: NextResponse }> {
+export async function guardTracking(
+  req: Request,
+): Promise<{ visitor: string } | { response: NextResponse }> {
   if (isBot(req)) return { response: new NextResponse(null, { status: 204 }) };
   const visitor = await visitorHash(req);
-  if (!allow(visitor, EVENTS_PER_MINUTE)) return { response: new NextResponse(null, { status: 429 }) };
+  if (!allow(visitor, EVENTS_PER_MINUTE))
+    return { response: new NextResponse(null, { status: 429 }) };
   return { visitor };
 }
 
@@ -25,5 +28,6 @@ export async function readJson<T>(req: Request): Promise<T | null> {
   }
 }
 
-export const badRequest = (error: string) => NextResponse.json({ error }, { status: 400 });
+export const badRequest = (error: string) =>
+  NextResponse.json({ error }, { status: 400 });
 export const noContent = () => new NextResponse(null, { status: 204 });

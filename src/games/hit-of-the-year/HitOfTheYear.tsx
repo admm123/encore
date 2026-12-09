@@ -3,6 +3,7 @@
 import { AnimatePresence } from "motion/react";
 import { GlowBackdrop } from "@/components/ui/GlowBackdrop";
 import { GameBar } from "@/games/shared/components/GameBar";
+import { useDeezerConsent } from "@/games/shared/components/DeezerConsent";
 import { GuessRoundScreen } from "@/games/shared/components/GuessRoundScreen";
 import { Timeline } from "@/games/shared/components/Timeline";
 import { standings } from "@/games/shared/lib/scoring";
@@ -35,6 +36,7 @@ export default function HitOfTheYear({
 
 function Game({ editions }: { editions: EditionOption[] }) {
   const { editionId, rounds: editionRounds, firstYear, lastYear } = useRounds();
+  const consent = useDeezerConsent();
   const game = useGuessGame<YearRound>({
     storageKey: "encore:hit-of-the-year:v3",
     variantId: editionId,
@@ -70,6 +72,7 @@ function Game({ editions }: { editions: EditionOption[] }) {
     <div className="relative min-h-[calc(100dvh-var(--nav-h))] overflow-hidden">
       {/* no glow behind the year (top left), only the decade colour in the corner */}
       <GlowBackdrop a={null} b={theme.b} />
+      {consent.dialog}
 
       {inGame && (
         <>
@@ -99,8 +102,8 @@ function Game({ editions }: { editions: EditionOption[] }) {
             saved={game.saved}
             players={game.setupPlayers}
             onPlayersChange={game.setSetupPlayers}
-            onStart={() => startGame(game.setupPlayers)}
-            onResume={game.resume}
+            onStart={() => consent.ask(() => startGame(game.setupPlayers))}
+            onResume={() => consent.ask(game.resume)}
           />
         )}
 
@@ -144,7 +147,7 @@ function Game({ editions }: { editions: EditionOption[] }) {
             players={players}
             rounds={game.rounds}
             results={game.results}
-            onPlayAgain={() => startGame()}
+            onPlayAgain={() => consent.ask(() => startGame())}
             onNewPlayers={game.backToIntro}
           />
         )}

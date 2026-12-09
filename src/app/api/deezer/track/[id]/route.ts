@@ -6,19 +6,27 @@ import { NextResponse } from "next/server";
 // answer is cached only briefly: a link we pass on is always valid for at least ~13 minutes.
 const CACHE_SECONDS = 120;
 
-export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(
+  _req: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
   const { id } = await params;
-  if (!/^\d+$/.test(id)) return NextResponse.json({ error: "bad id" }, { status: 400 });
+  if (!/^\d+$/.test(id))
+    return NextResponse.json({ error: "bad id" }, { status: 400 });
   let t;
   try {
-    const res = await fetch(`https://api.deezer.com/track/${id}`, { next: { revalidate: CACHE_SECONDS } });
+    const res = await fetch(`https://api.deezer.com/track/${id}`, {
+      next: { revalidate: CACHE_SECONDS },
+    });
     t = await res.json();
   } catch {
     return NextResponse.json({ error: "deezer unreachable" }, { status: 503 });
   }
   // code 4 = Deezer's request quota: a temporary problem, not a missing song
-  if (t?.error?.code === 4) return NextResponse.json({ error: "busy" }, { status: 503 });
-  if (!t || t.error) return NextResponse.json({ error: "not found" }, { status: 404 });
+  if (t?.error?.code === 4)
+    return NextResponse.json({ error: "busy" }, { status: 503 });
+  if (!t || t.error)
+    return NextResponse.json({ error: "not found" }, { status: 404 });
   return NextResponse.json(
     {
       preview: t.preview || null,

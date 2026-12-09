@@ -17,13 +17,26 @@ const DEALS_PER_MINUTE = 20;
  * Body: { genreId, rounds: 5|10|20, playerCount, recentlySeen: number[] }.
  */
 export async function POST(req: Request) {
-  const body = await readJson<{ genreId?: unknown; rounds?: unknown; playerCount?: unknown; recentlySeen?: unknown }>(req);
+  const body = await readJson<{
+    genreId?: unknown;
+    rounds?: unknown;
+    playerCount?: unknown;
+    recentlySeen?: unknown;
+  }>(req);
   const genreId = String(body?.genreId ?? "");
   const count = Number(body?.rounds);
   const playerCount = Number(body?.playerCount);
-  const recentlySeen = Array.isArray(body?.recentlySeen) ? body.recentlySeen.slice(-2000).map(Number).filter(Number.isFinite) : [];
-  if (!(ROUND_COUNTS as readonly number[]).includes(count)) return badRequest("bad round count");
-  if (!Number.isInteger(playerCount) || playerCount < 1 || playerCount > MAX_PLAYERS) return badRequest("bad player count");
+  const recentlySeen = Array.isArray(body?.recentlySeen)
+    ? body.recentlySeen.slice(-2000).map(Number).filter(Number.isFinite)
+    : [];
+  if (!(ROUND_COUNTS as readonly number[]).includes(count))
+    return badRequest("bad round count");
+  if (
+    !Number.isInteger(playerCount) ||
+    playerCount < 1 ||
+    playerCount > MAX_PLAYERS
+  )
+    return badRequest("bad player count");
   if (!(await isLiveGenre(genreId))) return badRequest("unknown genre");
 
   const bot = isBot(req);

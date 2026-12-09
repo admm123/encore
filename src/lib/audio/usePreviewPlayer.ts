@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { hasDeezerConsent } from "@/lib/consent";
 import { reportPreviewFailure } from "@/lib/tracking/client";
 
 /**
@@ -196,6 +197,7 @@ export function usePreviewPlayer() {
   const play = useCallback(
     (id: number, { playFor, onEnded }: PlayOptions = {}): Promise<boolean> => {
       reset();
+      if (!hasDeezerConsent()) return Promise.resolve(false); // the Deezer player may only load with consent
       return new Promise<boolean>((resolve) => {
         const c: Current = {
           id,

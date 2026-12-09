@@ -60,3 +60,24 @@ body {
     animation: none;
   }
 }
+
+/* legal pages (Impressum, privacy, terms) */
+.legal h2 {
+  margin-top: 2rem;
+  font-family: var(--font-display, inherit);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #fff;
+}
+.legal ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.legal ul > li + li {
+  margin-top: 0.35rem;
+}
+.legal a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

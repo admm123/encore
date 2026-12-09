@@ -7,7 +7,8 @@ export function clientIp(req: Request): string {
   return req.headers.get("x-real-ip") ?? "unknown";
 }
 
-const BOT_PATTERN = /bot|crawl|spider|slurp|headless|lighthouse|preview|fetch|monitor|curl|wget|python|axios|node/i;
+const BOT_PATTERN =
+  /bot|crawl|spider|slurp|headless|lighthouse|preview|fetch|monitor|curl|wget|python|axios|node/i;
 
 /** Crawlers, link previews, uptime monitors and test browsers don't count as visitors. */
 export function isBot(req: Request): boolean {

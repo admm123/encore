@@ -24,9 +24,14 @@ export async function getPublicStats(): Promise<PublicStats | null> {
             + (select count(*)::int from most_played_picks where points = 10) as "hitsFound"`)
     ).rows as Omit<PublicStats, "playsByGame">[];
     const plays = (
-      await db.execute(sql`select game_slug as slug, count(*)::int as plays from game_sessions group by game_slug`)
+      await db.execute(
+        sql`select game_slug as slug, count(*)::int as plays from game_sessions group by game_slug`,
+      )
     ).rows as { slug: string; plays: number }[];
-    return { ...totals, playsByGame: Object.fromEntries(plays.map((p) => [p.slug, p.plays])) };
+    return {
+      ...totals,
+      playsByGame: Object.fromEntries(plays.map((p) => [p.slug, p.plays])),
+    };
   } catch (error) {
     console.error("landing stats unavailable:", (error as Error).message);
     return null;

@@ -14,8 +14,14 @@ let cached: { day: string; salt: string } | null = null;
 async function dailySalt(): Promise<string> {
   const day = today();
   if (cached?.day === day) return cached.salt;
-  await db.insert(dailySalts).values({ day, salt: randomBytes(32).toString("hex") }).onConflictDoNothing();
-  const [row] = await db.select().from(dailySalts).where(eq(dailySalts.day, day));
+  await db
+    .insert(dailySalts)
+    .values({ day, salt: randomBytes(32).toString("hex") })
+    .onConflictDoNothing();
+  const [row] = await db
+    .select()
+    .from(dailySalts)
+    .where(eq(dailySalts.day, day));
   await db.delete(dailySalts).where(lt(dailySalts.day, day));
   cached = { day, salt: row.salt };
   return row.salt;
@@ -25,5 +31,8 @@ async function dailySalt(): Promise<string> {
 export async function visitorHash(req: Request): Promise<string> {
   const salt = await dailySalt();
   const ua = req.headers.get("user-agent") ?? "";
-  return createHash("sha256").update(`${salt}|${clientIp(req)}|${ua}`).digest("hex").slice(0, 32);
+  return createHash("sha256")
+    .update(`${salt}|${clientIp(req)}|${ua}`)
+    .digest("hex")
+    .slice(0, 32);
 }

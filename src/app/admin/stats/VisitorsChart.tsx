@@ -4,7 +4,11 @@ import type { DayRow } from "./queries";
 
 const BAR = "#338ced"; // validated against the dark surface (dataviz palette, dark blue)
 const shortDate = (day: string) =>
-  new Date(`${day}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+  new Date(`${day}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  });
 
 /** Unique visitors per day: one series, bars with a hover tooltip, table view below. */
 export function VisitorsChart({ days }: { days: DayRow[] }) {
@@ -15,7 +19,10 @@ export function VisitorsChart({ days }: { days: DayRow[] }) {
   return (
     <figure>
       <div className="relative">
-        <div className="flex h-44 items-end gap-[2px] border-b border-white/20" onMouseLeave={() => setHover(null)}>
+        <div
+          className="flex h-44 items-end gap-[2px] border-b border-white/20"
+          onMouseLeave={() => setHover(null)}
+        >
           {days.map((d, i) => (
             <div
               key={d.day}
@@ -35,7 +42,9 @@ export function VisitorsChart({ days }: { days: DayRow[] }) {
             </div>
           ))}
         </div>
-        <span className="absolute -top-5 left-0 text-xs text-white/40">{max} max</span>
+        <span className="absolute -top-5 left-0 text-xs text-white/40">
+          {max} max
+        </span>
         {active && hover !== null && (
           <div
             className="pointer-events-none absolute -top-2 z-10 -translate-y-full whitespace-nowrap rounded-lg border border-white/10 bg-[#1b1b26] px-3 py-2 text-xs shadow-xl"
@@ -47,7 +56,10 @@ export function VisitorsChart({ days }: { days: DayRow[] }) {
           >
             <p className="font-semibold">{shortDate(active.day)}</p>
             <p className="text-white/70">
-              <span className="font-semibold text-white">{active.visitors}</span> visitors
+              <span className="font-semibold text-white">
+                {active.visitors}
+              </span>{" "}
+              visitors
             </p>
             <p className="text-white/70">
               {active.views} page views · {active.games} games
@@ -61,7 +73,9 @@ export function VisitorsChart({ days }: { days: DayRow[] }) {
         <span>today</span>
       </div>
       <details className="mt-3 text-sm">
-        <summary className="cursor-pointer text-white/50 hover:text-white">Show as table</summary>
+        <summary className="cursor-pointer text-white/50 hover:text-white">
+          Show as table
+        </summary>
         <table className="mt-2 w-full text-left">
           <thead className="text-white/40">
             <tr>

@@ -6,22 +6,31 @@ import { getEditions, getRounds } from "@/games/hit-of-the-year/server/rounds";
 
 export const metadata: Metadata = {
   title: "Hit of the Year",
-  description: "Music game: guess the biggest hit of every year since 1970. Play alone or with friends.",
+  description:
+    "Music game: guess the biggest hit of every year since 1970. Play alone or with friends.",
 };
 
 // rounds come from the database on every request (they change when the seed runs)
 export const dynamic = "force-dynamic";
 
 /** ?edition=<id> picks the song set; unknown or not-yet-available editions fall back to the default. */
-export default async function HitOfTheYearPage({ searchParams }: { searchParams: Promise<{ edition?: string }> }) {
+export default async function HitOfTheYearPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ edition?: string }>;
+}) {
   const { edition: requested } = await searchParams;
   try {
     const editions = await getEditions();
     const live = editions.filter((e) => e.status === "live");
-    const editionId = live.find((e) => e.id === requested)?.id ?? DEFAULT_EDITION;
+    const editionId =
+      live.find((e) => e.id === requested)?.id ?? DEFAULT_EDITION;
     const rounds = await getRounds(editionId);
-    if (rounds.length === 0) return <DatabaseUnavailable reason="The database has no songs yet." />;
-    return <HitOfTheYear editions={editions} editionId={editionId} rounds={rounds} />;
+    if (rounds.length === 0)
+      return <DatabaseUnavailable reason="The database has no songs yet." />;
+    return (
+      <HitOfTheYear editions={editions} editionId={editionId} rounds={rounds} />
+    );
   } catch (error) {
     console.error("Hit of the Year: could not load rounds", error);
     return <DatabaseUnavailable />;

@@ -1,7 +1,12 @@
 import { sql } from "drizzle-orm";
 import { db } from "@/db/client";
 import { previewFailures } from "@/db/schema";
-import { badRequest, guardTracking, noContent, readJson } from "@/lib/tracking/guard";
+import {
+  badRequest,
+  guardTracking,
+  noContent,
+  readJson,
+} from "@/lib/tracking/guard";
 import { today } from "@/lib/tracking/request";
 
 /**
@@ -10,9 +15,13 @@ import { today } from "@/lib/tracking/request";
  */
 async function deezerHasPreview(trackId: number): Promise<boolean> {
   try {
-    const res = await fetch(`https://api.deezer.com/track/${trackId}`, { next: { revalidate: 600 } });
+    const res = await fetch(`https://api.deezer.com/track/${trackId}`, {
+      next: { revalidate: 600 },
+    });
     const track = await res.json();
-    return res.ok && !track.error && track.readable !== false && !!track.preview;
+    return (
+      res.ok && !track.error && track.readable !== false && !!track.preview
+    );
   } catch {
     return true; // Deezer unreachable: don't blame the song
   }
@@ -25,7 +34,8 @@ export async function POST(req: Request) {
 
   const body = await readJson<{ trackId?: unknown }>(req);
   const trackId = Number(body?.trackId);
-  if (!Number.isSafeInteger(trackId) || trackId <= 0) return badRequest("bad trackId");
+  if (!Number.isSafeInteger(trackId) || trackId <= 0)
+    return badRequest("bad trackId");
   if (await deezerHasPreview(trackId)) return noContent();
 
   await db

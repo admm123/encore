@@ -1,4 +1,5 @@
 import { HomeMusic } from "@/components/HomeMusic";
+import { LegalLinks } from "@/components/layout/LegalLinks";
 import { GamesTicker } from "@/components/landing/GamesTicker";
 import { StatTile } from "@/components/landing/StatTile";
 import { Vinyl } from "@/components/ui/Vinyl";
@@ -83,7 +84,7 @@ export default async function Home() {
         )}
       </div>
 
-      <p className="pb-4 text-center text-[11px] text-white/30 short:pb-2">
+      <div className="pb-4 text-center text-[11px] text-white/30 short:pb-2">
         {SITE.credits} · Photo:{" "}
         <a
           href="https://unsplash.com/photos/purple-and-red-led-lights-XH2JH5U3fe0"
@@ -91,7 +92,8 @@ export default async function Home() {
         >
           Hanny Naibaho / Unsplash
         </a>
-      </p>
+        <LegalLinks className="mt-1" />
+      </div>
     </main>
   );
 }
