@@ -1,12 +1,11 @@
 import Link from "next/link";
 
-/** Impressum · Privacy · Terms, for the footer and the home page. */
+/** "Non-commercial" note + Impressum · Privacy · Terms on one line, for the footer and the home page. */
 export function LegalLinks({ className = "" }: { className?: string }) {
   return (
-    <nav
-      className={`flex justify-center gap-3 ${className}`}
-      aria-label="Legal"
-    >
+    <nav className={`flex flex-wrap justify-center gap-x-3 ${className}`} aria-label="Legal">
+      <span>Free, non-commercial hobby project. No ads, no income.</span>
+      <span aria-hidden>·</span>
       <Link href="/impressum" className="hover:text-white">
         Impressum
       </Link>

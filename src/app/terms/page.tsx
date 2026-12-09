@@ -10,8 +10,10 @@ export default function TermsPage() {
     <LegalPage title="Terms of use" updated={LEGAL_UPDATED}>
       <h2>1. The service</h2>
       <p>
-        Encore is a free, non-commercial collection of music minigames. You
-        don&apos;t need an account. By using the site you accept these terms.
+        Encore is a private hobby project: a free collection of music minigames
+        made purely for entertainment. It is non-commercial: there are no ads,
+        no paid features, and it earns no money. You don&apos;t need an account.
+        By using the site you accept these terms.
       </p>
       <h2>2. Music and images</h2>
       <p>

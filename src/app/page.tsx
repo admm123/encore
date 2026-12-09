@@ -36,7 +36,7 @@ export default async function Home() {
       <HomeMusic />
       <GamesTicker games={liveGames()} plays={plays} />
 
-      <div className="flex flex-1 flex-col items-center justify-center gap-12 px-4 py-10 sm:px-6 short:gap-8 short:py-6">
+      <div className="flex flex-1 flex-col items-center justify-center gap-12 px-4 py-10 sm:px-6 short:gap-7 short:py-4">
         <section className="flex flex-col items-center text-center">
           {/* a scaled disk keeps its layout size: the negative margin gives the space back */}
           <div className="short:-my-[30px] short:scale-[0.7]">
