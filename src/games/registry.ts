@@ -36,6 +36,16 @@ export const GAMES: GameInfo[] = [
     gradient: "from-red-500 via-fuchsia-500 to-violet-500",
     status: "live",
   },
+  {
+    slug: "higher-lower",
+    title: "Higher or Lower",
+    tagline: "More plays or fewer? Keep the streak alive",
+    description:
+      "Two songs, one question: does the new one have more plays or fewer? One wrong guess ends your streak.",
+    emoji: "📈",
+    gradient: "from-emerald-400 via-cyan-500 to-blue-600",
+    status: "live",
+  },
 ];
 
 export const gameHref = (game: GameInfo) => `/games/${game.slug}`;

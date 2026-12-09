@@ -8,7 +8,7 @@ import { flagOf } from "@/lib/flags";
 import { fetchTrackMeta } from "@/lib/deezer";
 import type { Player, Song } from "../types";
 
-function useArtistImage(trackId: number) {
+export function useArtistImage(trackId: number) {
   const [img, setImg] = useState<string | null>(null);
   useEffect(() => {
     let live = true;
