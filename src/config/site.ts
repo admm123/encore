@@ -7,5 +7,5 @@ export const SITE = {
   credits:
     "Song previews and popularity by Deezer · Release dates from MusicBrainz · Play counts from ListenBrainz",
   movieCredits:
-    "Box office numbers from Wikipedia · Film details from Wikipedia and Wikidata",
+    "Box office numbers from Wikipedia · Film details from Wikipedia and Wikidata · Posters from TMDB",
 } as const;

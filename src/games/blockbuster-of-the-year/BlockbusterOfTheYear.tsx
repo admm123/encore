@@ -33,7 +33,7 @@ export default function BlockbusterOfTheYear({
   rounds: MovieRound[];
 }) {
   const game = useGuessGame<MovieRound>({
-    storageKey: "encore:blockbuster-of-the-year:v1",
+    storageKey: "encore:blockbuster-of-the-year:v2",
     variantId: "world",
     stats: blockbusterStats,
     sound: false,

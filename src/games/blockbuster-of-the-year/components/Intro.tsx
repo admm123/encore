@@ -110,16 +110,19 @@ export function Intro({
         </p>
         <p>Box office: Wikipedia · Film details: Wikipedia, Wikidata</p>
         {hasPosters && (
-          <p>
-            Posters:{" "}
+          <p className="flex flex-col items-center gap-2 pt-3">
             <a
               href="https://www.themoviedb.org"
-              className="underline hover:text-white"
+              aria-label="Posters from TMDB"
+              className="opacity-80 transition hover:opacity-100"
             >
-              TMDB
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/tmdb.svg" alt="TMDB" className="h-3" />
             </a>
-            . This product uses the TMDB API but is not endorsed or certified by
-            TMDB.
+            <span>
+              Posters from TMDB. This product uses the TMDB API but is not
+              endorsed or certified by TMDB.
+            </span>
           </p>
         )}
       </div>

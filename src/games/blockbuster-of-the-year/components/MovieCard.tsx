@@ -81,7 +81,7 @@ export function MovieCard({
       <Poster movie={movie} look={look} />
       <span
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 via-45% to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-black from-12% via-black/80 via-32% to-transparent to-62%"
       />
 
       {revealed && (
@@ -90,7 +90,7 @@ export function MovieCard({
           animate={{ opacity: 1, y: 0 }}
           // from the smallest to the biggest
           transition={{ delay: 0.1 + (10 - rank) * 0.07 }}
-          className="absolute inset-x-0 top-0 flex items-baseline justify-between gap-1 bg-gradient-to-b from-black/90 to-transparent px-2.5 pb-6 pt-2 sm:px-3"
+          className="absolute inset-x-0 top-0 flex items-baseline justify-between gap-1 bg-black/80 px-2.5 py-1.5 backdrop-blur-sm sm:px-3"
         >
           <span
             className={`font-display text-lg font-extrabold tabular-nums sm:text-xl ${top ? "text-green-300" : second ? "text-amber-300" : "text-white"}`}

@@ -6,7 +6,7 @@ The 10 highest-grossing films of every year since 1970. Run from anywhere:
 | --- | --- |
 | `01-wikipedia.mjs` | the "Highest-grossing films" table of each "*year* in film" page |
 | `02-people.mjs` | director and stars (Wikipedia infobox), TMDB id (Wikidata) |
-| `03-tmdb-posters.mjs` | posters; optional, needs a free `TMDB_API_KEY` in `.env` |
+| `03-tmdb-posters.mjs` | posters; optional, needs a free `TMDB_API_KEY` in `.env` (short key or long token) |
 | `04-build-rounds.mjs` | `output/rounds.json`, loaded by `npm run db:seed` |
 
 `npm run pipeline:movies` runs steps 3 and 4 (after adding the TMDB key).

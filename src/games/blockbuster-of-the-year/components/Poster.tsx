@@ -1,3 +1,5 @@
+"use client";
+import { useState } from "react";
 import type { Movie } from "../types";
 
 /** Colours of the drawn posters: background from → to, the shape. */
@@ -91,17 +93,19 @@ function Motif({ kind, color }: { kind: number; color: string }) {
 }
 
 /**
- * A film's poster: the real one when the pipeline found it (TMDB), otherwise a drawn one.
+ * A film's poster: the real one (TMDB), or a drawn one when there is none or it doesn't load.
  * `look` (the film's place in the year's list) picks its colours and shape, so the posters of a
  * year differ. Fills its parent.
  */
 export function Poster({ movie, look }: { movie: Movie; look: number }) {
-  if (movie.poster)
+  const [broken, setBroken] = useState(false);
+  if (movie.poster && !broken)
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
         src={`/api/movies/poster${movie.poster}`}
         alt=""
+        onError={() => setBroken(true)}
         className="absolute inset-0 h-full w-full object-cover"
       />
     );
