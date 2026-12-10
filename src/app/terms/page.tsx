@@ -29,7 +29,8 @@ export default function TermsPage() {
         Film titles, posters and names belong to their respective rights holders
         and are used only to play the games. Box office numbers and film details
         come from Wikipedia and Wikidata, posters (where shown) from TMDB; this
-        product uses the TMDB API but is not endorsed or certified by TMDB.
+        website uses TMDB and the TMDB APIs but is not endorsed, certified, or
+        otherwise approved by TMDB.
       </p>
       <h2>3. Fair use</h2>
       <p>

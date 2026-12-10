@@ -31,7 +31,8 @@ function TmdbNotice() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/images/tmdb.svg" alt="TMDB" className="h-2.5" />
       </a>
-      This product uses the TMDB API but is not endorsed or certified by TMDB.
+      This website uses TMDB and the TMDB APIs but is not endorsed, certified,
+      or otherwise approved by TMDB.
     </p>
   );
 }
