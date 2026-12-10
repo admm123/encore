@@ -1,11 +1,13 @@
 /**
- * Every game in the hub. The navbar and the landing page are built from this list,
+ * Every game in the hub. The navbar and the tenants' home pages are built from this list,
  * so adding a game = adding one entry here + its page under src/app/games/<slug>.
  */
 export type GameStatus = "live" | "coming-soon";
 
 export type GameInfo = {
   slug: string;
+  /** which world the game belongs to (see config/tenants.ts) */
+  tenant: "songs" | "movies";
   title: string;
   tagline: string;
   description: string;
@@ -18,6 +20,7 @@ export type GameInfo = {
 export const GAMES: GameInfo[] = [
   {
     slug: "hit-of-the-year",
+    tenant: "songs",
     title: "Hit of the Year",
     tagline: "Guess the biggest hit of every year",
     description:
@@ -28,6 +31,7 @@ export const GAMES: GameInfo[] = [
   },
   {
     slug: "most-played",
+    tenant: "songs",
     title: "Most Played",
     tagline: "Which of these 10 songs is played the most?",
     description:
@@ -38,6 +42,7 @@ export const GAMES: GameInfo[] = [
   },
   {
     slug: "higher-lower",
+    tenant: "songs",
     title: "Higher or Lower",
     tagline: "More plays or fewer? Keep the streak alive",
     description:
@@ -49,4 +54,3 @@ export const GAMES: GameInfo[] = [
 ];
 
 export const gameHref = (game: GameInfo) => `/games/${game.slug}`;
-export const liveGames = () => GAMES.filter((g) => g.status === "live");

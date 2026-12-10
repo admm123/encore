@@ -3,10 +3,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/config/site";
-import { GAMES, gameHref } from "@/games/registry";
+import { TENANTS, tenantGames, tenantOf } from "@/config/tenants";
+import { gameHref } from "@/games/registry";
 
 export function Navbar() {
   const pathname = usePathname();
+  const tenant = tenantOf(pathname);
+  // the menu lists the current tenant's games only
+  const games = tenant ? tenantGames(tenant) : [];
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -32,48 +36,69 @@ export function Navbar() {
           {SITE.name}
         </Link>
 
-        <div className="relative" ref={menuRef}>
-          <button
-            onClick={() => setOpen((o) => !o)}
-            aria-expanded={open}
-            className="flex items-center gap-1 rounded-full px-4 py-2 text-sm font-semibold text-white/80 transition hover:bg-white/10 hover:text-white"
-          >
-            Games{" "}
-            <span className={`transition ${open ? "rotate-180" : ""}`}>▾</span>
-          </button>
-          {open && (
-            <div className="absolute right-0 mt-2 w-72 overflow-hidden rounded-2xl border border-white/10 bg-[#111118]/95 p-2 shadow-2xl backdrop-blur-xl">
-              {GAMES.map((game) => {
-                const live = game.status === "live";
-                const active = pathname === gameHref(game);
-                const body = (
-                  <>
-                    <span className="text-2xl">{game.emoji}</span>
-                    <span className="min-w-0">
-                      <span className="block font-semibold">{game.title}</span>
-                      <span className="block truncate text-xs text-white/50">
-                        {live ? game.tagline : "Coming soon"}
-                      </span>
-                    </span>
-                  </>
-                );
-                return live ? (
-                  <Link
-                    key={game.slug}
-                    href={gameHref(game)}
-                    className={`flex items-center gap-3 rounded-xl px-3 py-2 transition hover:bg-white/10 ${active ? "bg-white/10" : ""}`}
-                  >
-                    {body}
-                  </Link>
-                ) : (
-                  <div
-                    key={game.slug}
-                    className="flex items-center gap-3 rounded-xl px-3 py-2 opacity-40"
-                  >
-                    {body}
-                  </div>
-                );
-              })}
+        <div className="flex items-center gap-1 sm:gap-3">
+          {/* hidden on the start page (globals.css): the cards are the switch there */}
+          <div className="tenant-switch flex rounded-full bg-white/5 p-1 text-xs font-semibold sm:text-sm">
+            {TENANTS.map((t) => (
+              <Link
+                key={t.id}
+                href={t.href}
+                aria-current={t.id === tenant ? "true" : undefined}
+                className={`rounded-full px-2.5 py-1 transition sm:px-3 ${t.id === tenant ? "bg-white text-black" : "text-white/60 hover:text-white"}`}
+              >
+                {t.name}
+              </Link>
+            ))}
+          </div>
+          {games.length > 0 && (
+            <div className="relative" ref={menuRef}>
+              <button
+                onClick={() => setOpen((o) => !o)}
+                aria-expanded={open}
+                className="flex items-center gap-1 rounded-full px-2.5 py-2 text-sm sm:px-4 font-semibold text-white/80 transition hover:bg-white/10 hover:text-white"
+              >
+                Games{" "}
+                <span className={`transition ${open ? "rotate-180" : ""}`}>
+                  ▾
+                </span>
+              </button>
+              {open && (
+                <div className="absolute right-0 mt-2 w-72 overflow-hidden rounded-2xl border border-white/10 bg-[#111118]/95 p-2 shadow-2xl backdrop-blur-xl">
+                  {games.map((game) => {
+                    const live = game.status === "live";
+                    const active = pathname === gameHref(game);
+                    const body = (
+                      <>
+                        <span className="text-2xl">{game.emoji}</span>
+                        <span className="min-w-0">
+                          <span className="block font-semibold">
+                            {game.title}
+                          </span>
+                          <span className="block truncate text-xs text-white/50">
+                            {live ? game.tagline : "Coming soon"}
+                          </span>
+                        </span>
+                      </>
+                    );
+                    return live ? (
+                      <Link
+                        key={game.slug}
+                        href={gameHref(game)}
+                        className={`flex items-center gap-3 rounded-xl px-3 py-2 transition hover:bg-white/10 ${active ? "bg-white/10" : ""}`}
+                      >
+                        {body}
+                      </Link>
+                    ) : (
+                      <div
+                        key={game.slug}
+                        className="flex items-center gap-3 rounded-xl px-3 py-2 opacity-40"
+                      >
+                        {body}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           )}
         </div>

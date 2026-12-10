@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import { db } from "@/db/client";
+import { TENANTS } from "@/config/tenants";
 import { GAMES, gameHref } from "@/games/registry";
 import { dailyPageViews, dailyVisitors } from "@/db/schema";
 import {
@@ -11,7 +12,11 @@ import {
 import { today } from "@/lib/tracking/request";
 
 /** Only real pages are counted, so nobody can fill the stats with made-up addresses. */
-const KNOWN_PAGES = new Set(["/", ...GAMES.map(gameHref)]);
+const KNOWN_PAGES = new Set([
+  "/",
+  ...TENANTS.map((t) => t.href),
+  ...GAMES.map(gameHref),
+]);
 
 /** A page was shown: counts the view and today's anonymous visitor. */
 export async function POST(req: Request) {

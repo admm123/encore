@@ -82,7 +82,114 @@ body {
   text-underline-offset: 3px;
 }
 
-/* the home page shows the credits itself: no site footer there */
+/* the home pages show the credits themselves: no site footer there */
 body:has(main[data-home]) .site-footer {
   display: none;
+}
+
+/* start page: two big cards; the one under the pointer (or focused) grows, the other steps back */
+body:has(main[data-picker]) .tenant-switch {
+  display: none;
+}
+.tenant-card {
+  transition:
+    flex-grow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.5s,
+    border-color 0.4s,
+    box-shadow 0.5s;
+}
+.tenant-picture,
+.tenant-disc,
+.tenant-eq,
+.tenant-beam,
+.tenant-arrow {
+  transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tenant-songs {
+  --tenant-glow: rgba(192, 80, 255, 0.45);
+}
+.tenant-movies {
+  --tenant-glow: rgba(239, 68, 68, 0.4);
+}
+.tenant-eq > span {
+  transform-origin: bottom;
+  animation: tenant-eq 0.9s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+@keyframes tenant-eq {
+  from {
+    transform: scaleY(0.2);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+/* a soft light cone falling from the top, like a projector in a dark hall */
+.tenant-beam,
+.projector-beam {
+  background: conic-gradient(
+    from 148deg at 50% -12%,
+    transparent 0deg,
+    rgba(255, 236, 200, 0.2) 22deg,
+    rgba(255, 236, 200, 0.26) 32deg,
+    rgba(255, 236, 200, 0.2) 42deg,
+    transparent 64deg
+  );
+  filter: blur(14px);
+  mask-image: linear-gradient(to bottom, #000, transparent 85%);
+}
+/* devices with a pointer: the extras wait for the hover; phones always show them */
+@media (hover: hover) {
+  .tenant-eq,
+  .tenant-beam {
+    opacity: 0;
+  }
+  .tenant-eq {
+    transform: translateY(12px);
+  }
+}
+@media (hover: none) {
+  .tenant-eq > span {
+    animation-play-state: running;
+  }
+}
+.tenant-card:is(:hover, :focus-visible) {
+  flex-grow: 1.45;
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 90px -10px var(--tenant-glow);
+}
+.tenant-picker:has(.tenant-card:is(:hover, :focus-visible))
+  .tenant-card:not(:hover, :focus-visible) {
+  filter: brightness(0.5) saturate(0.6);
+}
+.tenant-card:is(:hover, :focus-visible) .tenant-picture {
+  transform: scale(1.08);
+}
+.tenant-card:is(:hover, :focus-visible) .tenant-disc {
+  transform: rotate(200deg) scale(1.2);
+}
+.tenant-card:is(:hover, :focus-visible) :is(.tenant-eq, .tenant-beam) {
+  opacity: 1;
+  transform: none;
+}
+.tenant-card:is(:hover, :focus-visible) .tenant-eq > span {
+  animation-play-state: running;
+}
+.tenant-card:is(:hover, :focus-visible) .tenant-arrow {
+  background: #fff;
+  color: #000;
+  transform: translateX(6px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tenant-card,
+  .tenant-picture,
+  .tenant-disc,
+  .tenant-eq,
+  .tenant-beam,
+  .tenant-arrow {
+    transition: none;
+  }
+  .tenant-eq > span {
+    animation: none;
+  }
 }

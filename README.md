@@ -1,6 +1,7 @@
 # Encore
 
-A hub of music minigames. First game: **Hit of the Year** — guess the biggest Slovak/Czech hit of every year since 1970.
+A hub of minigames in two tenants: **Songs** (`/songs`) and **Movies** (`/movies`, no games yet); `/` lets
+you pick one. Tenants live in `src/config/tenants.ts`, games in `src/games/registry.ts` (`tenant` field). First game: **Hit of the Year** — guess the biggest Slovak/Czech hit of every year since 1970.
 
 ## Run
 

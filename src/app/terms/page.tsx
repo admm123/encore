@@ -10,7 +10,7 @@ export default function TermsPage() {
     <LegalPage title="Terms of use" updated={LEGAL_UPDATED}>
       <h2>1. The service</h2>
       <p>
-        Encore is a private hobby project: a free collection of music minigames
+        Encore is a private hobby project: a free collection of song and movie minigames
         made purely for entertainment. It is non-commercial: there are no ads,
         no paid features, and it earns no money. You don&apos;t need an account.
         By using the site you accept these terms.
