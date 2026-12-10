@@ -10,7 +10,6 @@ export type TenantInfo = {
   id: TenantId;
   name: string;
   href: string;
-  emoji: string;
   tagline: string;
   /** picture of the card on the start page */
   card: string;
@@ -21,7 +20,6 @@ export const TENANTS: TenantInfo[] = [
     id: "songs",
     name: "Songs",
     href: "/songs",
-    emoji: "🎵",
     tagline: "Guess the hits, beat your friends",
     card: "/images/card-songs.webp",
   },
@@ -29,7 +27,6 @@ export const TENANTS: TenantInfo[] = [
     id: "movies",
     name: "Movies",
     href: "/movies",
-    emoji: "🎬",
     tagline: "Lights off. The show starts soon",
     card: "/images/card-movies.webp",
   },

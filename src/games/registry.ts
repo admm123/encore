@@ -11,7 +11,6 @@ export type GameInfo = {
   title: string;
   tagline: string;
   description: string;
-  emoji: string;
   /** Tailwind gradient classes for the game's card */
   gradient: string;
   status: GameStatus;
@@ -25,7 +24,6 @@ export const GAMES: GameInfo[] = [
     tagline: "Guess the biggest hit of every year",
     description:
       "Travel from 1970 to today. Each year plays 10 songs — pick the one that ruled the charts.",
-    emoji: "💿",
     gradient: "from-amber-400 via-pink-500 to-cyan-400",
     status: "live",
   },
@@ -36,7 +34,6 @@ export const GAMES: GameInfo[] = [
     tagline: "Which of these 10 songs is played the most?",
     description:
       "Pick a genre, then guess the most played song out of 10. Fresh songs every game — alone or with friends.",
-    emoji: "🔥",
     gradient: "from-red-500 via-fuchsia-500 to-violet-500",
     status: "live",
   },
@@ -47,7 +44,6 @@ export const GAMES: GameInfo[] = [
     tagline: "More plays or fewer? Keep the streak alive",
     description:
       "Two songs, one question: does the new one have more plays or fewer? One wrong guess ends your streak.",
-    emoji: "📈",
     gradient: "from-emerald-400 via-cyan-500 to-blue-600",
     status: "live",
   },

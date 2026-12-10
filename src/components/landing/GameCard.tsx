@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GameIcon } from "@/components/ui/GameIcon";
 import { gameHref, type GameInfo } from "@/games/registry";
 
 const CARD =
@@ -23,12 +24,10 @@ export function GameCard({
         className={`absolute -right-10 -top-10 -z-10 h-32 w-32 rounded-full bg-gradient-to-br ${game.gradient} opacity-25 blur-2xl transition duration-500 group-hover:scale-150 group-hover:opacity-60`}
       />
       <span className="flex items-center justify-between">
-        <span
-          aria-hidden
-          className={`flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br ${game.gradient} text-xl transition duration-300 group-hover:rotate-12 group-hover:scale-110 short:h-9 short:w-9 short:text-lg`}
-        >
-          {game.emoji}
-        </span>
+        <GameIcon
+          game={game}
+          className="h-12 w-12 transition duration-300 group-hover:scale-110 short:h-10 short:w-10"
+        />
         <span
           aria-hidden
           className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-sm transition duration-300 group-hover:bg-white group-hover:text-black"

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { GameIcon } from "@/components/ui/GameIcon";
 import { SITE } from "@/config/site";
 import { TENANTS, tenantGames, tenantOf } from "@/config/tenants";
 import { gameHref } from "@/games/registry";
@@ -69,7 +70,7 @@ export function Navbar() {
                     const active = pathname === gameHref(game);
                     const body = (
                       <>
-                        <span className="text-2xl">{game.emoji}</span>
+                        <GameIcon game={game} className="h-9 w-9" />
                         <span className="min-w-0">
                           <span className="block font-semibold">
                             {game.title}
