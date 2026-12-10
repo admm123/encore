@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { NavStats } from "@/components/layout/NavStats";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { SITE } from "@/config/site";
 import { TENANTS, tenantGames, tenantOf } from "@/config/tenants";
@@ -28,16 +29,18 @@ export function Navbar() {
 
   return (
     <nav className="sticky top-0 z-40 h-[var(--nav-h)] border-b border-white/10 bg-[#07070c]/70 backdrop-blur-xl">
-      <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-4 sm:px-6">
         <Link
           href="/"
-          className="font-display flex items-center gap-2 text-xl font-extrabold tracking-tight"
+          className="font-display flex h-14 items-center gap-2 text-xl font-extrabold tracking-tight"
         >
           <span className="inline-block h-6 w-6 rounded-full bg-gradient-to-br from-amber-400 via-pink-500 to-cyan-400 ring-4 ring-white/10" />
           {SITE.name}
         </Link>
 
-        <div className="flex items-center gap-1 sm:gap-3">
+        <NavStats />
+
+        <div className="flex h-14 items-center gap-1 sm:gap-3">
           {/* hidden on the start page (globals.css): the cards are the switch there */}
           <div className="tenant-switch flex rounded-full bg-white/5 p-1 text-xs font-semibold sm:text-sm">
             {TENANTS.map((t) => (

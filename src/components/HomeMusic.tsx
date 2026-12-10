@@ -5,9 +5,9 @@ import { startLounge, type Lounge } from "@/lib/audio/lounge";
 const KEY = "encore:home-music";
 
 /**
- * Quiet lounge music on the home page. Browsers only allow sound after the visitor did something,
+ * Quiet lounge music on the Songs and Movies home pages. Browsers only allow sound after the visitor did something,
  * so it starts on the first click / key press (unless it was switched off before). Stops when
- * leaving the page.
+ * leaving them.
  */
 export function HomeMusic() {
   const [on, setOn] = useState(true);
@@ -58,7 +58,10 @@ export function HomeMusic() {
       className="fixed bottom-4 right-4 z-20 flex items-center gap-2 rounded-full border border-white/10 bg-black/40 px-3 py-1.5 text-xs text-white/60 backdrop-blur transition hover:text-white"
     >
       <span className={playing ? "animate-pulse" : ""}>♫</span>
-      {playing ? "Music on" : on ? "Play music" : "Music off"}
+      {/* phones: only the note, so it doesn't cover the links at the bottom */}
+      <span className="hidden sm:inline">
+        {playing ? "Music on" : on ? "Play music" : "Music off"}
+      </span>
     </button>
   );
 }

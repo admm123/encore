@@ -36,7 +36,7 @@ export function HomeShell({
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-[#07070c] via-[#07070c]/80 to-transparent"
       />
       {children}
-      <div className="px-4 pb-4 text-center text-[11px] text-white/30 short:pb-2">
+      <div className="px-13 pb-4 text-center sm:px-4 text-[11px] text-white/30 short:pb-2">
         {credits}
         <LegalLinks className="mt-1" />
       </div>

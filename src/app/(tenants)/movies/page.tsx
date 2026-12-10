@@ -4,7 +4,7 @@ import { GameCard, MoreToComeCard } from "@/components/landing/GameCard";
 import { FilmReel } from "@/components/ui/FilmReel";
 import { SITE } from "@/config/site";
 import { tenantGames } from "@/config/tenants";
-import { getPublicStats } from "@/lib/stats/public-stats";
+import { getPlaysByGame } from "@/lib/stats/public-stats";
 
 // play counts are refreshed at most once a minute
 export const revalidate = 60;
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 /** Home page of the movies tenant: the film reel and the movie games below it. */
 export default async function MoviesHome() {
-  const stats = await getPublicStats("movies");
+  const plays = await getPlaysByGame();
   const games = tenantGames("movies").filter((g) => g.status === "live");
   return (
     <HomeShell
@@ -33,13 +33,13 @@ export default async function MoviesHome() {
         <div className="short:-my-[24px] short:scale-[0.7]">
           <FilmReel size={160} spinning />
         </div>
-        <h1 className="font-display mt-8 text-7xl font-extrabold leading-none tracking-tight sm:text-8xl short:mt-5 short:sm:text-7xl">
+        <h1 className="font-display mt-8 text-6xl font-extrabold leading-none tracking-tight sm:text-8xl short:mt-5 short:sm:text-7xl">
           Movies
           <span className="bg-gradient-to-r from-amber-300 to-red-500 bg-clip-text text-transparent">
             .
           </span>
         </h1>
-        <p className="mt-4 text-sm font-semibold uppercase tracking-[0.3em] text-white/50">
+        <p className="mt-4 text-xs font-semibold uppercase tracking-[0.15em] sm:text-sm sm:tracking-[0.3em] text-white/50">
           Movie minigames. One more round.
         </p>
         <ul
@@ -48,10 +48,7 @@ export default async function MoviesHome() {
         >
           {games.map((game) => (
             <li key={game.slug}>
-              <GameCard
-                game={game}
-                plays={stats ? (stats.playsByGame[game.slug] ?? 0) : null}
-              />
+              <GameCard game={game} plays={plays && (plays[game.slug] ?? 0)} />
             </li>
           ))}
           <li>
