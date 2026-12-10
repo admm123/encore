@@ -40,27 +40,6 @@ body {
   }
 }
 
-/* landing page: the strip of games that runs from right to left */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee-track {
-  animation: marquee 45s linear infinite;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-  }
-}
-
 /* legal pages (Impressum, privacy, terms) */
 .legal h2 {
   margin-top: 2rem;

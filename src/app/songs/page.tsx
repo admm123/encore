@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { HomeMusic } from "@/components/HomeMusic";
 import { HomeShell, PhotoCredit } from "@/components/landing/HomeShell";
-import { GamesTicker } from "@/components/landing/GamesTicker";
+import { GameCard, MoreToComeCard } from "@/components/landing/GameCard";
 import { StatTile } from "@/components/landing/StatTile";
 import { Vinyl } from "@/components/ui/Vinyl";
 import { SITE } from "@/config/site";
@@ -18,11 +18,12 @@ export const metadata: Metadata = {
 };
 
 /**
- * Home page of the songs tenant. One screen, no scrolling: the games run in a strip on top,
- * the Encore disk in the middle, the live numbers below it.
+ * Home page of the songs tenant. One screen on computers, no scrolling: the Encore disk,
+ * the live numbers, and the games below them.
  */
 export default async function SongsHome() {
   const stats = await getPublicStats();
+  const games = tenantGames("songs").filter((g) => g.status === "live");
   const plays = (slug: string) =>
     stats ? (stats.playsByGame[slug] ?? 0) : null;
 
@@ -36,57 +37,67 @@ export default async function SongsHome() {
       }
     >
       <HomeMusic />
-      <GamesTicker
-        games={tenantGames("songs").filter((g) => g.status === "live")}
-        plays={plays}
-      />
 
-      <div className="flex flex-1 flex-col items-center justify-center gap-12 px-4 py-10 sm:px-6 short:gap-7 short:py-4">
+      <div className="flex flex-1 flex-col items-center justify-center gap-9 px-4 py-8 sm:px-6 short:gap-5 short:py-3">
         <section className="flex flex-col items-center text-center">
           {/* a scaled disk keeps its layout size: the negative margin gives the space back */}
-          <div className="short:-my-[30px] short:scale-[0.7]">
-            <Vinyl size={200} spinning />
+          <div className="short:-my-[24px] short:scale-[0.7]">
+            <Vinyl size={160} spinning />
           </div>
-          <h1 className="font-display mt-8 text-7xl font-extrabold leading-none tracking-tight sm:text-8xl short:mt-5 short:sm:text-7xl">
+          <h1 className="font-display mt-6 text-7xl font-extrabold leading-none tracking-tight sm:text-8xl short:mt-3 short:sm:text-6xl">
             {SITE.name}
             <span className="bg-gradient-to-r from-amber-300 via-pink-400 to-cyan-300 bg-clip-text text-transparent">
               .
             </span>
           </h1>
-          <p className="mt-4 text-sm font-semibold uppercase tracking-[0.3em] text-white/50">
+          <p className="mt-4 text-sm font-semibold short:mt-2 short:text-xs uppercase tracking-[0.3em] text-white/50">
             Music minigames. One more round.
           </p>
         </section>
 
-        {stats && (
-          <section
-            aria-label="Encore in numbers"
-            className="grid w-full max-w-4xl grid-cols-2 gap-3 md:grid-cols-4"
-          >
-            <StatTile
-              label="Visitors"
-              value={stats.visitors}
-              note="unique per day, all time"
-            />
-            <StatTile
-              label="Games played"
-              value={stats.gamesPlayed}
-              note="all time"
-              delay={0.08}
-            />
-            <StatTile
-              label="Played today"
-              value={stats.gamesToday}
-              delay={0.16}
-            />
-            <StatTile
-              label="Right guesses"
-              value={stats.hitsFound}
-              note="songs picked right, all games"
-              delay={0.24}
-            />
+        <div className="flex w-full max-w-5xl flex-col gap-3">
+          {stats && (
+            <section
+              aria-label="Encore in numbers"
+              className="grid grid-cols-2 gap-3 md:grid-cols-4"
+            >
+              <StatTile
+                label="Visitors"
+                value={stats.visitors}
+                note="unique per day, all time"
+              />
+              <StatTile
+                label="Games played"
+                value={stats.gamesPlayed}
+                note="all time"
+                delay={0.08}
+              />
+              <StatTile
+                label="Played today"
+                value={stats.gamesToday}
+                delay={0.16}
+              />
+              <StatTile
+                label="Right guesses"
+                value={stats.hitsFound}
+                note="songs picked right, all games"
+                delay={0.24}
+              />
+            </section>
+          )}
+          <section aria-label="Games">
+            <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
+              {games.map((game) => (
+                <li key={game.slug}>
+                  <GameCard game={game} plays={plays(game.slug)} />
+                </li>
+              ))}
+              <li>
+                <MoreToComeCard />
+              </li>
+            </ul>
           </section>
-        )}
+        </div>
       </div>
     </HomeShell>
   );

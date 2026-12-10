@@ -37,7 +37,7 @@ export function StatTile({
 
   return (
     <motion.div
-      className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md"
+      className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-md sm:p-5 short:px-4 short:py-3"
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -45,10 +45,10 @@ export function StatTile({
       onViewportEnter={() => setStarted(true)}
     >
       <p className="text-sm text-white/60">{label}</p>
-      <p className="font-display mt-1 text-4xl font-extrabold tabular-nums">
+      <p className="font-display mt-1 text-4xl font-extrabold tabular-nums short:mt-0 short:text-3xl">
         {compact.format(shown)}
       </p>
-      {note && <p className="mt-1 text-xs text-white/40">{note}</p>}
+      {note && <p className="mt-1 text-xs text-white/40 short:mt-0">{note}</p>}
     </motion.div>
   );
 }
