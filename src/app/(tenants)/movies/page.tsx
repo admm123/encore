@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { HomeShell, PhotoCredit } from "@/components/landing/HomeShell";
 import { GameCard, MoreToComeCard } from "@/components/landing/GameCard";
 import { FilmReel } from "@/components/ui/FilmReel";
-import { SITE } from "@/config/site";
-import { tenantGames } from "@/config/tenants";
+import { tenantCredits, tenantGames } from "@/config/tenants";
 import { getPlaysByGame } from "@/lib/stats/public-stats";
 
 // play counts are refreshed at most once a minute
@@ -24,7 +23,7 @@ export default async function MoviesHome() {
       image="/images/landing-cinema.webp"
       credits={
         <>
-          {SITE.movieCredits} · Photo: <PhotoCredit photo="cinema" />
+          {tenantCredits("movies")} · Photo: <PhotoCredit photo="cinema" />
         </>
       }
     >

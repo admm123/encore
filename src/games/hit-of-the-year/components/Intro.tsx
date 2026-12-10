@@ -108,11 +108,6 @@ export function Intro({
           </p>
         )}
       </motion.div>
-
-      <p className="mt-8 text-xs text-white/40">
-        Song previews: Deezer · Popularity: Deezer plays · Release years:
-        MusicBrainz
-      </p>
     </motion.main>
   );
 }

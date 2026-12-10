@@ -122,27 +122,10 @@ export function Intro({
         {error && <p className="text-sm text-red-300">{error}</p>}
       </motion.div>
 
-      <div className="mt-8 max-w-xl space-y-1 text-xs text-white/40">
-        <p>
-          The money is what cinemas took worldwide, all releases together, not
-          adjusted for inflation.
-        </p>
-        <p>Box office: Wikipedia · Film details: Wikipedia, Wikidata</p>
-        <p className="flex flex-col items-center gap-2 pt-3">
-          <a
-            href="https://www.themoviedb.org"
-            aria-label="Posters from TMDB"
-            className="opacity-80 transition hover:opacity-100"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/tmdb.svg" alt="TMDB" className="h-3" />
-          </a>
-          <span>
-            Posters from TMDB. This product uses the TMDB API but is not
-            endorsed or certified by TMDB.
-          </span>
-        </p>
-      </div>
+      <p className="mt-8 max-w-xl text-xs text-white/40">
+        The money is what cinemas took worldwide, all releases together, not
+        adjusted for inflation.
+      </p>
     </motion.main>
   );
 }

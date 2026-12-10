@@ -1,19 +1,37 @@
+"use client";
+import { usePathname } from "next/navigation";
 import { SITE } from "@/config/site";
+import { tenantCredits, tenantOf } from "@/config/tenants";
 import { LegalLinks } from "./LegalLinks";
 
 /**
- * Site footer. It stays below the games' panels (they use z-10 and up). The home page is a single screen that shows the credits itself, so it hides this
- * footer with CSS (main[data-home] in globals.css): no client code, works in every build.
+ * Site footer with the credits of the current tenant only; shared pages just show the tagline.
+ * It stays below the games' panels (they use z-10 and up). The home pages show the credits
+ * themselves and hide this footer with CSS (main[data-home] in globals.css).
  */
 export function Footer() {
+  const tenant = tenantOf(usePathname());
   return (
-    <footer className="site-footer relative z-[5] border-t border-white/10 py-8 text-center text-xs text-white/40">
-      <p>
-        {SITE.name} · {SITE.tagline}
-      </p>
-      <p className="mt-1">{SITE.credits}</p>
-      <p className="mt-1">{SITE.movieCredits}</p>
+    <footer className="site-footer relative z-[5] border-t border-white/10 px-4 py-8 text-center text-xs text-white/40">
+      <p>{tenant ? tenantCredits(tenant) : `${SITE.name} · ${SITE.tagline}`}</p>
+      {tenant === "movies" && <TmdbNotice />}
       <LegalLinks className="mt-3" />
     </footer>
+  );
+}
+
+/** TMDB asks every site that uses its posters to show its logo and this sentence. */
+function TmdbNotice() {
+  return (
+    <p className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+      <a
+        href="https://www.themoviedb.org"
+        className="opacity-80 hover:opacity-100"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/tmdb.svg" alt="TMDB" className="h-2.5" />
+      </a>
+      This product uses the TMDB API but is not endorsed or certified by TMDB.
+    </p>
   );
 }

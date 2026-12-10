@@ -3,7 +3,7 @@ import { HomeShell, PhotoCredit } from "@/components/landing/HomeShell";
 import { GameCard, MoreToComeCard } from "@/components/landing/GameCard";
 import { Vinyl } from "@/components/ui/Vinyl";
 import { SITE } from "@/config/site";
-import { tenantGames } from "@/config/tenants";
+import { tenantCredits, tenantGames } from "@/config/tenants";
 import { getPlaysByGame } from "@/lib/stats/public-stats";
 
 // play counts are refreshed at most once a minute
@@ -28,7 +28,7 @@ export default async function SongsHome() {
       image="/images/landing-stage.webp"
       credits={
         <>
-          {SITE.credits} · Photo: <PhotoCredit photo="concert" />
+          {tenantCredits("songs")} · Photo: <PhotoCredit photo="concert" />
         </>
       }
     >
