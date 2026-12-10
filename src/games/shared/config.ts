@@ -12,6 +12,10 @@ export const SAFETY_SKIP_MS = 8000; // move on if a preview never starts playing
 /** After everyone picked, show the result this long, then go to the next round. */
 export const AUTO_NEXT_MS = { solo: 3000, group: 6000 };
 
+/** Game lengths to choose from, in games that deal random rounds. */
+export const ROUND_COUNTS = [5, 10, 20] as const;
+export const DEFAULT_ROUND_COUNT = 10;
+
 export const MAX_PLAYERS = 8;
 export const MAX_NAME_LENGTH = 16;
 /** One colour per player seat. */

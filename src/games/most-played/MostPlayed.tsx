@@ -6,15 +6,15 @@ import { GlowBackdrop } from "@/components/ui/GlowBackdrop";
 import { GameBar } from "@/games/shared/components/GameBar";
 import { useDeezerConsent } from "@/games/shared/components/DeezerConsent";
 import { GuessRoundScreen } from "@/games/shared/components/GuessRoundScreen";
+import { RoundTransition } from "@/games/shared/components/RoundTransition";
 import { Timeline } from "@/games/shared/components/Timeline";
+import { DEFAULT_ROUND_COUNT } from "@/games/shared/config";
 import { standings } from "@/games/shared/lib/scoring";
 import type { Player } from "@/games/shared/types";
 import type { RoundTexts } from "@/games/shared/texts";
 import { useGuessGame } from "@/games/shared/useGuessGame";
 import { Intro } from "./components/Intro";
 import { Results } from "./components/Results";
-import { RoundTransition } from "./components/RoundTransition";
-import { DEFAULT_ROUND_COUNT } from "./config";
 import { formatValue } from "./lib/format";
 import { addRecentlySeen, loadRecentlySeen } from "./lib/recently-seen";
 import { deal, mostPlayedStats } from "./lib/stats";
@@ -131,6 +131,7 @@ export default function MostPlayed({
             round={round.key}
             total={game.rounds.length}
             theme={theme}
+            question="Which song has the most plays?"
             standings={
               !game.solo && game.results.length > 0
                 ? standings(players, game.results)

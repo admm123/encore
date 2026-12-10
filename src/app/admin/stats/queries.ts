@@ -46,7 +46,7 @@ export const totals = async () =>
       (select count(*)::int from game_sessions where started_at::date = current_date) as "gamesToday",
       (select count(*)::int from hit_of_the_year_picks)
         + (select count(*)::int from most_played_picks)
-        + (select count(*)::int from movie_picks) as "picks"`)
+        + (select count(*)::int from box_office_picks) as "picks"`)
   )[0];
 
 export const topPages = () =>
@@ -115,7 +115,7 @@ export const pointsByTurn = () =>
     with p as (
       select session_id, turn_position, points from hit_of_the_year_picks
       union all select session_id, turn_position, points from most_played_picks
-      union all select session_id, turn_position, points from movie_picks
+      union all select session_id, turn_position, points from box_office_picks
     )
     select turn_position + 1 as turn, count(*)::int as picks, round(avg(points), 2)::float as "avgPoints"
     from p join game_sessions s on s.id = p.session_id
@@ -139,23 +139,25 @@ export const brokenPreviews = () =>
     where f.day > current_date - 30
     group by f.track_id, n.artist, n.title order by failures desc limit 20`);
 
-/* ------------------------------------------------ Blockbuster of the Year */
+/* ------------------------------------------------------------- Box Office */
 
-export const hardestMovieYears = () =>
-  rows<{ year: number; top: string; picks: number; topRate: number }>(sql`
-    select p.year, m.title as top, count(*)::int as picks,
+/** Films that were the top film of a round, and how rarely they were found. */
+export const missedTopFilms = () =>
+  rows<{ title: string; year: number; picks: number; topRate: number }>(sql`
+    select m.title, m.year, count(*)::int as picks,
       round(100.0 * count(*) filter (where p.points = 10) / count(*))::int as "topRate"
-    from movie_picks p join movie_rounds r on r.year = p.year join movies m on m.id = r.top_movie_id
-    group by p.year, m.title order by avg(p.points) asc, count(*) desc limit 10`);
+    from box_office_picks p
+    join box_office_rounds r on r.session_id = p.session_id and r.round_number = p.round_number
+    join movies m on m.id = r.top_id
+    group by m.id order by avg(p.points) asc, count(*) desc limit 10`);
 
 /** Films players think made more money than they did. */
 export const overratedMovies = () =>
-  rows<{ year: number; title: string; wrongPicks: number; top: string }>(sql`
-    select p.year, m.title, count(*)::int as "wrongPicks", t.title as top
-    from movie_picks p join movies m on m.id = p.movie_id
-    join movie_rounds r on r.year = p.year join movies t on t.id = r.top_movie_id
+  rows<{ title: string; year: number; wrongPicks: number }>(sql`
+    select m.title, m.year, count(*)::int as "wrongPicks"
+    from box_office_picks p join movies m on m.id = p.movie_id
     where p.points = 0
-    group by p.year, m.title, t.title order by "wrongPicks" desc, p.year limit 10`);
+    group by m.id order by "wrongPicks" desc, m.title limit 10`);
 
 /* ------------------------------------------------------------ Most Played */
 

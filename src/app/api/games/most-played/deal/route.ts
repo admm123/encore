@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { MAX_PLAYERS } from "@/games/shared/config";
-import { ROUND_COUNTS } from "@/games/most-played/config";
+import { MAX_PLAYERS, ROUND_COUNTS } from "@/games/shared/config";
 import { dealRounds } from "@/games/most-played/server/deal";
 import { isLiveGenre } from "@/games/most-played/server/genres";
 import { createSession } from "@/games/most-played/server/sessions";

@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "motion/react";
 import { Spinner } from "@/components/ui/Spinner";
+import { LengthPicker } from "@/games/shared/components/LengthPicker";
 import { PlayerSetup } from "@/games/shared/components/PlayerSetup";
 import { POINTS } from "@/games/shared/config";
 import { hasDuplicateNames } from "@/games/shared/lib/players";
@@ -8,7 +9,6 @@ import type { SavedGame } from "@/games/shared/lib/saved-game";
 import type { Player } from "@/games/shared/types";
 import type { GenreOption, MostPlayedRound } from "../types";
 import { GenrePicker } from "./GenrePicker";
-import { LengthPicker } from "./LengthPicker";
 
 export function Intro({
   genres,

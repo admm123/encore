@@ -251,59 +251,52 @@ export const mostPlayedPicks = pgTable(
   (t) => [uniqueIndex("mp_picks_session_round_seat").on(t.sessionId, t.roundNumber, t.playerSeat)],
 );
 
-/* ------------------------------------------------ Blockbuster of the Year */
+/* ------------------------------------------------------------- Box Office */
 
 /** Films, keyed by the number of their Wikidata id (Q44578 → 44578). */
 export const movies = pgTable("movies", {
   id: bigint("id", { mode: "number" }).primaryKey(),
   title: text("title").notNull(),
+  year: smallint("year").notNull(),
   director: text("director").notNull(),
   cast: text("cast_names").array().notNull(), // main stars, at most 3
   tmdbId: integer("tmdb_id"),
   poster: text("poster"), // TMDB poster path; null: the game draws its own
+  /** worldwide, all releases, US dollars */
+  revenue: bigint("revenue", { mode: "number" }).notNull(),
+  /** number of TMDB ratings: how well known the film is */
+  ratings: integer("ratings").notNull(),
 });
 
-/** One year: what its amounts measure, the top film and the #2. */
-export const movieRounds = pgTable("movie_rounds", {
-  year: integer("year").primaryKey(),
-  scope: text("scope", { enum: ["us-rentals", "us", "worldwide"] }).notNull(),
-  topMovieId: bigint("top_movie_id", { mode: "number" })
-    .notNull()
-    .references(() => movies.id),
-  secondMovieId: bigint("second_movie_id", { mode: "number" })
-    .notNull()
-    .references(() => movies.id),
-});
-
-/** The 10 films of a year with the money they made (US dollars, as in the round's scope). */
-export const movieRoundEntries = pgTable(
-  "movie_round_entries",
+/** The rounds a game was dealt (random per game), so picks can be checked on the server. */
+export const boxOfficeRounds = pgTable(
+  "box_office_rounds",
   {
-    year: integer("year")
+    sessionId: uuid("session_id")
       .notNull()
-      .references(() => movieRounds.year, { onDelete: "cascade" }),
-    movieId: bigint("movie_id", { mode: "number" })
-      .notNull()
-      .references(() => movies.id),
-    gross: bigint("gross", { mode: "number" }).notNull(),
+      .references(() => gameSessions.id, { onDelete: "cascade" }),
+    roundNumber: smallint("round_number").notNull(), // 1-based
+    movieIds: bigint("movie_ids", { mode: "number" }).array().notNull(),
+    topId: bigint("top_id", { mode: "number" }).notNull(),
+    secondId: bigint("second_id", { mode: "number" }).notNull(),
   },
-  (t) => [primaryKey({ columns: [t.year, t.movieId] })],
+  (t) => [primaryKey({ columns: [t.sessionId, t.roundNumber] })],
 );
 
-/** Every pick in Blockbuster of the Year. */
-export const moviePicks = pgTable(
-  "movie_picks",
+/** Every pick in Box Office. */
+export const boxOfficePicks = pgTable(
+  "box_office_picks",
   {
     id: serial("id").primaryKey(),
     sessionId: uuid("session_id")
       .notNull()
       .references(() => gameSessions.id, { onDelete: "cascade" }),
-    year: integer("year").notNull(),
+    roundNumber: smallint("round_number").notNull(),
     movieId: bigint("movie_id", { mode: "number" }).notNull(),
     points: smallint("points").notNull(),
     playerSeat: smallint("player_seat").notNull(),
     turnPosition: smallint("turn_position").notNull(),
     createdAt: createdAt(),
   },
-  (t) => [uniqueIndex("movie_picks_session_year_seat").on(t.sessionId, t.year, t.playerSeat)],
+  (t) => [uniqueIndex("bo_picks_session_round_seat").on(t.sessionId, t.roundNumber, t.playerSeat)],
 );

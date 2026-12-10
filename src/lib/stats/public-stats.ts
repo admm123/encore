@@ -23,7 +23,7 @@ export async function getPublicStats(
   )})`;
   const found =
     tenant === "movies"
-      ? sql`(select count(*)::int from movie_picks where points = 10)`
+      ? sql`(select count(*)::int from box_office_picks where points = 10)`
       : sql`(select count(*)::int from hit_of_the_year_picks where points = 10)
             + (select count(*)::int from most_played_picks where points = 10)`;
   try {

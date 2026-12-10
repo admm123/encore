@@ -48,12 +48,12 @@ export const GAMES: GameInfo[] = [
     status: "live",
   },
   {
-    slug: "blockbuster-of-the-year",
+    slug: "box-office",
     tenant: "movies",
-    title: "Blockbuster of the Year",
-    tagline: "Which film made the most money?",
+    title: "Box Office",
+    tagline: "Which of these 10 films made the most?",
     description:
-      "Travel from 1970 to today. Each year shows 10 films — pick the one that earned the most at the box office.",
+      "10 well-known films — pick the one that made the most money worldwide. New films every game, alone or with friends.",
     gradient: "from-amber-300 via-orange-500 to-red-600",
     status: "live",
   },

@@ -3,7 +3,7 @@ import {
   brokenPreviews,
   confusedSongs,
   gamesSummary,
-  hardestMovieYears,
+  missedTopFilms,
   hardestYears,
   missedTops,
   mostPlayedByMeasure,
@@ -42,7 +42,7 @@ export default async function StatsPage() {
     mpMeasure,
     overrated,
     missed,
-    hardMovies,
+    missedFilms,
     wrongMovies,
   ] = await Promise.all([
     totals(),
@@ -58,7 +58,7 @@ export default async function StatsPage() {
     mostPlayedByMeasure(),
     overratedSongs(),
     missedTops(),
-    hardestMovieYears(),
+    missedTopFilms(),
     overratedMovies(),
   ]);
 
@@ -230,31 +230,24 @@ export default async function StatsPage() {
         </Card>
       </div>
 
-      <h2 className="font-display mt-12 text-2xl font-bold">
-        Blockbuster of the Year
-      </h2>
+      <h2 className="font-display mt-12 text-2xl font-bold">Box Office</h2>
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card title="Hardest years">
+        <Card title="Top films nobody guesses">
           <Table
-            head={["Year", "Top film", "Picks", "Found it"]}
-            rows={hardMovies.map((h) => [
-              h.year,
-              h.top,
-              h.picks,
-              `${h.topRate}%`,
+            head={["Film", "Year", "Picks", "Found it"]}
+            rows={missedFilms.map((m) => [
+              m.title,
+              m.year,
+              m.picks,
+              `${m.topRate}%`,
             ])}
             empty="No picks yet."
           />
         </Card>
         <Card title="Wrong films picked most">
           <Table
-            head={["Year", "Picked", "×", "Top film"]}
-            rows={wrongMovies.map((m) => [
-              m.year,
-              m.title,
-              m.wrongPicks,
-              m.top,
-            ])}
+            head={["Film", "Year", "×"]}
+            rows={wrongMovies.map((m) => [m.title, m.year, m.wrongPicks])}
             empty="No wrong picks yet."
           />
         </Card>

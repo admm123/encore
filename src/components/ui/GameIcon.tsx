@@ -26,7 +26,7 @@ const SYMBOLS: Record<string, ReactNode> = {
     <path d="M8 19.5v-15M3.8 8.7L8 4.5l4.2 4.2M16 4.5v15M11.8 15.3l4.2 4.2 4.2-4.2" />
   ),
   // a cinema ticket with a star
-  "blockbuster-of-the-year": (
+  "box-office": (
     <>
       <path d="M3 7.5h18v2.6a2 2 0 0 0 0 3.8v2.6H3v-2.6a2 2 0 0 0 0-3.8z" />
       <path

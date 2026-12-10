@@ -12,7 +12,7 @@ import { Pool } from "pg";
 import { EDITIONS } from "../games/hit-of-the-year/editions";
 import { GENRES } from "../games/most-played/genres";
 import { GAMES } from "../games/registry";
-import { editions, games, mostPlayedGenres, mostPlayedTracks, movieRoundEntries, movieRounds, movies, roundSongs, rounds, songs } from "./schema";
+import { editions, games, mostPlayedGenres, mostPlayedTracks, movies, roundSongs, rounds, songs } from "./schema";
 
 type RoundFile = {
   year: number;
@@ -24,19 +24,16 @@ type RoundFile = {
 const ROUNDS_DIR = path.join(process.cwd(), "pipeline/hit-of-the-year/output");
 const MOST_PLAYED_DIR = path.join(process.cwd(), "pipeline/most-played");
 
-type MovieRoundFile = {
+type MovieFile = {
+  id: number;
+  title: string;
   year: number;
-  scope: "us-rentals" | "us" | "worldwide";
-  /** highest gross first */
-  movies: {
-    id: number;
-    title: string;
-    director: string;
-    cast: string[];
-    tmdbId: number | null;
-    poster: string | null;
-    gross: number;
-  }[];
+  director: string;
+  cast: string[];
+  tmdbId: number;
+  poster: string | null;
+  revenue: number;
+  ratings: number;
 }[];
 
 type TrackFile = {
@@ -131,33 +128,13 @@ async function main() {
       console.log(`${genre.id}: ${tracks.length} songs, ${tracks.filter((t) => t.listens).length} with ListenBrainz listens`);
     }
 
-    // Blockbuster of the Year: films and the 10 films of each year
-    const movieRoundData: MovieRoundFile = JSON.parse(
-      fs.readFileSync(path.join(process.cwd(), "pipeline/blockbuster-of-the-year/output/rounds.json"), "utf8"),
+    // Box Office: the film pool (replaced as a whole)
+    const films: MovieFile = JSON.parse(
+      fs.readFileSync(path.join(process.cwd(), "pipeline/box-office/output/movies.json"), "utf8"),
     );
-    const allMovies = new Map(movieRoundData.flatMap((r) => r.movies).map((m) => [m.id, m]));
-    await tx
-      .insert(movies)
-      .values([...allMovies.values()].map(({ id, title, director, cast, tmdbId, poster }) => ({ id, title, director, cast, tmdbId, poster })))
-      .onConflictDoUpdate({
-        target: movies.id,
-        set: {
-          title: sql`excluded.title`,
-          director: sql`excluded.director`,
-          cast: sql`excluded.cast_names`,
-          tmdbId: sql`excluded.tmdb_id`,
-          poster: sql`excluded.poster`,
-        },
-      });
-    for (const r of movieRoundData) {
-      const round = { year: r.year, scope: r.scope, topMovieId: r.movies[0].id, secondMovieId: r.movies[1].id };
-      await tx.insert(movieRounds).values(round).onConflictDoUpdate({ target: movieRounds.year, set: round });
-      await tx.delete(movieRoundEntries).where(sql`${movieRoundEntries.year} = ${r.year}`);
-      await tx.insert(movieRoundEntries).values(r.movies.map((m) => ({ year: r.year, movieId: m.id, gross: m.gross })));
-    }
-    console.log(
-      `movies: ${movieRoundData.length} years, ${allMovies.size} films, ${[...allMovies.values()].filter((m) => m.poster).length} posters`,
-    );
+    await tx.delete(movies);
+    await tx.insert(movies).values(films);
+    console.log(`box office: ${films.length} films, ${films.filter((m) => m.poster).length} posters`);
   });
   console.log(`games: ${GAMES.length}, editions: ${EDITIONS.length}, genres: ${GENRES.length}`);
 }
