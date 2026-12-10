@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { motion } from "motion/react";
 import { useEffect } from "react";
 import { PlayerTag } from "./PlayerTag";
@@ -21,9 +22,10 @@ export function RoundTransition({
   standings?: Standing[];
   onDone: () => void;
 }) {
+  const { round: t } = useT();
   useEffect(() => {
-    const t = setTimeout(onDone, 1500 + (standings?.length ? 800 : 0));
-    return () => clearTimeout(t);
+    const timer = setTimeout(onDone, 1500 + (standings?.length ? 800 : 0));
+    return () => clearTimeout(timer);
   }, [onDone, standings]);
 
   return (
@@ -41,7 +43,7 @@ export function RoundTransition({
         animate={{ opacity: 1, letterSpacing: "0.4em" }}
         transition={{ duration: 0.7 }}
       >
-        {round === total ? "Last round" : "Round"}
+        {round === total ? t.last : t.round}
       </motion.p>
       <motion.div
         className="font-display flex items-baseline text-[28vw] leading-none font-extrabold tracking-tighter sm:text-[13rem]"

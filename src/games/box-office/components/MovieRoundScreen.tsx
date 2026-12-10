@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
 import { RevealPanel } from "@/games/shared/components/RevealPanel";
@@ -36,8 +37,11 @@ export function MovieRoundScreen({
   onPick: (movie: Song) => void;
   onNext: () => void;
 }) {
+  const t = useT();
   const solo = players.length === 1;
-  const movies = useMemo(() => shuffle(round.songs), [round]);
+  // the order is drawn once, so a language switch (new titles) doesn't move the posters
+  const [order] = useState(() => shuffle(round.songs.map((m) => m.id)));
+  const movies = order.map((id) => round.songs.find((m) => m.id === id)!);
   const ranks = useMemo(
     () =>
       new Map(
@@ -53,8 +57,8 @@ export function MovieRoundScreen({
   const dealt = shown >= movies.length;
   useEffect(() => {
     if (dealt) return;
-    const t = setTimeout(() => setShown((n) => n + 1), DEAL_MS);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setShown((n) => n + 1), DEAL_MS);
+    return () => clearTimeout(timer);
   }, [shown, dealt]);
 
   return (
@@ -80,8 +84,7 @@ export function MovieRoundScreen({
                 {texts.overline}
               </p>
               <p className="text-sm text-white/70 sm:text-base">
-                Which film made the most money{" "}
-                <span className="font-semibold text-white">worldwide</span>?
+                {t.boxOffice.worldwide}
               </p>
             </div>
           </div>
@@ -92,13 +95,11 @@ export function MovieRoundScreen({
                 onClick={() => setShown(movies.length)}
                 className="btn-glass"
               >
-                Show all ⏭
+                {t.round.showAll}
               </button>
             )}
             {dealt && solo && !revealed && (
-              <p className="text-sm text-white/50">
-                Pick the film you think made the most.
-              </p>
+              <p className="text-sm text-white/50">{t.boxOffice.hint}</p>
             )}
             <AnimatePresence mode="wait">
               {dealt && !solo && !revealed && currentPlayer && (
@@ -118,10 +119,10 @@ export function MovieRoundScreen({
                     style={{ backgroundColor: currentPlayer.color }}
                   />
                   <span className="text-lg font-bold">
-                    {currentPlayer.name}&apos;s turn
+                    {t.round.turnOf(currentPlayer.name)}
                   </span>
                   <span className="text-sm text-white/50">
-                    pick {picks.length + 1} of {players.length}
+                    {t.round.pickOf(picks.length + 1, players.length)}
                   </span>
                 </motion.div>
               )}
@@ -139,7 +140,7 @@ export function MovieRoundScreen({
                 rank={ranks.get(m.id)!}
                 revealed={revealed}
                 canPick={dealt && !revealed && !!currentPlayer}
-                pickLabel={solo ? texts.soloPick : "Pick"}
+                pickLabel={solo ? texts.soloPick : t.round.pick}
                 pickColor={currentPlayer?.color ?? theme.accent}
                 topBadge={texts.topBadge}
                 pickedBy={picks

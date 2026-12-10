@@ -1,7 +1,8 @@
 "use client";
-
+import { useLocale, useT } from "@/i18n/client";
+import type { Locale } from "@/i18n/config";
 import { AnimatePresence } from "motion/react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { FilmReel } from "@/components/ui/FilmReel";
 import { GlowBackdrop } from "@/components/ui/GlowBackdrop";
 import { GameBar } from "@/games/shared/components/GameBar";
@@ -18,19 +19,19 @@ import { useGuessGame } from "@/games/shared/useGuessGame";
 import { Intro } from "./components/Intro";
 import { MovieRoundScreen } from "./components/MovieRoundScreen";
 import { RECENTLY_SEEN_LIMIT } from "./config";
-import { money } from "./lib/money";
 import { boxOfficeStats, deal } from "./lib/stats";
 import type { Movie, MovieRound } from "./types";
 
 const THEME: RoundTheme = { a: "#f59e0b", b: "#b91c1c", accent: "#fbbf24" };
 const seen = recentlySeen("encore:box-office:seen", RECENTLY_SEEN_LIMIT);
 
-function verdictFor(share: number): string {
-  if (share >= 0.8) return "Hollywood should ask you before every release! 🏆";
-  if (share >= 0.55) return "Excellent! You clearly never left the cinema. 🍿";
-  if (share >= 0.3) return "Solid, but a few more movie nights won't hurt. 🎟️";
-  return "Time for a movie marathon! 🎬";
-}
+const withTitles = (round: MovieRound, locale: Locale): MovieRound =>
+  locale === "sk"
+    ? {
+        ...round,
+        songs: round.songs.map((m) => ({ ...m, title: m.titleSk ?? m.title })),
+      }
+    : round;
 
 /** Most Played for films: which of 10 well-known films made the most money? */
 export default function BoxOffice({ filmCount }: { filmCount: number }) {
@@ -40,7 +41,15 @@ export default function BoxOffice({ filmCount }: { filmCount: number }) {
     stats: boxOfficeStats,
     sound: false,
   });
-  const { screen, round, players } = game;
+  const t = useT();
+  const locale = useLocale();
+  const { screen, players } = game;
+  // the films with their titles in the visitor's language
+  const rounds = useMemo(
+    () => game.rounds.map((r) => withTitles(r, locale)),
+    [game.rounds, locale],
+  );
+  const round: MovieRound | undefined = rounds[game.index];
   const [roundCount, setRoundCount] = useState<number>(DEFAULT_ROUND_COUNT);
   const [dealing, setDealing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -58,7 +67,7 @@ export default function BoxOffice({ filmCount }: { filmCount: number }) {
       seen.add(rounds.flatMap((r) => r.songs.map((m) => m.id)));
       game.start(gamePlayers, rounds, () => Promise.resolve(sessionId));
     } catch {
-      setError("Couldn't deal the films. Please try again in a moment.");
+      setError(t.boxOffice.error);
       if (screen === "results") game.backToIntro();
     } finally {
       setDealing(false);
@@ -66,15 +75,15 @@ export default function BoxOffice({ filmCount }: { filmCount: number }) {
   };
 
   const texts = (r: MovieRound): RoundTexts => ({
-    overline: "Box office",
-    heading: `Round ${r.key}`,
-    topBadge: "👑 Made the most",
+    overline: "Box Office",
+    heading: t.round.number(r.key),
+    topBadge: t.boxOffice.badge,
     secondBadge: "🥈 #2",
-    soloPick: "This one!",
-    revealTitle: "The biggest film of this round",
-    closeCall: "So close — that's the #2 film!",
-    next: game.isLast ? "Results" : `Round ${r.key + 1} →`,
-    songNote: (m) => money((m as Movie).revenue),
+    soloPick: t.boxOffice.pick,
+    revealTitle: t.boxOffice.reveal,
+    closeCall: t.round.closeFilm,
+    next: game.isLast ? t.round.results : t.round.next(r.key + 1),
+    songNote: (m) => t.money((m as Movie).revenue),
   });
 
   return (
@@ -130,7 +139,7 @@ export default function BoxOffice({ filmCount }: { filmCount: number }) {
             round={round.key}
             total={game.rounds.length}
             theme={THEME}
-            question="Which film made the most money?"
+            question={t.boxOffice.question}
             standings={
               !game.solo && game.results.length > 0
                 ? standings(players, game.results)
@@ -161,25 +170,25 @@ export default function BoxOffice({ filmCount }: { filmCount: number }) {
             players={players}
             results={game.results}
             maxPoints={game.rounds.length * POINTS.top}
-            verdictFor={verdictFor}
+            verdicts={t.boxOffice.verdicts}
             labels={{
-              tops: "biggest films",
-              seconds: "runners-up",
-              topsShort: "#1s",
-              overline: "The end",
+              tops: t.boxOffice.tops,
+              seconds: t.results.runnersUp,
+              topsShort: "#1",
+              overline: t.boxOffice.over,
             }}
             disc={<FilmReel size={140} spinning />}
             onPlayAgain={() => startGame(players, game.rounds.length)}
             onNewPlayers={game.backToIntro}
           >
             <RoundWinners
-              title="The biggest film of each round"
+              title={t.boxOffice.winners}
               players={players}
-              rounds={game.rounds}
+              rounds={rounds}
               results={game.results}
               subtitleOf={(m) => `${m.year} · ${m.artist}`}
               valueOf={(r) =>
-                money(r.songs.find((m) => m.id === r.topId)!.revenue)
+                t.money(r.songs.find((m) => m.id === r.topId)!.revenue)
               }
             />
           </ResultsScreen>

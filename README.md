@@ -71,3 +71,10 @@ pipeline/hit-of-the-year/    scripts that build the game's song data
 
 1. Add an entry to `src/games/registry.ts`.
 2. Put the game in `src/games/<slug>/` and its page in `src/app/games/<slug>/page.tsx`.
+
+## Languages
+
+English and Slovak. All texts are in `src/i18n/messages/` (`en.tsx`, `sk.tsx`); a text missing in one language is a
+type error. The legal pages are in `src/components/legal/*.en.tsx` / `*.sk.tsx`, Slovak film titles come from TMDB
+(`npm run pipeline:movies`). The first visit follows the browser's language (Slovak and Czech → Slovak, otherwise
+English); the EN / SK switch stores the choice in the cookie `encore-language`. The admin page is English only.

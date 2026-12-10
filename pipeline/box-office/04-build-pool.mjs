@@ -3,6 +3,15 @@ import "./run-here.mjs";
 import { readJson, writeJson } from "../lib.mjs";
 
 const POOL_SIZE = 300;
+/** Slovak titles that TMDB doesn't have or has in Czech / cut off; null titles show the English one. */
+const SLOVAK = {
+  "Dead Poets Society": "Spoločnosť mŕtvych básnikov",
+  "Ferris Bueller's Day Off": "Voľný deň Ferrisa Buellera",
+  "Harry Potter and the Deathly Hallows – Part 1": "Harry Potter a Dary smrti – 1. časť",
+  "Harry Potter and the Deathly Hallows – Part 2": "Harry Potter a Dary smrti – 2. časť",
+  "Mission: Impossible – Dead Reckoning Part One": "Mission: Impossible – Odplata: Prvá časť",
+  "The Super Mario Bros. Movie": "Super Mario Bros. vo filme",
+};
 const films = readJson("data/films.json");
 const details = readJson("data/details.json");
 const tmdb = readJson("data/tmdb.json");
@@ -17,7 +26,7 @@ for (const f of films) {
   // Wikipedia's total is sourced; TMDB's is sometimes US-only for old films
   const revenue = d.worldwide ?? t.revenue;
   movies.push({
-    id: d.id, title: f.title, year: f.year, director: d.directors.join(" & "), cast: d.cast,
+    id: d.id, title: f.title, titleSk: SLOVAK[f.title] ?? t.titleSk?.replaceAll(" - ", " – ") ?? null, year: f.year, director: d.directors.join(" & "), cast: d.cast,
     tmdbId: d.tmdb, poster: t.poster, revenue, ratings: t.ratings,
   });
 }

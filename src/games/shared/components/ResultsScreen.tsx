@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { motion } from "motion/react";
 import { CountUp } from "@/components/ui/CountUp";
 import { Vinyl } from "@/components/ui/Vinyl";
@@ -8,15 +9,20 @@ import { PlayerTag } from "./PlayerTag";
 
 /** How a game names the top and runner-up picks in its results. */
 export type ResultLabels = {
-  /** e.g. "hits" ("👑 12 hits") */
-  tops: string;
-  /** e.g. "second-biggest songs" */
-  seconds: string;
+  /** e.g. "12 hits" */
+  tops: (n: number) => string;
+  /** e.g. "3 second-biggest songs" */
+  seconds: (n: number) => string;
   /** table column, e.g. "Hits" */
   topsShort: string;
   /** small line above the score, e.g. "End of the journey" */
   overline: string;
 };
+
+/** Share of the points needed for each verdict line but the last. */
+const VERDICT_FROM = [0.8, 0.55, 0.3];
+const verdictOf = (share: number, lines: string[]) =>
+  lines.find((_, i) => share >= (VERDICT_FROM[i] ?? 0));
 
 /**
  * End of a game. Alone: score and a verdict. With friends: podium and table.
@@ -26,7 +32,7 @@ export function ResultsScreen({
   players,
   results,
   maxPoints,
-  verdictFor,
+  verdicts,
   labels,
   disc = <Vinyl size={140} spinning />,
   onPlayAgain,
@@ -36,8 +42,8 @@ export function ResultsScreen({
   players: Player[];
   results: RoundResult[];
   maxPoints: number;
-  /** verdict line for a solo player, from the share of points (0–1) */
-  verdictFor: (share: number) => string;
+  /** lines for a solo player, from the best score to the worst (see VERDICT_FROM) */
+  verdicts: string[];
   labels: ResultLabels;
   /** picture above a solo score */
   disc?: React.ReactNode;
@@ -45,6 +51,7 @@ export function ResultsScreen({
   onNewPlayers: () => void;
   children?: React.ReactNode;
 }) {
+  const { results: t } = useT();
   const table = standings(players, results);
   const solo = players.length === 1;
 
@@ -59,7 +66,10 @@ export function ResultsScreen({
         <SoloSummary
           standing={table[0]}
           maxPoints={maxPoints}
-          verdict={verdictFor(maxPoints ? table[0].points / maxPoints : 0)}
+          verdict={verdictOf(
+            maxPoints ? table[0].points / maxPoints : 0,
+            verdicts,
+          )}
           labels={labels}
           disc={disc}
         />
@@ -71,10 +81,10 @@ export function ResultsScreen({
 
       <div className="mt-10 flex flex-col gap-3 sm:flex-row">
         <button onClick={onPlayAgain} className="btn-primary px-10">
-          Play again
+          {t.playAgain}
         </button>
         <button onClick={onNewPlayers} className="btn-ghost px-8">
-          {solo ? "Add players" : "Change players"}
+          {solo ? t.addPlayers : t.changePlayers}
         </button>
       </div>
     </motion.main>
@@ -90,10 +100,11 @@ function SoloSummary({
 }: {
   standing: Standing;
   maxPoints: number;
-  verdict: string;
+  verdict?: string;
   labels: ResultLabels;
   disc: React.ReactNode;
 }) {
+  const t = useT();
   return (
     <>
       {disc}
@@ -103,12 +114,11 @@ function SoloSummary({
       <h2 className="font-display mt-2 text-8xl font-extrabold tracking-tighter">
         <CountUp to={standing.points} />
         <span className="ml-2 text-4xl tracking-normal text-white/30">
-          / {maxPoints} pts
+          / {maxPoints} {t.pts(maxPoints)}
         </span>
       </h2>
       <p className="mt-3 text-white/60">
-        👑 {standing.tops} {labels.tops} · 🥈 {standing.seconds}{" "}
-        {labels.seconds}
+        👑 {labels.tops(standing.tops)} · 🥈 {labels.seconds(standing.seconds)}
       </p>
       <p className="mt-4 text-xl">{verdict}</p>
     </>
@@ -122,6 +132,7 @@ function Podium({
   table: Standing[];
   labels: ResultLabels;
 }) {
+  const { results: t } = useT();
   const winners = table.filter((s) => s.rank === 1);
   // podium order on screen: 2nd, 1st, 3rd
   const top = [table[1], table[0], table[2]].filter(Boolean);
@@ -142,9 +153,7 @@ function Podium({
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: "spring", delay: 0.2 }}
       >
-        {winners.length > 1
-          ? "It's a tie! 🤝"
-          : `🏆 ${winners[0].player.name} wins!`}
+        {winners.length > 1 ? t.tie : t.wins(winners[0].player.name)}
       </motion.h2>
 
       <div className="mt-10 flex items-end justify-center gap-3">
@@ -174,10 +183,10 @@ function Podium({
         <thead className="text-white/40">
           <tr>
             <th className="py-2 font-semibold">#</th>
-            <th className="font-semibold">Player</th>
+            <th className="font-semibold">{t.player}</th>
             <th className="text-right font-semibold">👑 {labels.topsShort}</th>
-            <th className="text-right font-semibold">🥈 #2s</th>
-            <th className="text-right font-semibold">Points</th>
+            <th className="text-right font-semibold">🥈 {t.seconds}</th>
+            <th className="text-right font-semibold">{t.points}</th>
           </tr>
         </thead>
         <tbody>

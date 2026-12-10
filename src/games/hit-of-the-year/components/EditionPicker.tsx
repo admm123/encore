@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/i18n/client";
 import Link from "next/link";
 import type { EditionOption } from "../types";
 
@@ -13,15 +14,16 @@ export function EditionPicker({
   editions: EditionOption[];
   selectedId: string;
 }) {
+  const { intro: t, nav, hitOfTheYear } = useT();
   return (
     <div className="w-full max-w-xl">
       <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white/40">
-        Songs from
+        {t.songsFrom}
       </p>
       <div
         className="mt-3 flex flex-wrap justify-center gap-2"
         role="radiogroup"
-        aria-label="Songs from"
+        aria-label={t.songsFrom}
       >
         {editions.map((e) => {
           const selected = e.id === selectedId;
@@ -29,10 +31,10 @@ export function EditionPicker({
           const body = (
             <>
               <span className="text-base">{e.flag}</span>
-              <span>{e.name}</span>
+              <span>{hitOfTheYear.editions[e.id] ?? e.name}</span>
               {!live && (
                 <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white/50">
-                  soon
+                  {t.soon}
                 </span>
               )}
             </>
@@ -46,7 +48,7 @@ export function EditionPicker({
                 role="radio"
                 aria-checked={false}
                 aria-disabled
-                title="Coming soon"
+                title={nav.comingSoon}
                 className={`${base} cursor-not-allowed border-white/5 text-white/30`}
               >
                 {body}

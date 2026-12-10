@@ -1,7 +1,6 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { useEffect, useState } from "react";
-
-const fmt = new Intl.NumberFormat("en");
 
 /** A play count that counts up from 0 (when `animate`), e.g. "12,345". */
 export function PlaysCounter({
@@ -13,6 +12,7 @@ export function PlaysCounter({
   animate: boolean;
   ms?: number;
 }) {
+  const t = useT();
   const [shown, setShown] = useState(animate ? 0 : value);
   useEffect(() => {
     if (!animate) return setShown(value);
@@ -26,5 +26,5 @@ export function PlaysCounter({
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [value, animate, ms]);
-  return <span className="tabular-nums">{fmt.format(shown)}</span>;
+  return <span className="tabular-nums">{t.number(shown)}</span>;
 }

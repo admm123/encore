@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { useEffect, useState } from "react";
 
 /**
@@ -6,6 +7,7 @@ import { useEffect, useState } from "react";
  * can't do it (iPhone Safari only allows fullscreen for videos).
  */
 export function FullscreenButton({ className = "" }: { className?: string }) {
+  const { fullscreen: t } = useT();
   const [supported, setSupported] = useState(false);
   const [on, setOn] = useState(false);
 
@@ -26,8 +28,8 @@ export function FullscreenButton({ className = "" }: { className?: string }) {
   return (
     <button
       onClick={toggle}
-      aria-label={on ? "Exit fullscreen" : "Fullscreen"}
-      title={on ? "Exit fullscreen (Esc)" : "Fullscreen"}
+      aria-label={on ? t.exit : t.enter}
+      title={on ? t.exitHint : t.enter}
       className={`flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white/70 transition hover:bg-white/20 hover:text-white ${className}`}
     >
       <svg

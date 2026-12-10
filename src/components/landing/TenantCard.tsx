@@ -1,3 +1,4 @@
+import { getT } from "@/i18n/server";
 import Link from "next/link";
 import { FilmReel } from "@/components/ui/FilmReel";
 import { Vinyl } from "@/components/ui/Vinyl";
@@ -10,7 +11,8 @@ const EQ_BARS = [0.5, 0.9, 0.65, 1, 0.45, 0.8, 0.6, 0.95, 0.5, 0.75, 0.4, 0.85];
  * back, the picture zooms in and its own extra appears: an equalizer for songs, the projector's
  * beam for movies. Styles: .tenant-* in globals.css.
  */
-export function TenantCard({ tenant }: { tenant: TenantInfo }) {
+export async function TenantCard({ tenant }: { tenant: TenantInfo }) {
+  const t = (await getT()).tenants[tenant.id];
   const songs = tenant.id === "songs";
   return (
     <Link
@@ -53,7 +55,7 @@ export function TenantCard({ tenant }: { tenant: TenantInfo }) {
       )}
 
       <h2 className="font-display text-5xl font-extrabold leading-none tracking-tight sm:text-7xl">
-        {tenant.name}
+        {t.name}
         <span
           className={`bg-gradient-to-r bg-clip-text text-transparent ${songs ? "from-fuchsia-400 to-cyan-300" : "from-amber-300 to-red-500"}`}
         >
@@ -61,7 +63,7 @@ export function TenantCard({ tenant }: { tenant: TenantInfo }) {
         </span>
       </h2>
       <div className="mt-4 flex items-center justify-between gap-4">
-        <p className="text-sm text-white/70 sm:text-base">{tenant.tagline}</p>
+        <p className="text-sm text-white/70 sm:text-base">{t.tagline}</p>
         <span className="tenant-arrow flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 text-xl">
           →
         </span>

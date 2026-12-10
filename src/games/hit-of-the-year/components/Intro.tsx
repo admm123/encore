@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { motion } from "motion/react";
 import { Vinyl } from "@/components/ui/Vinyl";
 import { PlayerSetup } from "@/games/shared/components/PlayerSetup";
@@ -27,8 +28,9 @@ export function Intro({
 }) {
   const { editionId, firstYear, lastYear } = useRounds();
   const edition = editions.find((e) => e.id === editionId);
+  const t = useT();
   const canResume = saved && saved.index > 0;
-  const duplicate = hasDuplicateNames(players);
+  const duplicate = hasDuplicateNames(players, t.players.name);
   const appear = (delay: number) => ({
     initial: { y: 20, opacity: 0 },
     animate: { y: 0, opacity: 1 },
@@ -48,7 +50,9 @@ export function Intro({
         className="mt-8 text-sm font-semibold uppercase tracking-[0.3em] text-amber-300"
         {...appear(0.2)}
       >
-        {edition ? `${edition.flag} ${edition.name} hits` : "Hits"}
+        {edition
+          ? `${edition.flag} ${t.hitOfTheYear.hits[editionId] ?? edition.name}`
+          : t.hitOfTheYear.anyHits}
       </motion.p>
       <motion.h1
         className="font-display mt-3 text-5xl font-extrabold leading-none tracking-tight sm:text-7xl"
@@ -63,8 +67,7 @@ export function Intro({
         className="mt-5 max-w-xl text-lg text-white/70"
         {...appear(0.45)}
       >
-        Travel through time, year by year. Each year plays 10 songs — guess
-        which one was the biggest hit.
+        {t.hitOfTheYear.intro}
       </motion.p>
 
       <motion.div
@@ -75,7 +78,7 @@ export function Intro({
         <PlayerSetup
           players={players}
           onChange={onPlayersChange}
-          rules={`The year's hit = ${POINTS.top} points, the second-biggest song = ${POINTS.second}.`}
+          rules={t.hitOfTheYear.rules(POINTS.top, POINTS.second)}
         />
       </motion.div>
 
@@ -86,7 +89,7 @@ export function Intro({
         <div className="flex flex-col gap-3 sm:flex-row">
           {canResume && (
             <button onClick={onResume} className="btn-primary px-8">
-              Continue from {saved!.rounds[saved!.index].key}
+              {t.intro.continueYear(saved!.rounds[saved!.index].key)}
             </button>
           )}
           <button
@@ -94,18 +97,16 @@ export function Intro({
             disabled={duplicate}
             className={`${canResume ? "btn-ghost px-8" : "btn-primary px-10"} disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100`}
           >
-            {canResume ? "New game" : `Start — ${firstYear}`}
+            {canResume ? t.intro.newGame : t.intro.startYear(firstYear)}
           </button>
         </div>
         {canResume && (
           <p className="text-xs text-white/40">
-            Saved game: {saved!.players.map((p) => p.name).join(", ")}
+            {t.intro.saved(saved!.players.map((p) => p.name).join(", "))}
           </p>
         )}
         {duplicate && (
-          <p className="text-sm text-red-300">
-            Two players have the same name.
-          </p>
+          <p className="text-sm text-red-300">{t.intro.sameName}</p>
         )}
       </motion.div>
     </motion.main>

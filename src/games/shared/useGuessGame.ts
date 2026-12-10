@@ -1,10 +1,12 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePreviewPlayer } from "@/lib/audio/usePreviewPlayer";
 import {
   finalizePlayers,
   loadRememberedNames,
   makePlayer,
+  ownNames,
   rememberNames,
 } from "./lib/players";
 import { savedGameStore, type SavedGame } from "./lib/saved-game";
@@ -34,6 +36,7 @@ export function useGuessGame<R extends GuessRound>({
   /** play the winner's preview on the reveal (off for games without songs) */
   sound?: boolean;
 }) {
+  const t = useT();
   const store = useMemo(() => savedGameStore<R>(storageKey), [storageKey]);
   const [screen, setScreen] = useState<Screen>("intro");
   const [index, setIndex] = useState(0);
@@ -67,7 +70,9 @@ export function useGuessGame<R extends GuessRound>({
     setSaved(store.load(variantId));
     const names = loadRememberedNames();
     if (names.length)
-      setSetupPlayers(names.map((name, seat) => makePlayer(seat, name)));
+      setSetupPlayers(
+        ownNames(names.map((name, seat) => makePlayer(seat, name))),
+      );
   }, [store, variantId]);
 
   const round: R | undefined = rounds[index];
@@ -97,7 +102,7 @@ export function useGuessGame<R extends GuessRound>({
     gameRounds: R[],
     startSession: () => Promise<string | null>,
   ) => {
-    const final = finalizePlayers(gamePlayers);
+    const final = finalizePlayers(gamePlayers, t.players.name);
     rememberNames(final);
     setPlayers(final);
     setRounds(gameRounds);
@@ -177,7 +182,7 @@ export function useGuessGame<R extends GuessRound>({
   const backToIntro = () => {
     player.stop();
     setSaved(store.load(variantId));
-    if (players.length) setSetupPlayers(players);
+    if (players.length) setSetupPlayers(ownNames(players));
     setScreen("intro");
   };
 

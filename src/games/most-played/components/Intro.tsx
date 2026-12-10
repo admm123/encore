@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { motion } from "motion/react";
 import { Spinner } from "@/components/ui/Spinner";
 import { LengthPicker } from "@/games/shared/components/LengthPicker";
@@ -36,9 +37,10 @@ export function Intro({
   onStart: () => void;
   onResume: () => void;
 }) {
+  const t = useT();
   const canResume =
     saved && saved.index > 0 && saved.index < saved.rounds.length;
-  const duplicate = hasDuplicateNames(players);
+  const duplicate = hasDuplicateNames(players, t.players.name);
   const appear = (delay: number) => ({
     initial: { y: 20, opacity: 0 },
     animate: { y: 0, opacity: 1 },
@@ -81,10 +83,7 @@ export function Intro({
         className="mt-5 max-w-xl text-lg text-white/70"
         {...appear(0.45)}
       >
-        10 songs, one question: which one has been played the most? Every game
-        deals new songs
-        {genre.songCount ? ` from ${genre.songCount.toLocaleString("en")}` : ""}
-        .
+        {t.mostPlayed.intro(genre.songCount)}
       </motion.p>
 
       <motion.div
@@ -96,7 +95,7 @@ export function Intro({
         <PlayerSetup
           players={players}
           onChange={onPlayersChange}
-          rules={`The most played song = ${POINTS.top} points, the second most played = ${POINTS.second}.`}
+          rules={t.mostPlayed.rules(POINTS.top, POINTS.second)}
         />
       </motion.div>
 
@@ -111,8 +110,10 @@ export function Intro({
               disabled={dealing}
               className="btn-primary px-8"
             >
-              Continue — round {saved!.rounds[saved!.index].key} of{" "}
-              {saved!.rounds.length}
+              {t.intro.continueRound(
+                saved!.rounds[saved!.index].key,
+                saved!.rounds.length,
+              )}
             </button>
           )}
           <button
@@ -122,28 +123,25 @@ export function Intro({
           >
             {dealing && <Spinner />}
             {dealing
-              ? "Dealing songs…"
+              ? t.mostPlayed.dealing
               : canResume
-                ? "New game"
-                : `Start — ${roundCount} rounds`}
+                ? t.intro.newGame
+                : t.intro.startRounds(roundCount)}
           </button>
         </div>
         {canResume && (
           <p className="text-xs text-white/40">
-            Saved game: {saved!.players.map((p) => p.name).join(", ")}
+            {t.intro.saved(saved!.players.map((p) => p.name).join(", "))}
           </p>
         )}
         {duplicate && (
-          <p className="text-sm text-red-300">
-            Two players have the same name.
-          </p>
+          <p className="text-sm text-red-300">{t.intro.sameName}</p>
         )}
         {error && <p className="text-sm text-red-300">{error}</p>}
       </motion.div>
 
       <p className="mt-8 max-w-lg text-xs text-white/40">
-        Song previews and popularity: Deezer · Play counts: ListenBrainz (when
-        every song in a round has one, otherwise Deezer popularity decides)
+        {t.mostPlayed.sources}
       </p>
     </motion.main>
   );

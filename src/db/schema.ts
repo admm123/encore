@@ -257,6 +257,7 @@ export const mostPlayedPicks = pgTable(
 export const movies = pgTable("movies", {
   id: bigint("id", { mode: "number" }).primaryKey(),
   title: text("title").notNull(),
+  titleSk: text("title_sk"), // Slovak title; null: shown in English
   year: smallint("year").notNull(),
   director: text("director").notNull(),
   cast: text("cast_names").array().notNull(), // main stars, at most 3

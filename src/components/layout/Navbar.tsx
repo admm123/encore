@@ -1,7 +1,9 @@
 "use client";
+import { useT } from "@/i18n/client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { LanguageSwitch } from "@/components/layout/LanguageSwitch";
 import { NavStats } from "@/components/layout/NavStats";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { SITE } from "@/config/site";
@@ -9,6 +11,7 @@ import { TENANTS, tenantGames, tenantOf } from "@/config/tenants";
 import { gameHref } from "@/games/registry";
 
 export function Navbar() {
+  const t = useT();
   const pathname = usePathname();
   const tenant = tenantOf(pathname);
   // the menu lists the current tenant's games only
@@ -43,14 +46,14 @@ export function Navbar() {
         <div className="flex h-14 items-center gap-1 sm:gap-3">
           {/* hidden on the start page (globals.css): the cards are the switch there */}
           <div className="tenant-switch flex rounded-full bg-white/5 p-1 text-xs font-semibold sm:text-sm">
-            {TENANTS.map((t) => (
+            {TENANTS.map((tenantInfo) => (
               <Link
-                key={t.id}
-                href={t.href}
-                aria-current={t.id === tenant ? "true" : undefined}
-                className={`rounded-full px-2.5 py-1 transition sm:px-3 ${t.id === tenant ? "bg-white text-black" : "text-white/60 hover:text-white"}`}
+                key={tenantInfo.id}
+                href={tenantInfo.href}
+                aria-current={tenantInfo.id === tenant ? "true" : undefined}
+                className={`rounded-full px-2.5 py-1 transition sm:px-3 ${tenantInfo.id === tenant ? "bg-white text-black" : "text-white/60 hover:text-white"}`}
               >
-                {t.name}
+                {t.tenants[tenantInfo.id].name}
               </Link>
             ))}
           </div>
@@ -61,7 +64,7 @@ export function Navbar() {
                 aria-expanded={open}
                 className="flex items-center gap-1 rounded-full px-2.5 py-2 text-sm sm:px-4 font-semibold text-white/80 transition hover:bg-white/10 hover:text-white"
               >
-                Games{" "}
+                {t.nav.games}{" "}
                 <span className={`transition ${open ? "rotate-180" : ""}`}>
                   ▾
                 </span>
@@ -79,7 +82,9 @@ export function Navbar() {
                             {game.title}
                           </span>
                           <span className="block truncate text-xs text-white/50">
-                            {live ? game.tagline : "Coming soon"}
+                            {live
+                              ? t.games[game.slug].tagline
+                              : t.nav.comingSoon}
                           </span>
                         </span>
                       </>
@@ -105,6 +110,7 @@ export function Navbar() {
               )}
             </div>
           )}
+          <LanguageSwitch />
         </div>
       </div>
     </nav>

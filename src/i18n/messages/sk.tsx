@@ -1,0 +1,339 @@
+import type { Messages } from "./en";
+
+const compact = new Intl.NumberFormat("sk", {
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
+const full = new Intl.NumberFormat("sk");
+const decimal = (n: number, digits: number) =>
+  n.toLocaleString("sk", {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
+/** 1 bod, 2–4 body, 0 and 5+ bodov */
+const plural = (n: number, one: string, few: string, many: string) =>
+  n === 1 ? one : n >= 2 && n <= 4 ? few : many;
+/** after a shortened number ("4,1 tis.") always the last form */
+const plays = (n: number) => plural(n, "prehratie", "prehratia", "prehratí");
+
+/** Všetky texty stránky po slovensky. */
+export const sk: Messages = {
+  site: {
+    tagline: "Minihry o pesničkách a filmoch. Ešte jedno kolo.",
+    description:
+      "Encore sú krátke minihry o pesničkách a filmoch. Uhádni hity, poraz kamarátov a daj si ešte jedno kolo.",
+  },
+  number: (n) => full.format(n),
+  compact: (n) => compact.format(n),
+  money: (dollars) =>
+    dollars >= 1e9
+      ? `${decimal(dollars / 1e9, 2)} mld. $`
+      : `${decimal(dollars / 1e6, 1)} mil. $`,
+  pts: (n) => plural(n, "bod", "body", "bodov"),
+  date: (d) => d.toLocaleDateString("sk", { dateStyle: "long" }),
+
+  nav: {
+    games: "Hry",
+    comingSoon: "Už čoskoro",
+    language: "Jazyk",
+    stats: "Encore v číslach",
+    visitors: (n) => [
+      plural(n, "návštevník", "návštevníci", "návštevníkov"),
+      "",
+    ],
+    played: (n) => [plural(n, "hra", "hry", "hier"), ""],
+    today: "dnes",
+    right: (n) => [
+      plural(n, "správny tip", "správne tipy", "správnych tipov"),
+      "",
+    ],
+  },
+  footer: {
+    nonCommercial: "Bezplatný nekomerčný projekt. Bez reklám, bez zisku.",
+    legal: "Právne informácie",
+    impressum: "Impressum",
+    privacy: "Súkromie",
+    terms: "Podmienky",
+    photo: "Foto",
+    photos: "Foto",
+  },
+  music: {
+    on: "Hudba hrá",
+    play: "Pustiť hudbu",
+    off: "Hudba vypnutá",
+    turnOn: "Zapnúť hudbu na pozadí",
+    turnOff: "Vypnúť hudbu na pozadí",
+  },
+  fullscreen: {
+    enter: "Na celú obrazovku",
+    exit: "Ukončiť celú obrazovku",
+    exitHint: "Ukončiť celú obrazovku (Esc)",
+  },
+  unavailable: {
+    title: "Krátka prestávka",
+    text: "Niečo sa u nás pokazilo. Skús to znova o minútu.",
+  },
+
+  start: { title: "Čo si zahráme?" },
+  tenants: {
+    songs: {
+      name: "Hudba",
+      tagline: "Uhádni hity a poraz kamarátov",
+      slogan: "Hudobné minihry. Ešte jedno kolo.",
+      description:
+        "Krátke hudobné minihry. Uhádni hity, poraz kamarátov a daj si ešte jedno kolo.",
+      credits:
+        "Ukážky a popularita skladieb: Deezer · Roky vydania: MusicBrainz · Počty prehratí: ListenBrainz",
+    },
+    movies: {
+      name: "Filmy",
+      tagline: "Uhádni kasové trháky a poraz kamarátov",
+      slogan: "Filmové minihry. Ešte jedno kolo.",
+      description:
+        "Krátke filmové minihry. Uhádni kasové trháky, poraz kamarátov a daj si ešte jedno kolo.",
+      credits: "Tržby a údaje o filmoch: Wikipedia a Wikidata · Plagáty: TMDB",
+    },
+  },
+  cards: {
+    plays: (n) => `Hrané ${full.format(n)}×`,
+    more: "Pripravujeme",
+    moreText: "Ďalšie hry sú na ceste",
+  },
+  games: {
+    "hit-of-the-year": {
+      tagline: "Uhádni najväčší hit každého roka",
+      description:
+        "Hudobná hra: uhádni najväčší hit každého roka od roku 1970. Hraj samostatne alebo s kamarátmi.",
+    },
+    "most-played": {
+      tagline: "Ktorá z 10 pesničiek sa hrá najviac?",
+      description:
+        "Hudobná hra: vyber si žáner a uhádni, ktorá z 10 pesničiek má najviac prehratí. V každej hre nové pesničky.",
+    },
+    "higher-lower": {
+      tagline: "Viac prehratí alebo menej? Udrž si sériu",
+      description:
+        "Hudobná hra: má ďalšia pesnička viac prehratí alebo menej? Udrž si svoju sériu.",
+    },
+    "box-office": {
+      tagline: "Ktorý z 10 filmov zarobil najviac?",
+      description:
+        "Filmová hra: uhádni, ktorý z 10 známych filmov zarobil na celom svete najviac. V každej hre nové filmy, samostatne alebo s kamarátmi.",
+    },
+  },
+
+  consent: {
+    title: "Pesničky hrajú cez Deezer",
+    text: (policy) => (
+      <>
+        Ukážky pesničiek, obaly a fotky interpretov sú z Deezera a načítavajú sa
+        z jeho serverov. Deezer pritom dostane tvoju IP adresu a môže do tvojho
+        zariadenia uložiť cookies. Viac v dokumente {policy}.
+      </>
+    ),
+    policy: "Ochrana súkromia",
+    cancel: "Zrušiť",
+    agree: "Súhlasím, hrajme",
+    given: "V tomto prehliadači máš prehrávač Deezer povolený.",
+    withdraw: "Odvolať súhlas",
+    notGiven:
+      "V tomto prehliadači nie je prehrávač Deezer povolený. Opýtame sa ťa pred začiatkom ďalšej hry.",
+  },
+  player: {
+    tap: "Ťukni na pesničku a načíta sa",
+    click: "Klikni na pesničku a zahrá",
+    tapInside: "👆 Ťukni na ▶ v prehrávači Deezer a pesnička zahrá",
+    title: "Prehrávač Deezer",
+    pause: "Pozastaviť",
+    resume: "Pokračovať",
+    preview: "Prehrať ukážku",
+    unavailable: "ukážka nie je dostupná",
+    listen: "Na Deezeri ↗",
+  },
+  intro: {
+    rounds: "Počet kôl",
+    genre: "Žáner",
+    songsFrom: "Výber pesničiek",
+    soon: "čoskoro",
+    newGame: "Nová hra",
+    startRounds: (n) => `Štart — ${n} ${plural(n, "kolo", "kolá", "kôl")}`,
+    startYear: (year) => `Štart — ${year}`,
+    continueRound: (n, total) => `Pokračovať — ${n}. kolo z ${total}`,
+    continueYear: (year) => `Pokračovať od roku ${year}`,
+    saved: (names) => `Uložená hra: ${names}`,
+    sameName: "Dvaja hráči majú rovnaké meno.",
+  },
+  players: {
+    title: "Kto hrá?",
+    name: (n) => `Hráč ${n}`,
+    nickname: (n) => `Prezývka hráča ${n}`,
+    remove: (n) => `Odstrániť hráča ${n}`,
+    add: "+ Pridať hráča",
+    alone: "Nechceš hrať len pre seba? Pridaj kamarátov a súťažte.",
+    turns: {
+      song: "V každom kole si hráči postupne tipnú pesničku.",
+      film: "V každom kole si hráči postupne tipnú film.",
+    },
+  },
+  round: {
+    round: "Kolo",
+    last: "Posledné kolo",
+    number: (n) => `${n}. kolo`,
+    next: (n) => `${n}. kolo →`,
+    results: "Výsledky",
+    inARow: (n) => `${n} po sebe`,
+    turnOf: (name) => `Na ťahu: ${name}`,
+    pickOf: (n, total) => `${n}. tip z ${total}`,
+    pick: "Tipujem",
+    yourPick: "Tvoj tip",
+    songOf: (n, total) => `Pesnička ${n} / ${total}`,
+    nextSong: "Ďalšia →",
+    skipAll: "Preskočiť ⏭",
+    playAgain: "↻ Prehrať všetky znova",
+    showAll: "Ukázať všetky ⏭",
+    hintRevealed: "Klikni na pesničku a vypočuj si ju znova.",
+    hintListening:
+      "Počúvaj… pesničky prichádzajú jedna po druhej. Kliknutím vedľa kariet pesničku preskočíš.",
+    hintSolo: (button) =>
+      `Klikni na kartu a vypočuj si ju znova. Keď máš jasno, stlač „${button}“`,
+    hintGroup:
+      "Klikni na kartu a vypočuj si ju znova. Tipy vidia všetci — vyberaj múdro.",
+    correct: (points) => `Správne! +${points} 🎉`,
+    closeSong: "Tesne vedľa — táto je na 2. mieste!",
+    closeFilm: "Tesne vedľa — tento je na 2. mieste!",
+    miss: "Tentoraz nie!",
+  },
+  results: {
+    playAgain: "Hrať znova",
+    addPlayers: "Pridať hráčov",
+    changePlayers: "Zmeniť hráčov",
+    tie: "Remíza! 🤝",
+    wins: (name) => `🏆 Vyhráva ${name}!`,
+    player: "Hráč",
+    points: "Body",
+    seconds: "2. miesta",
+    gotIt: (n, total) => `uhádli ${n}/${total}`,
+    over: "Koniec hry",
+    runnersUp: (n) => `${n}× druhé miesto`,
+  },
+  decade: (decade) =>
+    ({ 2000: "Nulté roky", 2010: "Desiate roky", 2020: "Dvadsiate roky" })[
+      decade
+    ] ?? `${decade % 100}. roky`,
+
+  hitOfTheYear: {
+    editions: { "cz-sk": "Česko a Slovensko", world: "Svet" },
+    hits: { "cz-sk": "České a slovenské hity", world: "Svetové hity" },
+    anyHits: "Hity",
+    intro:
+      "Cestuj časom, rok za rokom. V každom roku zahrá 10 pesničiek — uhádni, ktorá bola najväčší hit.",
+    rules: (top, second) =>
+      `Hit roka = ${top} bodov, druhá najväčšia pesnička = ${second}.`,
+    question: "Ktorá pesnička vládla tomuto roku?",
+    badge: "👑 Hit roka",
+    pick: "Toto je hit!",
+    reveal: (year) => `Najväčší hit roku ${year}`,
+    tops: (n) => `${n} ${plural(n, "hit", "hity", "hitov")}`,
+    seconds: (n) => `${n}× druhé miesto`,
+    topsShort: "Hity",
+    over: "Koniec cesty",
+    verdicts: [
+      "Si chodiaca hitparáda! 🏆",
+      "Výborne! Zobrali by ťa do každého rádia. 📻",
+      "Slušné, ale pusti si ešte pár platní. 🎧",
+      "Je čas na maratón hitov! 💿",
+    ],
+  },
+  mostPlayed: {
+    intro: (songs) =>
+      `10 pesničiek, jedna otázka: ktorá má najviac prehratí? V každej hre dostaneš nové pesničky${songs ? `, vyberáme z ${full.format(songs)}` : ""}.`,
+    rules: (top, second) =>
+      `Najhranejšia pesnička = ${top} bodov, druhá najhranejšia = ${second}.`,
+    sources:
+      "Počty prehratí: ListenBrainz (ak ich majú všetky pesničky v kole, inak rozhoduje popularita na Deezeri).",
+    dealing: "Vyberáme pesničky…",
+    error: "Pesničky sa nepodarilo načítať. Skús to o chvíľu znova.",
+    question: "Ktorá pesnička má najviac prehratí?",
+    badge: "🔥 Najhranejšia",
+    pick: "Najhranejšia!",
+    revealPlays: "Najhranejšia pesnička",
+    revealPopular: "Najpopulárnejšia pesnička",
+    plays: (n) => `${compact.format(n)} ${plays(n)}`,
+    score: (n) => `Deezer skóre ${compact.format(n)}`,
+    tops: (n) => `${n}× najhranejšia`,
+    winners: "Najhranejšia pesnička každého kola",
+    verdicts: [
+      "Túto scénu poznáš naspamäť! 🏆",
+      "Silný výkon! Patríš na hlavné pódium. 🔥",
+      "Nie zlé — ešte pár festivalov a si tam. 🎧",
+      "Je čas poriadne rozbehnúť playlisty! 🔊",
+    ],
+  },
+  higherLower: {
+    intro: (
+      <>
+        Vidíš, koľkokrát sa jedna pesnička prehrala. Má tá ďalšia{" "}
+        <strong className="text-white">viac</strong> prehratí alebo{" "}
+        <strong className="text-white">menej</strong>? Jeden zlý tip a séria sa
+        končí.
+      </>
+    ),
+    bestStreak: "Tvoja najlepšia séria:",
+    start: "Štart ▶",
+    loading: "Načítavame pesničky…",
+    error: "Pesničky sa nepodarilo načítať. Skús to znova.",
+    sources: "Počty prehratí: ListenBrainz, všetky verzie pesničky spolu.",
+    best: "Rekord",
+    streak: "Séria",
+    beatAll: "Všetky máš za sebou! 🏆",
+    changeGenre: "Zmeniť žáner",
+    known: "Táto pesnička má",
+    unknown: "A táto?",
+    higher: "Viac",
+    lower: "Menej",
+    right: "Správne! +1",
+    wrongMore: "Zle — má viac prehratí",
+    wrongFewer: "Zle — má menej prehratí",
+    keyboard: "Klávesnica: ↑ viac · ↓ menej",
+    plays,
+    onDeezer: (title) => `${title} na Deezeri ↗`,
+  },
+  boxOffice: {
+    intro: (films) =>
+      `10 známych filmov, jedna otázka: ktorý zarobil najviac? V každej hre dostaneš nové filmy, vyberáme z ${films}.`,
+    rules: (top, second) =>
+      `Film, ktorý zarobil najviac = ${top} bodov, druhý v poradí = ${second}.`,
+    sources:
+      "Počítame celosvetové tržby kín za všetky uvedenia spolu, bez prepočtu na infláciu.",
+    dealing: "Vyberáme filmy…",
+    error: "Filmy sa nepodarilo načítať. Skús to o chvíľu znova.",
+    question: "Ktorý film zarobil najviac?",
+    worldwide: (
+      <>
+        Ktorý film zarobil najviac{" "}
+        <strong className="text-white">na celom svete</strong>?
+      </>
+    ),
+    hint: "Vyber film, ktorý podľa teba zarobil najviac.",
+    badge: "👑 Zarobil najviac",
+    pick: "Tento!",
+    reveal: "Najväčší film tohto kola",
+    tops: (n) => `${n}× najväčší film`,
+    winners: "Najväčší film každého kola",
+    by: (director) => `réžia: ${director}`,
+    pickLabel: (title) => `Tipovať ${title}`,
+    resultLabel: (title, rank, money) => `${title}: ${rank}. miesto, ${money}`,
+    over: "Koniec",
+    verdicts: [
+      "Hollywood by sa ťa mal pýtať pred každou premiérou! 🏆",
+      "Výborne! Z kina zjavne nevychádzaš. 🍿",
+      "Slušné, ale pár filmových večerov by neuškodilo. 🎟️",
+      "Je čas na filmový maratón! 🎬",
+    ],
+  },
+  legal: {
+    updated: (date) => `Naposledy aktualizované: ${date}`,
+    noOwner: "Údaje o prevádzkovateľovi ešte nie sú nastavené.",
+    email: "E-mail",
+  },
+};

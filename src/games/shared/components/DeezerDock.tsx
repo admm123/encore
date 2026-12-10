@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { useEffect, useRef } from "react";
 import {
   WIDGET_ORIGIN,
@@ -13,6 +14,7 @@ import {
  * with ▶ in the widget: a hint says so and the widget scrolls into view.
  */
 export function DeezerDock({ player }: { player: PreviewPlayer }) {
+  const { player: t } = useT();
   const w = player.widget;
   const box = useRef<HTMLDivElement>(null);
   const active =
@@ -36,23 +38,20 @@ export function DeezerDock({ player }: { player: PreviewPlayer }) {
           <iframe
             key={w.nonce}
             ref={player.frame}
-            title="Deezer player"
+            title={t.title}
             src={`${WIDGET_ORIGIN}/widget/dark/track/${w.trackId}?${w.autoplay ? "autoplay=1&" : ""}tracklist=false&hideRedirectModal=1`}
             className="block h-full w-full"
             allow="encrypted-media; autoplay; clipboard-write"
           />
         ) : (
           <div className="flex h-full items-center justify-center text-sm text-white/30">
-            ♪{" "}
-            {player.tapToPlay
-              ? "Tap a song to load it"
-              : "Click a song to play it"}
+            ♪ {player.tapToPlay ? t.tap : t.click}
           </div>
         )}
       </div>
       {waiting && (
         <p className="animate-pulse text-center text-sm font-semibold text-white">
-          👆 Tap ▶ in the Deezer player to hear the song
+          {t.tapInside}
         </p>
       )}
     </div>

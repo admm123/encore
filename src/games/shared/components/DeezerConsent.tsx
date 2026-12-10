@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useCallback, useState } from "react";
@@ -10,6 +11,7 @@ import { hasDeezerConsent, setDeezerConsent } from "@/lib/consent";
  * the visitor agrees (the click also lets the player start with sound).
  */
 export function useDeezerConsent() {
+  const { consent: t } = useT();
   const [pending, setPending] = useState<(() => void) | null>(null);
 
   const ask = useCallback((run: () => void) => {
@@ -38,23 +40,21 @@ export function useDeezerConsent() {
               id="deezer-consent-title"
               className="font-display text-2xl font-extrabold"
             >
-              Songs play through Deezer
+              {t.title}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-white/70">
-              The song previews, covers and artist pictures come from Deezer and
-              load from Deezer&apos;s servers. Deezer receives your IP address
-              and may store cookies on your device. Details in our{" "}
-              <Link
-                href="/privacy"
-                className="text-white underline underline-offset-2"
-              >
-                privacy policy
-              </Link>
-              .
+              {t.text(
+                <Link
+                  href="/privacy"
+                  className="text-white underline underline-offset-2"
+                >
+                  {t.policy}
+                </Link>,
+              )}
             </p>
             <div className="mt-6 flex flex-wrap justify-end gap-3">
               <button onClick={() => setPending(null)} className="btn-glass">
-                Cancel
+                {t.cancel}
               </button>
               <button
                 onClick={() => {
@@ -65,7 +65,7 @@ export function useDeezerConsent() {
                 }}
                 className="rounded-full bg-white px-5 py-2.5 font-bold text-black transition hover:scale-105"
               >
-                Agree and play
+                {t.agree}
               </button>
             </div>
           </motion.div>

@@ -1,14 +1,17 @@
+import { getT } from "@/i18n/server";
 import type { Metadata } from "next";
 import { DatabaseUnavailable } from "@/components/layout/DatabaseUnavailable";
 import { DEFAULT_EDITION } from "@/games/hit-of-the-year/editions";
 import HitOfTheYear from "@/games/hit-of-the-year/HitOfTheYear";
 import { getEditions, getRounds } from "@/games/hit-of-the-year/server/rounds";
 
-export const metadata: Metadata = {
-  title: "Hit of the Year",
-  description:
-    "Music game: guess the biggest hit of every year since 1970. Play alone or with friends.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { games } = await getT();
+  return {
+    title: "Hit of the Year",
+    description: games["hit-of-the-year"].description,
+  };
+}
 
 // rounds come from the database on every request (they change when the seed runs)
 export const dynamic = "force-dynamic";

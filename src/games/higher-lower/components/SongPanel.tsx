@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { motion } from "motion/react";
 import { Equalizer } from "@/components/ui/Equalizer";
 import { Spinner } from "@/components/ui/Spinner";
@@ -30,6 +31,7 @@ export function SongPanel({
   label: string;
   children?: React.ReactNode;
 }) {
+  const t = useT();
   const img = useArtistImage(song.id);
   const playing = player.playingId === song.id;
   const paused = player.pausedId === song.id;
@@ -54,7 +56,9 @@ export function SongPanel({
       <button
         onClick={toggle}
         className="group relative mt-3 h-28 w-28 overflow-hidden rounded-full bg-white/10 ring-2 ring-white/15 sm:h-36 sm:w-36"
-        aria-label={playing ? "Pause" : paused ? "Resume" : "Play preview"}
+        aria-label={
+          playing ? t.player.pause : paused ? t.player.resume : t.player.preview
+        }
       >
         {img && (
           <motion.img
@@ -94,7 +98,7 @@ export function SongPanel({
           </motion.div>
         )}
         <span className="text-xs uppercase tracking-widest text-white/40">
-          plays
+          {t.higherLower.plays(song.plays)}
         </span>
       </div>
       {children}

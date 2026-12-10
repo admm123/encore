@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { POINTS } from "../config";
 import { DECADES, themeFor } from "../lib/decade-theme";
 import type { GuessRound, Player, RoundResult } from "../types";
@@ -17,6 +18,7 @@ export function DecadeTable({
   rounds: GuessRound[];
   results: RoundResult[];
 }) {
+  const t = useT();
   const solo = players.length === 1;
   return (
     <div className="mt-10 grid w-full grid-cols-2 gap-3 sm:grid-cols-3">
@@ -34,7 +36,7 @@ export function DecadeTable({
               className="text-sm font-semibold"
               style={{ color: theme.accent }}
             >
-              {theme.label}
+              {t.decade(decade)}
             </p>
             {players.map((p) => {
               const picks = decadeResults.map((r) =>

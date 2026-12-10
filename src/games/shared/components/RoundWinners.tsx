@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { POINTS } from "../config";
 import type { GuessRound, Player, RoundResult } from "../types";
 
@@ -18,6 +19,7 @@ export function RoundWinners<R extends GuessRound>({
   subtitleOf: (top: R["songs"][number]) => string;
   valueOf: (round: R) => string;
 }) {
+  const t = useT();
   return (
     <div className="mt-10 w-full text-left">
       <h3 className="font-display text-lg font-bold">{title}</h3>
@@ -45,7 +47,7 @@ export function RoundWinners<R extends GuessRound>({
                 <p className="font-semibold text-white/80">{valueOf(r)}</p>
                 {players.length > 1 && (
                   <p className="text-white/40">
-                    {gotIt}/{players.length} got it
+                    {t.results.gotIt(gotIt, players.length)}
                   </p>
                 )}
               </div>

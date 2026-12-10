@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { AnimatePresence, motion } from "motion/react";
 import { MAX_NAME_LENGTH, MAX_PLAYERS } from "../config";
 import { makePlayer } from "../lib/players";
@@ -18,8 +19,9 @@ export function PlayerSetup({
   onChange: (players: Player[]) => void;
   rules: string;
   /** what the players pick */
-  item?: string;
+  item?: "song" | "film";
 }) {
+  const { players: t } = useT();
   const rename = (id: string, name: string) =>
     onChange(
       players.map((p) =>
@@ -42,7 +44,7 @@ export function PlayerSetup({
   return (
     <div className="w-full max-w-md rounded-3xl border border-white/10 bg-white/[0.04] p-4 text-left backdrop-blur-md">
       <div className="flex items-baseline justify-between px-1">
-        <h3 className="font-display text-lg font-bold">Who&apos;s playing?</h3>
+        <h3 className="font-display text-lg font-bold">{t.title}</h3>
         <span className="text-xs text-white/40">
           {players.length} / {MAX_PLAYERS}
         </span>
@@ -73,15 +75,15 @@ export function PlayerSetup({
                   i === players.length - 1 &&
                   add()
                 }
-                placeholder={`Player ${i + 1}`}
+                placeholder={t.name(i + 1)}
                 maxLength={MAX_NAME_LENGTH}
-                aria-label={`Nickname of player ${i + 1}`}
+                aria-label={t.nickname(i + 1)}
                 className="min-w-0 flex-1 rounded-xl border border-white/10 bg-black/30 px-3 py-2 font-semibold outline-none transition placeholder:text-white/30 focus:border-white/40"
               />
               {players.length > 1 && (
                 <button
                   onClick={() => remove(p.id)}
-                  aria-label={`Remove player ${i + 1}`}
+                  aria-label={t.remove(i + 1)}
                   className="h-9 w-9 shrink-0 rounded-full text-white/40 transition hover:bg-white/10 hover:text-white"
                 >
                   ✕
@@ -96,14 +98,11 @@ export function PlayerSetup({
           onClick={add}
           className="mt-3 w-full rounded-xl border border-dashed border-white/20 py-2 text-sm font-semibold text-white/60 transition hover:border-white/40 hover:text-white"
         >
-          + Add player
+          {t.add}
         </button>
       )}
       <p className="mt-3 px-1 text-xs leading-relaxed text-white/50">
-        {players.length > 1
-          ? `Players take turns picking a ${item} each round. `
-          : "Playing alone? Add friends to compete. "}
-        {rules}
+        {players.length > 1 ? t.turns[item] : t.alone} {rules}
       </p>
     </div>
   );

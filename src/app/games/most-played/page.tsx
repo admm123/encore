@@ -1,14 +1,17 @@
+import { getT } from "@/i18n/server";
 import type { Metadata } from "next";
 import { DatabaseUnavailable } from "@/components/layout/DatabaseUnavailable";
 import { DEFAULT_GENRE } from "@/games/most-played/genres";
 import MostPlayed from "@/games/most-played/MostPlayed";
 import { getGenres } from "@/games/most-played/server/genres";
 
-export const metadata: Metadata = {
-  title: "Most Played",
-  description:
-    "Music game: pick a genre and guess which of 10 songs has been played the most. New songs every game.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { games } = await getT();
+  return {
+    title: "Most Played",
+    description: games["most-played"].description,
+  };
+}
 
 export const dynamic = "force-dynamic";
 

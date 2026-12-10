@@ -1,5 +1,5 @@
 "use client";
-
+import { useT } from "@/i18n/client";
 import { AnimatePresence } from "motion/react";
 import { Vinyl } from "@/components/ui/Vinyl";
 import { GlowBackdrop } from "@/components/ui/GlowBackdrop";
@@ -37,6 +37,7 @@ export default function HitOfTheYear({
 
 function Game({ editions }: { editions: EditionOption[] }) {
   const { editionId, rounds: editionRounds, firstYear, lastYear } = useRounds();
+  const t = useT();
   const consent = useDeezerConsent();
   const game = useGuessGame<YearRound>({
     storageKey: "encore:hit-of-the-year:v3",
@@ -60,13 +61,13 @@ function Game({ editions }: { editions: EditionOption[] }) {
     );
 
   const texts = (r: YearRound): RoundTexts => ({
-    overline: themeFor(r.key).label,
+    overline: t.decade(Math.floor(r.key / 10) * 10),
     heading: String(r.key),
-    topBadge: "👑 Hit of the year",
+    topBadge: t.hitOfTheYear.badge,
     secondBadge: "🥈 #2",
-    soloPick: "This is the hit!",
-    revealTitle: `The biggest hit of ${r.key}`,
-    next: game.isLast ? "Results" : `${r.key + 1} →`,
+    soloPick: t.hitOfTheYear.pick,
+    revealTitle: t.hitOfTheYear.reveal(r.key),
+    next: game.isLast ? t.round.results : `${r.key + 1} →`,
   });
 
   return (
@@ -122,7 +123,7 @@ function Game({ editions }: { editions: EditionOption[] }) {
                 ? standings(players, game.results)
                 : undefined
             }
-            question="Which song ruled this year?"
+            question={t.hitOfTheYear.question}
             disc={<Vinyl size={520} />}
             onDone={game.showRound}
           />

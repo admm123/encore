@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { fetchTrackMeta } from "@/lib/deezer";
@@ -49,6 +50,7 @@ export function RevealPanel({
   art?: React.ReactNode;
   soloWaitMs?: number;
 }) {
+  const { round: t } = useT();
   const solo = players.length === 1;
   const hit = round.songs.find((s) => s.id === round.topId)!;
   const runnerUp = round.songs.find((s) => s.id === round.secondId);
@@ -77,17 +79,17 @@ export function RevealPanel({
     onNextRef.current = onNext;
   });
   useEffect(() => {
-    const t = setTimeout(() => onNextRef.current(), waitMs);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => onNextRef.current(), waitMs);
+    return () => clearTimeout(timer);
   }, [waitMs]);
 
   const headline = !solo
     ? texts.revealTitle
     : soloPoints === POINTS.top
-      ? `Correct! +${POINTS.top} 🎉`
+      ? t.correct(POINTS.top)
       : soloPoints === POINTS.second
-        ? `${texts.closeCall ?? "So close — that's the #2 song!"} +${POINTS.second}`
-        : "Not quite!";
+        ? `${texts.closeCall ?? t.closeSong} +${POINTS.second}`
+        : t.miss;
   const hitNote = texts.songNote?.(hit);
   const runnerUpNote = runnerUp ? texts.songNote?.(runnerUp) : null;
 

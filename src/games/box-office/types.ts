@@ -2,6 +2,8 @@ import type { GuessRound, Song } from "@/games/shared/types";
 
 /** A film. It fits the shared engine's "thing to pick": `artist` is the director. */
 export type Movie = Song & {
+  /** null: the film is known by its English title */
+  titleSk: string | null;
   year: number;
   cast: string[];
   /** TMDB poster path, or null: the card draws its own poster */

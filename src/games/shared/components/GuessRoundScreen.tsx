@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
 import type { PreviewPlayer } from "@/lib/audio/usePreviewPlayer";
@@ -47,6 +48,7 @@ export function GuessRoundScreen({
    */
   intro?: { startAt: number; playFor?: number };
 }) {
+  const t = useT();
   const solo = players.length === 1;
   const byId = new Map(players.map((p) => [p.id, p]));
   const songs = useMemo(() => shuffle(round.songs), [round]);
@@ -153,12 +155,12 @@ export function GuessRoundScreen({
   const listening =
     sequenceIndex !== null && !introDone && shown < songs.length;
   const hint = revealed
-    ? "Click a song to hear it again."
+    ? t.round.hintRevealed
     : listening
-      ? "Listen… the songs arrive one by one. Click beside the cards to skip a song."
+      ? t.round.hintListening
       : solo
-        ? `Click a card to hear it again. When you're sure, press “${texts.soloPick}”`
-        : "Click a card to hear it again. Picks stay visible — choose wisely.";
+        ? t.round.hintSolo(texts.soloPick)
+        : t.round.hintGroup;
 
   return (
     <>
@@ -192,19 +194,21 @@ export function GuessRoundScreen({
                   {sequenceIndex !== null ? (
                     <>
                       <span className="text-sm tabular-nums text-white/60">
-                        Song {Math.min(sequenceIndex + 1, songs.length)} /{" "}
-                        {songs.length}
+                        {t.round.songOf(
+                          Math.min(sequenceIndex + 1, songs.length),
+                          songs.length,
+                        )}
                       </span>
                       <button onClick={nextSong} className="btn-glass">
-                        Next song →
+                        {t.round.nextSong}
                       </button>
                       <button onClick={skipIntro} className="btn-glass">
-                        Skip all ⏭
+                        {t.round.skipAll}
                       </button>
                     </>
                   ) : (
                     <button onClick={replayAll} className="btn-glass">
-                      ↻ Play all again
+                      {t.round.playAgain}
                     </button>
                   )}
                 </div>
@@ -232,10 +236,10 @@ export function GuessRoundScreen({
                   style={{ backgroundColor: currentPlayer.color }}
                 />
                 <span className="text-lg font-bold">
-                  {currentPlayer.name}&apos;s turn
+                  {t.round.turnOf(currentPlayer.name)}
                 </span>
                 <span className="text-sm text-white/50">
-                  pick {picks.length + 1} of {players.length}
+                  {t.round.pickOf(picks.length + 1, players.length)}
                 </span>
               </motion.div>
             )}
@@ -252,12 +256,12 @@ export function GuessRoundScreen({
                   accent={theme.accent}
                   revealed={revealed}
                   canPick={canPick && !!currentPlayer}
-                  pickLabel={solo ? texts.soloPick : "Pick"}
+                  pickLabel={solo ? texts.soloPick : t.round.pick}
                   pickColor={currentPlayer?.color ?? theme.accent}
                   isHit={s.id === round.topId}
                   isRunnerUp={s.id === round.secondId}
-                  topBadge={`${texts.topBadge} · ${POINTS.top} pts`}
-                  secondBadge={`${texts.secondBadge} · ${POINTS.second} pts`}
+                  topBadge={`${texts.topBadge} · ${POINTS.top} ${t.pts(POINTS.top)}`}
+                  secondBadge={`${texts.secondBadge} · ${POINTS.second} ${t.pts(POINTS.second)}`}
                   note={texts.songNote?.(s)}
                   pickedBy={picks
                     .filter((p) => p.songId === s.id)

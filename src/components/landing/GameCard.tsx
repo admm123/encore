@@ -1,3 +1,4 @@
+import { getT } from "@/i18n/server";
 import Link from "next/link";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { gameHref, type GameInfo } from "@/games/registry";
@@ -6,13 +7,14 @@ const CARD =
   "relative flex h-full flex-col overflow-hidden rounded-2xl border p-4 sm:p-5 short:p-4";
 
 /** A game on the tenant's home page. The whole card opens the game. */
-export function GameCard({
+export async function GameCard({
   game,
   plays,
 }: {
   game: GameInfo;
   plays: number | null;
 }) {
+  const t = await getT();
   return (
     <Link
       href={gameHref(game)}
@@ -39,11 +41,11 @@ export function GameCard({
         {game.title}
       </span>
       <span className="mt-1 text-xs leading-snug text-white/60">
-        {game.tagline}
+        {t.games[game.slug].tagline}
       </span>
       {plays !== null && (
         <span className="mt-auto pt-2 text-xs text-white/40">
-          {plays.toLocaleString("en")} {plays === 1 ? "play" : "plays"}
+          {t.cards.plays(plays)}
         </span>
       )}
     </Link>
@@ -51,7 +53,8 @@ export function GameCard({
 }
 
 /** Fills the last place in the row of games. */
-export function MoreToComeCard() {
+export async function MoreToComeCard() {
+  const { cards: t } = await getT();
   return (
     <div
       className={`${CARD} items-center justify-center border-dashed border-white/20 bg-black/20 text-center backdrop-blur-md`}
@@ -60,10 +63,10 @@ export function MoreToComeCard() {
         +
       </span>
       <span className="font-display mt-1 text-lg font-bold leading-tight text-white/70">
-        More to come
+        {t.more}
       </span>
       <span className="mt-1 text-xs leading-snug text-white/40">
-        New games are on the way
+        {t.moreText}
       </span>
     </div>
   );

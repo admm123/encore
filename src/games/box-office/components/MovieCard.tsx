@@ -1,8 +1,8 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { motion } from "motion/react";
 import type { Player } from "@/games/shared/types";
 import type { Movie } from "../types";
-import { money } from "../lib/money";
 import { Poster } from "./Poster";
 
 /**
@@ -37,6 +37,7 @@ export function MovieCard({
   solo: boolean;
   onPick: () => void;
 }) {
+  const t = useT();
   const picked = pickedBy.length > 0;
   const top = revealed && rank === 1;
   const second = revealed && rank === 2;
@@ -56,8 +57,8 @@ export function MovieCard({
       disabled={!canPick}
       aria-label={
         revealed
-          ? `${movie.title}: number ${rank}, ${money(movie.revenue)}`
-          : `Pick ${movie.title}`
+          ? t.boxOffice.resultLabel(movie.title, rank, t.money(movie.revenue))
+          : t.boxOffice.pickLabel(movie.title)
       }
       // dealt like a card: turns over while it lands
       initial={{ opacity: 0, rotateY: -100, y: 30 }}
@@ -95,7 +96,7 @@ export function MovieCard({
           <span
             className={`font-display text-lg font-extrabold tabular-nums sm:text-xl ${top ? "text-green-300" : second ? "text-amber-300" : "text-white"}`}
           >
-            {money(movie.revenue)}
+            {t.money(movie.revenue)}
           </span>
           <span className="text-xs font-bold text-white/70">#{rank}</span>
         </motion.span>
@@ -124,7 +125,7 @@ export function MovieCard({
         )}
         {wrong && solo && (
           <span className="mb-1 text-[11px] font-bold text-red-300">
-            Your pick
+            {t.round.yourPick}
           </span>
         )}
         <span
@@ -134,7 +135,9 @@ export function MovieCard({
         </span>
         <span className="mt-1 line-clamp-2 text-[11px] leading-tight text-white/65">
           <span className="font-semibold text-white/90">{movie.year}</span> ·{" "}
-          {movie.cast.length ? movie.cast.join(", ") : `by ${movie.artist}`}
+          {movie.cast.length
+            ? movie.cast.join(", ")
+            : t.boxOffice.by(movie.artist)}
         </span>
         {canPick && (
           // always there on phones; on computers it slides open on hover

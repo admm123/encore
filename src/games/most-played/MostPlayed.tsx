@@ -1,5 +1,5 @@
 "use client";
-
+import { useT } from "@/i18n/client";
 import { AnimatePresence } from "motion/react";
 import { useState } from "react";
 import { GlowBackdrop } from "@/components/ui/GlowBackdrop";
@@ -30,6 +30,7 @@ export default function MostPlayed({
   genreId: string;
 }) {
   const genre = genres.find((g) => g.id === genreId)!;
+  const t = useT();
   const consent = useDeezerConsent();
   const game = useGuessGame<MostPlayedRound>({
     storageKey: "encore:most-played:v1",
@@ -59,7 +60,7 @@ export default function MostPlayed({
       );
       game.start(gamePlayers, rounds, () => Promise.resolve(sessionId));
     } catch {
-      setError("Couldn't deal the songs. Please try again in a moment.");
+      setError(t.mostPlayed.error);
       if (screen === "results") game.backToIntro();
     } finally {
       setDealing(false);
@@ -68,16 +69,16 @@ export default function MostPlayed({
 
   const texts = (r: MostPlayedRound): RoundTexts => ({
     overline: `${genre.emoji} ${genre.name}`,
-    heading: `Round ${r.key}`,
-    topBadge: "🔥 Most played",
+    heading: t.round.number(r.key),
+    topBadge: t.mostPlayed.badge,
     secondBadge: "🥈 #2",
-    soloPick: "Most played!",
+    soloPick: t.mostPlayed.pick,
     revealTitle:
       r.measure === "listenbrainz"
-        ? "The most played song"
-        : "The most popular song",
-    next: game.isLast ? "Results" : `Round ${r.key + 1} →`,
-    songNote: (s) => formatValue(r.measure, r.values[s.id]),
+        ? t.mostPlayed.revealPlays
+        : t.mostPlayed.revealPopular,
+    next: game.isLast ? t.round.results : t.round.next(r.key + 1),
+    songNote: (s) => formatValue(t, r.measure, r.values[s.id]),
   });
 
   return (
@@ -131,7 +132,7 @@ export default function MostPlayed({
             round={round.key}
             total={game.rounds.length}
             theme={theme}
-            question="Which song has the most plays?"
+            question={t.mostPlayed.question}
             standings={
               !game.solo && game.results.length > 0
                 ? standings(players, game.results)

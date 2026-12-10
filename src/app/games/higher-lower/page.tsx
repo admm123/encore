@@ -1,14 +1,17 @@
+import { getT } from "@/i18n/server";
 import type { Metadata } from "next";
 import { DatabaseUnavailable } from "@/components/layout/DatabaseUnavailable";
 import HigherLower from "@/games/higher-lower/HigherLower";
 import { DEFAULT_GENRE } from "@/games/most-played/genres";
 import { getGenres } from "@/games/most-played/server/genres";
 
-export const metadata: Metadata = {
-  title: "Higher or Lower",
-  description:
-    "Music game: does the next song have more plays or fewer? Keep your streak alive.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { games } = await getT();
+  return {
+    title: "Higher or Lower",
+    description: games["higher-lower"].description,
+  };
+}
 
 export const dynamic = "force-dynamic";
 

@@ -1,13 +1,13 @@
+import { getT } from "@/i18n/server";
 import type { Metadata } from "next";
 import { DatabaseUnavailable } from "@/components/layout/DatabaseUnavailable";
 import BoxOffice from "@/games/box-office/BoxOffice";
 import { getFilms } from "@/games/box-office/server/deal";
 
-export const metadata: Metadata = {
-  title: "Box Office",
-  description:
-    "Movie game: guess which of 10 well-known films made the most money worldwide. New films every game, alone or with friends.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { games } = await getT();
+  return { title: "Box Office", description: games["box-office"].description };
+}
 
 export const dynamic = "force-dynamic";
 

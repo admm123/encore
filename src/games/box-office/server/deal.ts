@@ -15,6 +15,7 @@ export async function getFilms(): Promise<Movie[]> {
     .select({
       id: movies.id,
       title: movies.title,
+      titleSk: movies.titleSk,
       artist: movies.director,
       year: movies.year,
       cast: movies.cast,
@@ -39,7 +40,10 @@ function toRound(key: number, films: Movie[]): MovieRound | null {
   );
   const lead = first.revenue / second.revenue;
   // two films of the same name (a remake) would be confusing side by side
-  const sameTitle = new Set(films.map((f) => f.title)).size < films.length;
+  const sameTitle = [
+    films.map((f) => f.title),
+    films.map((f) => f.titleSk ?? f.title),
+  ].some((titles) => new Set(titles).size < films.length);
   if (
     sameTitle ||
     lead < LEAD.min ||

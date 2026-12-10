@@ -1,26 +1,23 @@
+import { getT } from "@/i18n/server";
 import type { Metadata } from "next";
 import { HomeShell, PhotoCredit } from "@/components/landing/HomeShell";
 import { GameCard, MoreToComeCard } from "@/components/landing/GameCard";
 import { Vinyl } from "@/components/ui/Vinyl";
 import { SITE } from "@/config/site";
-import { tenantCredits, tenantGames } from "@/config/tenants";
+import { tenantGames } from "@/config/tenants";
 import { getPlaysByGame } from "@/lib/stats/public-stats";
 
-// play counts are refreshed at most once a minute
-export const revalidate = 60;
-
-export const metadata: Metadata = {
-  title: "Songs",
-  description:
-    "Quick music minigames. Guess the hits, beat your friends, play one more round.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = (await getT()).tenants.songs;
+  return { title: t.name, description: t.description };
+}
 
 /**
  * Home page of the songs tenant. One screen on computers, no scrolling: the Encore disk
  * and the games below it.
  */
 export default async function SongsHome() {
-  const plays = await getPlaysByGame();
+  const [t, plays] = await Promise.all([getT(), getPlaysByGame()]);
   const games = tenantGames("songs").filter((g) => g.status === "live");
 
   return (
@@ -28,7 +25,8 @@ export default async function SongsHome() {
       image="/images/landing-stage.webp"
       credits={
         <>
-          {tenantCredits("songs")} · Photo: <PhotoCredit photo="concert" />
+          {t.tenants.songs.credits} · {t.footer.photo}:{" "}
+          <PhotoCredit photo="concert" />
         </>
       }
     >
@@ -45,12 +43,12 @@ export default async function SongsHome() {
             </span>
           </h1>
           <p className="mt-4 text-xs font-semibold uppercase tracking-[0.15em] sm:text-sm sm:tracking-[0.3em] short:mt-2 short:text-xs text-white/50">
-            Music minigames. One more round.
+            {t.tenants.songs.slogan}
           </p>
         </section>
 
         <ul
-          aria-label="Games"
+          aria-label={t.nav.games}
           className="w-full max-w-5xl grid grid-cols-2 gap-3 md:grid-cols-4"
         >
           {games.map((game) => (

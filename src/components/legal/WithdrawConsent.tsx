@@ -1,9 +1,11 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { useEffect, useState } from "react";
 import { hasDeezerConsent, setDeezerConsent } from "@/lib/consent";
 
 /** Shows whether the Deezer player is allowed in this browser, with a button to withdraw it. */
 export function WithdrawConsent() {
+  const { consent: t } = useT();
   const [given, setGiven] = useState<boolean | null>(null);
   useEffect(() => setGiven(hasDeezerConsent()), []);
   if (given === null) return null;
@@ -11,7 +13,7 @@ export function WithdrawConsent() {
     <p className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
       {given ? (
         <>
-          You have allowed the Deezer player in this browser.{" "}
+          {t.given}{" "}
           <button
             onClick={() => {
               setDeezerConsent(false);
@@ -19,11 +21,11 @@ export function WithdrawConsent() {
             }}
             className="font-semibold text-white underline underline-offset-4"
           >
-            Withdraw consent
+            {t.withdraw}
           </button>
         </>
       ) : (
-        "The Deezer player is not allowed in this browser. You will be asked before the next game starts."
+        t.notGiven
       )}
     </p>
   );

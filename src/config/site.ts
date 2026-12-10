@@ -1,7 +1,2 @@
-/** Hub-wide settings. Rename the hub here. */
-export const SITE = {
-  name: "Encore",
-  tagline: "Song and movie minigames. One more round.",
-  description:
-    "Encore is a hub of quick minigames about songs and movies. Guess the hits, beat your friends, play one more round.",
-} as const;
+/** Hub-wide settings. Rename the hub here; its texts are in src/i18n/messages. */
+export const SITE = { name: "Encore" } as const;

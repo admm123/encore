@@ -27,6 +27,7 @@ const MOST_PLAYED_DIR = path.join(process.cwd(), "pipeline/most-played");
 type MovieFile = {
   id: number;
   title: string;
+  titleSk: string | null;
   year: number;
   director: string;
   cast: string[];

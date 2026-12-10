@@ -4,27 +4,35 @@ import "@fontsource-variable/inter";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { PageViewTracker } from "@/components/layout/PageViewTracker";
+import { LocaleProvider } from "@/i18n/client";
+import { getLocale, getT } from "@/i18n/server";
 import { SITE } from "@/config/site";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: {
-    default: `${SITE.name} — ${SITE.tagline}`,
-    template: `%s · ${SITE.name}`,
-  },
-  description: SITE.description,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { site } = await getT();
+  return {
+    title: {
+      default: `${SITE.name} — ${site.tagline}`,
+      template: `%s · ${SITE.name}`,
+    },
+    description: site.description,
+  };
+}
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const locale = await getLocale();
   return (
-    <html lang="en">
+    <html lang={locale}>
       <body className="antialiased">
-        <PageViewTracker />
-        <Navbar />
-        {children}
-        <Footer />
+        <LocaleProvider locale={locale}>
+          <PageViewTracker />
+          <Navbar />
+          {children}
+          <Footer />
+        </LocaleProvider>
       </body>
     </html>
   );

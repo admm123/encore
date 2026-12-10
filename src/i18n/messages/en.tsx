@@ -1,0 +1,347 @@
+import type { ReactNode } from "react";
+
+const compact = new Intl.NumberFormat("en", {
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
+const full = new Intl.NumberFormat("en");
+const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
+
+/**
+ * Every text of the site in English. The other languages have the same shape (type Messages), so
+ * a missing text is a type error. Texts with numbers or names in them are functions.
+ */
+export const en = {
+  site: {
+    tagline: "Song and movie minigames. One more round.",
+    description:
+      "Encore is a hub of quick minigames about songs and movies. Guess the hits, beat your friends, play one more round.",
+  },
+  number: (n: number) => full.format(n),
+  compact: (n: number) => compact.format(n),
+  /** 2743577587 → "$2.74B", 103290500 → "$103.3M" */
+  money: (dollars: number) =>
+    dollars >= 1e9
+      ? `$${(dollars / 1e9).toFixed(2)}B`
+      : `$${(dollars / 1e6).toFixed(1)}M`,
+  /** the word after a number of points */
+  pts: (n: number): string => plural(n, "pt", "pts"),
+  date: (d: Date) => d.toLocaleDateString("en-GB", { dateStyle: "long" }),
+
+  nav: {
+    games: "Games",
+    comingSoon: "Coming soon",
+    language: "Language",
+    stats: "Encore in numbers",
+    // [label, rest of the label on wider screens]
+    visitors: (n: number) => [plural(n, "visitor", "visitors"), ""],
+    played: (n: number) => [plural(n, "game", "games"), "played"],
+    today: "today",
+    right: (n: number) => ["right", plural(n, "guess", "guesses")],
+  },
+  footer: {
+    nonCommercial: "Free, non-commercial hobby project. No ads, no income.",
+    legal: "Legal",
+    impressum: "Impressum",
+    privacy: "Privacy",
+    terms: "Terms",
+    photo: "Photo",
+    photos: "Photos",
+  },
+  music: {
+    on: "Music on",
+    play: "Play music",
+    off: "Music off",
+    turnOn: "Turn background music on",
+    turnOff: "Turn background music off",
+  },
+  fullscreen: {
+    enter: "Fullscreen",
+    exit: "Exit fullscreen",
+    exitHint: "Exit fullscreen (Esc)",
+  },
+  unavailable: {
+    title: "Short intermission",
+    text: "Something went wrong on our side. Please try again in a minute.",
+  },
+
+  start: { title: "What are we playing?" },
+  tenants: {
+    songs: {
+      name: "Songs",
+      tagline: "Guess the hits, beat your friends",
+      slogan: "Music minigames. One more round.",
+      description:
+        "Quick music minigames. Guess the hits, beat your friends, play one more round.",
+      credits:
+        "Song previews and popularity by Deezer · Release dates from MusicBrainz · Play counts from ListenBrainz",
+    },
+    movies: {
+      name: "Movies",
+      tagline: "Guess the blockbusters, beat your friends",
+      slogan: "Movie minigames. One more round.",
+      description:
+        "Quick movie minigames. Guess the blockbusters, beat your friends, play one more round.",
+      credits:
+        "Box office and film details from Wikipedia and Wikidata · Posters from TMDB",
+    },
+  },
+  cards: {
+    plays: (n: number) => `${full.format(n)} ${plural(n, "play", "plays")}`,
+    more: "More to come",
+    moreText: "New games are on the way",
+  },
+  /** the games' names stay the same in every language */
+  games: {
+    "hit-of-the-year": {
+      tagline: "Guess the biggest hit of every year",
+      description:
+        "Music game: guess the biggest hit of every year since 1970. Play alone or with friends.",
+    },
+    "most-played": {
+      tagline: "Which of these 10 songs is played the most?",
+      description:
+        "Music game: pick a genre and guess which of 10 songs has been played the most. New songs every game.",
+    },
+    "higher-lower": {
+      tagline: "More plays or fewer? Keep the streak alive",
+      description:
+        "Music game: does the next song have more plays or fewer? Keep your streak alive.",
+    },
+    "box-office": {
+      tagline: "Which of these 10 films made the most?",
+      description:
+        "Movie game: guess which of 10 well-known films made the most money worldwide. New films every game, alone or with friends.",
+    },
+  },
+
+  /* ------------------------------------------------ shared by the games */
+  consent: {
+    title: "Songs play through Deezer",
+    text: (policy: ReactNode): ReactNode => (
+      <>
+        The song previews, covers and artist pictures come from Deezer and load
+        from Deezer&apos;s servers. Deezer receives your IP address and may
+        store cookies on your device. Details in our {policy}.
+      </>
+    ),
+    policy: "privacy policy",
+    cancel: "Cancel",
+    agree: "Agree and play",
+    given: "You have allowed the Deezer player in this browser.",
+    withdraw: "Withdraw consent",
+    notGiven:
+      "The Deezer player is not allowed in this browser. You will be asked before the next game starts.",
+  },
+  player: {
+    tap: "Tap a song to load it",
+    click: "Click a song to play it",
+    tapInside: "👆 Tap ▶ in the Deezer player to hear the song",
+    title: "Deezer player",
+    pause: "Pause",
+    resume: "Resume",
+    preview: "Play preview",
+    unavailable: "preview unavailable",
+    listen: "Listen on Deezer ↗",
+  },
+  intro: {
+    rounds: "Rounds",
+    genre: "Genre",
+    songsFrom: "Songs from",
+    soon: "soon",
+    newGame: "New game",
+    startRounds: (n: number) => `Start — ${n} rounds`,
+    startYear: (year: number) => `Start — ${year}`,
+    continueRound: (n: number, total: number) =>
+      `Continue — round ${n} of ${total}`,
+    continueYear: (year: number) => `Continue from ${year}`,
+    saved: (names: string) => `Saved game: ${names}`,
+    sameName: "Two players have the same name.",
+  },
+  players: {
+    title: "Who's playing?",
+    name: (n: number) => `Player ${n}`,
+    nickname: (n: number) => `Nickname of player ${n}`,
+    remove: (n: number) => `Remove player ${n}`,
+    add: "+ Add player",
+    alone: "Playing alone? Add friends to compete.",
+    turns: {
+      song: "Players take turns picking a song each round.",
+      film: "Players take turns picking a film each round.",
+    },
+  },
+  round: {
+    round: "Round",
+    last: "Last round",
+    number: (n: number) => `Round ${n}`,
+    next: (n: number) => `Round ${n} →`,
+    results: "Results",
+    inARow: (n: number) => `${n} in a row`,
+    turnOf: (name: string) => `${name}'s turn`,
+    pickOf: (n: number, total: number) => `pick ${n} of ${total}`,
+    pick: "Pick",
+    yourPick: "Your pick",
+    songOf: (n: number, total: number) => `Song ${n} / ${total}`,
+    nextSong: "Next song →",
+    skipAll: "Skip all ⏭",
+    playAgain: "↻ Play all again",
+    showAll: "Show all ⏭",
+    hintRevealed: "Click a song to hear it again.",
+    hintListening:
+      "Listen… the songs arrive one by one. Click beside the cards to skip a song.",
+    hintSolo: (button: string) =>
+      `Click a card to hear it again. When you're sure, press “${button}”`,
+    hintGroup:
+      "Click a card to hear it again. Picks stay visible — choose wisely.",
+    correct: (points: number) => `Correct! +${points} 🎉`,
+    closeSong: "So close — that's the #2 song!",
+    closeFilm: "So close — that's the #2 film!",
+    miss: "Not quite!",
+  },
+  results: {
+    playAgain: "Play again",
+    addPlayers: "Add players",
+    changePlayers: "Change players",
+    tie: "It's a tie! 🤝",
+    wins: (name: string) => `🏆 ${name} wins!`,
+    player: "Player",
+    points: "Points",
+    seconds: "#2s",
+    gotIt: (n: number, total: number) => `${n}/${total} got it`,
+    over: "Game over",
+    runnersUp: (n: number) => `${n} ${plural(n, "runner-up", "runners-up")}`,
+  },
+  /** "The '70s" for 1970 */
+  decade: (decade: number) =>
+    decade < 2000 ? `The '${decade % 100}s` : `The ${decade}s`,
+
+  /* ------------------------------------------------------------ the games */
+  hitOfTheYear: {
+    editions: { "cz-sk": "Czech & Slovak", world: "World" } as Record<
+      string,
+      string
+    >,
+    hits: { "cz-sk": "Czech & Slovak hits", world: "World hits" } as Record<
+      string,
+      string
+    >,
+    anyHits: "Hits",
+    intro:
+      "Travel through time, year by year. Each year plays 10 songs — guess which one was the biggest hit.",
+    rules: (top: number, second: number) =>
+      `The year's hit = ${top} points, the second-biggest song = ${second}.`,
+    question: "Which song ruled this year?",
+    badge: "👑 Hit of the year",
+    pick: "This is the hit!",
+    reveal: (year: number) => `The biggest hit of ${year}`,
+    tops: (n: number) => `${n} ${plural(n, "hit", "hits")}`,
+    seconds: (n: number) =>
+      `${n} ${plural(n, "second-biggest song", "second-biggest songs")}`,
+    topsShort: "Hits",
+    over: "End of the journey",
+    /** best to worst */
+    verdicts: [
+      "You're a walking hit parade! 🏆",
+      "Excellent! Any radio station would hire you. 📻",
+      "Solid, but put a few more records on. 🎧",
+      "Time for a hits marathon! 💿",
+    ],
+  },
+  mostPlayed: {
+    intro: (songs: number) =>
+      `10 songs, one question: which one has been played the most? Every game deals new songs${songs ? ` from ${full.format(songs)}` : ""}.`,
+    rules: (top: number, second: number) =>
+      `The most played song = ${top} points, the second most played = ${second}.`,
+    sources:
+      "Play counts: ListenBrainz (when every song in a round has one, otherwise Deezer popularity decides).",
+    dealing: "Dealing songs…",
+    error: "Couldn't deal the songs. Please try again in a moment.",
+    question: "Which song has the most plays?",
+    badge: "🔥 Most played",
+    pick: "Most played!",
+    revealPlays: "The most played song",
+    revealPopular: "The most popular song",
+    plays: (n: number) => `${compact.format(n)} ${plural(n, "play", "plays")}`,
+    score: (n: number) => `Deezer score ${compact.format(n)}`,
+    tops: (n: number) =>
+      `${n} ${plural(n, "most played song", "most played songs")}`,
+    winners: "The most played song of each round",
+    verdicts: [
+      "You know the scene inside out! 🏆",
+      "Strong! Mainstage material. 🔥",
+      "Not bad — a few more festivals and you're there. 🎧",
+      "Time to crank up the playlists! 🔊",
+    ],
+  },
+  higherLower: {
+    intro: (
+      <>
+        You see how often one song was played. Does the next one have{" "}
+        <strong className="text-white">more</strong> plays or{" "}
+        <strong className="text-white">fewer</strong>? One wrong guess ends your
+        streak.
+      </>
+    ) as ReactNode,
+    bestStreak: "Your best streak:",
+    start: "Start ▶",
+    loading: "Loading songs…",
+    error: "Couldn't load songs. Please try again.",
+    sources:
+      "Play counts: ListenBrainz listens, all versions of a song added up.",
+    best: "Best",
+    streak: "Streak",
+    beatAll: "You beat them all! 🏆",
+    changeGenre: "Change genre",
+    known: "This song has",
+    unknown: "And this one?",
+    higher: "Higher",
+    lower: "Lower",
+    right: "Right! +1",
+    wrongMore: "Wrong — it has more plays",
+    wrongFewer: "Wrong — it has fewer plays",
+    keyboard: "Keyboard: ↑ higher · ↓ lower",
+    plays: (n: number) => plural(n, "play", "plays"),
+    onDeezer: (title: string) => `${title} on Deezer ↗`,
+  },
+  boxOffice: {
+    intro: (films: number) =>
+      `10 well-known films, one question: which one made the most money? Every game deals new films from ${films}.`,
+    rules: (top: number, second: number) =>
+      `The film that made the most = ${top} points, the #2 = ${second}.`,
+    sources:
+      "The money is what cinemas took worldwide, all releases together, not adjusted for inflation.",
+    dealing: "Dealing films…",
+    error: "Couldn't deal the films. Please try again in a moment.",
+    question: "Which film made the most money?",
+    worldwide: (
+      <>
+        Which film made the most money{" "}
+        <strong className="text-white">worldwide</strong>?
+      </>
+    ) as ReactNode,
+    hint: "Pick the film you think made the most.",
+    badge: "👑 Made the most",
+    pick: "This one!",
+    reveal: "The biggest film of this round",
+    tops: (n: number) => `${n} ${plural(n, "biggest film", "biggest films")}`,
+    winners: "The biggest film of each round",
+    by: (director: string) => `by ${director}`,
+    pickLabel: (title: string) => `Pick ${title}`,
+    resultLabel: (title: string, rank: number, money: string) =>
+      `${title}: number ${rank}, ${money}`,
+    over: "The end",
+    verdicts: [
+      "Hollywood should ask you before every release! 🏆",
+      "Excellent! You clearly never left the cinema. 🍿",
+      "Solid, but a few more movie nights won't hurt. 🎟️",
+      "Time for a movie marathon! 🎬",
+    ],
+  },
+  legal: {
+    updated: (date: string) => `Last updated: ${date}`,
+    noOwner: "The site owner's details are not configured yet.",
+    email: "Email",
+  },
+};
+
+export type Messages = typeof en;

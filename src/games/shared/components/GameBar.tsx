@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { motion } from "motion/react";
 import { FullscreenButton } from "@/components/ui/FullscreenButton";
 import { pointsOf, topStreak } from "../lib/scoring";
@@ -23,6 +24,7 @@ export function GameBar({
   currentPlayerId: string | null;
   onHome: () => void;
 }) {
+  const t = useT();
   const solo = players.length === 1;
   const streak = solo ? topStreak(players[0].id, results) : 0;
 
@@ -46,7 +48,7 @@ export function GameBar({
             animate={{ scale: 1, opacity: 1 }}
             className="rounded-full bg-white/10 px-3 py-1 font-semibold"
           >
-            🔥 {streak} in a row
+            🔥 {t.round.inARow(streak)}
           </motion.span>
         )}
         {players.map((p) => {
@@ -66,7 +68,11 @@ export function GameBar({
               )}
               {!solo && <span className="max-w-[7rem] truncate">{p.name}</span>}
               <span className="tabular-nums">{pointsOf(p.id, results)}</span>
-              {solo && <span className="text-white/50">pts</span>}
+              {solo && (
+                <span className="text-white/50">
+                  {t.pts(pointsOf(p.id, results))}
+                </span>
+              )}
             </motion.span>
           );
         })}

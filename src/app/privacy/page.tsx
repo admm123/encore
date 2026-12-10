@@ -1,153 +1,24 @@
 import type { Metadata } from "next";
-import { LegalPage, Owner } from "@/components/legal/LegalPage";
-import { WithdrawConsent } from "@/components/legal/WithdrawConsent";
+import { LegalPage } from "@/components/legal/LegalPage";
+import { PrivacyEn } from "@/components/legal/privacy.en";
+import { PrivacySk } from "@/components/legal/privacy.sk";
 import { LEGAL_UPDATED, siteOwner } from "@/config/legal";
+import { getLocale } from "@/i18n/server";
 
-export const metadata: Metadata = { title: "Privacy policy" };
-export const dynamic = "force-dynamic";
+const PAGES = {
+  en: { title: "Privacy policy", Text: PrivacyEn },
+  sk: { title: "Ochrana súkromia", Text: PrivacySk },
+};
 
-export default function PrivacyPage() {
-  const owner = siteOwner();
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: PAGES[await getLocale()].title };
+}
+
+export default async function PrivacyPage() {
+  const { title, Text } = PAGES[await getLocale()];
   return (
-    <LegalPage title="Privacy policy" updated={LEGAL_UPDATED}>
-      <h2>In short</h2>
-      <ul>
-        <li>
-          No accounts, no logins, no advertising, no tracking or analytics
-          tools.
-        </li>
-        <li>Encore itself sets no cookies.</li>
-        <li>
-          Player names you type stay in your browser and are never sent to us.
-        </li>
-        <li>
-          We count visits and games anonymously; nothing we store can identify
-          you.
-        </li>
-        <li>
-          Songs play through the Deezer player, which is loaded only after you
-          agree.
-        </li>
-      </ul>
-
-      <h2>1. Who is responsible</h2>
-      <p>
-        Controller within the meaning of the General Data Protection Regulation
-        (GDPR):
-      </p>
-      <Owner owner={owner} />
-
-      <h2>2. Hosting (Vercel)</h2>
-      <p>
-        This website is hosted by Vercel Inc., 440 N Barranca Ave #4133, Covina,
-        CA 91723, USA. When you open a page, your browser sends technical data
-        that the hosting servers need to deliver it: your IP address, the date
-        and time, the page requested, your browser and operating system and the
-        referring page. Vercel processes this data in its server logs to run and
-        secure the service. Our server functions run in Frankfurt (Germany);
-        Vercel may still process data in the USA, on the basis of the EU
-        Standard Contractual Clauses and Vercel&apos;s participation in the
-        EU–U.S. Data Privacy Framework. Legal basis: Art. 6 (1) f GDPR (our
-        legitimate interest in delivering a secure website). See Vercel&apos;s
-        privacy policy:{" "}
-        <a
-          href="https://vercel.com/legal/privacy-policy"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          vercel.com/legal/privacy-policy
-        </a>
-        .
-      </p>
-
-      <h2>3. Anonymous statistics</h2>
-      <p>
-        To see how Encore is used, we store the following without any personal
-        data:
-      </p>
-      <ul>
-        <li>
-          <strong>Visitor count:</strong> a code computed from a random value of
-          the day, your IP address and your browser identification (a one-way
-          hash). The random value is deleted the next day, after which the code
-          can no longer be recomputed or linked to you. Your IP address itself
-          is never stored.
-        </li>
-        <li>
-          <strong>Page views:</strong> which page was opened and on which day.
-        </li>
-        <li>
-          <strong>Games:</strong> which game and song set was played, the number
-          of players and rounds, the songs picked and the points. Player names
-          are not stored.
-        </li>
-        <li>
-          <strong>Broken previews:</strong> the Deezer id of a song whose
-          preview could not be played.
-        </li>
-      </ul>
-      <p>
-        To protect the site against abuse, the number of requests per visitor
-        code is counted in the server&apos;s memory for one minute and then
-        discarded. The statistics are stored in a database of Neon Inc. (USA)
-        located in Frankfurt (Germany). Legal basis: Art. 6 (1) f GDPR (our
-        legitimate interest in improving the site and preventing abuse).
-      </p>
-
-      <h2>4. Deezer player, previews and images</h2>
-      <p>
-        Song previews play through the official player (widget) of Deezer S.A.,
-        24 rue de Calais, 75009 Paris, France; cover images and artist pictures
-        are loaded from Deezer&apos;s servers as well. In doing so, your browser
-        connects to Deezer, which receives your IP address and browser
-        information and may store cookies or similar data on your device. We
-        load the Deezer player and images only after you have agreed when
-        starting a game. Legal basis: your consent, Art. 6 (1) a GDPR and § 25
-        (1) TDDDG. You can withdraw it at any time with effect for the future:
-      </p>
-      <WithdrawConsent />
-      <p>
-        Deezer&apos;s privacy policy:{" "}
-        <a
-          href="https://www.deezer.com/legal/personal-datas"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          deezer.com/legal/personal-datas
-        </a>
-        . When you follow a &quot;Listen on Deezer&quot; link, you leave Encore
-        and Deezer&apos;s terms and privacy policy apply.
-      </p>
-
-      <h2>5. Data stored in your browser</h2>
-      <p>
-        Encore saves a few things in your browser&apos;s local storage so the
-        site works the way you left it: the player names you entered, a game in
-        progress, recently played songs (so new games bring new songs), whether
-        the home page music is on, and your Deezer consent. This data stays on
-        your device and is never sent to us. It is technically necessary for the
-        functions you use (§ 25 (2) no. 2 TDDDG). You can delete it at any time
-        in your browser settings.
-      </p>
-
-      <h2>6. Everything else on the page</h2>
-      <p>
-        Fonts, the background photo and all other files are served from our own
-        hosting; the home page music is generated in your browser. No other
-        third-party services are loaded.
-      </p>
-
-      <h2>7. Your rights</h2>
-      <p>
-        You have the right to access (Art. 15 GDPR), rectification (Art. 16),
-        erasure (Art. 17), restriction of processing (Art. 18), data portability
-        (Art. 20) and to object to processing based on Art. 6 (1) f GDPR (Art.
-        21). Please note that the data we store is anonymous, so we generally
-        cannot assign it to you. You also have the right to lodge a complaint
-        with a data protection supervisory authority, for example the one in
-        your place of residence.
-      </p>
-      <p>There is no automated decision-making or profiling.</p>
+    <LegalPage title={title} updated={LEGAL_UPDATED}>
+      <Text owner={siteOwner()} />
     </LegalPage>
   );
 }

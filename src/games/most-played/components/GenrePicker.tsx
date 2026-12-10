@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/i18n/client";
 import Link from "next/link";
 import type { GenreOption } from "../types";
 
@@ -10,15 +11,16 @@ export function GenrePicker({
   genres: GenreOption[];
   selectedId: string;
 }) {
+  const { intro: t, nav } = useT();
   return (
     <div className="w-full max-w-xl">
       <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white/40">
-        Genre
+        {t.genre}
       </p>
       <div
         className="mt-3 flex flex-wrap justify-center gap-2"
         role="radiogroup"
-        aria-label="Genre"
+        aria-label={t.genre}
       >
         {genres.map((g) => {
           const selected = g.id === selectedId;
@@ -30,7 +32,7 @@ export function GenrePicker({
               <span>{g.name}</span>
               {g.status !== "live" && (
                 <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white/50">
-                  soon
+                  {t.soon}
                 </span>
               )}
             </>
@@ -42,7 +44,7 @@ export function GenrePicker({
                 role="radio"
                 aria-checked={false}
                 aria-disabled
-                title="Coming soon"
+                title={nav.comingSoon}
                 className={`${base} cursor-not-allowed border-white/5 text-white/30`}
               >
                 {body}

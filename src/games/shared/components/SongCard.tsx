@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Equalizer } from "@/components/ui/Equalizer";
@@ -64,6 +65,7 @@ export function SongCard({
   onPlay: () => void;
   onPick: () => void;
 }) {
+  const t = useT();
   const img = useArtistImage(song.id);
   const playing = player.playingId === song.id;
   const paused = player.pausedId === song.id;
@@ -133,7 +135,9 @@ export function SongCard({
       <button
         onClick={onPlay}
         className="relative h-[68px] w-[68px] shrink-0 overflow-hidden rounded-full bg-white/10 ring-2 ring-white/10"
-        aria-label={playing ? "Pause" : paused ? "Resume" : "Play preview"}
+        aria-label={
+          playing ? t.player.pause : paused ? t.player.resume : t.player.preview
+        }
       >
         {img && (
           <motion.img
@@ -178,8 +182,12 @@ export function SongCard({
           {runnerUpShown && (
             <span className="text-amber-300">{secondBadge}</span>
           )}
-          {solo && wrongPick && <span className="text-red-300">Your pick</span>}
-          {failed && <span className="text-white/40">preview unavailable</span>}
+          {solo && wrongPick && (
+            <span className="text-red-300">{t.round.yourPick}</span>
+          )}
+          {failed && (
+            <span className="text-white/40">{t.player.unavailable}</span>
+          )}
         </div>
         <div className="truncate text-base font-bold leading-tight sm:text-lg">
           {song.title}
@@ -215,7 +223,7 @@ export function SongCard({
           rel="noopener noreferrer"
           className="shrink-0 rounded-full border border-white/15 px-3 py-1.5 text-xs font-semibold text-white/70 transition hover:border-white/40 hover:text-white"
         >
-          Listen on Deezer ↗
+          {t.player.listen}
         </a>
       )}
 

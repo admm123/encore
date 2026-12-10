@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FullscreenButton } from "@/components/ui/FullscreenButton";
@@ -35,6 +36,8 @@ export default function HigherLower({
   genres: GenreOption[];
   genreId: string;
 }) {
+  const all = useT();
+  const t = all.higherLower;
   const player = usePreviewPlayer();
   const consent = useDeezerConsent();
   const [screen, setScreen] = useState<Screen>("intro");
@@ -71,7 +74,7 @@ export default function HigherLower({
         setGuess(null);
         setScreen("playing");
       } catch {
-        setError("Couldn't load songs. Please try again.");
+        setError(t.error);
         setScreen("intro");
       }
     });
@@ -106,7 +109,7 @@ export default function HigherLower({
   // after the reveal: on to the next song, or game over
   useEffect(() => {
     if (!guess || right === null) return;
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       if (!right) return end(streak);
       const s = streak + 1;
       setStreak(s);
@@ -114,7 +117,7 @@ export default function HigherLower({
       if (index + 2 >= chain.length) return end(s); // the whole chain: unbeatable
       setIndex(index + 1);
     }, REVEAL_MS);
-    return () => clearTimeout(t);
+    return () => clearTimeout(timer);
   }, [guess, right, streak, index, chain.length, end]);
 
   // keyboard: ↑ higher, ↓ lower
@@ -144,23 +147,18 @@ export default function HigherLower({
         <main className="relative z-10 mx-auto flex max-w-2xl flex-col items-center px-6 py-12 text-center">
           <Vinyl size={110} />
           <p className="mt-6 text-sm font-semibold uppercase tracking-[0.3em] text-emerald-300">
-            {genre ? `${genre.emoji} ${genre.name}` : "Songs"}
+            {genre ? `${genre.emoji} ${genre.name}` : all.tenants.songs.name}
           </p>
           <h1 className="font-display mt-2 text-6xl font-extrabold tracking-tight sm:text-7xl">
             Higher <span className="text-white/40">or</span> Lower
           </h1>
-          <p className="mt-4 max-w-md text-lg text-white/60">
-            You see how often one song was played. Does the next one have{" "}
-            <strong className="text-white">more</strong> plays or{" "}
-            <strong className="text-white">fewer</strong>? One wrong guess ends
-            your streak.
-          </p>
+          <p className="mt-4 max-w-md text-lg text-white/60">{t.intro}</p>
           <div className="mt-8">
             <GenrePicker genres={genres} selectedId={genreId} />
           </div>
           {best > 0 && (
             <p className="mt-6 text-white/60">
-              Your best streak: <strong className="text-white">{best}</strong>
+              {t.bestStreak} <strong className="text-white">{best}</strong>
             </p>
           )}
           {error && <p className="mt-4 text-red-300">{error}</p>}
@@ -169,11 +167,9 @@ export default function HigherLower({
             disabled={screen === "loading"}
             className="mt-8 rounded-full bg-white px-8 py-4 text-lg font-bold text-black shadow-lg shadow-emerald-500/20 transition hover:scale-105 disabled:opacity-60"
           >
-            {screen === "loading" ? "Loading songs…" : "Start ▶"}
+            {screen === "loading" ? t.loading : t.start}
           </button>
-          <p className="mt-4 text-xs text-white/40">
-            Play counts: ListenBrainz listens, all versions of a song added up.
-          </p>
+          <p className="mt-4 text-xs text-white/40">{t.sources}</p>
         </main>
       ) : (
         <>
@@ -192,7 +188,7 @@ export default function HigherLower({
               </div>
               <div className="flex items-center gap-2 text-sm">
                 <span className="rounded-full border border-white/10 bg-black/40 px-3 py-1">
-                  Best <strong>{Math.max(best, streak)}</strong>
+                  {t.best} <strong>{Math.max(best, streak)}</strong>
                 </span>
                 <motion.span
                   key={streak}
@@ -200,7 +196,7 @@ export default function HigherLower({
                   animate={{ scale: 1 }}
                   className="rounded-full border border-emerald-400/60 bg-emerald-400/10 px-3 py-1 font-bold text-emerald-200"
                 >
-                  Streak {streak}
+                  {t.streak} {streak}
                 </motion.span>
               </div>
             </div>
@@ -217,12 +213,12 @@ export default function HigherLower({
               >
                 <p className="font-display text-3xl font-extrabold">
                   {index + 2 >= chain.length && right
-                    ? "You beat them all! 🏆"
-                    : "Game over"}
+                    ? t.beatAll
+                    : all.results.over}
                 </p>
                 <p className="mt-1 text-white/70">
-                  Streak: <strong className="text-white">{streak}</strong> ·
-                  Best:{" "}
+                  {t.streak}: <strong className="text-white">{streak}</strong> ·{" "}
+                  {t.best}:{" "}
                   <strong className="text-white">
                     {Math.max(best, streak)}
                   </strong>
@@ -232,10 +228,10 @@ export default function HigherLower({
                     onClick={start}
                     className="rounded-full bg-white px-6 py-3 font-bold text-black transition hover:scale-105"
                   >
-                    Play again
+                    {all.results.playAgain}
                   </button>
                   <button onClick={backToIntro} className="btn-glass">
-                    Change genre
+                    {t.changeGenre}
                   </button>
                 </div>
               </motion.div>
@@ -259,7 +255,7 @@ export default function HigherLower({
                       hidden={false}
                       revealing={false}
                       result={null}
-                      label="This song has"
+                      label={t.known}
                     />
                   </motion.div>
                 )}
@@ -279,7 +275,7 @@ export default function HigherLower({
                       hidden={!guess}
                       revealing={!!guess}
                       result={guess ? (right ? "right" : "wrong") : null}
-                      label="And this one?"
+                      label={t.unknown}
                     >
                       {!guess && screen === "playing" && (
                         <div className="mt-4 flex w-full flex-col gap-3 sm:flex-row">
@@ -287,13 +283,13 @@ export default function HigherLower({
                             onClick={() => choose("higher")}
                             className="flex-1 rounded-2xl bg-emerald-400 px-5 py-3 text-lg font-bold text-black transition hover:scale-[1.03]"
                           >
-                            ▲ Higher
+                            ▲ {t.higher}
                           </button>
                           <button
                             onClick={() => choose("lower")}
                             className="flex-1 rounded-2xl bg-rose-400 px-5 py-3 text-lg font-bold text-black transition hover:scale-[1.03]"
                           >
-                            ▼ Lower
+                            ▼ {t.lower}
                           </button>
                         </div>
                       )}
@@ -302,8 +298,10 @@ export default function HigherLower({
                           className={`mt-3 font-bold ${right ? "text-emerald-300" : "text-red-300"}`}
                         >
                           {right
-                            ? "Right! +1"
-                            : `Wrong — it has ${next.plays > known.plays ? "more" : "fewer"} plays`}
+                            ? t.right
+                            : next.plays > known.plays
+                              ? t.wrongMore
+                              : t.wrongFewer}
                         </p>
                       )}
                     </SongPanel>
@@ -318,7 +316,7 @@ export default function HigherLower({
 
             {screen === "playing" && !guess && (
               <p className="mt-4 hidden text-center text-sm text-white/40 md:block">
-                Keyboard: ↑ higher · ↓ lower
+                {t.keyboard}
               </p>
             )}
             {screen === "over" && known && next && (
@@ -331,7 +329,7 @@ export default function HigherLower({
                     rel="noopener noreferrer"
                     className="underline-offset-4 hover:underline"
                   >
-                    {s.title} on Deezer ↗
+                    {t.onDeezer(s.title)}
                   </a>
                 ))}
               </div>

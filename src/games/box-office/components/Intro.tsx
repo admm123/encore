@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { motion } from "motion/react";
 import { FilmReel } from "@/components/ui/FilmReel";
 import { Spinner } from "@/components/ui/Spinner";
@@ -34,8 +35,9 @@ export function Intro({
   onStart: () => void;
   onResume: () => void;
 }) {
+  const t = useT();
   const canResume = saved && saved.index > 0;
-  const duplicate = hasDuplicateNames(players);
+  const duplicate = hasDuplicateNames(players, t.players.name);
   const appear = (delay: number) => ({
     initial: { y: 20, opacity: 0 },
     animate: { y: 0, opacity: 1 },
@@ -64,8 +66,7 @@ export function Intro({
         className="mt-5 max-w-xl text-lg text-white/70"
         {...appear(0.35)}
       >
-        10 well-known films, one question: which one made the most money? Every
-        game deals new films from {filmCount}.
+        {t.boxOffice.intro(filmCount)}
       </motion.p>
 
       <motion.div
@@ -77,7 +78,7 @@ export function Intro({
           players={players}
           onChange={onPlayersChange}
           item="film"
-          rules={`The film that made the most = ${POINTS.top} points, the #2 = ${POINTS.second}.`}
+          rules={t.boxOffice.rules(POINTS.top, POINTS.second)}
         />
       </motion.div>
 
@@ -92,8 +93,10 @@ export function Intro({
               disabled={dealing}
               className="btn-primary px-8"
             >
-              Continue — round {saved.rounds[saved.index].key} of{" "}
-              {saved.rounds.length}
+              {t.intro.continueRound(
+                saved.rounds[saved.index].key,
+                saved.rounds.length,
+              )}
             </button>
           )}
           <button
@@ -103,28 +106,25 @@ export function Intro({
           >
             {dealing && <Spinner />}
             {dealing
-              ? "Dealing films…"
+              ? t.boxOffice.dealing
               : canResume
-                ? "New game"
-                : `Start — ${roundCount} rounds`}
+                ? t.intro.newGame
+                : t.intro.startRounds(roundCount)}
           </button>
         </div>
         {canResume && (
           <p className="text-xs text-white/40">
-            Saved game: {saved.players.map((p) => p.name).join(", ")}
+            {t.intro.saved(saved.players.map((p) => p.name).join(", "))}
           </p>
         )}
         {duplicate && (
-          <p className="text-sm text-red-300">
-            Two players have the same name.
-          </p>
+          <p className="text-sm text-red-300">{t.intro.sameName}</p>
         )}
         {error && <p className="text-sm text-red-300">{error}</p>}
       </motion.div>
 
       <p className="mt-8 max-w-xl text-xs text-white/40">
-        The money is what cinemas took worldwide, all releases together, not
-        adjusted for inflation.
+        {t.boxOffice.sources}
       </p>
     </motion.main>
   );

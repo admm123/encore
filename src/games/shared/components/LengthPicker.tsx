@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { ROUND_COUNTS } from "../config";
 
 /** How many rounds the game has. */
@@ -9,15 +10,16 @@ export function LengthPicker({
   value: number;
   onChange: (rounds: number) => void;
 }) {
+  const { intro: t } = useT();
   return (
     <div>
       <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white/40">
-        Rounds
+        {t.rounds}
       </p>
       <div
         className="mt-3 inline-flex rounded-full border border-white/15 bg-white/[0.04] p-1"
         role="radiogroup"
-        aria-label="Rounds"
+        aria-label={t.rounds}
       >
         {ROUND_COUNTS.map((n) => (
           <button

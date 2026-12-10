@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { motion } from "motion/react";
 import { useEffect } from "react";
 import { themeFor } from "../lib/decade-theme";
@@ -24,16 +25,17 @@ export function YearTransition({
   disc: React.ReactNode;
   onDone: () => void;
 }) {
+  const t = useT();
   const theme = themeFor(to);
   const newDecade =
     from === null || Math.floor(from / 10) !== Math.floor(to / 10);
   useEffect(() => {
     const showsStandings = !!standings?.length;
-    const t = setTimeout(
+    const timer = setTimeout(
       onDone,
       (newDecade ? 2100 : 1500) + (showsStandings ? 800 : 0),
     );
-    return () => clearTimeout(t);
+    return () => clearTimeout(timer);
   }, [onDone, newDecade, standings]);
 
   const digits = String(to).split("");
@@ -64,7 +66,7 @@ export function YearTransition({
           animate={{ opacity: 1, letterSpacing: "0.4em" }}
           transition={{ duration: 0.8 }}
         >
-          {theme.label}
+          {t.decade(Math.floor(to / 10) * 10)}
         </motion.p>
       )}
 

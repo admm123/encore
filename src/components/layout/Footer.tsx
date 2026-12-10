@@ -1,7 +1,8 @@
 "use client";
+import { useT } from "@/i18n/client";
 import { usePathname } from "next/navigation";
 import { SITE } from "@/config/site";
-import { tenantCredits, tenantOf } from "@/config/tenants";
+import { tenantOf } from "@/config/tenants";
 import { LegalLinks } from "./LegalLinks";
 
 /**
@@ -10,10 +11,15 @@ import { LegalLinks } from "./LegalLinks";
  * themselves and hide this footer with CSS (main[data-home] in globals.css).
  */
 export function Footer() {
+  const t = useT();
   const tenant = tenantOf(usePathname());
   return (
     <footer className="site-footer relative z-[5] border-t border-white/10 px-4 py-8 text-center text-xs text-white/40">
-      <p>{tenant ? tenantCredits(tenant) : `${SITE.name} · ${SITE.tagline}`}</p>
+      <p>
+        {tenant
+          ? t.tenants[tenant].credits
+          : `${SITE.name} · ${t.site.tagline}`}
+      </p>
       {tenant === "movies" && <TmdbNotice />}
       <LegalLinks className="mt-3" />
     </footer>

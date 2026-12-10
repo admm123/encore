@@ -1,29 +1,27 @@
+import { getT } from "@/i18n/server";
 import type { Metadata } from "next";
 import { HomeShell, PhotoCredit } from "@/components/landing/HomeShell";
 import { GameCard, MoreToComeCard } from "@/components/landing/GameCard";
 import { FilmReel } from "@/components/ui/FilmReel";
-import { tenantCredits, tenantGames } from "@/config/tenants";
+import { tenantGames } from "@/config/tenants";
 import { getPlaysByGame } from "@/lib/stats/public-stats";
 
-// play counts are refreshed at most once a minute
-export const revalidate = 60;
-
-export const metadata: Metadata = {
-  title: "Movies",
-  description:
-    "Quick movie minigames. Guess the blockbusters, beat your friends, play one more round.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = (await getT()).tenants.movies;
+  return { title: t.name, description: t.description };
+}
 
 /** Home page of the movies tenant: the film reel and the movie games below it. */
 export default async function MoviesHome() {
-  const plays = await getPlaysByGame();
+  const [t, plays] = await Promise.all([getT(), getPlaysByGame()]);
   const games = tenantGames("movies").filter((g) => g.status === "live");
   return (
     <HomeShell
       image="/images/landing-cinema.webp"
       credits={
         <>
-          {tenantCredits("movies")} · Photo: <PhotoCredit photo="cinema" />
+          {t.tenants.movies.credits} · {t.footer.photo}:{" "}
+          <PhotoCredit photo="cinema" />
         </>
       }
     >
@@ -33,16 +31,16 @@ export default async function MoviesHome() {
           <FilmReel size={160} spinning />
         </div>
         <h1 className="font-display mt-8 text-6xl font-extrabold leading-none tracking-tight sm:text-8xl short:mt-5 short:sm:text-7xl">
-          Movies
+          {t.tenants.movies.name}
           <span className="bg-gradient-to-r from-amber-300 to-red-500 bg-clip-text text-transparent">
             .
           </span>
         </h1>
         <p className="mt-4 text-xs font-semibold uppercase tracking-[0.15em] sm:text-sm sm:tracking-[0.3em] text-white/50">
-          Movie minigames. One more round.
+          {t.tenants.movies.slogan}
         </p>
         <ul
-          aria-label="Games"
+          aria-label={t.nav.games}
           className="mt-10 grid w-full max-w-2xl grid-cols-2 gap-3 text-left short:mt-7"
         >
           {games.map((game) => (
