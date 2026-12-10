@@ -16,7 +16,7 @@ import type { GuessRound, Pick, Player, RoundResult, Song } from "./types";
 export type Screen = "intro" | "transition" | "round" | "reveal" | "results";
 
 /**
- * Everything a "pick one of 10 songs" game needs to run: players and turns, points,
+ * Everything a "pick one of 10 songs" (or movies) game needs to run: players and turns, points,
  * the saved game (survives a refresh), and anonymous stats sent in order.
  * The game itself only decides which rounds to play and how the screens look.
  */
@@ -24,12 +24,15 @@ export function useGuessGame<R extends GuessRound>({
   storageKey,
   variantId,
   stats,
+  sound = true,
 }: {
   /** where the saved game lives in the browser, one per game */
   storageKey: string;
   /** the edition / genre being played: a saved game only resumes in the same one */
   variantId: string;
   stats: StatsApi;
+  /** play the winner's preview on the reveal (off for games without songs) */
+  sound?: boolean;
 }) {
   const store = useMemo(() => savedGameStore<R>(storageKey), [storageKey]);
   const [screen, setScreen] = useState<Screen>("intro");
@@ -158,7 +161,7 @@ export function useGuessGame<R extends GuessRound>({
     const key = round.key;
     send((id) => stats.round(id, key, picksForStats(players, roundPicks)));
     setScreen("reveal");
-    player.play(round.topId);
+    if (sound) player.play(round.topId);
   };
 
   const nextRound = () => {

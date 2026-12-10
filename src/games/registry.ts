@@ -47,6 +47,16 @@ export const GAMES: GameInfo[] = [
     gradient: "from-emerald-400 via-cyan-500 to-blue-600",
     status: "live",
   },
+  {
+    slug: "blockbuster-of-the-year",
+    tenant: "movies",
+    title: "Blockbuster of the Year",
+    tagline: "Which film made the most money?",
+    description:
+      "Travel from 1970 to today. Each year shows 10 films — pick the one that earned the most at the box office.",
+    gradient: "from-amber-300 via-orange-500 to-red-600",
+    status: "live",
+  },
 ];
 
 export const gameHref = (game: GameInfo) => `/games/${game.slug}`;

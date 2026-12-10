@@ -28,6 +28,7 @@ export function ResultsScreen({
   maxPoints,
   verdictFor,
   labels,
+  disc = <Vinyl size={140} spinning />,
   onPlayAgain,
   onNewPlayers,
   children,
@@ -38,6 +39,8 @@ export function ResultsScreen({
   /** verdict line for a solo player, from the share of points (0–1) */
   verdictFor: (share: number) => string;
   labels: ResultLabels;
+  /** picture above a solo score */
+  disc?: React.ReactNode;
   onPlayAgain: () => void;
   onNewPlayers: () => void;
   children?: React.ReactNode;
@@ -58,6 +61,7 @@ export function ResultsScreen({
           maxPoints={maxPoints}
           verdict={verdictFor(maxPoints ? table[0].points / maxPoints : 0)}
           labels={labels}
+          disc={disc}
         />
       ) : (
         <Podium table={table} labels={labels} />
@@ -82,15 +86,17 @@ function SoloSummary({
   maxPoints,
   verdict,
   labels,
+  disc,
 }: {
   standing: Standing;
   maxPoints: number;
   verdict: string;
   labels: ResultLabels;
+  disc: React.ReactNode;
 }) {
   return (
     <>
-      <Vinyl size={140} spinning />
+      {disc}
       <p className="mt-8 text-sm font-semibold uppercase tracking-[0.3em] text-white/60">
         {labels.overline}
       </p>

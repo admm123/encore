@@ -25,6 +25,17 @@ const SYMBOLS: Record<string, ReactNode> = {
   "higher-lower": (
     <path d="M8 19.5v-15M3.8 8.7L8 4.5l4.2 4.2M16 4.5v15M11.8 15.3l4.2 4.2 4.2-4.2" />
   ),
+  // a cinema ticket with a star
+  "blockbuster-of-the-year": (
+    <>
+      <path d="M3 7.5h18v2.6a2 2 0 0 0 0 3.8v2.6H3v-2.6a2 2 0 0 0 0-3.8z" />
+      <path
+        d="M12 8.9l1 2 2.2.3-1.6 1.55.4 2.2-2-1.05-2 1.05.4-2.2-1.6-1.55 2.2-.3z"
+        fill="currentColor"
+        strokeWidth="0.6"
+      />
+    </>
+  ),
 };
 
 export function GameIcon({

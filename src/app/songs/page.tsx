@@ -22,7 +22,7 @@ export const metadata: Metadata = {
  * the live numbers, and the games below them.
  */
 export default async function SongsHome() {
-  const stats = await getPublicStats();
+  const stats = await getPublicStats("songs");
   const games = tenantGames("songs").filter((g) => g.status === "live");
   const plays = (slug: string) =>
     stats ? (stats.playsByGame[slug] ?? 0) : null;

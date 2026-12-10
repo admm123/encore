@@ -1,0 +1,7579 @@
+[
+ {
+  "year": 1970,
+  "scope": "us-rentals",
+  "movies": [
+   {
+    "id": 729991,
+    "title": "Love Story",
+    "director": "Arthur Hiller",
+    "cast": [
+     "Ali MacGraw",
+     "Ryan O'Neal",
+     "John Marley"
+    ],
+    "tmdbId": 9062,
+    "poster": null,
+    "gross": 50000000
+   },
+   {
+    "id": 409022,
+    "title": "Airport",
+    "director": "George Seaton",
+    "cast": [
+     "Burt Lancaster",
+     "Dean Martin",
+     "Jean Seberg"
+    ],
+    "tmdbId": 10671,
+    "poster": null,
+    "gross": 44500000
+   },
+   {
+    "id": 494085,
+    "title": "M*A*S*H",
+    "director": "Robert Altman",
+    "cast": [
+     "Donald Sutherland",
+     "Elliott Gould",
+     "Tom Skerritt"
+    ],
+    "tmdbId": 651,
+    "poster": null,
+    "gross": 30000000
+   },
+   {
+    "id": 217220,
+    "title": "Patton",
+    "director": "Franklin J. Schaffner",
+    "cast": [
+     "George C. Scott",
+     "Karl Malden"
+    ],
+    "tmdbId": 11202,
+    "poster": null,
+    "gross": 27000000
+   },
+   {
+    "id": 956288,
+    "title": "Woodstock",
+    "director": "Michael Wadleigh",
+    "cast": [
+     "Janis Joplin",
+     "Canned Heat",
+     "Joan Baez"
+    ],
+    "tmdbId": 9459,
+    "poster": null,
+    "gross": 16400000
+   },
+   {
+    "id": 1132535,
+    "title": "Little Big Man",
+    "director": "Arthur Penn",
+    "cast": [
+     "Dustin Hoffman",
+     "Martin Balsam",
+     "Jeff Corey"
+    ],
+    "tmdbId": 11040,
+    "poster": null,
+    "gross": 15000000
+   },
+   {
+    "id": 258092,
+    "title": "Tora! Tora! Tora!",
+    "director": "Richard Fleischer & Toshio Masuda & Kinji Fukasaku",
+    "cast": [
+     "Martin Balsam",
+     "So Yamamura",
+     "Joseph Cotten"
+    ],
+    "tmdbId": 11165,
+    "poster": null,
+    "gross": 13700000
+   },
+   {
+    "id": 1423795,
+    "title": "Ryan's Daughter",
+    "director": "David Lean",
+    "cast": [
+     "Robert Mitchum",
+     "Trevor Howard",
+     "Christopher Jones"
+    ],
+    "tmdbId": 38953,
+    "poster": null,
+    "gross": 13400000
+   },
+   {
+    "id": 1050533,
+    "title": "Catch-22",
+    "director": "Mike Nichols",
+    "cast": [
+     "Alan Arkin",
+     "Martin Balsam",
+     "Richard Benjamin"
+    ],
+    "tmdbId": 10364,
+    "poster": null,
+    "gross": 12300000
+   },
+   {
+    "id": 644083,
+    "title": "The Owl and the Pussycat",
+    "director": "Herbert Ross",
+    "cast": [
+     "Barbra Streisand",
+     "George Segal"
+    ],
+    "tmdbId": 42597,
+    "poster": null,
+    "gross": 11500000
+   }
+  ]
+ },
+ {
+  "year": 1971,
+  "scope": "us-rentals",
+  "movies": [
+   {
+    "id": 934036,
+    "title": "Fiddler on the Roof",
+    "director": "Norman Jewison",
+    "cast": [
+     "Chaim Topol",
+     "Norma Crane",
+     "Leonard Frey"
+    ],
+    "tmdbId": 14811,
+    "poster": null,
+    "gross": 40500000
+   },
+   {
+    "id": 2027905,
+    "title": "Billy Jack",
+    "director": "Tom Laughlin",
+    "cast": [
+     "Tom Laughlin",
+     "Delores Taylor"
+    ],
+    "tmdbId": 21142,
+    "poster": null,
+    "gross": 32500000
+   },
+   {
+    "id": 220735,
+    "title": "The French Connection",
+    "director": "William Friedkin",
+    "cast": [
+     "Gene Hackman",
+     "Fernando Rey",
+     "Roy Scheider"
+    ],
+    "tmdbId": 1051,
+    "poster": null,
+    "gross": 26300000
+   },
+   {
+    "id": 1781831,
+    "title": "Summer of '42",
+    "director": "Robert Mulligan",
+    "cast": [
+     "Jennifer O'Neill",
+     "Gary Grimes",
+     "Jerry Houser"
+    ],
+    "tmdbId": 41357,
+    "poster": null,
+    "gross": 20500000
+   },
+   {
+    "id": 107914,
+    "title": "Diamonds Are Forever",
+    "director": "Guy Hamilton",
+    "cast": [
+     "Sean Connery",
+     "Jill St. John",
+     "Charles Gray"
+    ],
+    "tmdbId": 681,
+    "poster": null,
+    "gross": 19727000
+   },
+   {
+    "id": 110206,
+    "title": "Dirty Harry",
+    "director": "Don Siegel",
+    "cast": [
+     "Clint Eastwood",
+     "Harry Guardino",
+     "Reni Santoni"
+    ],
+    "tmdbId": 984,
+    "poster": null,
+    "gross": 18000000
+   },
+   {
+    "id": 181086,
+    "title": "A Clockwork Orange",
+    "director": "Stanley Kubrick",
+    "cast": [
+     "Malcolm McDowell",
+     "Patrick Magee",
+     "Adrienne Corri"
+    ],
+    "tmdbId": 185,
+    "poster": null,
+    "gross": 17000000
+   },
+   {
+    "id": 1703964,
+    "title": "Carnal Knowledge",
+    "director": "Mike Nichols",
+    "cast": [
+     "Jack Nicholson",
+     "Candice Bergen",
+     "Arthur Garfunkel"
+    ],
+    "tmdbId": 36492,
+    "poster": null,
+    "gross": 14075000
+   },
+   {
+    "id": 1218959,
+    "title": "The Last Picture Show",
+    "director": "Peter Bogdanovich",
+    "cast": [
+     "Timothy Bottoms",
+     "Jeff Bridges",
+     "Ellen Burstyn"
+    ],
+    "tmdbId": 25188,
+    "poster": null,
+    "gross": 13110000
+   },
+   {
+    "id": 945138,
+    "title": "Bedknobs and Broomsticks",
+    "director": "Robert Stevenson",
+    "cast": [
+     "Angela Lansbury",
+     "David Tomlinson",
+     "Roddy McDowall"
+    ],
+    "tmdbId": 12335,
+    "poster": null,
+    "gross": 11426000
+   }
+  ]
+ },
+ {
+  "year": 1972,
+  "scope": "us-rentals",
+  "movies": [
+   {
+    "id": 47703,
+    "title": "The Godfather",
+    "director": "Francis Ford Coppola",
+    "cast": [
+     "Marlon Brando",
+     "Al Pacino",
+     "James Caan"
+    ],
+    "tmdbId": 238,
+    "poster": null,
+    "gross": 86300000
+   },
+   {
+    "id": 874496,
+    "title": "The Poseidon Adventure",
+    "director": "Ronald Neame",
+    "cast": [
+     "Gene Hackman",
+     "Ernest Borgnine",
+     "Red Buttons"
+    ],
+    "tmdbId": 551,
+    "poster": null,
+    "gross": 42000000
+   },
+   {
+    "id": 1356241,
+    "title": "What's Up, Doc?",
+    "director": "Peter Bogdanovich",
+    "cast": [
+     "Barbra Streisand",
+     "Ryan O'Neal",
+     "Kenneth Mars"
+    ],
+    "tmdbId": 6949,
+    "poster": null,
+    "gross": 28000000
+   },
+   {
+    "id": 814778,
+    "title": "Deliverance",
+    "director": "John Boorman",
+    "cast": [
+     "Jon Voight",
+     "Burt Reynolds",
+     "Ned Beatty"
+    ],
+    "tmdbId": 10669,
+    "poster": null,
+    "gross": 22500000
+   },
+   {
+    "id": 1325034,
+    "title": "Jeremiah Johnson",
+    "director": "Sydney Pollack",
+    "cast": [
+     "Robert Redford",
+     "Will Geer",
+     "Allyn Ann McLerie"
+    ],
+    "tmdbId": 11943,
+    "poster": null,
+    "gross": 21900000
+   },
+   {
+    "id": 918363,
+    "title": "Cabaret",
+    "director": "Bob Fosse",
+    "cast": [
+     "Liza Minnelli",
+     "Michael York",
+     "Helmut Griem"
+    ],
+    "tmdbId": 10784,
+    "poster": null,
+    "gross": 20250000
+   },
+   {
+    "id": 506013,
+    "title": "Deep Throat",
+    "director": "Jerry Gerard",
+    "cast": [
+     "Linda Lovelace",
+     "Harry Reems",
+     "Dolly Sharp"
+    ],
+    "tmdbId": 5853,
+    "poster": null,
+    "gross": 20000000
+   },
+   {
+    "id": 471864,
+    "title": "The Getaway",
+    "director": "Sam Peckinpah",
+    "cast": [
+     "Steve McQueen",
+     "Ali MacGraw",
+     "Ben Johnson"
+    ],
+    "tmdbId": 5916,
+    "poster": null,
+    "gross": 18000000
+   },
+   {
+    "id": 4975588,
+    "title": "Brother of the Wind",
+    "director": "Dick Robinson",
+    "cast": [
+     "Dick Robinson"
+    ],
+    "tmdbId": 209639,
+    "poster": null,
+    "gross": 12000000
+   },
+   {
+    "id": 1754478,
+    "title": "Lady Sings the Blues",
+    "director": "Sidney J. Furie",
+    "cast": [
+     "Diana Ross",
+     "Billy Dee Williams",
+     "Richard Pryor"
+    ],
+    "tmdbId": 23148,
+    "poster": null,
+    "gross": 9666000
+   }
+  ]
+ },
+ {
+  "year": 1973,
+  "scope": "us-rentals",
+  "movies": [
+   {
+    "id": 274167,
+    "title": "The Exorcist",
+    "director": "William Friedkin",
+    "cast": [
+     "Ellen Burstyn",
+     "Max von Sydow",
+     "Lee J. Cobb"
+    ],
+    "tmdbId": 9552,
+    "poster": null,
+    "gross": 88500000
+   },
+   {
+    "id": 62665,
+    "title": "The Sting",
+    "director": "George Roy Hill",
+    "cast": [
+     "Paul Newman",
+     "Robert Redford",
+     "Robert Shaw"
+    ],
+    "tmdbId": 9277,
+    "poster": null,
+    "gross": 79000000
+   },
+   {
+    "id": 375855,
+    "title": "American Graffiti",
+    "director": "George Lucas",
+    "cast": [
+     "Richard Dreyfuss",
+     "Ron Howard",
+     "Paul Le Mat"
+    ],
+    "tmdbId": 838,
+    "poster": null,
+    "gross": 55900000
+   },
+   {
+    "id": 596965,
+    "title": "Papillon",
+    "director": "Franklin J. Schaffner",
+    "cast": [
+     "Steve McQueen",
+     "Dustin Hoffman",
+     "Victor Jory"
+    ],
+    "tmdbId": 5924,
+    "poster": null,
+    "gross": 22500000
+   },
+   {
+    "id": 910900,
+    "title": "The Way We Were",
+    "director": "Sydney Pollack",
+    "cast": [
+     "Barbra Streisand",
+     "Robert Redford",
+     "Bradford Dillman"
+    ],
+    "tmdbId": 10236,
+    "poster": null,
+    "gross": 22457000
+   },
+   {
+    "id": 458852,
+    "title": "Magnum Force",
+    "director": "Ted Post",
+    "cast": [
+     "Clint Eastwood",
+     "Hal Holbrook",
+     "Mitchell Ryan"
+    ],
+    "tmdbId": 10648,
+    "poster": null,
+    "gross": 20100000
+   },
+   {
+    "id": 570567,
+    "title": "Last Tango in Paris",
+    "director": "Bernardo Bertolucci",
+    "cast": [
+     "Marlon Brando",
+     "Maria Schneider",
+     "Maria Michi"
+    ],
+    "tmdbId": 1643,
+    "poster": null,
+    "gross": 16711000
+   },
+   {
+    "id": 603162,
+    "title": "Paper Moon",
+    "director": "Peter Bogdanovich",
+    "cast": [
+     "Ryan O'Neal",
+     "Madeline Kahn",
+     "John Hillerman"
+    ],
+    "tmdbId": 11293,
+    "poster": null,
+    "gross": 16559000
+   },
+   {
+    "id": 27204,
+    "title": "Live and Let Die",
+    "director": "Guy Hamilton",
+    "cast": [
+     "Roger Moore",
+     "Yaphet Kotto",
+     "Jane Seymour"
+    ],
+    "tmdbId": 253,
+    "poster": null,
+    "gross": 15925000
+   },
+   {
+    "id": 657079,
+    "title": "Serpico",
+    "director": "Sidney Lumet",
+    "cast": [
+     "Al Pacino"
+    ],
+    "tmdbId": 9040,
+    "poster": null,
+    "gross": 15400000
+   }
+  ]
+ },
+ {
+  "year": 1974,
+  "scope": "us-rentals",
+  "movies": [
+   {
+    "id": 372959,
+    "title": "The Towering Inferno",
+    "director": "John Guillermin",
+    "cast": [
+     "Steve McQueen",
+     "Paul Newman",
+     "William Holden"
+    ],
+    "tmdbId": 5919,
+    "poster": null,
+    "gross": 50000000
+   },
+   {
+    "id": 957323,
+    "title": "Blazing Saddles",
+    "director": "Mel Brooks",
+    "cast": [
+     "Cleavon Little",
+     "Gene Wilder",
+     "Slim Pickens"
+    ],
+    "tmdbId": 11072,
+    "poster": null,
+    "gross": 45200000
+   },
+   {
+    "id": 651923,
+    "title": "Young Frankenstein",
+    "director": "Mel Brooks",
+    "cast": [
+     "Gene Wilder",
+     "Peter Boyle",
+     "Marty Feldman"
+    ],
+    "tmdbId": 3034,
+    "poster": null,
+    "gross": 38800000
+   },
+   {
+    "id": 500280,
+    "title": "Earthquake",
+    "director": "Mark Robson",
+    "cast": [
+     "Charlton Heston",
+     "Ava Gardner",
+     "George Kennedy"
+    ],
+    "tmdbId": 11123,
+    "poster": null,
+    "gross": 36300000
+   },
+   {
+    "id": 7770144,
+    "title": "The Trial of Billy Jack",
+    "director": "Tom Laughlin",
+    "cast": [
+     "Delores Taylor",
+     "Tom Laughlin"
+    ],
+    "tmdbId": 83980,
+    "poster": null,
+    "gross": 31100000
+   },
+   {
+    "id": 184768,
+    "title": "The Godfather Part II",
+    "director": "Francis Ford Coppola",
+    "cast": [
+     "Al Pacino",
+     "Robert Duvall",
+     "Diane Keaton"
+    ],
+    "tmdbId": 240,
+    "poster": null,
+    "gross": 30700000
+   },
+   {
+    "id": 392924,
+    "title": "Airport 1975",
+    "director": "Jack Smight",
+    "cast": [
+     "Charlton Heston",
+     "Karen Black",
+     "George Kennedy"
+    ],
+    "tmdbId": 27932,
+    "poster": null,
+    "gross": 25800000
+   },
+   {
+    "id": 1218665,
+    "title": "The Longest Yard",
+    "director": "Robert Aldrich",
+    "cast": [
+     "Burt Reynolds",
+     "Eddie Albert",
+     "Ed Lauter"
+    ],
+    "tmdbId": 4985,
+    "poster": null,
+    "gross": 23000000
+   },
+   {
+    "id": 841961,
+    "title": "Death Wish",
+    "director": "Michael Winner",
+    "cast": [
+     "Charles Bronson",
+     "Vincent Gardenia",
+     "William Redfield"
+    ],
+    "tmdbId": 13939,
+    "poster": null,
+    "gross": 22000000
+   },
+   {
+    "id": 950608,
+    "title": "The Life and Times of Grizzly Adams",
+    "director": "Richard Friedenberg",
+    "cast": [
+     "Dan Haggerty"
+    ],
+    "tmdbId": 112323,
+    "poster": null,
+    "gross": 21895000
+   }
+  ]
+ },
+ {
+  "year": 1975,
+  "scope": "us-rentals",
+  "movies": [
+   {
+    "id": 189505,
+    "title": "Jaws",
+    "director": "Steven Spielberg",
+    "cast": [
+     "Roy Scheider",
+     "Robert Shaw",
+     "Richard Dreyfuss"
+    ],
+    "tmdbId": 578,
+    "poster": null,
+    "gross": 133400000
+   },
+   {
+    "id": 171669,
+    "title": "One Flew Over the Cuckoo's Nest",
+    "director": "Miloš Forman",
+    "cast": [
+     "Jack Nicholson",
+     "Louise Fletcher",
+     "William Redfield"
+    ],
+    "tmdbId": 510,
+    "poster": null,
+    "gross": 59200000
+   },
+   {
+    "id": 751921,
+    "title": "The Rocky Horror Picture Show",
+    "director": "Jim Sharman",
+    "cast": [
+     "Tim Curry",
+     "Susan Sarandon",
+     "Barry Bostwick"
+    ],
+    "tmdbId": 36685,
+    "poster": null,
+    "gross": 50420000
+   },
+   {
+    "id": 1534188,
+    "title": "Shampoo",
+    "director": "Hal Ashby",
+    "cast": [
+     "Warren Beatty",
+     "Julie Christie",
+     "Goldie Hawn"
+    ],
+    "tmdbId": 31121,
+    "poster": null,
+    "gross": 23822000
+   },
+   {
+    "id": 458656,
+    "title": "Dog Day Afternoon",
+    "director": "Sidney Lumet",
+    "cast": [
+     "Al Pacino",
+     "John Cazale",
+     "James Broderick"
+    ],
+    "tmdbId": 968,
+    "poster": null,
+    "gross": 22500000
+   },
+   {
+    "id": 579480,
+    "title": "The Return of the Pink Panther",
+    "director": "Blake Edwards",
+    "cast": [
+     "Peter Sellers",
+     "Christopher Plummer",
+     "Catherine Schell"
+    ],
+    "tmdbId": 11843,
+    "poster": null,
+    "gross": 20017000
+   },
+   {
+    "id": 458033,
+    "title": "Three Days of the Condor",
+    "director": "Sydney Pollack",
+    "cast": [
+     "Robert Redford",
+     "Faye Dunaway",
+     "Cliff Robertson"
+    ],
+    "tmdbId": 11963,
+    "poster": null,
+    "gross": 20014000
+   },
+   {
+    "id": 1419911,
+    "title": "Funny Lady",
+    "director": "Herbert Ross",
+    "cast": [
+     "Barbra Streisand",
+     "James Caan",
+     "Roddy McDowall"
+    ],
+    "tmdbId": 39282,
+    "poster": null,
+    "gross": 19313000
+   },
+   {
+    "id": 4004241,
+    "title": "The Other Side of the Mountain",
+    "director": "Larry Peerce",
+    "cast": [
+     "Marilyn Hassett",
+     "Beau Bridges",
+     "Belinda J. Montgomery"
+    ],
+    "tmdbId": 86233,
+    "poster": null,
+    "gross": 18012000
+   },
+   {
+    "id": 1419797,
+    "title": "Tommy",
+    "director": "Ken Russell",
+    "cast": [
+     "Oliver Reed",
+     "Ann-Margret",
+     "Roger Daltrey"
+    ],
+    "tmdbId": 11326,
+    "poster": null,
+    "gross": 17793000
+   }
+  ]
+ },
+ {
+  "year": 1976,
+  "scope": "us-rentals",
+  "movies": [
+   {
+    "id": 188652,
+    "title": "Rocky",
+    "director": "John G. Avildsen",
+    "cast": [
+     "Sylvester Stallone",
+     "Talia Shire",
+     "Burt Young"
+    ],
+    "tmdbId": 1366,
+    "poster": null,
+    "gross": 55900000
+   },
+   {
+    "id": 300568,
+    "title": "A Star Is Born",
+    "director": "Frank Pierson",
+    "cast": [
+     "Barbra Streisand",
+     "Kris Kristofferson"
+    ],
+    "tmdbId": 19610,
+    "poster": null,
+    "gross": 37100000
+   },
+   {
+    "id": 1142862,
+    "title": "King Kong",
+    "director": "John Guillermin",
+    "cast": [
+     "Jeff Bridges",
+     "Charles Grodin",
+     "Jessica Lange"
+    ],
+    "tmdbId": 10730,
+    "poster": null,
+    "gross": 36900000
+   },
+   {
+    "id": 501374,
+    "title": "Silver Streak",
+    "director": "Arthur Hiller",
+    "cast": [
+     "Gene Wilder",
+     "Jill Clayburgh",
+     "Richard Pryor"
+    ],
+    "tmdbId": 11558,
+    "poster": null,
+    "gross": 30018000
+   },
+   {
+    "id": 466781,
+    "title": "All the President's Men",
+    "director": "Alan J. Pakula",
+    "cast": [
+     "Robert Redford",
+     "Dustin Hoffman",
+     "Jack Warden"
+    ],
+    "tmdbId": 891,
+    "poster": null,
+    "gross": 30000000
+   },
+   {
+    "id": 836298,
+    "title": "The Omen",
+    "director": "Richard Donner",
+    "cast": [
+     "Gregory Peck",
+     "Lee Remick",
+     "David Warner"
+    ],
+    "tmdbId": 794,
+    "poster": null,
+    "gross": 28500000
+   },
+   {
+    "id": 1211829,
+    "title": "The Bad News Bears",
+    "director": "Michael Ritchie",
+    "cast": [
+     "Walter Matthau",
+     "Tatum O'Neal",
+     "Vic Morrow"
+    ],
+    "tmdbId": 23479,
+    "poster": null,
+    "gross": 24800000
+   },
+   {
+    "id": 592457,
+    "title": "The Enforcer",
+    "director": "James Fargo",
+    "cast": [
+     "Clint Eastwood",
+     "Harry Guardino",
+     "Bradford Dillman"
+    ],
+    "tmdbId": 10649,
+    "poster": null,
+    "gross": 24000000
+   },
+   {
+    "id": 18151045,
+    "title": "In Search of Noah's Ark",
+    "director": "James L. Conway",
+    "cast": [
+     "Brad Crandall",
+     "Vern Adix"
+    ],
+    "tmdbId": 86587,
+    "poster": null,
+    "gross": 23800000
+   },
+   {
+    "id": 1708667,
+    "title": "Midway",
+    "director": "Jack Smight",
+    "cast": [
+     "Charlton Heston",
+     "Henry Fonda",
+     "James Coburn"
+    ],
+    "tmdbId": 11422,
+    "poster": null,
+    "gross": 21610435
+   }
+  ]
+ },
+ {
+  "year": 1977,
+  "scope": "us",
+  "movies": [
+   {
+    "id": 17738,
+    "title": "Star Wars",
+    "director": "George Lucas",
+    "cast": [
+     "Mark Hamill",
+     "Harrison Ford",
+     "Carrie Fisher"
+    ],
+    "tmdbId": 11,
+    "poster": null,
+    "gross": 221280994
+   },
+   {
+    "id": 521948,
+    "title": "Smokey and the Bandit",
+    "director": "Hal Needham",
+    "cast": [
+     "Burt Reynolds",
+     "Sally Field",
+     "Jerry Reed"
+    ],
+    "tmdbId": 11006,
+    "poster": null,
+    "gross": 126737428
+   },
+   {
+    "id": 320588,
+    "title": "Close Encounters of the Third Kind",
+    "director": "Steven Spielberg",
+    "cast": [
+     "Richard Dreyfuss",
+     "Teri Garr",
+     "Melinda Dillon"
+    ],
+    "tmdbId": 840,
+    "poster": null,
+    "gross": 116395460
+   },
+   {
+    "id": 47654,
+    "title": "Saturday Night Fever",
+    "director": "John Badham",
+    "cast": [
+     "John Travolta",
+     "Karen Gorney"
+    ],
+    "tmdbId": 11009,
+    "poster": null,
+    "gross": 94213184
+   },
+   {
+    "id": 679746,
+    "title": "The Goodbye Girl",
+    "director": "Herbert Ross",
+    "cast": [
+     "Richard Dreyfuss",
+     "Marsha Mason",
+     "Quinn Cummings"
+    ],
+    "tmdbId": 14741,
+    "poster": null,
+    "gross": 83700000
+   },
+   {
+    "id": 467053,
+    "title": "A Bridge Too Far",
+    "director": "Richard Attenborough",
+    "cast": [
+     "Dirk Bogarde",
+     "James Caan",
+     "Michael Caine"
+    ],
+    "tmdbId": 5902,
+    "poster": null,
+    "gross": 50750000
+   },
+   {
+    "id": 494367,
+    "title": "The Deep",
+    "director": "Peter Yates",
+    "cast": [
+     "Robert Shaw",
+     "Jacqueline Bisset",
+     "Nick Nolte"
+    ],
+    "tmdbId": 20416,
+    "poster": null,
+    "gross": 47346365
+   },
+   {
+    "id": 320423,
+    "title": "The Spy Who Loved Me",
+    "director": "Lewis Gilbert",
+    "cast": [
+     "Roger Moore",
+     "Barbara Bach",
+     "Curt Jurgens"
+    ],
+    "tmdbId": 691,
+    "poster": null,
+    "gross": 46838673
+   },
+   {
+    "id": 2016342,
+    "title": "Oh, God!",
+    "director": "Carl Reiner",
+    "cast": [
+     "George Burns",
+     "John Denver",
+     "Teri Garr"
+    ],
+    "tmdbId": 24032,
+    "poster": null,
+    "gross": 41687243
+   },
+   {
+    "id": 233464,
+    "title": "Annie Hall",
+    "director": "Woody Allen",
+    "cast": [
+     "Woody Allen",
+     "Diane Keaton",
+     "Tony Roberts"
+    ],
+    "tmdbId": 703,
+    "poster": null,
+    "gross": 38251425
+   }
+  ]
+ },
+ {
+  "year": 1978,
+  "scope": "us",
+  "movies": [
+   {
+    "id": 267721,
+    "title": "Grease",
+    "director": "Randal Kleiser",
+    "cast": [
+     "John Travolta",
+     "Olivia Newton-John",
+     "Stockard Channing"
+    ],
+    "tmdbId": 621,
+    "poster": null,
+    "gross": 159978870
+   },
+   {
+    "id": 213053,
+    "title": "Superman",
+    "director": "Richard Donner",
+    "cast": [
+     "Marlon Brando",
+     "Gene Hackman",
+     "Christopher Reeve"
+    ],
+    "tmdbId": 1924,
+    "poster": null,
+    "gross": 134218018
+   },
+   {
+    "id": 960125,
+    "title": "National Lampoon's Animal House",
+    "director": "John Landis",
+    "cast": [
+     "John Belushi",
+     "Tim Matheson",
+     "John Vernon"
+    ],
+    "tmdbId": 8469,
+    "poster": null,
+    "gross": 120091123
+   },
+   {
+    "id": 1195524,
+    "title": "Every Which Way but Loose",
+    "director": "James Fargo",
+    "cast": [
+     "Clint Eastwood",
+     "Sondra Locke",
+     "Geoffrey Lewis"
+    ],
+    "tmdbId": 15417,
+    "poster": null,
+    "gross": 85196485
+   },
+   {
+    "id": 637180,
+    "title": "Heaven Can Wait",
+    "director": "Warren Beatty & Buck Henry",
+    "cast": [
+     "Warren Beatty",
+     "Julie Christie",
+     "James Mason"
+    ],
+    "tmdbId": 12185,
+    "poster": null,
+    "gross": 81640278
+   },
+   {
+    "id": 1759361,
+    "title": "Hooper",
+    "director": "Hal Needham",
+    "cast": [
+     "Burt Reynolds",
+     "Jan-Michael Vincent",
+     "Sally Field"
+    ],
+    "tmdbId": 16214,
+    "poster": null,
+    "gross": 78000000
+   },
+   {
+    "id": 1199834,
+    "title": "Jaws 2",
+    "director": "Jeannot Szwarc",
+    "cast": [
+     "Roy Scheider",
+     "Lorraine Gary",
+     "Murray Hamilton"
+    ],
+    "tmdbId": 579,
+    "poster": null,
+    "gross": 77737272
+   },
+   {
+    "id": 1142181,
+    "title": "Revenge of the Pink Panther",
+    "director": "Blake Edwards",
+    "cast": [
+     "Peter Sellers",
+     "Herbert Lom",
+     "Robert Webber"
+    ],
+    "tmdbId": 6081,
+    "poster": null,
+    "gross": 49579269
+   },
+   {
+    "id": 201674,
+    "title": "The Deer Hunter",
+    "director": "Michael Cimino",
+    "cast": [
+     "Robert De Niro",
+     "John Cazale",
+     "John Savage"
+    ],
+    "tmdbId": 11778,
+    "poster": null,
+    "gross": 48979328
+   },
+   {
+    "id": 221103,
+    "title": "Halloween",
+    "director": "John Carpenter",
+    "cast": [
+     "Donald Pleasence",
+     "Jamie Lee Curtis",
+     "P. J. Soles"
+    ],
+    "tmdbId": 948,
+    "poster": null,
+    "gross": 47000000
+   }
+  ]
+ },
+ {
+  "year": 1979,
+  "scope": "us",
+  "movies": [
+   {
+    "id": 193577,
+    "title": "Kramer vs. Kramer",
+    "director": "Robert Benton",
+    "cast": [
+     "Dustin Hoffman",
+     "Meryl Streep",
+     "Jane Alexander"
+    ],
+    "tmdbId": 12102,
+    "poster": null,
+    "gross": 106260000
+   },
+   {
+    "id": 472512,
+    "title": "The Amityville Horror",
+    "director": "Stuart Rosenberg",
+    "cast": [
+     "James Brolin",
+     "Margot Kidder",
+     "Rod Steiger"
+    ],
+    "tmdbId": 11449,
+    "poster": null,
+    "gross": 86432520
+   },
+   {
+    "id": 478366,
+    "title": "Rocky II",
+    "director": "Sylvester Stallone",
+    "cast": [
+     "Sylvester Stallone",
+     "Talia Shire",
+     "Burt Young"
+    ],
+    "tmdbId": 1367,
+    "poster": null,
+    "gross": 85182160
+   },
+   {
+    "id": 182692,
+    "title": "Apocalypse Now",
+    "director": "Francis Coppola",
+    "cast": [
+     "Marlon Brando",
+     "Robert Duvall",
+     "Martin Sheen"
+    ],
+    "tmdbId": 28,
+    "poster": null,
+    "gross": 83471511
+   },
+   {
+    "id": 107940,
+    "title": "Star Trek: The Motion Picture",
+    "director": "Robert Wise",
+    "cast": [
+     "William Shatner",
+     "Leonard Nimoy",
+     "DeForest Kelley"
+    ],
+    "tmdbId": 152,
+    "poster": null,
+    "gross": 82258456
+   },
+   {
+    "id": 103569,
+    "title": "Alien",
+    "director": "Ridley Scott",
+    "cast": [
+     "Tom Skerritt",
+     "Sigourney Weaver",
+     "Veronica Cartwright"
+    ],
+    "tmdbId": 348,
+    "poster": null,
+    "gross": 80931801
+   },
+   {
+    "id": 1518589,
+    "title": "The Muppet Movie",
+    "director": "James Frawley",
+    "cast": [
+     "Jim Henson",
+     "Frank Oz",
+     "Jerry Nelson"
+    ],
+    "tmdbId": 11176,
+    "poster": null,
+    "gross": 76657000
+   },
+   {
+    "id": 184591,
+    "title": "10",
+    "director": "Blake Edwards",
+    "cast": [
+     "Dudley Moore",
+     "Julie Andrews",
+     "Bo Derek"
+    ],
+    "tmdbId": 9051,
+    "poster": null,
+    "gross": 74865517
+   },
+   {
+    "id": 1808437,
+    "title": "The Jerk",
+    "director": "Carl Reiner",
+    "cast": [
+     "Steve Martin",
+     "Bernadette Peters",
+     "Catlin Adams"
+    ],
+    "tmdbId": 6471,
+    "poster": null,
+    "gross": 73691419
+   },
+   {
+    "id": 334780,
+    "title": "Moonraker",
+    "director": "Lewis Gilbert",
+    "cast": [
+     "Roger Moore",
+     "Lois Chiles",
+     "Michael Lonsdale"
+    ],
+    "tmdbId": 698,
+    "poster": null,
+    "gross": 70308099
+   }
+  ]
+ },
+ {
+  "year": 1980,
+  "scope": "us",
+  "movies": [
+   {
+    "id": 181795,
+    "title": "The Empire Strikes Back",
+    "director": "Irvin Kershner",
+    "cast": [
+     "Mark Hamill",
+     "Harrison Ford",
+     "Carrie Fisher"
+    ],
+    "tmdbId": 1891,
+    "poster": null,
+    "gross": 209398025
+   },
+   {
+    "id": 1466657,
+    "title": "9 to 5",
+    "director": "Colin Higgins",
+    "cast": [
+     "Jane Fonda",
+     "Lily Tomlin",
+     "Dolly Parton"
+    ],
+    "tmdbId": 19494,
+    "poster": null,
+    "gross": 103290500
+   },
+   {
+    "id": 232251,
+    "title": "Stir Crazy",
+    "director": "Sidney Poitier",
+    "cast": [
+     "Gene Wilder",
+     "Richard Pryor"
+    ],
+    "tmdbId": 21629,
+    "poster": null,
+    "gross": 101300000
+   },
+   {
+    "id": 497256,
+    "title": "Airplane!",
+    "director": "Jim Abrahams & David Zucker & Jerry Zucker",
+    "cast": [
+     "Robert Hays",
+     "Julie Hagerty"
+    ],
+    "tmdbId": 813,
+    "poster": null,
+    "gross": 83453539
+   },
+   {
+    "id": 1939405,
+    "title": "Any Which Way You Can",
+    "director": "Buddy Van Horn",
+    "cast": [
+     "Clint Eastwood",
+     "Sondra Locke",
+     "Geoffrey Lewis"
+    ],
+    "tmdbId": 17169,
+    "poster": null,
+    "gross": 70687344
+   },
+   {
+    "id": 83649,
+    "title": "Private Benjamin",
+    "director": "Howard Zieff",
+    "cast": [
+     "Goldie Hawn",
+     "Eileen Brennan",
+     "Armand Assante"
+    ],
+    "tmdbId": 10765,
+    "poster": null,
+    "gross": 69847348
+   },
+   {
+    "id": 1285467,
+    "title": "Coal Miner's Daughter",
+    "director": "Michael Apted",
+    "cast": [
+     "Sissy Spacek",
+     "Tommy Lee Jones",
+     "Beverly D'Angelo"
+    ],
+    "tmdbId": 16769,
+    "poster": null,
+    "gross": 67182787
+   },
+   {
+    "id": 957698,
+    "title": "Smokey and the Bandit II",
+    "director": "Hal Needham",
+    "cast": [
+     "Burt Reynolds",
+     "Jackie Gleason",
+     "Jerry Reed"
+    ],
+    "tmdbId": 12705,
+    "poster": null,
+    "gross": 66132626
+   },
+   {
+    "id": 83767,
+    "title": "The Blue Lagoon",
+    "director": "Randal Kleiser",
+    "cast": [
+     "Brooke Shields",
+     "Christopher Atkins",
+     "Leo McKern"
+    ],
+    "tmdbId": 5689,
+    "poster": null,
+    "gross": 58853106
+   },
+   {
+    "id": 109767,
+    "title": "The Blues Brothers",
+    "director": "John Landis",
+    "cast": [
+     "John Belushi",
+     "Dan Aykroyd",
+     "James Brown"
+    ],
+    "tmdbId": 525,
+    "poster": null,
+    "gross": 57229890
+   }
+  ]
+ },
+ {
+  "year": 1981,
+  "scope": "us",
+  "movies": [
+   {
+    "id": 174284,
+    "title": "Raiders of the Lost Ark",
+    "director": "Steven Spielberg",
+    "cast": [
+     "Harrison Ford",
+     "Karen Allen",
+     "Paul Freeman"
+    ],
+    "tmdbId": 85,
+    "poster": null,
+    "gross": 212222025
+   },
+   {
+    "id": 451603,
+    "title": "On Golden Pond",
+    "director": "Mark Rydell",
+    "cast": [
+     "Katharine Hepburn",
+     "Henry Fonda",
+     "Jane Fonda"
+    ],
+    "tmdbId": 11816,
+    "poster": null,
+    "gross": 119285432
+   },
+   {
+    "id": 267672,
+    "title": "Superman II",
+    "director": "Richard Lester",
+    "cast": [
+     "Gene Hackman",
+     "Christopher Reeve",
+     "Ned Beatty"
+    ],
+    "tmdbId": 8536,
+    "poster": null,
+    "gross": 108185706
+   },
+   {
+    "id": 627438,
+    "title": "Arthur",
+    "director": "Steve Gordon",
+    "cast": [
+     "Dudley Moore",
+     "Liza Minnelli",
+     "John Gielgud"
+    ],
+    "tmdbId": 13665,
+    "poster": null,
+    "gross": 95461682
+   },
+   {
+    "id": 174153,
+    "title": "Stripes",
+    "director": "Ivan Reitman",
+    "cast": [
+     "Bill Murray",
+     "Harold Ramis",
+     "Warren Oates"
+    ],
+    "tmdbId": 10890,
+    "poster": null,
+    "gross": 85297000
+   },
+   {
+    "id": 759359,
+    "title": "The Cannonball Run",
+    "director": "Hal Needham",
+    "cast": [
+     "Burt Reynolds",
+     "Roger Moore",
+     "Farrah Fawcett"
+    ],
+    "tmdbId": 11286,
+    "poster": null,
+    "gross": 72179579
+   },
+   {
+    "id": 207921,
+    "title": "Chariots of Fire",
+    "director": "Hugh Hudson",
+    "cast": [
+     "Ben Cross",
+     "Ian Charleson",
+     "Nicholas Farrell"
+    ],
+    "tmdbId": 9443,
+    "poster": null,
+    "gross": 58972904
+   },
+   {
+    "id": 332330,
+    "title": "For Your Eyes Only",
+    "director": "John Glen",
+    "cast": [
+     "Roger Moore",
+     "Carole Bouquet",
+     "Chaim Topol"
+    ],
+    "tmdbId": 699,
+    "poster": null,
+    "gross": 54812802
+   },
+   {
+    "id": 1757188,
+    "title": "The Four Seasons",
+    "director": "Alan Alda",
+    "cast": [
+     "Alan Alda",
+     "Carol Burnett",
+     "Len Cariou"
+    ],
+    "tmdbId": 25113,
+    "poster": null,
+    "gross": 50427646
+   },
+   {
+    "id": 1426318,
+    "title": "Time Bandits",
+    "director": "Terry Gilliam",
+    "cast": [
+     "John Cleese",
+     "Sean Connery",
+     "Shelley Duvall"
+    ],
+    "tmdbId": 36819,
+    "poster": null,
+    "gross": 42365581
+   }
+  ]
+ },
+ {
+  "year": 1982,
+  "scope": "us",
+  "movies": [
+   {
+    "id": 11621,
+    "title": "E.T. the Extra-Terrestrial",
+    "director": "Steven Spielberg",
+    "cast": [
+     "Dee Wallace",
+     "Peter Coyote",
+     "Henry Thomas"
+    ],
+    "tmdbId": 601,
+    "poster": null,
+    "gross": 367600000
+   },
+   {
+    "id": 221249,
+    "title": "Tootsie",
+    "director": "Sydney Pollack",
+    "cast": [
+     "Dustin Hoffman",
+     "Jessica Lange",
+     "Teri Garr"
+    ],
+    "tmdbId": 9576,
+    "poster": null,
+    "gross": 177200000
+   },
+   {
+    "id": 1132575,
+    "title": "An Officer and a Gentleman",
+    "director": "Taylor Hackford",
+    "cast": [
+     "Richard Gere",
+     "Debra Winger",
+     "David Keith"
+    ],
+    "tmdbId": 2623,
+    "poster": null,
+    "gross": 129795554
+   },
+   {
+    "id": 241504,
+    "title": "Rocky III",
+    "director": "Sylvester Stallone",
+    "cast": [
+     "Sylvester Stallone",
+     "Talia Shire",
+     "Burt Young"
+    ],
+    "tmdbId": 1371,
+    "poster": null,
+    "gross": 124146897
+   },
+   {
+    "id": 1284961,
+    "title": "Porky's",
+    "director": "Bob Clark",
+    "cast": [
+     "Kim Cattrall",
+     "Scott Colomby",
+     "Kaki Hunter"
+    ],
+    "tmdbId": 10246,
+    "poster": null,
+    "gross": 105492483
+   },
+   {
+    "id": 465478,
+    "title": "Star Trek II: The Wrath of Khan",
+    "director": "Nicholas Meyer",
+    "cast": [
+     "William Shatner",
+     "Leonard Nimoy",
+     "DeForest Kelley"
+    ],
+    "tmdbId": 154,
+    "poster": null,
+    "gross": 78912963
+   },
+   {
+    "id": 844887,
+    "title": "48 Hrs.",
+    "director": "Walter Hill",
+    "cast": [
+     "Nick Nolte",
+     "Eddie Murphy",
+     "Annette O'Toole"
+    ],
+    "tmdbId": 150,
+    "poster": null,
+    "gross": 78868508
+   },
+   {
+    "id": 497622,
+    "title": "Poltergeist",
+    "director": "Tobe Hooper",
+    "cast": [
+     "JoBeth Williams",
+     "Craig T. Nelson",
+     "Beatrice Straight"
+    ],
+    "tmdbId": 609,
+    "poster": null,
+    "gross": 76606280
+   },
+   {
+    "id": 2298633,
+    "title": "The Best Little Whorehouse in Texas",
+    "director": "Colin Higgins",
+    "cast": [
+     "Burt Reynolds",
+     "Dolly Parton",
+     "Dom DeLuise"
+    ],
+    "tmdbId": 16363,
+    "poster": null,
+    "gross": 69701637
+   },
+   {
+    "id": 566890,
+    "title": "Annie",
+    "director": "John Huston",
+    "cast": [
+     "Albert Finney",
+     "Carol Burnett",
+     "Bernadette Peters"
+    ],
+    "tmdbId": 15739,
+    "poster": null,
+    "gross": 57059003
+   }
+  ]
+ },
+ {
+  "year": 1983,
+  "scope": "us",
+  "movies": [
+   {
+    "id": 181803,
+    "title": "Return of the Jedi",
+    "director": "Richard Marquand",
+    "cast": [
+     "Mark Hamill",
+     "Harrison Ford",
+     "Carrie Fisher"
+    ],
+    "tmdbId": 1892,
+    "poster": null,
+    "gross": 252583617
+   },
+   {
+    "id": 185071,
+    "title": "Terms of Endearment",
+    "director": "James L. Brooks",
+    "cast": [
+     "Debra Winger",
+     "Shirley MacLaine",
+     "Jack Nicholson"
+    ],
+    "tmdbId": 11050,
+    "poster": null,
+    "gross": 108423489
+   },
+   {
+    "id": 611043,
+    "title": "Flashdance",
+    "director": "Adrian Lyne",
+    "cast": [
+     "Jennifer Beals",
+     "Michael Nouri"
+    ],
+    "tmdbId": 535,
+    "poster": null,
+    "gross": 92921203
+   },
+   {
+    "id": 504151,
+    "title": "Trading Places",
+    "director": "John Landis",
+    "cast": [
+     "Dan Aykroyd",
+     "Eddie Murphy",
+     "Ralph Bellamy"
+    ],
+    "tmdbId": 1621,
+    "poster": null,
+    "gross": 90404800
+   },
+   {
+    "id": 504697,
+    "title": "WarGames",
+    "director": "John Badham",
+    "cast": [
+     "Matthew Broderick",
+     "Dabney Coleman",
+     "John Wood"
+    ],
+    "tmdbId": 860,
+    "poster": null,
+    "gross": 79567667
+   },
+   {
+    "id": 204398,
+    "title": "Octopussy",
+    "director": "John Glen",
+    "cast": [
+     "Roger Moore",
+     "Maud Adams",
+     "Louis Jourdan"
+    ],
+    "tmdbId": 700,
+    "poster": null,
+    "gross": 67893619
+   },
+   {
+    "id": 785461,
+    "title": "Sudden Impact",
+    "director": "Clint Eastwood",
+    "cast": [
+     "Clint Eastwood",
+     "Sondra Locke"
+    ],
+    "tmdbId": 10650,
+    "poster": null,
+    "gross": 67642693
+   },
+   {
+    "id": 155458,
+    "title": "Staying Alive",
+    "director": "Sylvester Stallone",
+    "cast": [
+     "John Travolta",
+     "Cynthia Rhodes",
+     "Finola Hughes"
+    ],
+    "tmdbId": 10805,
+    "poster": null,
+    "gross": 64892670
+   },
+   {
+    "id": 1373570,
+    "title": "Mr. Mom",
+    "director": "Stan Dragoti",
+    "cast": [
+     "Michael Keaton",
+     "Teri Garr",
+     "Martin Mull"
+    ],
+    "tmdbId": 13105,
+    "poster": null,
+    "gross": 64783827
+   },
+   {
+    "id": 1325589,
+    "title": "Risky Business",
+    "director": "Paul Brickman",
+    "cast": [
+     "Tom Cruise",
+     "Rebecca De Mornay"
+    ],
+    "tmdbId": 9346,
+    "poster": null,
+    "gross": 63541777
+   }
+  ]
+ },
+ {
+  "year": 1984,
+  "scope": "us",
+  "movies": [
+   {
+    "id": 722267,
+    "title": "Beverly Hills Cop",
+    "director": "Martin Brest",
+    "cast": [
+     "Eddie Murphy"
+    ],
+    "tmdbId": 90,
+    "poster": null,
+    "gross": 234760478
+   },
+   {
+    "id": 108745,
+    "title": "Ghostbusters",
+    "director": "Ivan Reitman",
+    "cast": [
+     "Bill Murray",
+     "Dan Aykroyd",
+     "Sigourney Weaver"
+    ],
+    "tmdbId": 620,
+    "poster": null,
+    "gross": 229242989
+   },
+   {
+    "id": 179215,
+    "title": "Indiana Jones and the Temple of Doom",
+    "director": "Steven Spielberg",
+    "cast": [
+     "Harrison Ford",
+     "Kate Capshaw",
+     "Amrish Puri"
+    ],
+    "tmdbId": 87,
+    "poster": null,
+    "gross": 179870271
+   },
+   {
+    "id": 241958,
+    "title": "Gremlins",
+    "director": "Joe Dante",
+    "cast": [
+     "Zach Galligan",
+     "Phoebe Cates",
+     "Hoyt Axton"
+    ],
+    "tmdbId": 927,
+    "poster": null,
+    "gross": 153083102
+   },
+   {
+    "id": 846679,
+    "title": "The Karate Kid",
+    "director": "John G. Avildsen",
+    "cast": [
+     "Ralph Macchio",
+     "Noriyuki \"Pat\" Morita",
+     "Elisabeth Shue"
+    ],
+    "tmdbId": 1885,
+    "poster": null,
+    "gross": 90815558
+   },
+   {
+    "id": 1248429,
+    "title": "Police Academy",
+    "director": "Hugh Wilson",
+    "cast": [
+     "Steve Guttenberg",
+     "Kim Cattrall",
+     "Bubba Smith"
+    ],
+    "tmdbId": 9336,
+    "poster": null,
+    "gross": 81198894
+   },
+   {
+    "id": 627533,
+    "title": "Footloose",
+    "director": "Herbert Ross",
+    "cast": [
+     "Kevin Bacon",
+     "Lori Singer",
+     "Dianne Wiest"
+    ],
+    "tmdbId": 1788,
+    "poster": null,
+    "gross": 80035402
+   },
+   {
+    "id": 502629,
+    "title": "Romancing the Stone",
+    "director": "Robert Zemeckis",
+    "cast": [
+     "Michael Douglas",
+     "Kathleen Turner",
+     "Danny DeVito"
+    ],
+    "tmdbId": 9326,
+    "poster": null,
+    "gross": 76572238
+   },
+   {
+    "id": 221305,
+    "title": "Star Trek III: The Search for Spock",
+    "director": "Leonard Nimoy",
+    "cast": [
+     "William Shatner",
+     "DeForest Kelley",
+     "James Doohan"
+    ],
+    "tmdbId": 157,
+    "poster": null,
+    "gross": 76471076
+   },
+   {
+    "id": 1127184,
+    "title": "Splash",
+    "director": "Ron Howard",
+    "cast": [
+     "Tom Hanks",
+     "Daryl Hannah",
+     "Eugene Levy"
+    ],
+    "tmdbId": 2619,
+    "poster": null,
+    "gross": 69821334
+   }
+  ]
+ },
+ {
+  "year": 1985,
+  "scope": "us",
+  "movies": [
+   {
+    "id": 91540,
+    "title": "Back to the Future",
+    "director": "Robert Zemeckis",
+    "cast": [
+     "Michael J. Fox",
+     "Christopher Lloyd",
+     "Lea Thompson"
+    ],
+    "tmdbId": 105,
+    "poster": null,
+    "gross": 210609762
+   },
+   {
+    "id": 319783,
+    "title": "Rambo: First Blood Part II",
+    "director": "George P. Cosmatos",
+    "cast": [
+     "Sylvester Stallone",
+     "Richard Crenna",
+     "Charles Napier"
+    ],
+    "tmdbId": 1369,
+    "poster": null,
+    "gross": 150415432
+   },
+   {
+    "id": 387638,
+    "title": "Rocky IV",
+    "director": "Sylvester Stallone",
+    "cast": [
+     "Sylvester Stallone",
+     "Talia Shire",
+     "Burt Young"
+    ],
+    "tmdbId": 1374,
+    "poster": null,
+    "gross": 127873716
+   },
+   {
+    "id": 223299,
+    "title": "The Color Purple",
+    "director": "Steven Spielberg",
+    "cast": [
+     "Danny Glover",
+     "Adolph Caesar",
+     "Margaret Avery"
+    ],
+    "tmdbId": 873,
+    "poster": null,
+    "gross": 94175854
+   },
+   {
+    "id": 208266,
+    "title": "Out of Africa",
+    "director": "Sydney Pollack",
+    "cast": [
+     "Robert Redford",
+     "Meryl Streep",
+     "Klaus Maria Brandauer"
+    ],
+    "tmdbId": 606,
+    "poster": null,
+    "gross": 87071205
+   },
+   {
+    "id": 1105463,
+    "title": "Cocoon",
+    "director": "Ron Howard",
+    "cast": [
+     "Don Ameche",
+     "Wilford Brimley",
+     "Hume Cronyn"
+    ],
+    "tmdbId": 10328,
+    "poster": null,
+    "gross": 76113124
+   },
+   {
+    "id": 759420,
+    "title": "The Jewel of the Nile",
+    "director": "Lewis Teague",
+    "cast": [
+     "Michael Douglas",
+     "Kathleen Turner",
+     "Danny DeVito"
+    ],
+    "tmdbId": 10303,
+    "poster": null,
+    "gross": 75973200
+   },
+   {
+    "id": 488041,
+    "title": "Witness",
+    "director": "Peter Weir",
+    "cast": [
+     "Harrison Ford"
+    ],
+    "tmdbId": 9281,
+    "poster": null,
+    "gross": 68706993
+   },
+   {
+    "id": 636043,
+    "title": "The Goonies",
+    "director": "Richard Donner",
+    "cast": [
+     "Sean Astin",
+     "Josh Brolin",
+     "Jeff Cohen"
+    ],
+    "tmdbId": 9340,
+    "poster": null,
+    "gross": 61389680
+   },
+   {
+    "id": 1474279,
+    "title": "Spies Like Us",
+    "director": "John Landis",
+    "cast": [
+     "Chevy Chase",
+     "Dan Aykroyd",
+     "Steve Forrest"
+    ],
+    "tmdbId": 9080,
+    "poster": null,
+    "gross": 60088980
+   }
+  ]
+ },
+ {
+  "year": 1986,
+  "scope": "us",
+  "movies": [
+   {
+    "id": 110138,
+    "title": "Top Gun",
+    "director": "Tony Scott",
+    "cast": [
+     "Tom Cruise",
+     "Kelly McGillis",
+     "Val Kilmer"
+    ],
+    "tmdbId": 744,
+    "poster": null,
+    "gross": 180470489
+   },
+   {
+    "id": 615254,
+    "title": "Crocodile Dundee",
+    "director": "Peter Faiman",
+    "cast": [
+     "Paul Hogan",
+     "Linda Kozlowski",
+     "Mark Blum"
+    ],
+    "tmdbId": 9671,
+    "poster": null,
+    "gross": 174803506
+   },
+   {
+    "id": 190643,
+    "title": "Platoon",
+    "director": "Oliver Stone",
+    "cast": [
+     "Tom Berenger",
+     "Willem Dafoe",
+     "Charlie Sheen"
+    ],
+    "tmdbId": 792,
+    "poster": null,
+    "gross": 137900000
+   },
+   {
+    "id": 1418251,
+    "title": "The Karate Kid Part II",
+    "director": "John G. Avildsen",
+    "cast": [
+     "Ralph Macchio",
+     "Noriyuki \"Pat\" Morita"
+    ],
+    "tmdbId": 8856,
+    "poster": null,
+    "gross": 115103979
+   },
+   {
+    "id": 471842,
+    "title": "Star Trek IV: The Voyage Home",
+    "director": "Leonard Nimoy",
+    "cast": [
+     "William Shatner",
+     "Leonard Nimoy",
+     "DeForest Kelley"
+    ],
+    "tmdbId": 168,
+    "poster": null,
+    "gross": 109713132
+   },
+   {
+    "id": 598633,
+    "title": "Back to School",
+    "director": "Alan Metter",
+    "cast": [
+     "Rodney Dangerfield",
+     "Sally Kellerman",
+     "Burt Young"
+    ],
+    "tmdbId": 15596,
+    "poster": null,
+    "gross": 91258000
+   },
+   {
+    "id": 104814,
+    "title": "Aliens",
+    "director": "James Cameron",
+    "cast": [
+     "Sigourney Weaver"
+    ],
+    "tmdbId": 679,
+    "poster": null,
+    "gross": 86160248
+   },
+   {
+    "id": 759447,
+    "title": "The Golden Child",
+    "director": "Michael Ritchie",
+    "cast": [
+     "Eddie Murphy",
+     "Charlotte Lewis",
+     "Charles Dance"
+    ],
+    "tmdbId": 10136,
+    "poster": null,
+    "gross": 79817937
+   },
+   {
+    "id": 684697,
+    "title": "Ruthless People",
+    "director": "Jim Abrahams & David Zucker & Jerry Zucker",
+    "cast": [
+     "Danny DeVito",
+     "Judge Reinhold",
+     "Helen Slater"
+    ],
+    "tmdbId": 12151,
+    "poster": null,
+    "gross": 71624879
+   },
+   {
+    "id": 498906,
+    "title": "Ferris Bueller's Day Off",
+    "director": "John Hughes",
+    "cast": [
+     "Matthew Broderick",
+     "Mia Sara",
+     "Alan Ruck"
+    ],
+    "tmdbId": 9377,
+    "poster": null,
+    "gross": 70136169
+   }
+  ]
+ },
+ {
+  "year": 1987,
+  "scope": "us",
+  "movies": [
+   {
+    "id": 1540124,
+    "title": "Three Men and a Baby",
+    "director": "Leonard Nimoy",
+    "cast": [
+     "Tom Selleck",
+     "Steve Guttenberg",
+     "Ted Danson"
+    ],
+    "tmdbId": 12154,
+    "poster": null,
+    "gross": 167780960
+   },
+   {
+    "id": 504157,
+    "title": "Fatal Attraction",
+    "director": "Adrian Lyne",
+    "cast": [
+     "Michael Douglas",
+     "Glenn Close",
+     "Anne Archer"
+    ],
+    "tmdbId": 10998,
+    "poster": null,
+    "gross": 156645693
+   },
+   {
+    "id": 525860,
+    "title": "Beverly Hills Cop II",
+    "director": "Tony Scott",
+    "cast": [
+     "Eddie Murphy",
+     "Judge Reinhold",
+     "Jürgen Prochnow"
+    ],
+    "tmdbId": 96,
+    "poster": null,
+    "gross": 153665036
+   },
+   {
+    "id": 741878,
+    "title": "Good Morning, Vietnam",
+    "director": "Barry Levinson",
+    "cast": [
+     "Robin Williams",
+     "Forest Whitaker"
+    ],
+    "tmdbId": 801,
+    "poster": null,
+    "gross": 123922370
+   },
+   {
+    "id": 1336107,
+    "title": "Moonstruck",
+    "director": "Norman Jewison",
+    "cast": [
+     "Cher",
+     "Nicolas Cage",
+     "Vincent Gardenia"
+    ],
+    "tmdbId": 2039,
+    "poster": null,
+    "gross": 80640528
+   },
+   {
+    "id": 108525,
+    "title": "The Untouchables",
+    "director": "Brian De Palma",
+    "cast": [
+     "Kevin Costner",
+     "Charles Martin Smith",
+     "Andy García"
+    ],
+    "tmdbId": 117,
+    "poster": null,
+    "gross": 76270454
+   },
+   {
+    "id": 496227,
+    "title": "The Secret of My Success",
+    "director": "Herbert Ross",
+    "cast": [
+     "Michael J. Fox",
+     "Helen Slater",
+     "Richard Jordan"
+    ],
+    "tmdbId": 10021,
+    "poster": null,
+    "gross": 66995000
+   },
+   {
+    "id": 1047663,
+    "title": "Stakeout",
+    "director": "John Badham",
+    "cast": [
+     "Richard Dreyfuss",
+     "Emilio Estevez"
+    ],
+    "tmdbId": 10859,
+    "poster": null,
+    "gross": 65673233
+   },
+   {
+    "id": 462447,
+    "title": "Lethal Weapon",
+    "director": "Richard Donner",
+    "cast": [
+     "Mel Gibson",
+     "Danny Glover",
+     "Gary Busey"
+    ],
+    "tmdbId": 941,
+    "poster": null,
+    "gross": 65207127
+   },
+   {
+    "id": 785087,
+    "title": "The Witches of Eastwick",
+    "director": "George Miller",
+    "cast": [
+     "Jack Nicholson",
+     "Cher",
+     "Susan Sarandon"
+    ],
+    "tmdbId": 6069,
+    "poster": null,
+    "gross": 63766510
+   }
+  ]
+ },
+ {
+  "year": 1988,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 188845,
+    "title": "Rain Man",
+    "director": "Barry Levinson",
+    "cast": [
+     "Dustin Hoffman",
+     "Tom Cruise",
+     "Valeria Golino"
+    ],
+    "tmdbId": 380,
+    "poster": null,
+    "gross": 354825435
+   },
+   {
+    "id": 379873,
+    "title": "Who Framed Roger Rabbit",
+    "director": "Robert Zemeckis",
+    "cast": [
+     "Bob Hoskins",
+     "Christopher Lloyd",
+     "Charles Fleischer"
+    ],
+    "tmdbId": 856,
+    "poster": null,
+    "gross": 329803958
+   },
+   {
+    "id": 493755,
+    "title": "Coming to America",
+    "director": "John Landis",
+    "cast": [
+     "Eddie Murphy",
+     "Arsenio Hall",
+     "James Earl Jones"
+    ],
+    "tmdbId": 9602,
+    "poster": null,
+    "gross": 288752301
+   },
+   {
+    "id": 1140745,
+    "title": "Crocodile Dundee II",
+    "director": "John Cornell",
+    "cast": [
+     "Paul Hogan",
+     "Linda Kozlowski",
+     "John Meillon"
+    ],
+    "tmdbId": 9396,
+    "poster": null,
+    "gross": 239606210
+   },
+   {
+    "id": 785157,
+    "title": "Twins",
+    "director": "Ivan Reitman",
+    "cast": [
+     "Arnold Schwarzenegger",
+     "Danny DeVito",
+     "Kelly Preston"
+    ],
+    "tmdbId": 9493,
+    "poster": null,
+    "gross": 216614388
+   },
+   {
+    "id": 392355,
+    "title": "Rambo III",
+    "director": "Peter MacDonald",
+    "cast": [
+     "Sylvester Stallone",
+     "Richard Crenna"
+    ],
+    "tmdbId": 1370,
+    "poster": null,
+    "gross": 189015611
+   },
+   {
+    "id": 466186,
+    "title": "A Fish Called Wanda",
+    "director": "Charles Crichton",
+    "cast": [
+     "John Cleese",
+     "Jamie Lee Curtis",
+     "Kevin Kline"
+    ],
+    "tmdbId": 623,
+    "poster": null,
+    "gross": 188597000
+   },
+   {
+    "id": 1105359,
+    "title": "Cocktail",
+    "director": "Roger Donaldson",
+    "cast": [
+     "Tom Cruise",
+     "Bryan Brown",
+     "Elisabeth Shue"
+    ],
+    "tmdbId": 7520,
+    "poster": null,
+    "gross": 171504781
+   },
+   {
+    "id": 858467,
+    "title": "Big",
+    "director": "Penny Marshall",
+    "cast": [
+     "Tom Hanks",
+     "Jared Rushton",
+     "Elizabeth Perkins"
+    ],
+    "tmdbId": 2280,
+    "poster": null,
+    "gross": 151668774
+   },
+   {
+    "id": 105598,
+    "title": "Die Hard",
+    "director": "John McTiernan",
+    "cast": [
+     "Bruce Willis",
+     "Alan Rickman",
+     "Alexander Godunov"
+    ],
+    "tmdbId": 562,
+    "poster": null,
+    "gross": 141500000
+   }
+  ]
+ },
+ {
+  "year": 1989,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 185658,
+    "title": "Indiana Jones and the Last Crusade",
+    "director": "Steven Spielberg",
+    "cast": [
+     "Harrison Ford",
+     "Denholm Elliott",
+     "Alison Doody"
+    ],
+    "tmdbId": 89,
+    "poster": null,
+    "gross": 474171806
+   },
+   {
+    "id": 116852,
+    "title": "Batman",
+    "director": "Tim Burton",
+    "cast": [
+     "Jack Nicholson",
+     "Michael Keaton",
+     "Kim Basinger"
+    ],
+    "tmdbId": 268,
+    "poster": null,
+    "gross": 411569241
+   },
+   {
+    "id": 109331,
+    "title": "Back to the Future Part II",
+    "director": "Robert Zemeckis",
+    "cast": [
+     "Michael J. Fox",
+     "Christopher Lloyd",
+     "Lea Thompson"
+    ],
+    "tmdbId": 165,
+    "poster": null,
+    "gross": 332950002
+   },
+   {
+    "id": 1324330,
+    "title": "Look Who's Talking",
+    "director": "Amy Heckerling",
+    "cast": [
+     "John Travolta",
+     "Kirstie Alley",
+     "Olympia Dukakis"
+    ],
+    "tmdbId": 9494,
+    "poster": null,
+    "gross": 297999813
+   },
+   {
+    "id": 106316,
+    "title": "Dead Poets Society",
+    "director": "Peter Weir",
+    "cast": [
+     "Robin Williams"
+    ],
+    "tmdbId": 207,
+    "poster": null,
+    "gross": 235860116
+   },
+   {
+    "id": 751767,
+    "title": "Lethal Weapon 2",
+    "director": "Richard Donner",
+    "cast": [
+     "Mel Gibson",
+     "Danny Glover",
+     "Joe Pesci"
+    ],
+    "tmdbId": 942,
+    "poster": null,
+    "gross": 227853986
+   },
+   {
+    "id": 1426248,
+    "title": "Honey, I Shrunk the Kids",
+    "director": "Joe Johnston",
+    "cast": [
+     "Rick Moranis",
+     "Matt Frewer",
+     "Marcia Strassman"
+    ],
+    "tmdbId": 9354,
+    "poster": null,
+    "gross": 222724172
+   },
+   {
+    "id": 492214,
+    "title": "Ghostbusters II",
+    "director": "Ivan Reitman",
+    "cast": [
+     "Bill Murray",
+     "Dan Aykroyd",
+     "Sigourney Weaver"
+    ],
+    "tmdbId": 2978,
+    "poster": null,
+    "gross": 215394738
+   },
+   {
+    "id": 190135,
+    "title": "The Little Mermaid",
+    "director": "John Musker & Ron Clements",
+    "cast": [
+     "René Auberjonois",
+     "Christopher Daniel Barnes",
+     "Jodi Benson"
+    ],
+    "tmdbId": 10144,
+    "poster": null,
+    "gross": 184155863
+   },
+   {
+    "id": 471159,
+    "title": "Born on the Fourth of July",
+    "director": "Oliver Stone",
+    "cast": [
+     "Tom Cruise",
+     "Willem Dafoe",
+     "Kyra Sedgwick"
+    ],
+    "tmdbId": 2604,
+    "poster": null,
+    "gross": 162001698
+   }
+  ]
+ },
+ {
+  "year": 1990,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 49003,
+    "title": "Ghost",
+    "director": "Jerry Zucker",
+    "cast": [
+     "Patrick Swayze",
+     "Demi Moore",
+     "Whoopi Goldberg"
+    ],
+    "tmdbId": 251,
+    "poster": null,
+    "gross": 505702588
+   },
+   {
+    "id": 105031,
+    "title": "Home Alone",
+    "director": "Chris Columbus",
+    "cast": [
+     "Macaulay Culkin",
+     "Joe Pesci",
+     "Daniel Stern"
+    ],
+    "tmdbId": 771,
+    "poster": null,
+    "gross": 476684675
+   },
+   {
+    "id": 207954,
+    "title": "Pretty Woman",
+    "director": "Garry Marshall",
+    "cast": [
+     "Richard Gere",
+     "Julia Roberts"
+    ],
+    "tmdbId": 114,
+    "poster": null,
+    "gross": 463406268
+   },
+   {
+    "id": 20456,
+    "title": "Dances With Wolves",
+    "director": "Kevin Costner",
+    "cast": [
+     "Kevin Costner",
+     "Mary McDonnell",
+     "Graham Greene"
+    ],
+    "tmdbId": 581,
+    "poster": null,
+    "gross": 424208848
+   },
+   {
+    "id": 222018,
+    "title": "Total Recall",
+    "director": "Paul Verhoeven",
+    "cast": [
+     "Arnold Schwarzenegger",
+     "Rachel Ticotin",
+     "Sharon Stone"
+    ],
+    "tmdbId": 861,
+    "poster": null,
+    "gross": 261317921
+   },
+   {
+    "id": 230552,
+    "title": "Back to the Future Part III",
+    "director": "Robert Zemeckis",
+    "cast": [
+     "Michael J. Fox",
+     "Christopher Lloyd",
+     "Mary Steenburgen"
+    ],
+    "tmdbId": 196,
+    "poster": null,
+    "gross": 244527583
+   },
+   {
+    "id": 105993,
+    "title": "Die Hard 2",
+    "director": "Renny Harlin",
+    "cast": [
+     "Bruce Willis",
+     "Bonnie Bedelia",
+     "William Atherton"
+    ],
+    "tmdbId": 1573,
+    "poster": null,
+    "gross": 240031094
+   },
+   {
+    "id": 777629,
+    "title": "Presumed Innocent",
+    "director": "Alan J. Pakula",
+    "cast": [
+     "Harrison Ford",
+     "Brian Dennehy",
+     "Raul Julia"
+    ],
+    "tmdbId": 11092,
+    "poster": null,
+    "gross": 221303188
+   },
+   {
+    "id": 58439,
+    "title": "Teenage Mutant Ninja Turtles",
+    "director": "Steve Barron",
+    "cast": [
+     "Judith Hoag",
+     "Elias Koteas"
+    ],
+    "tmdbId": 1498,
+    "poster": null,
+    "gross": 202084756
+   },
+   {
+    "id": 257630,
+    "title": "Kindergarten Cop",
+    "director": "Ivan Reitman",
+    "cast": [
+     "Arnold Schwarzenegger",
+     "Penelope Ann Miller",
+     "Pamela Reed"
+    ],
+    "tmdbId": 951,
+    "poster": null,
+    "gross": 201957688
+   }
+  ]
+ },
+ {
+  "year": 1991,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 170564,
+    "title": "Terminator 2: Judgment Day",
+    "director": "James Cameron",
+    "cast": [
+     "Arnold Schwarzenegger",
+     "Linda Hamilton",
+     "Robert Patrick"
+    ],
+    "tmdbId": 280,
+    "poster": null,
+    "gross": 520881154
+   },
+   {
+    "id": 486822,
+    "title": "Robin Hood: Prince of Thieves",
+    "director": "Kevin Reynolds",
+    "cast": [
+     "Kevin Costner",
+     "Morgan Freeman",
+     "Christian Slater"
+    ],
+    "tmdbId": 8367,
+    "poster": null,
+    "gross": 390493908
+   },
+   {
+    "id": 179673,
+    "title": "Beauty and the Beast",
+    "director": "Gary Trousdale & Kirk Wise",
+    "cast": [
+     "Paige O'Hara",
+     "Robby Benson",
+     "Richard White"
+    ],
+    "tmdbId": 10020,
+    "poster": null,
+    "gross": 377350553
+   },
+   {
+    "id": 646389,
+    "title": "Hook",
+    "director": "Steven Spielberg",
+    "cast": [
+     "Dustin Hoffman",
+     "Robin Williams",
+     "Julia Roberts"
+    ],
+    "tmdbId": 879,
+    "poster": null,
+    "gross": 300854984
+   },
+   {
+    "id": 133654,
+    "title": "The Silence of the Lambs",
+    "director": "Jonathan Demme",
+    "cast": [
+     "Jodie Foster",
+     "Anthony Hopkins",
+     "Scott Glenn"
+    ],
+    "tmdbId": 274,
+    "poster": null,
+    "gross": 272742922
+   },
+   {
+    "id": 741823,
+    "title": "JFK",
+    "director": "Oliver Stone",
+    "cast": [
+     "Kevin Costner",
+     "Kevin Bacon",
+     "Tommy Lee Jones"
+    ],
+    "tmdbId": 820,
+    "poster": null,
+    "gross": 205405498
+   },
+   {
+    "id": 502979,
+    "title": "The Naked Gun 2½: The Smell of Fear",
+    "director": "David Zucker",
+    "cast": [
+     "Leslie Nielsen",
+     "Priscilla Presley",
+     "George Kennedy"
+    ],
+    "tmdbId": 37137,
+    "poster": null,
+    "gross": 192230411
+   },
+   {
+    "id": 1210947,
+    "title": "The Addams Family",
+    "director": "Barry Sonnenfeld",
+    "cast": [
+     "Anjelica Huston",
+     "Raul Julia",
+     "Christopher Lloyd"
+    ],
+    "tmdbId": 2907,
+    "poster": null,
+    "gross": 191502426
+   },
+   {
+    "id": 501995,
+    "title": "Cape Fear",
+    "director": "Martin Scorsese",
+    "cast": [
+     "Robert De Niro",
+     "Nick Nolte",
+     "Jessica Lange"
+    ],
+    "tmdbId": 1598,
+    "poster": null,
+    "gross": 182291969
+   },
+   {
+    "id": 832105,
+    "title": "Hot Shots!",
+    "director": "Jim Abrahams",
+    "cast": [
+     "Charlie Sheen",
+     "Cary Elwes",
+     "Valeria Golino"
+    ],
+    "tmdbId": 9595,
+    "poster": null,
+    "gross": 181096164
+   }
+  ]
+ },
+ {
+  "year": 1992,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 215518,
+    "title": "Aladdin",
+    "director": "John Musker & Ron Clements",
+    "cast": [
+     "Scott Weinger",
+     "Robin Williams",
+     "Linda Larkin"
+    ],
+    "tmdbId": 812,
+    "poster": null,
+    "gross": 504050219
+   },
+   {
+    "id": 725946,
+    "title": "The Bodyguard",
+    "director": "Mick Jackson",
+    "cast": [
+     "Kevin Costner",
+     "Whitney Houston",
+     "Gary Kemp"
+    ],
+    "tmdbId": 619,
+    "poster": null,
+    "gross": 411006740
+   },
+   {
+    "id": 221202,
+    "title": "Home Alone 2: Lost in New York",
+    "director": "Chris Columbus",
+    "cast": [
+     "Macaulay Culkin",
+     "Joe Pesci",
+     "Daniel Stern"
+    ],
+    "tmdbId": 772,
+    "poster": null,
+    "gross": 358994850
+   },
+   {
+    "id": 146673,
+    "title": "Basic Instinct",
+    "director": "Paul Verhoeven",
+    "cast": [
+     "Michael Douglas",
+     "Sharon Stone",
+     "George Dzundza"
+    ],
+    "tmdbId": 402,
+    "poster": null,
+    "gross": 352927224
+   },
+   {
+    "id": 751769,
+    "title": "Lethal Weapon 3",
+    "director": "Richard Donner",
+    "cast": [
+     "Mel Gibson",
+     "Danny Glover",
+     "Joe Pesci"
+    ],
+    "tmdbId": 943,
+    "poster": null,
+    "gross": 321731527
+   },
+   {
+    "id": 189054,
+    "title": "Batman Returns",
+    "director": "Tim Burton",
+    "cast": [
+     "Michael Keaton",
+     "Danny DeVito",
+     "Michelle Pfeiffer"
+    ],
+    "tmdbId": 364,
+    "poster": null,
+    "gross": 266822354
+   },
+   {
+    "id": 108946,
+    "title": "A Few Good Men",
+    "director": "Rob Reiner",
+    "cast": [
+     "Tom Cruise",
+     "Jack Nicholson",
+     "Demi Moore"
+    ],
+    "tmdbId": 881,
+    "poster": null,
+    "gross": 243240178
+   },
+   {
+    "id": 776302,
+    "title": "Sister Act",
+    "director": "Emile Ardolino",
+    "cast": [
+     "Whoopi Goldberg",
+     "Maggie Smith",
+     "Harvey Keitel"
+    ],
+    "tmdbId": 2005,
+    "poster": null,
+    "gross": 231605150
+   },
+   {
+    "id": 107325,
+    "title": "Bram Stoker's Dracula",
+    "director": "Francis Ford Coppola",
+    "cast": [
+     "Gary Oldman",
+     "Winona Ryder",
+     "Anthony Hopkins"
+    ],
+    "tmdbId": 6114,
+    "poster": null,
+    "gross": 215862692
+   },
+   {
+    "id": 1146194,
+    "title": "Wayne's World",
+    "director": "Penelope Spheeris",
+    "cast": [
+     "Mike Myers",
+     "Dana Carvey",
+     "Rob Lowe"
+    ],
+    "tmdbId": 8872,
+    "poster": null,
+    "gross": 183097323
+   }
+  ]
+ },
+ {
+  "year": 1993,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 167726,
+    "title": "Jurassic Park",
+    "director": "Steven Spielberg",
+    "cast": [
+     "Sam Neill",
+     "Laura Dern",
+     "Jeff Goldblum"
+    ],
+    "tmdbId": 329,
+    "poster": null,
+    "gross": 912667947
+   },
+   {
+    "id": 483852,
+    "title": "Mrs. Doubtfire",
+    "director": "Chris Columbus",
+    "cast": [
+     "Robin Williams",
+     "Sally Field",
+     "Pierce Brosnan"
+    ],
+    "tmdbId": 788,
+    "poster": null,
+    "gross": 441286195
+   },
+   {
+    "id": 156309,
+    "title": "The Fugitive",
+    "director": "Andrew Davis",
+    "cast": [
+     "Harrison Ford",
+     "Tommy Lee Jones",
+     "Sela Ward"
+    ],
+    "tmdbId": 5503,
+    "poster": null,
+    "gross": 368875760
+   },
+   {
+    "id": 483941,
+    "title": "Schindler's List",
+    "director": "Steven Spielberg",
+    "cast": [
+     "Liam Neeson",
+     "Ben Kingsley",
+     "Ralph Fiennes"
+    ],
+    "tmdbId": 424,
+    "poster": null,
+    "gross": 321306305
+   },
+   {
+    "id": 821692,
+    "title": "The Firm",
+    "director": "Sydney Pollack",
+    "cast": [
+     "Tom Cruise",
+     "Gene Hackman",
+     "Jeanne Tripplehorn"
+    ],
+    "tmdbId": 37233,
+    "poster": null,
+    "gross": 270248367
+   },
+   {
+    "id": 603448,
+    "title": "Indecent Proposal",
+    "director": "Adrian Lyne",
+    "cast": [
+     "Robert Redford",
+     "Demi Moore",
+     "Woody Harrelson"
+    ],
+    "tmdbId": 4478,
+    "poster": null,
+    "gross": 266614059
+   },
+   {
+    "id": 824389,
+    "title": "Cliffhanger",
+    "director": "Renny Harlin",
+    "cast": [
+     "Sylvester Stallone",
+     "John Lithgow",
+     "Michael Rooker"
+    ],
+    "tmdbId": 9350,
+    "poster": null,
+    "gross": 255000211
+   },
+   {
+    "id": 107167,
+    "title": "Sleepless in Seattle",
+    "director": "Nora Ephron",
+    "cast": [
+     "Tom Hanks",
+     "Meg Ryan",
+     "Bill Pullman"
+    ],
+    "tmdbId": 858,
+    "poster": null,
+    "gross": 227799884
+   },
+   {
+    "id": 204057,
+    "title": "Philadelphia",
+    "director": "Jonathan Demme",
+    "cast": [
+     "Tom Hanks",
+     "Denzel Washington",
+     "Jason Robards"
+    ],
+    "tmdbId": 9800,
+    "poster": null,
+    "gross": 206678440
+   },
+   {
+    "id": 728404,
+    "title": "The Pelican Brief",
+    "director": "Alan J. Pakula",
+    "cast": [
+     "Julia Roberts",
+     "Denzel Washington",
+     "Sam Shepard"
+    ],
+    "tmdbId": 9944,
+    "poster": null,
+    "gross": 195268056
+   }
+  ]
+ },
+ {
+  "year": 1994,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 36479,
+    "title": "The Lion King",
+    "director": "Roger Allers & Rob Minkoff",
+    "cast": [
+     "Matthew Broderick",
+     "James Earl Jones",
+     "Jeremy Irons"
+    ],
+    "tmdbId": 8587,
+    "poster": null,
+    "gross": 763455561
+   },
+   {
+    "id": 134773,
+    "title": "Forrest Gump",
+    "director": "Robert Zemeckis",
+    "cast": [
+     "Tom Hanks",
+     "Robin Wright",
+     "Gary Sinise"
+    ],
+    "tmdbId": 13,
+    "poster": null,
+    "gross": 677945399
+   },
+   {
+    "id": 110397,
+    "title": "True Lies",
+    "director": "James Cameron",
+    "cast": [
+     "Arnold Schwarzenegger",
+     "Jamie Lee Curtis",
+     "Tom Arnold"
+    ],
+    "tmdbId": 36955,
+    "poster": null,
+    "gross": 378882411
+   },
+   {
+    "id": 219421,
+    "title": "The Mask",
+    "director": "Chuck Russell",
+    "cast": [
+     "Jim Carrey",
+     "Peter Riegert",
+     "Peter Greene"
+    ],
+    "tmdbId": 854,
+    "poster": null,
+    "gross": 351583407
+   },
+   {
+    "id": 108006,
+    "title": "Speed",
+    "director": "Jan de Bont",
+    "cast": [
+     "Keanu Reeves",
+     "Dennis Hopper",
+     "Sandra Bullock"
+    ],
+    "tmdbId": 1637,
+    "poster": null,
+    "gross": 350448145
+   },
+   {
+    "id": 602094,
+    "title": "The Flintstones",
+    "director": "Brian Levant",
+    "cast": [
+     "John Goodman",
+     "Rick Moranis",
+     "Elizabeth Perkins"
+    ],
+    "tmdbId": 888,
+    "poster": null,
+    "gross": 341631208
+   },
+   {
+    "id": 462418,
+    "title": "Dumb and Dumber",
+    "director": "Peter Farrelly",
+    "cast": [
+     "Jim Carrey",
+     "Jeff Daniels",
+     "Lauren Holly"
+    ],
+    "tmdbId": 8467,
+    "poster": null,
+    "gross": 247275374
+   },
+   {
+    "id": 901213,
+    "title": "Four Weddings and a Funeral",
+    "director": "Mike Newell",
+    "cast": [
+     "Hugh Grant",
+     "Andie MacDowell",
+     "Kristin Scott Thomas"
+    ],
+    "tmdbId": 712,
+    "poster": null,
+    "gross": 245700832
+   },
+   {
+    "id": 318910,
+    "title": "Interview with the Vampire",
+    "director": "Neil Jordan",
+    "cast": [
+     "Tom Cruise",
+     "Brad Pitt",
+     "Stephen Rea"
+    ],
+    "tmdbId": 628,
+    "poster": null,
+    "gross": 223664608
+   },
+   {
+    "id": 1392442,
+    "title": "Clear and Present Danger",
+    "director": "Phillip Noyce",
+    "cast": [
+     "Harrison Ford",
+     "Willem Dafoe",
+     "Anne Archer"
+    ],
+    "tmdbId": 9331,
+    "poster": null,
+    "gross": 215887717
+   }
+  ]
+ },
+ {
+  "year": 1995,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 106871,
+    "title": "Die Hard with a Vengeance",
+    "director": "John McTiernan",
+    "cast": [
+     "Bruce Willis",
+     "Jeremy Irons",
+     "Samuel L. Jackson"
+    ],
+    "tmdbId": 1572,
+    "poster": null,
+    "gross": 366101666
+   },
+   {
+    "id": 171048,
+    "title": "Toy Story",
+    "director": "John Lasseter",
+    "cast": [
+     "Tom Hanks",
+     "Tim Allen",
+     "Annie Potts"
+    ],
+    "tmdbId": 862,
+    "poster": null,
+    "gross": 361958736
+   },
+   {
+    "id": 106428,
+    "title": "Apollo 13",
+    "director": "Ron Howard",
+    "cast": [
+     "Tom Hanks",
+     "Kevin Bacon",
+     "Bill Paxton"
+    ],
+    "tmdbId": 568,
+    "poster": null,
+    "gross": 355237933
+   },
+   {
+    "id": 19089,
+    "title": "GoldenEye",
+    "director": "Martin Campbell",
+    "cast": [
+     "Pierce Brosnan",
+     "Sean Bean",
+     "Izabella Scorupco"
+    ],
+    "tmdbId": 710,
+    "poster": null,
+    "gross": 352194034
+   },
+   {
+    "id": 218894,
+    "title": "Pocahontas",
+    "director": "Mike Gabriel & Eric Goldberg",
+    "cast": [
+     "Joe Baker",
+     "Christian Bale",
+     "Irene Bedard"
+    ],
+    "tmdbId": 10530,
+    "poster": null,
+    "gross": 346079773
+   },
+   {
+    "id": 221345,
+    "title": "Batman Forever",
+    "director": "Joel Schumacher",
+    "cast": [
+     "Val Kilmer",
+     "Tommy Lee Jones",
+     "Jim Carrey"
+    ],
+    "tmdbId": 414,
+    "poster": null,
+    "gross": 336529144
+   },
+   {
+    "id": 190908,
+    "title": "Seven",
+    "director": "David Fincher",
+    "cast": [
+     "Brad Pitt",
+     "Morgan Freeman",
+     "Gwyneth Paltrow"
+    ],
+    "tmdbId": 807,
+    "poster": null,
+    "gross": 327311859
+   },
+   {
+    "id": 1048166,
+    "title": "Casper",
+    "director": "Brad Silberling",
+    "cast": [
+     "Christina Ricci",
+     "Bill Pullman",
+     "Cathy Moriarty"
+    ],
+    "tmdbId": 8839,
+    "poster": null,
+    "gross": 287928194
+   },
+   {
+    "id": 272595,
+    "title": "Waterworld",
+    "director": "Kevin Reynolds",
+    "cast": [
+     "Kevin Costner",
+     "Dennis Hopper",
+     "Jeanne Tripplehorn"
+    ],
+    "tmdbId": 9804,
+    "poster": null,
+    "gross": 264218220
+   },
+   {
+    "id": 222939,
+    "title": "Jumanji",
+    "director": "Joe Johnston",
+    "cast": [
+     "Robin Williams",
+     "Kirsten Dunst",
+     "David Alan Grier"
+    ],
+    "tmdbId": 8844,
+    "poster": null,
+    "gross": 262797249
+   }
+  ]
+ },
+ {
+  "year": 1996,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 105387,
+    "title": "Independence Day",
+    "director": "Roland Emmerich",
+    "cast": [
+     "Will Smith",
+     "Bill Pullman",
+     "Jeff Goldblum"
+    ],
+    "tmdbId": 602,
+    "poster": null,
+    "gross": 817400891
+   },
+   {
+    "id": 683663,
+    "title": "Twister",
+    "director": "Jan de Bont",
+    "cast": [
+     "Helen Hunt",
+     "Bill Paxton",
+     "Jami Gertz"
+    ],
+    "tmdbId": 664,
+    "poster": null,
+    "gross": 499230797
+   },
+   {
+    "id": 1741232,
+    "title": "Mission: Impossible",
+    "director": "Brian De Palma",
+    "cast": [
+     "Tom Cruise",
+     "Jon Voight",
+     "Henry Czerny"
+    ],
+    "tmdbId": 954,
+    "poster": null,
+    "gross": 457696359
+   },
+   {
+    "id": 216720,
+    "title": "The Rock",
+    "director": "Michael Bay",
+    "cast": [
+     "Sean Connery",
+     "Nicolas Cage",
+     "Ed Harris"
+    ],
+    "tmdbId": 9802,
+    "poster": null,
+    "gross": 335062621
+   },
+   {
+    "id": 213787,
+    "title": "The Hunchback of Notre Dame",
+    "director": "Gary Trousdale & Kirk Wise",
+    "cast": [
+     "Tom Hulce",
+     "Demi Moore",
+     "Tony Jay"
+    ],
+    "tmdbId": 10545,
+    "poster": null,
+    "gross": 325338851
+   },
+   {
+    "id": 8594,
+    "title": "101 Dalmatians",
+    "director": "Stephen Herek",
+    "cast": [
+     "Glenn Close",
+     "Jeff Daniels",
+     "Joely Richardson"
+    ],
+    "tmdbId": 11674,
+    "poster": null,
+    "gross": 320689294
+   },
+   {
+    "id": 752362,
+    "title": "Ransom",
+    "director": "Ron Howard",
+    "cast": [
+     "Mel Gibson",
+     "Rene Russo",
+     "Gary Sinise"
+    ],
+    "tmdbId": 3595,
+    "poster": null,
+    "gross": 309492681
+   },
+   {
+    "id": 936576,
+    "title": "The Nutty Professor",
+    "director": "Tom Shadyac",
+    "cast": [
+     "Eddie Murphy",
+     "Jada Pinkett",
+     "James Coburn"
+    ],
+    "tmdbId": 9327,
+    "poster": null,
+    "gross": 273961019
+   },
+   {
+    "id": 329131,
+    "title": "Jerry Maguire",
+    "director": "Cameron Crowe",
+    "cast": [
+     "Tom Cruise",
+     "Cuba Gooding Jr.",
+     "Renée Zellweger"
+    ],
+    "tmdbId": 9390,
+    "poster": null,
+    "gross": 273552592
+   },
+   {
+    "id": 207659,
+    "title": "Space Jam",
+    "director": "Joe Pytka",
+    "cast": [
+     "Michael Jordan",
+     "Billy West",
+     "Wayne Knight"
+    ],
+    "tmdbId": 2300,
+    "poster": null,
+    "gross": 250180384
+   }
+  ]
+ },
+ {
+  "year": 1997,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 44578,
+    "title": "Titanic",
+    "director": "James Cameron",
+    "cast": [
+     "Leonardo DiCaprio",
+     "Kate Winslet",
+     "Billy Zane"
+    ],
+    "tmdbId": 597,
+    "poster": null,
+    "gross": 1843201268
+   },
+   {
+    "id": 200873,
+    "title": "The Lost World: Jurassic Park",
+    "director": "Steven Spielberg",
+    "cast": [
+     "Jeff Goldblum",
+     "Julianne Moore",
+     "Pete Postlethwaite"
+    ],
+    "tmdbId": 330,
+    "poster": null,
+    "gross": 618638999
+   },
+   {
+    "id": 51416,
+    "title": "Men in Black",
+    "director": "Barry Sonnenfeld",
+    "cast": [
+     "Tommy Lee Jones",
+     "Will Smith",
+     "Linda Fiorentino"
+    ],
+    "tmdbId": 607,
+    "poster": null,
+    "gross": 589390539
+   },
+   {
+    "id": 207916,
+    "title": "Tomorrow Never Dies",
+    "director": "Roger Spottiswoode",
+    "cast": [
+     "Pierce Brosnan",
+     "Jonathan Pryce",
+     "Michelle Yeoh"
+    ],
+    "tmdbId": 714,
+    "poster": null,
+    "gross": 333011068
+   },
+   {
+    "id": 407184,
+    "title": "Air Force One",
+    "director": "Wolfgang Petersen",
+    "cast": [
+     "Harrison Ford",
+     "Gary Oldman",
+     "Wendy Crewson"
+    ],
+    "tmdbId": 9772,
+    "poster": null,
+    "gross": 315156409
+   },
+   {
+    "id": 221594,
+    "title": "As Good as It Gets",
+    "director": "James L. Brooks",
+    "cast": [
+     "Jack Nicholson",
+     "Helen Hunt",
+     "Greg Kinnear"
+    ],
+    "tmdbId": 2898,
+    "poster": null,
+    "gross": 314178011
+   },
+   {
+    "id": 48980,
+    "title": "Liar Liar",
+    "director": "Tom Shadyac",
+    "cast": [
+     "Jim Carrey",
+     "Maura Tierney",
+     "Cary Elwes"
+    ],
+    "tmdbId": 1624,
+    "poster": null,
+    "gross": 302710615
+   },
+   {
+    "id": 918380,
+    "title": "My Best Friend's Wedding",
+    "director": "P.J. Hogan",
+    "cast": [
+     "Julia Roberts",
+     "Dermot Mulroney",
+     "Cameron Diaz"
+    ],
+    "tmdbId": 8874,
+    "poster": null,
+    "gross": 299288605
+   },
+   {
+    "id": 106506,
+    "title": "The Fifth Element",
+    "director": "Luc Besson",
+    "cast": [
+     "Bruce Willis",
+     "Gary Oldman",
+     "Ian Holm"
+    ],
+    "tmdbId": 18,
+    "poster": null,
+    "gross": 263920180
+   },
+   {
+    "id": 775970,
+    "title": "The Full Monty",
+    "director": "Peter Cattaneo",
+    "cast": [
+     "Robert Carlyle",
+     "Tom Wilkinson",
+     "Mark Addy"
+    ],
+    "tmdbId": 9427,
+    "poster": null,
+    "gross": 257938649
+   }
+  ]
+ },
+ {
+  "year": 1998,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 208344,
+    "title": "Armageddon",
+    "director": "Michael Bay",
+    "cast": [
+     "Bruce Willis",
+     "Billy Bob Thornton",
+     "Liv Tyler"
+    ],
+    "tmdbId": 95,
+    "poster": null,
+    "gross": 553709788
+   },
+   {
+    "id": 165817,
+    "title": "Saving Private Ryan",
+    "director": "Steven Spielberg",
+    "cast": [
+     "Tom Hanks",
+     "Edward Burns",
+     "Matt Damon"
+    ],
+    "tmdbId": 857,
+    "poster": null,
+    "gross": 482352390
+   },
+   {
+    "id": 24075,
+    "title": "Godzilla",
+    "director": "Roland Emmerich",
+    "cast": [
+     "Matthew Broderick",
+     "Jean Reno",
+     "Maria Pitillo"
+    ],
+    "tmdbId": 929,
+    "poster": null,
+    "gross": 379014294
+   },
+   {
+    "id": 177374,
+    "title": "There's Something About Mary",
+    "director": "Peter Farrelly & Bobby Farrelly",
+    "cast": [
+     "Cameron Diaz",
+     "Matt Dillon",
+     "Ben Stiller"
+    ],
+    "tmdbId": 544,
+    "poster": null,
+    "gross": 369884651
+   },
+   {
+    "id": 216153,
+    "title": "A Bug's Life",
+    "director": "John Lasseter",
+    "cast": [
+     "Dave Foley",
+     "Kevin Spacey",
+     "Julia Louis-Dreyfus"
+    ],
+    "tmdbId": 9487,
+    "poster": null,
+    "gross": 363398565
+   },
+   {
+    "id": 49498,
+    "title": "Deep Impact",
+    "director": "Mimi Leder",
+    "cast": [
+     "Robert Duvall",
+     "Téa Leoni",
+     "Elijah Wood"
+    ],
+    "tmdbId": 8656,
+    "poster": null,
+    "gross": 349464664
+   },
+   {
+    "id": 537407,
+    "title": "Mulan",
+    "director": "Barry Cook & Tony Bancroft",
+    "cast": [
+     "Ming-Na Wen",
+     "Eddie Murphy",
+     "BD Wong"
+    ],
+    "tmdbId": 10674,
+    "poster": null,
+    "gross": 304320254
+   },
+   {
+    "id": 663014,
+    "title": "Dr. Dolittle",
+    "director": "Betty Thomas",
+    "cast": [
+     "Eddie Murphy",
+     "Ossie Davis",
+     "Oliver Platt"
+    ],
+    "tmdbId": 3050,
+    "poster": null,
+    "gross": 294456605
+   },
+   {
+    "id": 182944,
+    "title": "Shakespeare in Love",
+    "director": "John Madden",
+    "cast": [
+     "Gwyneth Paltrow",
+     "Joseph Fiennes",
+     "Geoffrey Rush"
+    ],
+    "tmdbId": 1934,
+    "poster": null,
+    "gross": 289317794
+   },
+   {
+    "id": 429397,
+    "title": "Lethal Weapon 4",
+    "director": "Richard Donner",
+    "cast": [
+     "Mel Gibson",
+     "Danny Glover",
+     "Joe Pesci"
+    ],
+    "tmdbId": 944,
+    "poster": null,
+    "gross": 285444603
+   }
+  ]
+ },
+ {
+  "year": 1999,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 165713,
+    "title": "Star Wars: Episode I – The Phantom Menace",
+    "director": "George Lucas",
+    "cast": [
+     "Liam Neeson",
+     "Ewan McGregor",
+     "Natalie Portman"
+    ],
+    "tmdbId": 1893,
+    "poster": null,
+    "gross": 924305084
+   },
+   {
+    "id": 183063,
+    "title": "The Sixth Sense",
+    "director": "M. Night Shyamalan",
+    "cast": [
+     "Bruce Willis",
+     "Toni Collette",
+     "Olivia Williams"
+    ],
+    "tmdbId": 745,
+    "poster": null,
+    "gross": 672806292
+   },
+   {
+    "id": 187266,
+    "title": "Toy Story 2",
+    "director": "John Lasseter",
+    "cast": [
+     "Tom Hanks",
+     "Tim Allen",
+     "Don Rickles"
+    ],
+    "tmdbId": 863,
+    "poster": null,
+    "gross": 487059677
+   },
+   {
+    "id": 83495,
+    "title": "The Matrix",
+    "director": "The Wachowskis",
+    "cast": [
+     "Keanu Reeves",
+     "Laurence Fishburne",
+     "Carrie-Anne Moss"
+    ],
+    "tmdbId": 603,
+    "poster": null,
+    "gross": 465974198
+   },
+   {
+    "id": 208696,
+    "title": "Tarzan",
+    "director": "Kevin Lima & Chris Buck",
+    "cast": [
+     "Tony Goldwyn",
+     "Minnie Driver",
+     "Glenn Close"
+    ],
+    "tmdbId": 37135,
+    "poster": null,
+    "gross": 448191819
+   },
+   {
+    "id": 202508,
+    "title": "The Mummy",
+    "director": "Stephen Sommers",
+    "cast": [
+     "Brendan Fraser",
+     "Rachel Weisz",
+     "John Hannah"
+    ],
+    "tmdbId": 564,
+    "poster": null,
+    "gross": 418138535
+   },
+   {
+    "id": 200672,
+    "title": "Notting Hill",
+    "director": "Roger Michell",
+    "cast": [
+     "Julia Roberts",
+     "Hugh Grant",
+     "Hugh Bonneville"
+    ],
+    "tmdbId": 509,
+    "poster": null,
+    "gross": 363889678
+   },
+   {
+    "id": 212145,
+    "title": "The World Is Not Enough",
+    "director": "Michael Apted",
+    "cast": [
+     "Pierce Brosnan",
+     "Sophie Marceau",
+     "Robert Carlyle"
+    ],
+    "tmdbId": 36643,
+    "poster": null,
+    "gross": 361832400
+   },
+   {
+    "id": 25139,
+    "title": "American Beauty",
+    "director": "Sam Mendes",
+    "cast": [
+     "Kevin Spacey",
+     "Annette Bening",
+     "Thora Birch"
+    ],
+    "tmdbId": 14,
+    "poster": null,
+    "gross": 356296601
+   },
+   {
+    "id": 487978,
+    "title": "Austin Powers: The Spy Who Shagged Me",
+    "director": "Jay Roach",
+    "cast": [
+     "Mike Myers",
+     "Heather Graham",
+     "Michael York"
+    ],
+    "tmdbId": 817,
+    "poster": null,
+    "gross": 312383487
+   }
+  ]
+ },
+ {
+  "year": 2000,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 505790,
+    "title": "Mission: Impossible 2",
+    "director": "John Woo",
+    "cast": [
+     "Tom Cruise",
+     "Dougray Scott",
+     "Thandiwe Newton"
+    ],
+    "tmdbId": 955,
+    "poster": null,
+    "gross": 546388108
+   },
+   {
+    "id": 128518,
+    "title": "Gladiator",
+    "director": "Ridley Scott",
+    "cast": [
+     "Russell Crowe",
+     "Joaquin Phoenix",
+     "Connie Nielsen"
+    ],
+    "tmdbId": 98,
+    "poster": null,
+    "gross": 465516248
+   },
+   {
+    "id": 213411,
+    "title": "Cast Away",
+    "director": "Robert Zemeckis",
+    "cast": [
+     "Tom Hanks",
+     "Helen Hunt",
+     "Nick Searcy"
+    ],
+    "tmdbId": 8358,
+    "poster": null,
+    "gross": 429632142
+   },
+   {
+    "id": 156394,
+    "title": "What Women Want",
+    "director": "Nancy Meyers",
+    "cast": [
+     "Mel Gibson",
+     "Helen Hunt",
+     "Marisa Tomei"
+    ],
+    "tmdbId": 3981,
+    "poster": null,
+    "gross": 374111707
+   },
+   {
+    "id": 476329,
+    "title": "Dinosaur",
+    "director": "Ralph Zondag & Eric Leighton",
+    "cast": [
+     "D. B. Sweeney",
+     "Alfre Woodard",
+     "Ossie Davis"
+    ],
+    "tmdbId": 10567,
+    "poster": null,
+    "gross": 349822765
+   },
+   {
+    "id": 131864,
+    "title": "How the Grinch Stole Christmas",
+    "director": "Ron Howard",
+    "cast": [
+     "Jim Carrey",
+     "Jeffrey Tambor",
+     "Christine Baranski"
+    ],
+    "tmdbId": 8871,
+    "poster": null,
+    "gross": 346524444
+   },
+   {
+    "id": 623724,
+    "title": "Meet the Parents",
+    "director": "Jay Roach",
+    "cast": [
+     "Robert De Niro",
+     "Ben Stiller",
+     "Blythe Danner"
+    ],
+    "tmdbId": 1597,
+    "poster": null,
+    "gross": 330444045
+   },
+   {
+    "id": 508349,
+    "title": "The Perfect Storm",
+    "director": "Wolfgang Petersen",
+    "cast": [
+     "George Clooney",
+     "Mark Wahlberg",
+     "Diane Lane"
+    ],
+    "tmdbId": 2133,
+    "poster": null,
+    "gross": 328711434
+   },
+   {
+    "id": 106182,
+    "title": "X-Men",
+    "director": "Bryan Singer",
+    "cast": [
+     "Patrick Stewart",
+     "Hugh Jackman",
+     "Ian McKellen"
+    ],
+    "tmdbId": 36657,
+    "poster": null,
+    "gross": 296339528
+   },
+   {
+    "id": 570481,
+    "title": "What Lies Beneath",
+    "director": "Robert Zemeckis",
+    "cast": [
+     "Harrison Ford",
+     "Michelle Pfeiffer",
+     "Diana Scarwid"
+    ],
+    "tmdbId": 2655,
+    "poster": null,
+    "gross": 291420351
+   }
+  ]
+ },
+ {
+  "year": 2001,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 102438,
+    "title": "Harry Potter and the Philosopher's Stone",
+    "director": "Chris Columbus",
+    "cast": [
+     "Daniel Radcliffe",
+     "Rupert Grint",
+     "Emma Watson"
+    ],
+    "tmdbId": 671,
+    "poster": null,
+    "gross": 974755371
+   },
+   {
+    "id": 127367,
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "director": "Peter Jackson",
+    "cast": [
+     "Elijah Wood",
+     "Ian McKellen",
+     "Liv Tyler"
+    ],
+    "tmdbId": 120,
+    "poster": null,
+    "gross": 883726270
+   },
+   {
+    "id": 187726,
+    "title": "Monsters, Inc.",
+    "director": "Pete Docter",
+    "cast": [
+     "John Goodman",
+     "Billy Crystal",
+     "Steve Buscemi"
+    ],
+    "tmdbId": 585,
+    "poster": null,
+    "gross": 528773250
+   },
+   {
+    "id": 483815,
+    "title": "Shrek",
+    "director": "Andrew Adamson & Vicky Jenson",
+    "cast": [
+     "Mike Myers",
+     "Eddie Murphy",
+     "Cameron Diaz"
+    ],
+    "tmdbId": 808,
+    "poster": null,
+    "gross": 484944448
+   },
+   {
+    "id": 205447,
+    "title": "Ocean's Eleven",
+    "director": "Steven Soderbergh",
+    "cast": [
+     "George Clooney",
+     "Matt Damon",
+     "Andy García"
+    ],
+    "tmdbId": 161,
+    "poster": null,
+    "gross": 450717150
+   },
+   {
+    "id": 194413,
+    "title": "Pearl Harbor",
+    "director": "Michael Bay",
+    "cast": [
+     "Ben Affleck",
+     "Josh Hartnett",
+     "Kate Beckinsale"
+    ],
+    "tmdbId": 676,
+    "poster": null,
+    "gross": 449220945
+   },
+   {
+    "id": 320461,
+    "title": "The Mummy Returns",
+    "director": "Stephen Sommers",
+    "cast": [
+     "Brendan Fraser",
+     "Rachel Weisz",
+     "John Hannah"
+    ],
+    "tmdbId": 1734,
+    "poster": null,
+    "gross": 433013274
+   },
+   {
+    "id": 1102220,
+    "title": "Jurassic Park III",
+    "director": "Joe Johnston",
+    "cast": [
+     "Sam Neill",
+     "William H. Macy",
+     "Téa Leoni"
+    ],
+    "tmdbId": 331,
+    "poster": null,
+    "gross": 368780809
+   },
+   {
+    "id": 469624,
+    "title": "Planet of the Apes",
+    "director": "Tim Burton",
+    "cast": [
+     "Mark Wahlberg",
+     "Tim Roth",
+     "Helena Bonham Carter"
+    ],
+    "tmdbId": 869,
+    "poster": null,
+    "gross": 362211740
+   },
+   {
+    "id": 722682,
+    "title": "Hannibal",
+    "director": "Ridley Scott",
+    "cast": [
+     "Anthony Hopkins",
+     "Julianne Moore",
+     "Gary Oldman"
+    ],
+    "tmdbId": 9740,
+    "poster": null,
+    "gross": 351692268
+   }
+  ]
+ },
+ {
+  "year": 2002,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 164963,
+    "title": "The Lord of the Rings: The Two Towers",
+    "director": "Peter Jackson",
+    "cast": [
+     "Elijah Wood",
+     "Ian McKellen",
+     "Liv Tyler"
+    ],
+    "tmdbId": 121,
+    "poster": null,
+    "gross": 936689735
+   },
+   {
+    "id": 102244,
+    "title": "Harry Potter and the Chamber of Secrets",
+    "director": "Chris Columbus",
+    "cast": [
+     "Daniel Radcliffe",
+     "Rupert Grint",
+     "Emma Watson"
+    ],
+    "tmdbId": 672,
+    "poster": null,
+    "gross": 878979634
+   },
+   {
+    "id": 484442,
+    "title": "Spider-Man",
+    "director": "Sam Raimi",
+    "cast": [
+     "Tobey Maguire",
+     "Willem Dafoe",
+     "Kirsten Dunst"
+    ],
+    "tmdbId": 557,
+    "poster": null,
+    "gross": 821708551
+   },
+   {
+    "id": 181069,
+    "title": "Star Wars: Episode II – Attack of the Clones",
+    "director": "George Lucas",
+    "cast": [
+     "Ewan McGregor",
+     "Natalie Portman",
+     "Hayden Christensen"
+    ],
+    "tmdbId": 1894,
+    "poster": null,
+    "gross": 645256452
+   },
+   {
+    "id": 156597,
+    "title": "Men in Black II",
+    "director": "Barry Sonnenfeld",
+    "cast": [
+     "Tommy Lee Jones",
+     "Will Smith",
+     "Lara Flynn Boyle"
+    ],
+    "tmdbId": 608,
+    "poster": null,
+    "gross": 441818803
+   },
+   {
+    "id": 30931,
+    "title": "Die Another Day",
+    "director": "Lee Tamahori",
+    "cast": [
+     "Pierce Brosnan",
+     "Halle Berry",
+     "Toby Stephens"
+    ],
+    "tmdbId": 36669,
+    "poster": null,
+    "gross": 431971116
+   },
+   {
+    "id": 22432,
+    "title": "Signs",
+    "director": "M. Night Shyamalan",
+    "cast": [
+     "Mel Gibson",
+     "Joaquin Phoenix"
+    ],
+    "tmdbId": 2675,
+    "poster": null,
+    "gross": 408247917
+   },
+   {
+    "id": 305250,
+    "title": "Ice Age",
+    "director": "Chris Wedge",
+    "cast": [
+     "Ray Romano",
+     "John Leguizamo",
+     "Denis Leary"
+    ],
+    "tmdbId": 425,
+    "poster": null,
+    "gross": 383257136
+   },
+   {
+    "id": 525415,
+    "title": "My Big Fat Greek Wedding",
+    "director": "Joel Zwick",
+    "cast": [
+     "Nia Vardalos",
+     "John Corbett",
+     "Lainie Kazan"
+    ],
+    "tmdbId": 8346,
+    "poster": null,
+    "gross": 368744044
+   },
+   {
+    "id": 244604,
+    "title": "Minority Report",
+    "director": "Steven Spielberg",
+    "cast": [
+     "Tom Cruise",
+     "Colin Farrell",
+     "Samantha Morton"
+    ],
+    "tmdbId": 180,
+    "poster": null,
+    "gross": 358372926
+   }
+  ]
+ },
+ {
+  "year": 2003,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 131074,
+    "title": "The Lord of the Rings: The Return of the King",
+    "director": "Peter Jackson",
+    "cast": [
+     "Elijah Wood",
+     "Ian McKellen",
+     "Liv Tyler"
+    ],
+    "tmdbId": 122,
+    "poster": null,
+    "gross": 1118887224
+   },
+   {
+    "id": 132863,
+    "title": "Finding Nemo",
+    "director": "Andrew Stanton",
+    "cast": [
+     "Albert Brooks",
+     "Ellen DeGeneres",
+     "Alexander Gould"
+    ],
+    "tmdbId": 12,
+    "poster": null,
+    "gross": 871014978
+   },
+   {
+    "id": 189600,
+    "title": "The Matrix Reloaded",
+    "director": "The Wachowskis",
+    "cast": [
+     "Keanu Reeves",
+     "Laurence Fishburne",
+     "Carrie-Anne Moss"
+    ],
+    "tmdbId": 604,
+    "poster": null,
+    "gross": 739412035
+   },
+   {
+    "id": 46717,
+    "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+    "director": "Gore Verbinski",
+    "cast": [
+     "Johnny Depp",
+     "Geoffrey Rush",
+     "Orlando Bloom"
+    ],
+    "tmdbId": 22,
+    "poster": null,
+    "gross": 654264015
+   },
+   {
+    "id": 207816,
+    "title": "Bruce Almighty",
+    "director": "Tom Shadyac",
+    "cast": [
+     "Jim Carrey",
+     "Morgan Freeman",
+     "Jennifer Aniston"
+    ],
+    "tmdbId": 310,
+    "poster": null,
+    "gross": 484592874
+   },
+   {
+    "id": 207130,
+    "title": "The Last Samurai",
+    "director": "Edward Zwick",
+    "cast": [
+     "Tom Cruise",
+     "Timothy Spall",
+     "Ken Watanabe"
+    ],
+    "tmdbId": 616,
+    "poster": null,
+    "gross": 454627263
+   },
+   {
+    "id": 29054009,
+    "title": "Terminator 3: Rise of the Machines",
+    "director": "Jonathan Mostow",
+    "cast": [
+     "Arnold Schwarzenegger",
+     "Nick Stahl",
+     "Claire Danes"
+    ],
+    "tmdbId": 296,
+    "poster": null,
+    "gross": 433371112
+   },
+   {
+    "id": 207536,
+    "title": "The Matrix Revolutions",
+    "director": "The Wachowskis",
+    "cast": [
+     "Keanu Reeves",
+     "Laurence Fishburne",
+     "Carrie-Anne Moss"
+    ],
+    "tmdbId": 605,
+    "poster": null,
+    "gross": 427343298
+   },
+   {
+    "id": 219776,
+    "title": "X2",
+    "director": "Bryan Singer",
+    "cast": [
+     "Patrick Stewart",
+     "Hugh Jackman",
+     "Ian McKellen"
+    ],
+    "tmdbId": 36658,
+    "poster": null,
+    "gross": 407711549
+   },
+   {
+    "id": 539269,
+    "title": "Bad Boys II",
+    "director": "Michael Bay",
+    "cast": [
+     "Martin Lawrence",
+     "Will Smith",
+     "Jordi Mollà"
+    ],
+    "tmdbId": 8961,
+    "poster": null,
+    "gross": 273339556
+   }
+  ]
+ },
+ {
+  "year": 2004,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 485983,
+    "title": "Shrek 2",
+    "director": "Andrew Adamson & Kelly Asbury & Conrad Vernon",
+    "cast": [
+     "Mike Myers",
+     "Eddie Murphy",
+     "Cameron Diaz"
+    ],
+    "tmdbId": 809,
+    "poster": null,
+    "gross": 929098316
+   },
+   {
+    "id": 102448,
+    "title": "Harry Potter and the Prisoner of Azkaban",
+    "director": "Alfonso Cuarón",
+    "cast": [
+     "Daniel Radcliffe",
+     "Rupert Grint",
+     "Emma Watson"
+    ],
+    "tmdbId": 673,
+    "poster": null,
+    "gross": 795634069
+   },
+   {
+    "id": 190145,
+    "title": "Spider-Man 2",
+    "director": "Sam Raimi",
+    "cast": [
+     "Tobey Maguire",
+     "Kirsten Dunst",
+     "James Franco"
+    ],
+    "tmdbId": 558,
+    "poster": null,
+    "gross": 783766341
+   },
+   {
+    "id": 213326,
+    "title": "The Incredibles",
+    "director": "Brad Bird",
+    "cast": [
+     "Craig T. Nelson",
+     "Holly Hunter",
+     "Sarah Vowell"
+    ],
+    "tmdbId": 9806,
+    "poster": null,
+    "gross": 631442092
+   },
+   {
+    "id": 51668,
+    "title": "The Passion of the Christ",
+    "director": "Mel Gibson",
+    "cast": [
+     "Jim Caviezel",
+     "Monica Bellucci",
+     "Maia Morgenstern"
+    ],
+    "tmdbId": 615,
+    "poster": null,
+    "gross": 611486736
+   },
+   {
+    "id": 14320,
+    "title": "The Day After Tomorrow",
+    "director": "Roland Emmerich",
+    "cast": [
+     "Dennis Quaid",
+     "Jake Gyllenhaal",
+     "Ian Holm"
+    ],
+    "tmdbId": 435,
+    "poster": null,
+    "gross": 552639571
+   },
+   {
+    "id": 740489,
+    "title": "Meet the Fockers",
+    "director": "Jay Roach",
+    "cast": [
+     "Robert De Niro",
+     "Ben Stiller",
+     "Blythe Danner"
+    ],
+    "tmdbId": 693,
+    "poster": null,
+    "gross": 522657936
+   },
+   {
+    "id": 186587,
+    "title": "Troy",
+    "director": "Wolfgang Petersen",
+    "cast": [
+     "Brad Pitt",
+     "Eric Bana",
+     "Orlando Bloom"
+    ],
+    "tmdbId": 652,
+    "poster": null,
+    "gross": 497409852
+   },
+   {
+    "id": 120367,
+    "title": "Shark Tale",
+    "director": "Vicky Jenson & Bibo Bergeron & Rob Letterman",
+    "cast": [
+     "Will Smith",
+     "Robert De Niro",
+     "Renée Zellweger"
+    ],
+    "tmdbId": 10555,
+    "poster": null,
+    "gross": 374583879
+   },
+   {
+    "id": 504053,
+    "title": "Ocean's Twelve",
+    "director": "Steven Soderbergh",
+    "cast": [
+     "George Clooney",
+     "Brad Pitt",
+     "Matt Damon"
+    ],
+    "tmdbId": 163,
+    "poster": null,
+    "gross": 362744280
+   }
+  ]
+ },
+ {
+  "year": 2005,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 102225,
+    "title": "Harry Potter and the Goblet of Fire",
+    "director": "Mike Newell",
+    "cast": [
+     "Daniel Radcliffe",
+     "Rupert Grint",
+     "Emma Watson"
+    ],
+    "tmdbId": 674,
+    "poster": null,
+    "gross": 895921036
+   },
+   {
+    "id": 42051,
+    "title": "Star Wars: Episode III – Revenge of the Sith",
+    "director": "George Lucas",
+    "cast": [
+     "Ewan McGregor",
+     "Natalie Portman",
+     "Hayden Christensen"
+    ],
+    "tmdbId": 1895,
+    "poster": null,
+    "gross": 849997605
+   },
+   {
+    "id": 485803,
+    "title": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+    "director": "Andrew Adamson",
+    "cast": [
+     "Georgie Henley",
+     "Skandar Keynes",
+     "William Moseley"
+    ],
+    "tmdbId": 411,
+    "poster": null,
+    "gross": 745013115
+   },
+   {
+    "id": 202028,
+    "title": "War of the Worlds",
+    "director": "Steven Spielberg",
+    "cast": [
+     "Tom Cruise",
+     "Dakota Fanning",
+     "Justin Chatwin"
+    ],
+    "tmdbId": 74,
+    "poster": null,
+    "gross": 603873119
+   },
+   {
+    "id": 160215,
+    "title": "King Kong",
+    "director": "Peter Jackson",
+    "cast": [
+     "Naomi Watts",
+     "Jack Black",
+     "Adrien Brody"
+    ],
+    "tmdbId": 254,
+    "poster": null,
+    "gross": 556906378
+   },
+   {
+    "id": 174555,
+    "title": "Madagascar",
+    "director": "Eric Darnell & Tom McGrath",
+    "cast": [
+     "Ben Stiller",
+     "Chris Rock",
+     "David Schwimmer"
+    ],
+    "tmdbId": 953,
+    "poster": null,
+    "gross": 542063846
+   },
+   {
+    "id": 191040,
+    "title": "Mr. & Mrs. Smith",
+    "director": "Doug Liman",
+    "cast": [
+     "Brad Pitt",
+     "Angelina Jolie",
+     "Adam Brody"
+    ],
+    "tmdbId": 787,
+    "poster": null,
+    "gross": 487287646
+   },
+   {
+    "id": 218235,
+    "title": "Charlie and the Chocolate Factory",
+    "director": "Tim Burton",
+    "cast": [
+     "Johnny Depp",
+     "Freddie Highmore",
+     "David Kelly"
+    ],
+    "tmdbId": 118,
+    "poster": null,
+    "gross": 474968763
+   },
+   {
+    "id": 166262,
+    "title": "Batman Begins",
+    "director": "Christopher Nolan",
+    "cast": [
+     "Christian Bale",
+     "Michael Caine",
+     "Liam Neeson"
+    ],
+    "tmdbId": 272,
+    "poster": null,
+    "gross": 373443774
+   },
+   {
+    "id": 943338,
+    "title": "Hitch",
+    "director": "Andy Tennant",
+    "cast": [
+     "Will Smith",
+     "Eva Mendes",
+     "Kevin James"
+    ],
+    "tmdbId": 8488,
+    "poster": null,
+    "gross": 371594210
+   }
+  ]
+ },
+ {
+  "year": 2006,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 161087,
+    "title": "Pirates of the Caribbean: Dead Man's Chest",
+    "director": "Gore Verbinski",
+    "cast": [
+     "Johnny Depp",
+     "Orlando Bloom",
+     "Keira Knightley"
+    ],
+    "tmdbId": 58,
+    "poster": null,
+    "gross": 1066179725
+   },
+   {
+    "id": 160560,
+    "title": "The Da Vinci Code",
+    "director": "Ron Howard",
+    "cast": [
+     "Tom Hanks",
+     "Audrey Tautou",
+     "Ian McKellen"
+    ],
+    "tmdbId": 591,
+    "poster": null,
+    "gross": 760006945
+   },
+   {
+    "id": 190910,
+    "title": "Ice Age: The Meltdown",
+    "director": "Carlos Saldanha",
+    "cast": [
+     "Ray Romano",
+     "John Leguizamo",
+     "Denis Leary"
+    ],
+    "tmdbId": 950,
+    "poster": null,
+    "gross": 660998756
+   },
+   {
+    "id": 151904,
+    "title": "Casino Royale",
+    "director": "Martin Campbell",
+    "cast": [
+     "Daniel Craig",
+     "Eva Green",
+     "Mads Mikkelsen"
+    ],
+    "tmdbId": 36557,
+    "poster": null,
+    "gross": 606099584
+   },
+   {
+    "id": 387601,
+    "title": "Night at the Museum",
+    "director": "Shawn Levy",
+    "cast": [
+     "Ben Stiller",
+     "Carla Gugino",
+     "Dick Van Dyke"
+    ],
+    "tmdbId": 1593,
+    "poster": null,
+    "gross": 574480841
+   },
+   {
+    "id": 182153,
+    "title": "Cars",
+    "director": "John Lasseter",
+    "cast": [
+     "Paul Newman",
+     "Owen Wilson",
+     "Bonnie Hunt"
+    ],
+    "tmdbId": 920,
+    "poster": null,
+    "gross": 461983149
+   },
+   {
+    "id": 221168,
+    "title": "X-Men: The Last Stand",
+    "director": "Brett Ratner",
+    "cast": [
+     "Hugh Jackman",
+     "Halle Berry",
+     "Ian McKellen"
+    ],
+    "tmdbId": 36668,
+    "poster": null,
+    "gross": 460435291
+   },
+   {
+    "id": 288173,
+    "title": "Mission: Impossible III",
+    "director": "J. J. Abrams",
+    "cast": [
+     "Tom Cruise",
+     "Philip Seymour Hoffman",
+     "Ving Rhames"
+    ],
+    "tmdbId": 956,
+    "poster": null,
+    "gross": 398479497
+   },
+   {
+    "id": 328695,
+    "title": "Superman Returns",
+    "director": "Bryan Singer",
+    "cast": [
+     "Brandon Routh",
+     "Kate Bosworth",
+     "James Marsden"
+    ],
+    "tmdbId": 1452,
+    "poster": null,
+    "gross": 391081192
+   },
+   {
+    "id": 126800,
+    "title": "Happy Feet",
+    "director": "George Miller",
+    "cast": [
+     "Elijah Wood",
+     "Robin Williams",
+     "Brittany Murphy"
+    ],
+    "tmdbId": 9836,
+    "poster": null,
+    "gross": 384335608
+   }
+  ]
+ },
+ {
+  "year": 2007,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 54274,
+    "title": "Pirates of the Caribbean: At World's End",
+    "director": "Gore Verbinski",
+    "cast": [
+     "Johnny Depp",
+     "Orlando Bloom",
+     "Keira Knightley"
+    ],
+    "tmdbId": 285,
+    "poster": null,
+    "gross": 960996492
+   },
+   {
+    "id": 102235,
+    "title": "Harry Potter and the Order of the Phoenix",
+    "director": "David Yates",
+    "cast": [
+     "Daniel Radcliffe",
+     "Rupert Grint",
+     "Emma Watson"
+    ],
+    "tmdbId": 675,
+    "poster": null,
+    "gross": 941676843
+   },
+   {
+    "id": 182212,
+    "title": "Spider-Man 3",
+    "director": "Sam Raimi",
+    "cast": [
+     "Tobey Maguire",
+     "Kirsten Dunst",
+     "James Franco"
+    ],
+    "tmdbId": 559,
+    "poster": null,
+    "gross": 895871626
+   },
+   {
+    "id": 486588,
+    "title": "Shrek the Third",
+    "director": "Chris Miller",
+    "cast": [
+     "Mike Myers",
+     "Eddie Murphy",
+     "Cameron Diaz"
+    ],
+    "tmdbId": 810,
+    "poster": null,
+    "gross": 813367380
+   },
+   {
+    "id": 171453,
+    "title": "Transformers",
+    "director": "Michael Bay",
+    "cast": [
+     "Shia LaBeouf",
+     "Tyrese Gibson",
+     "Josh Duhamel"
+    ],
+    "tmdbId": 1858,
+    "poster": null,
+    "gross": 709709780
+   },
+   {
+    "id": 170035,
+    "title": "Ratatouille",
+    "director": "Brad Bird",
+    "cast": [
+     "Patton Oswalt",
+     "Lou Romano",
+     "Ian Holm"
+    ],
+    "tmdbId": 2062,
+    "poster": null,
+    "gross": 623726085
+   },
+   {
+    "id": 212689,
+    "title": "I Am Legend",
+    "director": "Francis Lawrence",
+    "cast": [
+     "Will Smith",
+     "Alice Braga",
+     "Dash Mihok"
+    ],
+    "tmdbId": 6479,
+    "poster": null,
+    "gross": 585410052
+   },
+   {
+    "id": 182254,
+    "title": "The Simpsons Movie",
+    "director": "David Silverman",
+    "cast": [
+     "Dan Castellaneta",
+     "Julie Kavner",
+     "Nancy Cartwright"
+    ],
+    "tmdbId": 35,
+    "poster": null,
+    "gross": 536414270
+   },
+   {
+    "id": 388360,
+    "title": "National Treasure: Book of Secrets",
+    "director": "Jon Turteltaub",
+    "cast": [
+     "Nicolas Cage",
+     "Jon Voight",
+     "Harvey Keitel"
+    ],
+    "tmdbId": 6637,
+    "poster": null,
+    "gross": 459242249
+   },
+   {
+    "id": 131390,
+    "title": "300",
+    "director": "Zack Snyder",
+    "cast": [
+     "Gerard Butler",
+     "Lena Headey",
+     "David Wenham"
+    ],
+    "tmdbId": 1271,
+    "poster": null,
+    "gross": 456068181
+   }
+  ]
+ },
+ {
+  "year": 2008,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 163872,
+    "title": "The Dark Knight",
+    "director": "Christopher Nolan",
+    "cast": [
+     "Christian Bale",
+     "Michael Caine",
+     "Heath Ledger"
+    ],
+    "tmdbId": 155,
+    "poster": null,
+    "gross": 997000000
+   },
+   {
+    "id": 182373,
+    "title": "Indiana Jones and the Kingdom of the Crystal Skull",
+    "director": "Steven Spielberg",
+    "cast": [
+     "Harrison Ford",
+     "Cate Blanchett",
+     "Karen Allen"
+    ],
+    "tmdbId": 217,
+    "poster": null,
+    "gross": 786636033
+   },
+   {
+    "id": 129193,
+    "title": "Kung Fu Panda",
+    "director": "John Stevenson & Mark Osborne",
+    "cast": [
+     "Jack Black",
+     "Dustin Hoffman",
+     "Angelina Jolie"
+    ],
+    "tmdbId": 9502,
+    "poster": null,
+    "gross": 631744560
+   },
+   {
+    "id": 220376,
+    "title": "Hancock",
+    "director": "Peter Berg",
+    "cast": [
+     "Will Smith",
+     "Charlize Theron",
+     "Jason Bateman"
+    ],
+    "tmdbId": 8960,
+    "poster": null,
+    "gross": 629443428
+   },
+   {
+    "id": 188850,
+    "title": "Mamma Mia!",
+    "director": "Phyllida Lloyd",
+    "cast": [
+     "Meryl Streep",
+     "Pierce Brosnan",
+     "Colin Firth"
+    ],
+    "tmdbId": 11631,
+    "poster": null,
+    "gross": 609841637
+   },
+   {
+    "id": 188474,
+    "title": "Madagascar: Escape 2 Africa",
+    "director": "Eric Darnell & Tom McGrath",
+    "cast": [
+     "Ben Stiller",
+     "Chris Rock",
+     "David Schwimmer"
+    ],
+    "tmdbId": 10527,
+    "poster": null,
+    "gross": 603900354
+   },
+   {
+    "id": 181540,
+    "title": "Quantum of Solace",
+    "director": "Marc Forster",
+    "cast": [
+     "Daniel Craig",
+     "Olga Kurylenko",
+     "Mathieu Amalric"
+    ],
+    "tmdbId": 10764,
+    "poster": null,
+    "gross": 589580482
+   },
+   {
+    "id": 192724,
+    "title": "Iron Man",
+    "director": "Jon Favreau",
+    "cast": [
+     "Robert Downey Jr.",
+     "Terrence Howard",
+     "Jeff Bridges"
+    ],
+    "tmdbId": 1726,
+    "poster": null,
+    "gross": 585796247
+   },
+   {
+    "id": 104905,
+    "title": "WALL-E",
+    "director": "Andrew Stanton",
+    "cast": [
+     "Ben Burtt",
+     "Elissa Knight",
+     "Jeff Garlin"
+    ],
+    "tmdbId": 10681,
+    "poster": null,
+    "gross": 521311860
+   },
+   {
+    "id": 222023,
+    "title": "The Chronicles of Narnia: Prince Caspian",
+    "director": "Andrew Adamson",
+    "cast": [
+     "Ben Barnes",
+     "Georgie Henley",
+     "Skandar Keynes"
+    ],
+    "tmdbId": 2454,
+    "poster": null,
+    "gross": 419665568
+   }
+  ]
+ },
+ {
+  "year": 2009,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 24871,
+    "title": "Avatar",
+    "director": "James Cameron",
+    "cast": [
+     "Sam Worthington",
+     "Zoe Saldana",
+     "Stephen Lang"
+    ],
+    "tmdbId": 19995,
+    "poster": null,
+    "gross": 2743577587
+   },
+   {
+    "id": 161687,
+    "title": "Harry Potter and the Half-Blood Prince",
+    "director": "David Yates",
+    "cast": [
+     "Daniel Radcliffe",
+     "Rupert Grint",
+     "Emma Watson"
+    ],
+    "tmdbId": 767,
+    "poster": null,
+    "gross": 933959197
+   },
+   {
+    "id": 179503,
+    "title": "Ice Age: Dawn of the Dinosaurs",
+    "director": "Carlos Saldanha",
+    "cast": [
+     "Ray Romano",
+     "John Leguizamo",
+     "Denis Leary"
+    ],
+    "tmdbId": 8355,
+    "poster": null,
+    "gross": 886686817
+   },
+   {
+    "id": 191100,
+    "title": "Transformers: Revenge of the Fallen",
+    "director": "Michael Bay",
+    "cast": [
+     "Shia LaBeouf",
+     "Megan Fox",
+     "Josh Duhamel"
+    ],
+    "tmdbId": 8373,
+    "poster": null,
+    "gross": 836303693
+   },
+   {
+    "id": 184605,
+    "title": "2012",
+    "director": "Roland Emmerich",
+    "cast": [
+     "John Cusack",
+     "Chiwetel Ejiofor",
+     "Amanda Peet"
+    ],
+    "tmdbId": 14161,
+    "poster": null,
+    "gross": 769679473
+   },
+   {
+    "id": 174811,
+    "title": "Up",
+    "director": "Pete Docter",
+    "cast": [
+     "Ed Asner",
+     "Christopher Plummer",
+     "Jordan Nagai"
+    ],
+    "tmdbId": 14160,
+    "poster": null,
+    "gross": 735099082
+   },
+   {
+    "id": 116928,
+    "title": "The Twilight Saga: New Moon",
+    "director": "Chris Weitz",
+    "cast": [
+     "Kristen Stewart",
+     "Robert Pattinson",
+     "Taylor Lautner"
+    ],
+    "tmdbId": 18239,
+    "poster": null,
+    "gross": 709827462
+   },
+   {
+    "id": 200396,
+    "title": "Sherlock Holmes",
+    "director": "Guy Ritchie",
+    "cast": [
+     "Robert Downey Jr.",
+     "Jude Law",
+     "Rachel McAdams"
+    ],
+    "tmdbId": 10528,
+    "poster": null,
+    "gross": 524028679
+   },
+   {
+    "id": 192934,
+    "title": "Angels & Demons",
+    "director": "Ron Howard",
+    "cast": [
+     "Tom Hanks",
+     "Ewan McGregor",
+     "Ayelet Zurer"
+    ],
+    "tmdbId": 13448,
+    "poster": null,
+    "gross": 485930816
+   },
+   {
+    "id": 219315,
+    "title": "The Hangover",
+    "director": "Todd Phillips",
+    "cast": [
+     "Bradley Cooper",
+     "Ed Helms",
+     "Zach Galifianakis"
+    ],
+    "tmdbId": 18785,
+    "poster": null,
+    "gross": 469328079
+   }
+  ]
+ },
+ {
+  "year": 2010,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 187278,
+    "title": "Toy Story 3",
+    "director": "Lee Unkrich",
+    "cast": [
+     "Tom Hanks",
+     "Tim Allen",
+     "Joan Cusack"
+    ],
+    "tmdbId": 10193,
+    "poster": null,
+    "gross": 1066969703
+   },
+   {
+    "id": 174385,
+    "title": "Alice in Wonderland",
+    "director": "Tim Burton",
+    "cast": [
+     "Johnny Depp",
+     "Anne Hathaway",
+     "Helena Bonham Carter"
+    ],
+    "tmdbId": 12155,
+    "poster": null,
+    "gross": 1025467110
+   },
+   {
+    "id": 161678,
+    "title": "Harry Potter and the Deathly Hallows – Part 1",
+    "director": "David Yates",
+    "cast": [
+     "Daniel Radcliffe",
+     "Rupert Grint",
+     "Emma Watson"
+    ],
+    "tmdbId": 12444,
+    "poster": null,
+    "gross": 960897696
+   },
+   {
+    "id": 25188,
+    "title": "Inception",
+    "director": "Christopher Nolan",
+    "cast": [
+     "Leonardo DiCaprio",
+     "Ken Watanabe",
+     "Joseph Gordon-Levitt"
+    ],
+    "tmdbId": 27205,
+    "poster": null,
+    "gross": 828258695
+   },
+   {
+    "id": 208131,
+    "title": "Shrek Forever After",
+    "director": "Mike Mitchell",
+    "cast": [
+     "Mike Myers",
+     "Eddie Murphy",
+     "Cameron Diaz"
+    ],
+    "tmdbId": 10192,
+    "poster": null,
+    "gross": 752600867
+   },
+   {
+    "id": 217010,
+    "title": "The Twilight Saga: Eclipse",
+    "director": "David Slade",
+    "cast": [
+     "Kristen Stewart",
+     "Robert Pattinson",
+     "Taylor Lautner"
+    ],
+    "tmdbId": 24021,
+    "poster": null,
+    "gross": 698491347
+   },
+   {
+    "id": 205028,
+    "title": "Iron Man 2",
+    "director": "Jon Favreau",
+    "cast": [
+     "Robert Downey Jr.",
+     "Gwyneth Paltrow",
+     "Don Cheadle"
+    ],
+    "tmdbId": 10138,
+    "poster": null,
+    "gross": 623933331
+   },
+   {
+    "id": 188439,
+    "title": "Tangled",
+    "director": "Nathan Greno & Byron Howard",
+    "cast": [
+     "Mandy Moore",
+     "Zachary Levi",
+     "Donna Murphy"
+    ],
+    "tmdbId": 38757,
+    "poster": null,
+    "gross": 592461732
+   },
+   {
+    "id": 4447,
+    "title": "Despicable Me",
+    "director": "Chris Renaud & Pierre Coffin",
+    "cast": [
+     "Steve Carell",
+     "Jason Segel",
+     "Russell Brand"
+    ],
+    "tmdbId": 20352,
+    "poster": null,
+    "gross": 543113985
+   },
+   {
+    "id": 373096,
+    "title": "How to Train Your Dragon",
+    "director": "Chris Sanders & Dean DeBlois",
+    "cast": [
+     "Jay Baruchel",
+     "America Ferrera",
+     "Gerard Butler"
+    ],
+    "tmdbId": 10191,
+    "poster": null,
+    "gross": 494878759
+   }
+  ]
+ },
+ {
+  "year": 2011,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 232009,
+    "title": "Harry Potter and the Deathly Hallows – Part 2",
+    "director": "David Yates",
+    "cast": [
+     "Daniel Radcliffe",
+     "Rupert Grint",
+     "Emma Watson"
+    ],
+    "tmdbId": 12445,
+    "poster": null,
+    "gross": 1341511219
+   },
+   {
+    "id": 232774,
+    "title": "Transformers: Dark of the Moon",
+    "director": "Michael Bay",
+    "cast": [
+     "Shia LaBeouf",
+     "Josh Duhamel",
+     "John Turturro"
+    ],
+    "tmdbId": 38356,
+    "poster": null,
+    "gross": 1123794079
+   },
+   {
+    "id": 183555,
+    "title": "Pirates of the Caribbean: On Stranger Tides",
+    "director": "Rob Marshall",
+    "cast": [
+     "Johnny Depp",
+     "Penélope Cruz",
+     "Ian McShane"
+    ],
+    "tmdbId": 1865,
+    "poster": null,
+    "gross": 1045713802
+   },
+   {
+    "id": 60506,
+    "title": "The Twilight Saga: Breaking Dawn – Part 1",
+    "director": "Bill Condon",
+    "cast": [
+     "Kristen Stewart",
+     "Robert Pattinson",
+     "Taylor Lautner"
+    ],
+    "tmdbId": 50619,
+    "poster": null,
+    "gross": 712205856
+   },
+   {
+    "id": 628154,
+    "title": "Mission: Impossible – Ghost Protocol",
+    "director": "Brad Bird",
+    "cast": [
+     "Tom Cruise",
+     "Jeremy Renner",
+     "Simon Pegg"
+    ],
+    "tmdbId": 56292,
+    "poster": null,
+    "gross": 694713380
+   },
+   {
+    "id": 487447,
+    "title": "Kung Fu Panda 2",
+    "director": "Jennifer Yuh Nelson",
+    "cast": [
+     "Jack Black",
+     "Angelina Jolie",
+     "Dustin Hoffman"
+    ],
+    "tmdbId": 49444,
+    "poster": null,
+    "gross": 665692281
+   },
+   {
+    "id": 401976,
+    "title": "Fast Five",
+    "director": "Justin Lin",
+    "cast": [
+     "Vin Diesel",
+     "Paul Walker",
+     "Jordana Brewster"
+    ],
+    "tmdbId": 51497,
+    "poster": null,
+    "gross": 626137675
+   },
+   {
+    "id": 274748,
+    "title": "The Hangover Part II",
+    "director": "Todd Phillips",
+    "cast": [
+     "Bradley Cooper",
+     "Ed Helms",
+     "Zach Galifianakis"
+    ],
+    "tmdbId": 45243,
+    "poster": null,
+    "gross": 586764305
+   },
+   {
+    "id": 454398,
+    "title": "The Smurfs",
+    "director": "Raja Gosnell",
+    "cast": [
+     "Neil Patrick Harris",
+     "Jayma Mays",
+     "Sofía Vergara"
+    ],
+    "tmdbId": 41513,
+    "poster": null,
+    "gross": 563749323
+   },
+   {
+    "id": 192212,
+    "title": "Cars 2",
+    "director": "John Lasseter",
+    "cast": [
+     "Owen Wilson",
+     "Larry the Cable Guy",
+     "Michael Caine"
+    ],
+    "tmdbId": 49013,
+    "poster": null,
+    "gross": 559852396
+   }
+  ]
+ },
+ {
+  "year": 2012,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 182218,
+    "title": "The Avengers",
+    "director": "Joss Whedon",
+    "cast": [
+     "Robert Downey Jr.",
+     "Chris Evans",
+     "Mark Ruffalo"
+    ],
+    "tmdbId": 24428,
+    "poster": null,
+    "gross": 1518812988
+   },
+   {
+    "id": 4941,
+    "title": "Skyfall",
+    "director": "Sam Mendes",
+    "cast": [
+     "Daniel Craig",
+     "Javier Bardem",
+     "Ralph Fiennes"
+    ],
+    "tmdbId": 37724,
+    "poster": null,
+    "gross": 1108561013
+   },
+   {
+    "id": 189330,
+    "title": "The Dark Knight Rises",
+    "director": "Christopher Nolan",
+    "cast": [
+     "Christian Bale",
+     "Michael Caine",
+     "Gary Oldman"
+    ],
+    "tmdbId": 49026,
+    "poster": null,
+    "gross": 1081041287
+   },
+   {
+    "id": 80379,
+    "title": "The Hobbit: An Unexpected Journey",
+    "director": "Peter Jackson",
+    "cast": [
+     "Ian McKellen",
+     "Martin Freeman",
+     "Richard Armitage"
+    ],
+    "tmdbId": 49051,
+    "poster": null,
+    "gross": 1017003568
+   },
+   {
+    "id": 35951,
+    "title": "Ice Age: Continental Drift",
+    "director": "Steve Martino & Michael Thurmeier",
+    "cast": [
+     "Ray Romano",
+     "John Leguizamo",
+     "Denis Leary"
+    ],
+    "tmdbId": 57800,
+    "poster": null,
+    "gross": 877244782
+   },
+   {
+    "id": 60487,
+    "title": "The Twilight Saga: Breaking Dawn – Part 2",
+    "director": "Bill Condon",
+    "cast": [
+     "Kristen Stewart",
+     "Robert Pattinson",
+     "Taylor Lautner"
+    ],
+    "tmdbId": 50620,
+    "poster": null,
+    "gross": 829746820
+   },
+   {
+    "id": 229808,
+    "title": "The Amazing Spider-Man",
+    "director": "Marc Webb",
+    "cast": [
+     "Andrew Garfield",
+     "Emma Stone",
+     "Rhys Ifans"
+    ],
+    "tmdbId": 1930,
+    "poster": null,
+    "gross": 757930663
+   },
+   {
+    "id": 244247,
+    "title": "Madagascar 3: Europe's Most Wanted",
+    "director": "Eric Darnell & Conrad Vernon & Tom McGrath",
+    "cast": [
+     "Ben Stiller",
+     "Chris Rock",
+     "David Schwimmer"
+    ],
+    "tmdbId": 80321,
+    "poster": null,
+    "gross": 746921274
+   },
+   {
+    "id": 212965,
+    "title": "The Hunger Games",
+    "director": "Gary Ross",
+    "cast": [
+     "Jennifer Lawrence",
+     "Josh Hutcherson",
+     "Liam Hemsworth"
+    ],
+    "tmdbId": 70160,
+    "poster": null,
+    "gross": 694394724
+   },
+   {
+    "id": 327713,
+    "title": "Men in Black 3",
+    "director": "Barry Sonnenfeld",
+    "cast": [
+     "Will Smith",
+     "Tommy Lee Jones",
+     "Josh Brolin"
+    ],
+    "tmdbId": 41154,
+    "poster": null,
+    "gross": 654213485
+   }
+  ]
+ },
+ {
+  "year": 2013,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 246283,
+    "title": "Frozen",
+    "director": "Chris Buck & Jennifer Lee",
+    "cast": [
+     "Kristen Bell",
+     "Idina Menzel",
+     "Jonathan Groff"
+    ],
+    "tmdbId": 109445,
+    "poster": null,
+    "gross": 1280802282
+   },
+   {
+    "id": 209538,
+    "title": "Iron Man 3",
+    "director": "Shane Black",
+    "cast": [
+     "Robert Downey Jr.",
+     "Gwyneth Paltrow",
+     "Don Cheadle"
+    ],
+    "tmdbId": 68721,
+    "poster": null,
+    "gross": 1214811252
+   },
+   {
+    "id": 637212,
+    "title": "Despicable Me 2",
+    "director": "Chris Renaud & Pierre Coffin",
+    "cast": [
+     "Steve Carell",
+     "Kristen Wiig",
+     "Benjamin Bratt"
+    ],
+    "tmdbId": 93456,
+    "poster": null,
+    "gross": 970766005
+   },
+   {
+    "id": 719915,
+    "title": "The Hobbit: The Desolation of Smaug",
+    "director": "Peter Jackson",
+    "cast": [
+     "Ian McKellen",
+     "Martin Freeman",
+     "Richard Armitage"
+    ],
+    "tmdbId": 57158,
+    "poster": null,
+    "gross": 958366855
+   },
+   {
+    "id": 574583,
+    "title": "The Hunger Games: Catching Fire",
+    "director": "Francis Lawrence",
+    "cast": [
+     "Jennifer Lawrence",
+     "Josh Hutcherson",
+     "Liam Hemsworth"
+    ],
+    "tmdbId": 101299,
+    "poster": null,
+    "gross": 865011746
+   },
+   {
+    "id": 5516100,
+    "title": "Fast & Furious 6",
+    "director": "Justin Lin",
+    "cast": [
+     "Vin Diesel",
+     "Paul Walker",
+     "Dwayne Johnson"
+    ],
+    "tmdbId": 82992,
+    "poster": null,
+    "gross": 788679850
+   },
+   {
+    "id": 641362,
+    "title": "Monsters University",
+    "director": "Dan Scanlon",
+    "cast": [
+     "Billy Crystal",
+     "John Goodman",
+     "Steve Buscemi"
+    ],
+    "tmdbId": 62211,
+    "poster": null,
+    "gross": 743559607
+   },
+   {
+    "id": 2579784,
+    "title": "Gravity",
+    "director": "Alfonso Cuarón",
+    "cast": [
+     "Sandra Bullock",
+     "George Clooney"
+    ],
+    "tmdbId": 49047,
+    "poster": null,
+    "gross": 723192705
+   },
+   {
+    "id": 622769,
+    "title": "Man of Steel",
+    "director": "Zack Snyder",
+    "cast": [
+     "Henry Cavill",
+     "Amy Adams",
+     "Michael Shannon"
+    ],
+    "tmdbId": 49521,
+    "poster": null,
+    "gross": 670145518
+   },
+   {
+    "id": 1201853,
+    "title": "Thor: The Dark World",
+    "director": "Alan Taylor",
+    "cast": [
+     "Chris Hemsworth",
+     "Natalie Portman",
+     "Tom Hiddleston"
+    ],
+    "tmdbId": 76338,
+    "poster": null,
+    "gross": 644783140
+   }
+  ]
+ },
+ {
+  "year": 2014,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 6151665,
+    "title": "Transformers: Age of Extinction",
+    "director": "Michael Bay",
+    "cast": [
+     "Mark Wahlberg",
+     "Stanley Tucci"
+    ],
+    "tmdbId": 91314,
+    "poster": null,
+    "gross": 1104054072
+   },
+   {
+    "id": 919649,
+    "title": "The Hobbit: The Battle of the Five Armies",
+    "director": "Peter Jackson",
+    "cast": [
+     "Ian McKellen",
+     "Martin Freeman",
+     "Richard Armitage"
+    ],
+    "tmdbId": 122917,
+    "poster": null,
+    "gross": 962201338
+   },
+   {
+    "id": 5887360,
+    "title": "Guardians of the Galaxy",
+    "director": "James Gunn",
+    "cast": [
+     "Chris Pratt",
+     "Zoe Saldaña",
+     "Dave Bautista"
+    ],
+    "tmdbId": 118340,
+    "poster": null,
+    "gross": 772776600
+   },
+   {
+    "id": 172271,
+    "title": "Maleficent",
+    "director": "Robert Stromberg",
+    "cast": [
+     "Angelina Jolie",
+     "Sharlto Copley",
+     "Elle Fanning"
+    ],
+    "tmdbId": 102651,
+    "poster": null,
+    "gross": 758410378
+   },
+   {
+    "id": 4142083,
+    "title": "The Hunger Games: Mockingjay – Part 1",
+    "director": "Francis Lawrence",
+    "cast": [
+     "Jennifer Lawrence",
+     "Josh Hutcherson",
+     "Liam Hemsworth"
+    ],
+    "tmdbId": 131631,
+    "poster": null,
+    "gross": 755356711
+   },
+   {
+    "id": 4985891,
+    "title": "X-Men: Days of Future Past",
+    "director": "Bryan Singer",
+    "cast": [
+     "Hugh Jackman",
+     "James McAvoy",
+     "Michael Fassbender"
+    ],
+    "tmdbId": 127585,
+    "poster": null,
+    "gross": 746045700
+   },
+   {
+    "id": 1765358,
+    "title": "Captain America: The Winter Soldier",
+    "director": "Anthony Russo & Joe Russo",
+    "cast": [
+     "Chris Evans",
+     "Scarlett Johansson",
+     "Sebastian Stan"
+    ],
+    "tmdbId": 100402,
+    "poster": null,
+    "gross": 714421503
+   },
+   {
+    "id": 11220194,
+    "title": "Dawn of the Planet of the Apes",
+    "director": "Matt Reeves",
+    "cast": [
+     "Andy Serkis",
+     "Jason Clarke",
+     "Gary Oldman"
+    ],
+    "tmdbId": 119450,
+    "poster": null,
+    "gross": 710644566
+   },
+   {
+    "id": 4254026,
+    "title": "The Amazing Spider-Man 2",
+    "director": "Marc Webb",
+    "cast": [
+     "Andrew Garfield",
+     "Emma Stone",
+     "Jamie Foxx"
+    ],
+    "tmdbId": 102382,
+    "poster": null,
+    "gross": 708982323
+   },
+   {
+    "id": 13417189,
+    "title": "Interstellar",
+    "director": "Christopher Nolan",
+    "cast": [
+     "Matthew McConaughey",
+     "Anne Hathaway",
+     "Jessica Chastain"
+    ],
+    "tmdbId": 157336,
+    "poster": null,
+    "gross": 677896797
+   }
+  ]
+ },
+ {
+  "year": 2015,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 6074,
+    "title": "Star Wars: The Force Awakens",
+    "director": "J. J. Abrams",
+    "cast": [
+     "Harrison Ford",
+     "Mark Hamill",
+     "Carrie Fisher"
+    ],
+    "tmdbId": 140607,
+    "poster": null,
+    "gross": 2068223624
+   },
+   {
+    "id": 3512046,
+    "title": "Jurassic World",
+    "director": "Colin Trevorrow",
+    "cast": [
+     "Chris Pratt",
+     "Bryce Dallas Howard",
+     "Vincent D'Onofrio"
+    ],
+    "tmdbId": 135397,
+    "poster": null,
+    "gross": 1671537444
+   },
+   {
+    "id": 14650496,
+    "title": "Furious 7",
+    "director": "James Wan",
+    "cast": [
+     "Vin Diesel",
+     "Paul Walker",
+     "Dwayne Johnson"
+    ],
+    "tmdbId": 168259,
+    "poster": null,
+    "gross": 1515341399
+   },
+   {
+    "id": 14171368,
+    "title": "Avengers: Age of Ultron",
+    "director": "Joss Whedon",
+    "cast": [
+     "Robert Downey Jr.",
+     "Chris Hemsworth",
+     "Mark Ruffalo"
+    ],
+    "tmdbId": 99861,
+    "poster": null,
+    "gross": 1402809540
+   },
+   {
+    "id": 13619743,
+    "title": "Minions",
+    "director": "Pierre Coffin & Kyle Balda",
+    "cast": [
+     "Sandra Bullock",
+     "Jon Hamm",
+     "Michael Keaton"
+    ],
+    "tmdbId": 211672,
+    "poster": null,
+    "gross": 1159398397
+   },
+   {
+    "id": 18602670,
+    "title": "Spectre",
+    "director": "Sam Mendes",
+    "cast": [
+     "Daniel Craig",
+     "Christoph Waltz",
+     "Léa Seydoux"
+    ],
+    "tmdbId": 206647,
+    "poster": null,
+    "gross": 880674609
+   },
+   {
+    "id": 6144664,
+    "title": "Inside Out",
+    "director": "Pete Docter",
+    "cast": [
+     "Amy Poehler",
+     "Phyllis Smith",
+     "Lewis Black"
+    ],
+    "tmdbId": 150540,
+    "poster": null,
+    "gross": 858811174
+   },
+   {
+    "id": 17548046,
+    "title": "Mission: Impossible – Rogue Nation",
+    "director": "Christopher McQuarrie",
+    "cast": [
+     "Tom Cruise",
+     "Jeremy Renner",
+     "Simon Pegg"
+    ],
+    "tmdbId": 177677,
+    "poster": null,
+    "gross": 682714267
+   },
+   {
+    "id": 10307713,
+    "title": "The Hunger Games: Mockingjay – Part 2",
+    "director": "Francis Lawrence",
+    "cast": [
+     "Jennifer Lawrence",
+     "Josh Hutcherson",
+     "Liam Hemsworth"
+    ],
+    "tmdbId": 131634,
+    "poster": null,
+    "gross": 653428261
+   },
+   {
+    "id": 18547944,
+    "title": "The Martian",
+    "director": "Ridley Scott",
+    "cast": [
+     "Matt Damon",
+     "Jessica Chastain",
+     "Kristen Wiig"
+    ],
+    "tmdbId": 286217,
+    "poster": null,
+    "gross": 630161890
+   }
+  ]
+ },
+ {
+  "year": 2016,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 18407657,
+    "title": "Captain America: Civil War",
+    "director": "Anthony Russo & Joe Russo",
+    "cast": [
+     "Chris Evans",
+     "Robert Downey Jr.",
+     "Scarlett Johansson"
+    ],
+    "tmdbId": 271110,
+    "poster": null,
+    "gross": 1153296293
+   },
+   {
+    "id": 19590955,
+    "title": "Rogue One: A Star Wars Story",
+    "director": "Gareth Edwards",
+    "cast": [
+     "Felicity Jones",
+     "Diego Luna",
+     "Ben Mendelsohn"
+    ],
+    "tmdbId": 330459,
+    "poster": null,
+    "gross": 1056057273
+   },
+   {
+    "id": 9321426,
+    "title": "Finding Dory",
+    "director": "Andrew Stanton",
+    "cast": [
+     "Ellen DeGeneres",
+     "Albert Brooks",
+     "Ed O'Neill"
+    ],
+    "tmdbId": 127380,
+    "poster": null,
+    "gross": 1029266989
+   },
+   {
+    "id": 15270647,
+    "title": "Zootopia",
+    "director": "Byron Howard & Rich Moore",
+    "cast": [
+     "Ginnifer Goodwin",
+     "Jason Bateman",
+     "Idris Elba"
+    ],
+    "tmdbId": 269149,
+    "poster": null,
+    "gross": 1023784195
+   },
+   {
+    "id": 16857406,
+    "title": "The Jungle Book",
+    "director": "Jon Favreau",
+    "cast": [
+     "Bill Murray",
+     "Ben Kingsley",
+     "Idris Elba"
+    ],
+    "tmdbId": 278927,
+    "poster": null,
+    "gross": 966550600
+   },
+   {
+    "id": 18844656,
+    "title": "The Secret Life of Pets",
+    "director": "Chris Renaud",
+    "cast": [
+     "Louis C.K.",
+     "Eric Stonestreet",
+     "Kevin Hart"
+    ],
+    "tmdbId": 328111,
+    "poster": null,
+    "gross": 875457937
+   },
+   {
+    "id": 14772351,
+    "title": "Batman v Superman: Dawn of Justice",
+    "director": "Zack Snyder",
+    "cast": [
+     "Ben Affleck",
+     "Henry Cavill",
+     "Amy Adams"
+    ],
+    "tmdbId": 209112,
+    "poster": null,
+    "gross": 874360194
+   },
+   {
+    "id": 18199330,
+    "title": "Fantastic Beasts and Where to Find Them",
+    "director": "David Yates",
+    "cast": [
+     "Eddie Redmayne",
+     "Katherine Waterston",
+     "Dan Fogler"
+    ],
+    "tmdbId": 259316,
+    "poster": null,
+    "gross": 814037575
+   },
+   {
+    "id": 19347291,
+    "title": "Deadpool",
+    "director": "Tim Miller",
+    "cast": [
+     "Ryan Reynolds",
+     "Morena Baccarin",
+     "Ed Skrein"
+    ],
+    "tmdbId": 293660,
+    "poster": null,
+    "gross": 782612155
+   },
+   {
+    "id": 18604504,
+    "title": "Suicide Squad",
+    "director": "David Ayer",
+    "cast": [
+     "Will Smith",
+     "Jared Leto",
+     "Margot Robbie"
+    ],
+    "tmdbId": 297761,
+    "poster": null,
+    "gross": 746846894
+   }
+  ]
+ },
+ {
+  "year": 2017,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 18486021,
+    "title": "Star Wars: The Last Jedi",
+    "director": "Rian Johnson",
+    "cast": [
+     "Mark Hamill",
+     "Carrie Fisher",
+     "Adam Driver"
+    ],
+    "tmdbId": 181808,
+    "poster": null,
+    "gross": 1332539889
+   },
+   {
+    "id": 19946102,
+    "title": "Beauty and the Beast",
+    "director": "Bill Condon",
+    "cast": [
+     "Emma Watson",
+     "Dan Stevens",
+     "Luke Evans"
+    ],
+    "tmdbId": 321612,
+    "poster": null,
+    "gross": 1263521126
+   },
+   {
+    "id": 19829521,
+    "title": "The Fate of the Furious",
+    "director": "F. Gary Gray",
+    "cast": [
+     "Vin Diesel",
+     "Dwayne Johnson",
+     "Jason Statham"
+    ],
+    "tmdbId": 337339,
+    "poster": null,
+    "gross": 1236005118
+   },
+   {
+    "id": 22997984,
+    "title": "Despicable Me 3",
+    "director": "Pierre Coffin & Kyle Balda",
+    "cast": [
+     "Steve Carell",
+     "Kristen Wiig",
+     "Trey Parker"
+    ],
+    "tmdbId": 324852,
+    "poster": null,
+    "gross": 1034799409
+   },
+   {
+    "id": 20762680,
+    "title": "Jumanji: Welcome to the Jungle",
+    "director": "Jake Kasdan",
+    "cast": [
+     "Dwayne Johnson",
+     "Jack Black",
+     "Kevin Hart"
+    ],
+    "tmdbId": 353486,
+    "poster": null,
+    "gross": 962077546
+   },
+   {
+    "id": 23010088,
+    "title": "Spider-Man: Homecoming",
+    "director": "Jon Watts",
+    "cast": [
+     "Tom Holland",
+     "Michael Keaton",
+     "Jon Favreau"
+    ],
+    "tmdbId": 315635,
+    "poster": null,
+    "gross": 880166924
+   },
+   {
+    "id": 27964540,
+    "title": "Wolf Warrior 2",
+    "director": "Wu Jing",
+    "cast": [
+     "Wu Jing",
+     "Celina Jade",
+     "Frank Grillo"
+    ],
+    "tmdbId": 452557,
+    "poster": null,
+    "gross": 870325439
+   },
+   {
+    "id": 20001199,
+    "title": "Guardians of the Galaxy Vol. 2",
+    "director": "James Gunn",
+    "cast": [
+     "Chris Pratt",
+     "Zoe Saldaña",
+     "Dave Bautista"
+    ],
+    "tmdbId": 283995,
+    "poster": null,
+    "gross": 869087963
+   },
+   {
+    "id": 22665878,
+    "title": "Thor: Ragnarok",
+    "director": "Taika Waititi",
+    "cast": [
+     "Chris Hemsworth",
+     "Tom Hiddleston",
+     "Cate Blanchett"
+    ],
+    "tmdbId": 284053,
+    "poster": null,
+    "gross": 853983911
+   },
+   {
+    "id": 20502242,
+    "title": "Wonder Woman",
+    "director": "Patty Jenkins",
+    "cast": [
+     "Gal Gadot",
+     "Chris Pine",
+     "Robin Wright"
+    ],
+    "tmdbId": 297762,
+    "poster": null,
+    "gross": 822303505
+   }
+  ]
+ },
+ {
+  "year": 2018,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 23780914,
+    "title": "Avengers: Infinity War",
+    "director": "Anthony Russo & Joe Russo",
+    "cast": [
+     "Robert Downey Jr.",
+     "Chris Hemsworth",
+     "Mark Ruffalo"
+    ],
+    "tmdbId": 299536,
+    "poster": null,
+    "gross": 2048359754
+   },
+   {
+    "id": 23780734,
+    "title": "Black Panther",
+    "director": "Ryan Coogler",
+    "cast": [
+     "Chadwick Boseman",
+     "Michael B. Jordan",
+     "Lupita Nyong'o"
+    ],
+    "tmdbId": 284054,
+    "poster": null,
+    "gross": 1347597973
+   },
+   {
+    "id": 21877685,
+    "title": "Jurassic World: Fallen Kingdom",
+    "director": "J. A. Bayona",
+    "cast": [
+     "Chris Pratt",
+     "Bryce Dallas Howard",
+     "Rafe Spall"
+    ],
+    "tmdbId": 351286,
+    "poster": null,
+    "gross": 1308467944
+   },
+   {
+    "id": 24832112,
+    "title": "Incredibles 2",
+    "director": "Brad Bird",
+    "cast": [
+     "Craig T. Nelson",
+     "Holly Hunter",
+     "Sarah Vowell"
+    ],
+    "tmdbId": 260513,
+    "poster": null,
+    "gross": 1242805359
+   },
+   {
+    "id": 22998395,
+    "title": "Aquaman",
+    "director": "James Wan",
+    "cast": [
+     "Jason Momoa",
+     "Amber Heard",
+     "Willem Dafoe"
+    ],
+    "tmdbId": 297802,
+    "poster": null,
+    "gross": 1148528393
+   },
+   {
+    "id": 27894574,
+    "title": "Bohemian Rhapsody",
+    "director": "Bryan Singer",
+    "cast": [
+     "Rami Malek",
+     "Lucy Boynton",
+     "Gwilym Lee"
+    ],
+    "tmdbId": 424694,
+    "poster": null,
+    "gross": 911027169
+   },
+   {
+    "id": 23006268,
+    "title": "Venom",
+    "director": "Ruben Fleischer",
+    "cast": [
+     "Tom Hardy",
+     "Michelle Williams",
+     "Riz Ahmed"
+    ],
+    "tmdbId": 335983,
+    "poster": null,
+    "gross": 856085151
+   },
+   {
+    "id": 29261993,
+    "title": "Mission: Impossible – Fallout",
+    "director": "Christopher McQuarrie",
+    "cast": [
+     "Tom Cruise",
+     "Henry Cavill",
+     "Ving Rhames"
+    ],
+    "tmdbId": 353081,
+    "poster": null,
+    "gross": 791115104
+   },
+   {
+    "id": 25431158,
+    "title": "Deadpool 2",
+    "director": "David Leitch",
+    "cast": [
+     "Ryan Reynolds",
+     "Josh Brolin",
+     "Morena Baccarin"
+    ],
+    "tmdbId": 383498,
+    "poster": null,
+    "gross": 785896609
+   },
+   {
+    "id": 18199331,
+    "title": "Fantastic Beasts: The Crimes of Grindelwald",
+    "director": "David Yates",
+    "cast": [
+     "Eddie Redmayne",
+     "Katherine Waterston",
+     "Dan Fogler"
+    ],
+    "tmdbId": 338952,
+    "poster": null,
+    "gross": 654855901
+   }
+  ]
+ },
+ {
+  "year": 2019,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 23781155,
+    "title": "Avengers: Endgame",
+    "director": "Anthony Russo & Joe Russo",
+    "cast": [
+     "Robert Downey Jr.",
+     "Chris Evans",
+     "Mark Ruffalo"
+    ],
+    "tmdbId": 299534,
+    "poster": null,
+    "gross": 2799439100
+   },
+   {
+    "id": 27044293,
+    "title": "The Lion King",
+    "director": "Jon Favreau",
+    "cast": [
+     "Donald Glover",
+     "Seth Rogen",
+     "Chiwetel Ejiofor"
+    ],
+    "tmdbId": 420818,
+    "poster": null,
+    "gross": 1656943394
+   },
+   {
+    "id": 24733929,
+    "title": "Frozen 2",
+    "director": "Chris Buck & Jennifer Lee",
+    "cast": [
+     "Idina Menzel",
+     "Kristen Bell",
+     "Josh Gad"
+    ],
+    "tmdbId": 330457,
+    "poster": null,
+    "gross": 1450026933
+   },
+   {
+    "id": 27985819,
+    "title": "Spider-Man: Far From Home",
+    "director": "Jon Watts",
+    "cast": [
+     "Tom Holland",
+     "Samuel L. Jackson",
+     "Zendaya"
+    ],
+    "tmdbId": 429617,
+    "poster": null,
+    "gross": 1131927996
+   },
+   {
+    "id": 23781129,
+    "title": "Captain Marvel",
+    "director": "Anna Boden & Ryan Fleck",
+    "cast": [
+     "Brie Larson",
+     "Samuel L. Jackson",
+     "Ben Mendelsohn"
+    ],
+    "tmdbId": 299537,
+    "poster": null,
+    "gross": 1128274794
+   },
+   {
+    "id": 42759035,
+    "title": "Joker",
+    "director": "Todd Phillips",
+    "cast": [
+     "Joaquin Phoenix",
+     "Robert De Niro",
+     "Zazie Beetz"
+    ],
+    "tmdbId": 475557,
+    "poster": null,
+    "gross": 1078751311
+   },
+   {
+    "id": 20977110,
+    "title": "Star Wars: The Rise of Skywalker",
+    "director": "J. J. Abrams",
+    "cast": [
+     "Carrie Fisher",
+     "Mark Hamill",
+     "Adam Driver"
+    ],
+    "tmdbId": 181812,
+    "poster": null,
+    "gross": 1074144248
+   },
+   {
+    "id": 18517638,
+    "title": "Toy Story 4",
+    "director": "Josh Cooley",
+    "cast": [
+     "Tom Hanks",
+     "Tim Allen",
+     "Annie Potts"
+    ],
+    "tmdbId": 301528,
+    "poster": null,
+    "gross": 1073841294
+   },
+   {
+    "id": 27188178,
+    "title": "Aladdin",
+    "director": "Guy Ritchie",
+    "cast": [
+     "Will Smith",
+     "Mena Massoud",
+     "Naomi Scott"
+    ],
+    "tmdbId": 420817,
+    "poster": null,
+    "gross": 1050693953
+   },
+   {
+    "id": 60501923,
+    "title": "Jumanji: The Next Level",
+    "director": "Jake Kasdan",
+    "cast": [
+     "Dwayne Johnson",
+     "Jack Black",
+     "Kevin Hart"
+    ],
+    "tmdbId": 512200,
+    "poster": null,
+    "gross": 801693929
+   }
+  ]
+ },
+ {
+  "year": 2020,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 96376192,
+    "title": "Demon Slayer: Kimetsu no Yaiba Mugen Train",
+    "director": "Haruo Sotozaki",
+    "cast": [
+     "Natsuki Hanae",
+     "Akari Kitō",
+     "Yoshitsugu Matsuoka"
+    ],
+    "tmdbId": 635302,
+    "poster": null,
+    "gross": 507127293
+   },
+   {
+    "id": 64854696,
+    "title": "The Eight Hundred",
+    "director": "Guan Hu",
+    "cast": [
+     "Huang Zhizhong",
+     "Oho Ou",
+     "Wang Qianyuan"
+    ],
+    "tmdbId": 508935,
+    "poster": null,
+    "gross": 461421559
+   },
+   {
+    "id": 97300316,
+    "title": "My People, My Homeland",
+    "director": "Ning Hao & Chen Sicheng & Deng Chao",
+    "cast": [
+     "Yan Ni",
+     "Ma Li",
+     "Fan Wei"
+    ],
+    "tmdbId": 734778,
+    "poster": null,
+    "gross": 433241288
+   },
+   {
+    "id": 29021224,
+    "title": "Bad Boys for Life",
+    "director": "Adil El Arbi & Bilall Fallah",
+    "cast": [
+     "Will Smith",
+     "Martin Lawrence",
+     "Vanessa Hudgens"
+    ],
+    "tmdbId": 38700,
+    "poster": null,
+    "gross": 426505244
+   },
+   {
+    "id": 63985561,
+    "title": "Tenet",
+    "director": "Christopher Nolan",
+    "cast": [
+     "John David Washington",
+     "Robert Pattinson",
+     "Elizabeth Debicki"
+    ],
+    "tmdbId": 577922,
+    "poster": null,
+    "gross": 365309519
+   },
+   {
+    "id": 29906232,
+    "title": "Sonic the Hedgehog",
+    "director": "Jeff Fowler",
+    "cast": [
+     "James Marsden",
+     "Ben Schwartz",
+     "Tika Sumpter"
+    ],
+    "tmdbId": 454626,
+    "poster": null,
+    "gross": 319715683
+   },
+   {
+    "id": 38689704,
+    "title": "Dolittle",
+    "director": "Stephen Gaghan",
+    "cast": [
+     "Robert Downey Jr.",
+     "Antonio Banderas",
+     "Michael Sheen"
+    ],
+    "tmdbId": 448119,
+    "poster": null,
+    "gross": 251410631
+   },
+   {
+    "id": 76780267,
+    "title": "Jiang Ziya",
+    "director": "Cheng Teng & Li Wei",
+    "cast": [
+     "Zheng Xi",
+     "Yang Ning",
+     "Tutehameng"
+    ],
+    "tmdbId": 635389,
+    "poster": null,
+    "gross": 243883429
+   },
+   {
+    "id": 104532857,
+    "title": "A Little Red Flower",
+    "director": "Han Yan",
+    "cast": [
+     "Jackson Yee",
+     "Liu Haocun",
+     "Zhu Yuanyuan"
+    ],
+    "tmdbId": 716815,
+    "poster": null,
+    "gross": 238600000
+   },
+   {
+    "id": 62597210,
+    "title": "Shock Wave 2",
+    "director": "Herman Yau",
+    "cast": [
+     "Andy Lau",
+     "Sean Lau",
+     "Ni Ni"
+    ],
+    "tmdbId": 559974,
+    "poster": null,
+    "gross": 226400000
+   }
+  ]
+ },
+ {
+  "year": 2021,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 68934496,
+    "title": "Spider-Man: No Way Home",
+    "director": "Jon Watts",
+    "cast": [
+     "Tom Holland",
+     "Zendaya",
+     "Benedict Cumberbatch"
+    ],
+    "tmdbId": 634649,
+    "poster": null,
+    "gross": 1921426073
+   },
+   {
+    "id": 107273994,
+    "title": "The Battle at Lake Changjin",
+    "director": "Chen Kaige & Tsui Hark & Dante Lam",
+    "cast": [
+     "Wu Jing",
+     "Jackson Yee",
+     "Duan Yihong"
+    ],
+    "tmdbId": 779029,
+    "poster": null,
+    "gross": 909596236
+   },
+   {
+    "id": 105221616,
+    "title": "Hi, Mom",
+    "director": "Jia Ling",
+    "cast": [
+     "Jia Ling",
+     "Zhang Xiaofei",
+     "Shen Teng"
+    ],
+    "tmdbId": 758891,
+    "poster": null,
+    "gross": 841674419
+   },
+   {
+    "id": 21534241,
+    "title": "No Time to Die",
+    "director": "Cary Joji Fukunaga",
+    "cast": [
+     "Daniel Craig",
+     "Rami Malek",
+     "Léa Seydoux"
+    ],
+    "tmdbId": 370172,
+    "poster": null,
+    "gross": 774253007
+   },
+   {
+    "id": 29466808,
+    "title": "F9",
+    "director": "Justin Lin",
+    "cast": [
+     "Vin Diesel",
+     "Michelle Rodriguez",
+     "Tyrese Gibson"
+    ],
+    "tmdbId": 385128,
+    "poster": null,
+    "gross": 726229501
+   },
+   {
+    "id": 85877683,
+    "title": "Detective Chinatown 3",
+    "director": "Chen Sicheng",
+    "cast": [
+     "Wang Baoqiang",
+     "Liu Haoran"
+    ],
+    "tmdbId": 602666,
+    "poster": null,
+    "gross": 686257563
+   },
+   {
+    "id": 60498064,
+    "title": "Venom: Let There Be Carnage",
+    "director": "Andy Serkis",
+    "cast": [
+     "Tom Hardy",
+     "Michelle Williams",
+     "Naomie Harris"
+    ],
+    "tmdbId": 580489,
+    "poster": null,
+    "gross": 506863592
+   },
+   {
+    "id": 56307503,
+    "title": "Godzilla vs. Kong",
+    "director": "Adam Wingard",
+    "cast": [
+     "Alexander Skarsgård",
+     "Millie Bobby Brown",
+     "Rebecca Hall"
+    ],
+    "tmdbId": 399566,
+    "poster": null,
+    "gross": 470116094
+   },
+   {
+    "id": 65768589,
+    "title": "Shang-Chi and the Legend of the Ten Rings",
+    "director": "Destin Daniel Cretton",
+    "cast": [
+     "Simu Liu",
+     "Awkwafina",
+     "Meng'er Zhang"
+    ],
+    "tmdbId": 566525,
+    "poster": null,
+    "gross": 432243292
+   },
+   {
+    "id": 60834962,
+    "title": "Dune",
+    "director": "Denis Villeneuve",
+    "cast": [
+     "Timothée Chalamet",
+     "Rebecca Ferguson",
+     "Oscar Isaac"
+    ],
+    "tmdbId": 438631,
+    "poster": null,
+    "gross": 411000000
+   }
+  ]
+ },
+ {
+  "year": 2022,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 3604746,
+    "title": "Avatar: The Way of Water",
+    "director": "James Cameron",
+    "cast": [
+     "Sam Worthington",
+     "Zoe Saldaña",
+     "Sigourney Weaver"
+    ],
+    "tmdbId": 76600,
+    "poster": null,
+    "gross": 2320250281
+   },
+   {
+    "id": 31202708,
+    "title": "Top Gun: Maverick",
+    "director": "Joseph Kosinski",
+    "cast": [
+     "Tom Cruise",
+     "Miles Teller",
+     "Jennifer Connelly"
+    ],
+    "tmdbId": 361743,
+    "poster": null,
+    "gross": 1495696292
+   },
+   {
+    "id": 55178974,
+    "title": "Jurassic World Dominion",
+    "director": "Colin Trevorrow",
+    "cast": [
+     "Chris Pratt",
+     "Bryce Dallas Howard",
+     "Laura Dern"
+    ],
+    "tmdbId": 507086,
+    "poster": null,
+    "gross": 1001978080
+   },
+   {
+    "id": 64211112,
+    "title": "Doctor Strange in the Multiverse of Madness",
+    "director": "Sam Raimi",
+    "cast": [
+     "Benedict Cumberbatch",
+     "Elizabeth Olsen",
+     "Chiwetel Ejiofor"
+    ],
+    "tmdbId": 453395,
+    "poster": null,
+    "gross": 955775804
+   },
+   {
+    "id": 60997779,
+    "title": "Minions: The Rise of Gru",
+    "director": "Kyle Balda",
+    "cast": [
+     "Steve Carell",
+     "Pierre Coffin",
+     "Taraji P. Henson"
+    ],
+    "tmdbId": 438148,
+    "poster": null,
+    "gross": 940628210
+   },
+   {
+    "id": 54860489,
+    "title": "Black Panther: Wakanda Forever",
+    "director": "Ryan Coogler",
+    "cast": [
+     "Letitia Wright",
+     "Lupita Nyong'o",
+     "Danai Gurira"
+    ],
+    "tmdbId": 505642,
+    "poster": null,
+    "gross": 859208836
+   },
+   {
+    "id": 61117344,
+    "title": "The Batman",
+    "director": "Matt Reeves",
+    "cast": [
+     "Robert Pattinson",
+     "Zoë Kravitz",
+     "Paul Dano"
+    ],
+    "tmdbId": 414906,
+    "poster": null,
+    "gross": 772245583
+   },
+   {
+    "id": 65768604,
+    "title": "Thor: Love and Thunder",
+    "director": "Taika Waititi",
+    "cast": [
+     "Chris Hemsworth",
+     "Christian Bale",
+     "Tessa Thompson"
+    ],
+    "tmdbId": 616037,
+    "poster": null,
+    "gross": 760928081
+   },
+   {
+    "id": 110795632,
+    "title": "The Battle at Lake Changjin II",
+    "director": "Chen Kaige & Tsui Hark & Dante Lam",
+    "cast": [
+     "Wu Jing",
+     "Jackson Yee",
+     "Duan Yihong"
+    ],
+    "tmdbId": 928123,
+    "poster": null,
+    "gross": 626571697
+   },
+   {
+    "id": 31271384,
+    "title": "Puss in Boots: The Last Wish",
+    "director": "Joel Crawford",
+    "cast": [
+     "Antonio Banderas",
+     "Salma Hayek",
+     "Harvey Guillén"
+    ],
+    "tmdbId": 315162,
+    "poster": null,
+    "gross": 485261639
+   }
+  ]
+ },
+ {
+  "year": 2023,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 55436290,
+    "title": "Barbie",
+    "director": "Greta Gerwig",
+    "cast": [
+     "Margot Robbie",
+     "Ryan Gosling",
+     "America Ferrera"
+    ],
+    "tmdbId": 346698,
+    "poster": null,
+    "gross": 1448232531
+   },
+   {
+    "id": 108671102,
+    "title": "The Super Mario Bros. Movie",
+    "director": "Aaron Horvath & Michael Jelenic",
+    "cast": [
+     "Chris Pratt",
+     "Anya Taylor-Joy",
+     "Charlie Day"
+    ],
+    "tmdbId": 502356,
+    "poster": null,
+    "gross": 1360847665
+   },
+   {
+    "id": 108839994,
+    "title": "Oppenheimer",
+    "director": "Christopher Nolan",
+    "cast": [
+     "Cillian Murphy",
+     "Emily Blunt",
+     "Matt Damon"
+    ],
+    "tmdbId": 872585,
+    "poster": null,
+    "gross": 975811333
+   },
+   {
+    "id": 29226331,
+    "title": "Guardians of the Galaxy Vol. 3",
+    "director": "James Gunn",
+    "cast": [
+     "Chris Pratt",
+     "Zoe Saldaña",
+     "Dave Bautista"
+    ],
+    "tmdbId": 447365,
+    "poster": null,
+    "gross": 845555777
+   },
+   {
+    "id": 31271369,
+    "title": "Fast X",
+    "director": "Louis Leterrier",
+    "cast": [
+     "Vin Diesel",
+     "Michelle Rodriguez",
+     "Tyrese Gibson"
+    ],
+    "tmdbId": 385687,
+    "poster": null,
+    "gross": 714875015
+   },
+   {
+    "id": 76448600,
+    "title": "Spider-Man: Across the Spider-Verse",
+    "director": "Joaquim Dos Santos & Kemp Powers & Justin K. Thompson",
+    "cast": [
+     "Shameik Moore",
+     "Hailee Steinfeld",
+     "Brian Tyree Henry"
+    ],
+    "tmdbId": 569094,
+    "poster": null,
+    "gross": 690824738
+   },
+   {
+    "id": 115921533,
+    "title": "Full River Red",
+    "director": "Zhang Yimou",
+    "cast": [
+     "Shen Teng",
+     "Jackson Yee",
+     "Zhang Yi"
+    ],
+    "tmdbId": 1066298,
+    "poster": null,
+    "gross": 670491959
+   },
+   {
+    "id": 108456719,
+    "title": "Wonka",
+    "director": "Paul King",
+    "cast": [
+     "Timothée Chalamet",
+     "Calah Lane",
+     "Keegan-Michael Key"
+    ],
+    "tmdbId": 787699,
+    "poster": null,
+    "gross": 634681815
+   },
+   {
+    "id": 108659445,
+    "title": "The Wandering Earth 2",
+    "director": "Frant Gwo",
+    "cast": [
+     "Andy Lau",
+     "Wu Jing",
+     "Li Xuejian"
+    ],
+    "tmdbId": 842675,
+    "poster": null,
+    "gross": 615023132
+   },
+   {
+    "id": 61876370,
+    "title": "Mission: Impossible – Dead Reckoning Part One",
+    "director": "Christopher McQuarrie",
+    "cast": [
+     "Tom Cruise",
+     "Hayley Atwell",
+     "Ving Rhames"
+    ],
+    "tmdbId": 575264,
+    "poster": null,
+    "gross": 571125435
+   }
+  ]
+ },
+ {
+  "year": 2024,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 113877606,
+    "title": "Inside Out 2",
+    "director": "Kelsey Mann",
+    "cast": [
+     "Amy Poehler",
+     "Phyllis Smith",
+     "Lewis Black"
+    ],
+    "tmdbId": 1022789,
+    "poster": null,
+    "gross": 1698863816
+   },
+   {
+    "id": 102180106,
+    "title": "Deadpool & Wolverine",
+    "director": "Shawn Levy",
+    "cast": [
+     "Ryan Reynolds",
+     "Hugh Jackman",
+     "Emma Corrin"
+    ],
+    "tmdbId": 533535,
+    "poster": null,
+    "gross": 1338073645
+   },
+   {
+    "id": 124457266,
+    "title": "Moana 2",
+    "director": "David Derrick Jr. & Jason Hand & Dana Ledoux Miller",
+    "cast": [
+     "Dwayne Johnson",
+     "Auliʻi Cravalho"
+    ],
+    "tmdbId": 1241982,
+    "poster": null,
+    "gross": 1059242164
+   },
+   {
+    "id": 113373276,
+    "title": "Despicable Me 4",
+    "director": "Chris Renaud",
+    "cast": [
+     "Steve Carell",
+     "Kristen Wiig",
+     "Pierre Coffin"
+    ],
+    "tmdbId": 519182,
+    "poster": null,
+    "gross": 972021410
+   },
+   {
+    "id": 24797403,
+    "title": "Wicked",
+    "director": "Jon M. Chu",
+    "cast": [
+     "Cynthia Erivo",
+     "Ariana Grande",
+     "Jonathan Bailey"
+    ],
+    "tmdbId": 402431,
+    "poster": null,
+    "gross": 758729195
+   },
+   {
+    "id": 114242678,
+    "title": "Mufasa: The Lion King",
+    "director": "Barry Jenkins",
+    "cast": [
+     "Aaron Pierre",
+     "Kelvin Harrison Jr.",
+     "Seth Rogen"
+    ],
+    "tmdbId": 762509,
+    "poster": null,
+    "gross": 723060982
+   },
+   {
+    "id": 109228991,
+    "title": "Dune: Part Two",
+    "director": "Denis Villeneuve",
+    "cast": [
+     "Timothée Chalamet",
+     "Zendaya",
+     "Rebecca Ferguson"
+    ],
+    "tmdbId": 693134,
+    "poster": null,
+    "gross": 715409065
+   },
+   {
+    "id": 113360912,
+    "title": "Godzilla x Kong: The New Empire",
+    "director": "Adam Wingard",
+    "cast": [
+     "Rebecca Hall",
+     "Brian Tyree Henry",
+     "Dan Stevens"
+    ],
+    "tmdbId": 823464,
+    "poster": null,
+    "gross": 572505338
+   },
+   {
+    "id": 114707487,
+    "title": "Kung Fu Panda 4",
+    "director": "Mike Mitchell",
+    "cast": [
+     "Jack Black"
+    ],
+    "tmdbId": 1011985,
+    "poster": null,
+    "gross": 547689492
+   },
+   {
+    "id": 115859490,
+    "title": "Sonic the Hedgehog 3",
+    "director": "Jeff Fowler",
+    "cast": [
+     "Jim Carrey",
+     "Ben Schwartz",
+     "Krysten Ritter"
+    ],
+    "tmdbId": 939243,
+    "poster": null,
+    "gross": 492162604
+   }
+  ]
+ },
+ {
+  "year": 2025,
+  "scope": "worldwide",
+  "movies": [
+   {
+    "id": 131937861,
+    "title": "Ne Zha 2",
+    "director": "Jiaozi",
+    "cast": [
+     "Lü Yanting",
+     "Han Mo",
+     "Lu Qi"
+    ],
+    "tmdbId": 980477,
+    "poster": null,
+    "gross": 2215690000
+   },
+   {
+    "id": 116764712,
+    "title": "Zootopia 2",
+    "director": "Jared Bush & Byron Howard",
+    "cast": [
+     "Ginnifer Goodwin",
+     "Jason Bateman",
+     "Ke Huy Quan"
+    ],
+    "tmdbId": 1084242,
+    "poster": null,
+    "gross": 1870309291
+   },
+   {
+    "id": 29580929,
+    "title": "Avatar: Fire and Ash",
+    "director": "James Cameron",
+    "cast": [
+     "Sam Worthington",
+     "Zoe Saldaña",
+     "Sigourney Weaver"
+    ],
+    "tmdbId": 83533,
+    "poster": null,
+    "gross": 1490386712
+   },
+   {
+    "id": 59395971,
+    "title": "Lilo & Stitch",
+    "director": "Dean Fleischer Camp",
+    "cast": [
+     "Sydney Elizebeth Agudong",
+     "Billy Magnussen",
+     "Hannah Waddingham"
+    ],
+    "tmdbId": 552524,
+    "poster": null,
+    "gross": 1038027526
+   },
+   {
+    "id": 40083273,
+    "title": "A Minecraft Movie",
+    "director": "Jared Hess",
+    "cast": [
+     "Jason Momoa",
+     "Jack Black",
+     "Emma Myers"
+    ],
+    "tmdbId": 950387,
+    "poster": null,
+    "gross": 961287780
+   },
+   {
+    "id": 124380480,
+    "title": "Jurassic World Rebirth",
+    "director": "Gareth Edwards",
+    "cast": [
+     "Scarlett Johansson",
+     "Mahershala Ali",
+     "Jonathan Bailey"
+    ],
+    "tmdbId": 1234821,
+    "poster": null,
+    "gross": 872428220
+   },
+   {
+    "id": 126948105,
+    "title": "Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle",
+    "director": "Haruo Sotozaki",
+    "cast": [
+     "Natsuki Hanae",
+     "Akari Kitō",
+     "Yoshitsugu Matsuoka"
+    ],
+    "tmdbId": 1311031,
+    "poster": null,
+    "gross": 793594078
+   },
+   {
+    "id": 118904382,
+    "title": "How to Train Your Dragon",
+    "director": "Dean DeBlois",
+    "cast": [
+     "Mason Thames",
+     "Nico Parker",
+     "Gabriel Howell"
+    ],
+    "tmdbId": 1087192,
+    "poster": null,
+    "gross": 639866451
+   },
+   {
+    "id": 114246242,
+    "title": "F1",
+    "director": "Joseph Kosinski",
+    "cast": [
+     "Brad Pitt",
+     "Damson Idris",
+     "Kerry Condon"
+    ],
+    "tmdbId": 911430,
+    "poster": null,
+    "gross": 634142436
+   },
+   {
+    "id": 116547790,
+    "title": "Superman",
+    "director": "James Gunn",
+    "cast": [
+     "David Corenswet",
+     "Rachel Brosnahan",
+     "Nicholas Hoult"
+    ],
+    "tmdbId": 1061474,
+    "poster": null,
+    "gross": 618723803
+   }
+  ]
+ }
+]

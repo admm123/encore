@@ -1,22 +1,27 @@
 "use client";
 import { motion } from "motion/react";
 import { useEffect } from "react";
-import { Vinyl } from "@/components/ui/Vinyl";
 import { themeFor } from "../lib/decade-theme";
-import { PlayerTag } from "@/games/shared/components/PlayerTag";
-import type { Standing } from "@/games/shared/lib/scoring";
+import type { Standing } from "../lib/scoring";
+import { PlayerTag } from "./PlayerTag";
 
 /** Full-screen "flip" from one year to the next; the decade name shows when a decade starts. */
 export function YearTransition({
   from,
   to,
   standings,
+  question,
+  disc,
   onDone,
 }: {
   from: number | null;
   to: number;
   /** current standings, shown between years in multiplayer */
   standings?: Standing[];
+  /** the line under the year, e.g. "Which song ruled this year?" */
+  question: string;
+  /** what spins behind the year: a record or a film reel (about 520 px) */
+  disc: React.ReactNode;
   onDone: () => void;
 }) {
   const theme = themeFor(to);
@@ -48,7 +53,7 @@ export function YearTransition({
         animate={{ scale: 1, opacity: 0.25, rotate: 360 }}
         transition={{ duration: 1.6, ease: "easeOut" }}
       >
-        <Vinyl size={520} />
+        {disc}
       </motion.div>
 
       {newDecade && (
@@ -114,7 +119,7 @@ export function YearTransition({
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.7 }}
       >
-        Which song ruled this year?
+        {question}
       </motion.p>
       {standings && standings.length > 0 && (
         <motion.ol

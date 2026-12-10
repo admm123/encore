@@ -45,7 +45,8 @@ export const totals = async () =>
       (select count(*)::int from game_sessions where status = 'finished') as "gamesFinished",
       (select count(*)::int from game_sessions where started_at::date = current_date) as "gamesToday",
       (select count(*)::int from hit_of_the_year_picks)
-        + (select count(*)::int from most_played_picks) as "picks"`)
+        + (select count(*)::int from most_played_picks)
+        + (select count(*)::int from movie_picks) as "picks"`)
   )[0];
 
 export const topPages = () =>
@@ -114,6 +115,7 @@ export const pointsByTurn = () =>
     with p as (
       select session_id, turn_position, points from hit_of_the_year_picks
       union all select session_id, turn_position, points from most_played_picks
+      union all select session_id, turn_position, points from movie_picks
     )
     select turn_position + 1 as turn, count(*)::int as picks, round(avg(points), 2)::float as "avgPoints"
     from p join game_sessions s on s.id = p.session_id
@@ -136,6 +138,24 @@ export const brokenPreviews = () =>
     from preview_failures f left join names n on n.track_id = f.track_id
     where f.day > current_date - 30
     group by f.track_id, n.artist, n.title order by failures desc limit 20`);
+
+/* ------------------------------------------------ Blockbuster of the Year */
+
+export const hardestMovieYears = () =>
+  rows<{ year: number; top: string; picks: number; topRate: number }>(sql`
+    select p.year, m.title as top, count(*)::int as picks,
+      round(100.0 * count(*) filter (where p.points = 10) / count(*))::int as "topRate"
+    from movie_picks p join movie_rounds r on r.year = p.year join movies m on m.id = r.top_movie_id
+    group by p.year, m.title order by avg(p.points) asc, count(*) desc limit 10`);
+
+/** Films players think made more money than they did. */
+export const overratedMovies = () =>
+  rows<{ year: number; title: string; wrongPicks: number; top: string }>(sql`
+    select p.year, m.title, count(*)::int as "wrongPicks", t.title as top
+    from movie_picks p join movies m on m.id = p.movie_id
+    join movie_rounds r on r.year = p.year join movies t on t.id = r.top_movie_id
+    where p.points = 0
+    group by p.year, m.title, t.title order by "wrongPicks" desc, p.year limit 10`);
 
 /* ------------------------------------------------------------ Most Played */
 

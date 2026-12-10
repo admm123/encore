@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "pipeline:rounds": "node pipeline/hit-of-the-year/10-build-rounds.mjs",
+    "pipeline:movies": "node --env-file=.env pipeline/blockbuster-of-the-year/03-tmdb-posters.mjs && node pipeline/blockbuster-of-the-year/04-build-rounds.mjs",
     "pipeline:check-previews": "node pipeline/hit-of-the-year/11-check-previews.mjs",
     "typecheck": "tsc --noEmit",
     "db:up": "docker compose up -d --wait",

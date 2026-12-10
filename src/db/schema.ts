@@ -250,3 +250,60 @@ export const mostPlayedPicks = pgTable(
   },
   (t) => [uniqueIndex("mp_picks_session_round_seat").on(t.sessionId, t.roundNumber, t.playerSeat)],
 );
+
+/* ------------------------------------------------ Blockbuster of the Year */
+
+/** Films, keyed by the number of their Wikidata id (Q44578 → 44578). */
+export const movies = pgTable("movies", {
+  id: bigint("id", { mode: "number" }).primaryKey(),
+  title: text("title").notNull(),
+  director: text("director").notNull(),
+  cast: text("cast_names").array().notNull(), // main stars, at most 3
+  tmdbId: integer("tmdb_id"),
+  poster: text("poster"), // TMDB poster path; null: the game draws its own
+});
+
+/** One year: what its amounts measure, the top film and the #2. */
+export const movieRounds = pgTable("movie_rounds", {
+  year: integer("year").primaryKey(),
+  scope: text("scope", { enum: ["us-rentals", "us", "worldwide"] }).notNull(),
+  topMovieId: bigint("top_movie_id", { mode: "number" })
+    .notNull()
+    .references(() => movies.id),
+  secondMovieId: bigint("second_movie_id", { mode: "number" })
+    .notNull()
+    .references(() => movies.id),
+});
+
+/** The 10 films of a year with the money they made (US dollars, as in the round's scope). */
+export const movieRoundEntries = pgTable(
+  "movie_round_entries",
+  {
+    year: integer("year")
+      .notNull()
+      .references(() => movieRounds.year, { onDelete: "cascade" }),
+    movieId: bigint("movie_id", { mode: "number" })
+      .notNull()
+      .references(() => movies.id),
+    gross: bigint("gross", { mode: "number" }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.year, t.movieId] })],
+);
+
+/** Every pick in Blockbuster of the Year. */
+export const moviePicks = pgTable(
+  "movie_picks",
+  {
+    id: serial("id").primaryKey(),
+    sessionId: uuid("session_id")
+      .notNull()
+      .references(() => gameSessions.id, { onDelete: "cascade" }),
+    year: integer("year").notNull(),
+    movieId: bigint("movie_id", { mode: "number" }).notNull(),
+    points: smallint("points").notNull(),
+    playerSeat: smallint("player_seat").notNull(),
+    turnPosition: smallint("turn_position").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("movie_picks_session_year_seat").on(t.sessionId, t.year, t.playerSeat)],
+);

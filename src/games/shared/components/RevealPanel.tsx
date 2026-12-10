@@ -37,12 +37,17 @@ export function RevealPanel({
   players,
   picks,
   onNext,
+  art,
+  soloWaitMs = AUTO_NEXT_MS.solo,
 }: {
   round: GuessRound;
   texts: RoundTexts;
   players: Player[];
   picks: Pick[];
   onNext: () => void;
+  /** picture of the winner; default: the song's cover as a spinning record */
+  art?: React.ReactNode;
+  soloWaitMs?: number;
 }) {
   const solo = players.length === 1;
   const hit = round.songs.find((s) => s.id === round.topId)!;
@@ -55,14 +60,16 @@ export function RevealPanel({
       : soloPoints === POINTS.second
         ? STYLES.runnerUp
         : STYLES.miss;
-  const waitMs = solo ? AUTO_NEXT_MS.solo : AUTO_NEXT_MS.group;
+  const waitMs = solo ? soloWaitMs : AUTO_NEXT_MS.group;
 
   const [cover, setCover] = useState<string | null>(null);
+  const ownArt = !!art;
   useEffect(() => {
+    if (ownArt) return;
     fetchTrackMeta(hit.id).then((m) =>
       setCover(m.coverBig || m.cover || m.artistPic || null),
     );
-  }, [hit.id]);
+  }, [hit.id, ownArt]);
 
   // move on to the next round automatically; unmounting cancels the timer
   const onNextRef = useRef(onNext);
@@ -79,7 +86,7 @@ export function RevealPanel({
     : soloPoints === POINTS.top
       ? `Correct! +${POINTS.top} 🎉`
       : soloPoints === POINTS.second
-        ? `So close — that's the #2 song! +${POINTS.second}`
+        ? `${texts.closeCall ?? "So close — that's the #2 song!"} +${POINTS.second}`
         : "Not quite!";
   const hitNote = texts.songNote?.(hit);
   const runnerUpNote = runnerUp ? texts.songNote?.(runnerUp) : null;
@@ -102,17 +109,23 @@ export function RevealPanel({
           transition={{ duration: waitMs / 1000, ease: "linear" }}
         />
         <div className="flex items-center gap-4">
-          <motion.div
-            className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full sm:h-24 sm:w-24"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
-          >
-            {cover && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={cover} alt="" className="h-full w-full object-cover" />
-            )}
-            <span className="absolute inset-0 m-auto h-4 w-4 rounded-full bg-black ring-4 ring-white/30" />
-          </motion.div>
+          {art ?? (
+            <motion.div
+              className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full sm:h-24 sm:w-24"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+            >
+              {cover && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={cover}
+                  alt=""
+                  className="h-full w-full object-cover"
+                />
+              )}
+              <span className="absolute inset-0 m-auto h-4 w-4 rounded-full bg-black ring-4 ring-white/30" />
+            </motion.div>
+          )}
           <div className="min-w-0 flex-1">
             <p className={`text-lg font-extrabold ${style.text}`}>{headline}</p>
             {solo && (

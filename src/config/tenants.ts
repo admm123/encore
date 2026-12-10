@@ -27,7 +27,7 @@ export const TENANTS: TenantInfo[] = [
     id: "movies",
     name: "Movies",
     href: "/movies",
-    tagline: "Lights off. The show starts soon",
+    tagline: "Guess the blockbusters, beat your friends",
     card: "/images/card-movies.webp",
   },
 ];

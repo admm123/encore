@@ -1,18 +1,19 @@
 "use client";
 
 import { AnimatePresence } from "motion/react";
+import { Vinyl } from "@/components/ui/Vinyl";
 import { GlowBackdrop } from "@/components/ui/GlowBackdrop";
 import { GameBar } from "@/games/shared/components/GameBar";
 import { useDeezerConsent } from "@/games/shared/components/DeezerConsent";
 import { GuessRoundScreen } from "@/games/shared/components/GuessRoundScreen";
 import { Timeline } from "@/games/shared/components/Timeline";
+import { YearTransition } from "@/games/shared/components/YearTransition";
+import { themeFor } from "@/games/shared/lib/decade-theme";
 import { standings } from "@/games/shared/lib/scoring";
 import type { RoundTexts } from "@/games/shared/texts";
 import { useGuessGame } from "@/games/shared/useGuessGame";
 import { Intro } from "./components/Intro";
 import { Results } from "./components/Results";
-import { YearTransition } from "./components/YearTransition";
-import { themeFor } from "./lib/decade-theme";
 import { RoundsProvider, useRounds } from "./lib/rounds-context";
 import { hitOfTheYearStats, startSession } from "./lib/stats";
 import type { EditionOption, YearRound } from "./types";
@@ -121,6 +122,8 @@ function Game({ editions }: { editions: EditionOption[] }) {
                 ? standings(players, game.results)
                 : undefined
             }
+            question="Which song ruled this year?"
+            disc={<Vinyl size={520} />}
             onDone={game.showRound}
           />
         )}

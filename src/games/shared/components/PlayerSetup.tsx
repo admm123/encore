@@ -12,10 +12,13 @@ export function PlayerSetup({
   players,
   onChange,
   rules,
+  item = "song",
 }: {
   players: Player[];
   onChange: (players: Player[]) => void;
   rules: string;
+  /** what the players pick */
+  item?: string;
 }) {
   const rename = (id: string, name: string) =>
     onChange(
@@ -98,7 +101,7 @@ export function PlayerSetup({
       )}
       <p className="mt-3 px-1 text-xs leading-relaxed text-white/50">
         {players.length > 1
-          ? "Players take turns picking a song each round. "
+          ? `Players take turns picking a ${item} each round. `
           : "Playing alone? Add friends to compete. "}
         {rules}
       </p>

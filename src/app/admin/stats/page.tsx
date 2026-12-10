@@ -3,10 +3,12 @@ import {
   brokenPreviews,
   confusedSongs,
   gamesSummary,
+  hardestMovieYears,
   hardestYears,
   missedTops,
   mostPlayedByMeasure,
   mostPlayedGames,
+  overratedMovies,
   overratedSongs,
   playerCounts,
   pointsByTurn,
@@ -40,6 +42,8 @@ export default async function StatsPage() {
     mpMeasure,
     overrated,
     missed,
+    hardMovies,
+    wrongMovies,
   ] = await Promise.all([
     totals(),
     trafficByDay(30),
@@ -54,6 +58,8 @@ export default async function StatsPage() {
     mostPlayedByMeasure(),
     overratedSongs(),
     missedTops(),
+    hardestMovieYears(),
+    overratedMovies(),
   ]);
 
   return (
@@ -220,6 +226,36 @@ export default async function StatsPage() {
               m.found,
             ])}
             empty="No rounds played yet."
+          />
+        </Card>
+      </div>
+
+      <h2 className="font-display mt-12 text-2xl font-bold">
+        Blockbuster of the Year
+      </h2>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card title="Hardest years">
+          <Table
+            head={["Year", "Top film", "Picks", "Found it"]}
+            rows={hardMovies.map((h) => [
+              h.year,
+              h.top,
+              h.picks,
+              `${h.topRate}%`,
+            ])}
+            empty="No picks yet."
+          />
+        </Card>
+        <Card title="Wrong films picked most">
+          <Table
+            head={["Year", "Picked", "×", "Top film"]}
+            rows={wrongMovies.map((m) => [
+              m.year,
+              m.title,
+              m.wrongPicks,
+              m.top,
+            ])}
+            empty="No wrong picks yet."
           />
         </Card>
       </div>

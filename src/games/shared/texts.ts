@@ -17,6 +17,8 @@ export type RoundTexts = {
   revealTitle: string;
   /** label of the next button, e.g. "1971 →" (the last round says "Results") */
   next: string;
+  /** solo, the runner-up was picked; default: "So close — that's the #2 song!" */
+  closeCall?: string;
   /** optional extra line per song after the reveal, e.g. "4.1M plays" */
   songNote?: (song: Song) => ReactNode;
 };

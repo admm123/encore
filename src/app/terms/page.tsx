@@ -10,12 +10,12 @@ export default function TermsPage() {
     <LegalPage title="Terms of use" updated={LEGAL_UPDATED}>
       <h2>1. The service</h2>
       <p>
-        Encore is a private hobby project: a free collection of song and movie minigames
-        made purely for entertainment. It is non-commercial: there are no ads,
-        no paid features, and it earns no money. You don&apos;t need an account.
-        By using the site you accept these terms.
+        Encore is a private hobby project: a free collection of song and movie
+        minigames made purely for entertainment. It is non-commercial: there are
+        no ads, no paid features, and it earns no money. You don&apos;t need an
+        account. By using the site you accept these terms.
       </p>
-      <h2>2. Music and images</h2>
+      <h2>2. Music, films and images</h2>
       <p>
         Song previews play through the official Deezer player; covers and artist
         pictures come from Deezer. All music, recordings, images and names
@@ -24,6 +24,12 @@ export default function TermsPage() {
         Deezer&apos;s terms. Play counts, chart positions and release years come
         from public sources (Deezer, ListenBrainz, MusicBrainz, Wikipedia) and
         may contain mistakes.
+      </p>
+      <p>
+        Film titles, posters and names belong to their respective rights holders
+        and are used only to play the games. Box office numbers and film details
+        come from Wikipedia and Wikidata, posters (where shown) from TMDB; this
+        product uses the TMDB API but is not endorsed or certified by TMDB.
       </p>
       <h2>3. Fair use</h2>
       <p>
