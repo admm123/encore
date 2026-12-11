@@ -196,8 +196,8 @@ function OpenQuestion({
   };
 
   return (
-    <section className="flex flex-col items-center gap-2 rounded-3xl border border-white/10 bg-[#070a1c]/70 p-4 text-center shadow-2xl backdrop-blur-md sm:gap-3 sm:p-5">
-      <h2 className="font-display text-xl font-bold leading-tight text-balance sm:text-3xl">
+    <section className="flex w-full max-w-md flex-col items-center gap-1.5 self-center rounded-2xl border border-white/10 bg-[#070a1c]/70 p-3 text-center shadow-2xl backdrop-blur-md sm:gap-2 sm:p-4">
+      <h2 className="font-display text-lg font-bold leading-tight text-balance sm:text-2xl">
         {text}
       </h2>
       <div className="flex w-full items-center gap-3" role="timer">
@@ -214,17 +214,17 @@ function OpenQuestion({
         </span>
       </div>
       <FilmInput disabled={sending || up} onPick={answer} />
-      <p role="status" className="min-h-6 text-amber-300">
+      <p role="status" className="text-sm text-amber-300 empty:hidden">
         {refused && t.heist.rejected[refused.why](refused.film)}
       </p>
       {refused?.why === "choose" && (
-        <div className="-mt-2 flex flex-wrap justify-center gap-2">
+        <div className="flex flex-wrap justify-center gap-2">
           {refused.choices.map((f) => (
             <button
               key={f.id}
               disabled={sending || up}
               onClick={() => answer([f])}
-              className="btn-glass"
+              className="btn-glass px-4 py-1.5 text-sm"
             >
               {(locale === "sk" && f.titleSk) || f.title} · {f.year}
             </button>
@@ -234,7 +234,7 @@ function OpenQuestion({
       {percent > 0 && (
         <button
           onClick={() => onMove({ action: "escape" })}
-          className="btn-glass"
+          className="btn-glass px-4 py-1.5 text-sm"
         >
           {t.heist.run(percent)}
         </button>

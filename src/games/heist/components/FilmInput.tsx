@@ -70,12 +70,12 @@ export function FilmInput({
             void enter();
           } else if (e.key === "Escape") setHint(null);
         }}
-        className="w-full rounded-2xl border border-white/20 bg-black/50 px-5 py-3 text-lg outline-none backdrop-blur-sm transition placeholder:text-white/40 focus:border-emerald-300 sm:py-4"
+        className="w-full rounded-xl border border-white/20 bg-black/50 px-4 py-2 text-base outline-none backdrop-blur-sm transition placeholder:text-white/40 focus:border-emerald-300 sm:py-2.5 sm:text-lg"
       />
       <div
         id="heist-hint"
         aria-live="polite"
-        className="min-h-7 px-5 pt-1.5 text-sm"
+        className="min-h-5 px-4 pt-1 text-xs sm:text-sm"
       >
         {shown?.kind === "guess" && (
           <button
