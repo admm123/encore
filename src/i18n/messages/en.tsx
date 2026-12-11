@@ -397,7 +397,6 @@ export const en = {
     ],
     yourFilms: "Your films",
     noAnswer: "no film",
-    couldHave: "Would have counted:",
     tomorrow: "The next vault opens at midnight.",
     ranking: {
       title: "Today's crew",

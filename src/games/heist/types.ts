@@ -24,8 +24,8 @@ export type HeistState = {
   secondsLeft: number;
   /** film null: time ran out */
   answers: { question: Question; film: HeistFilmInfo | null }[];
-  /** when it's over: for every question some well-known films that would have counted */
-  reveal: { question: Question; films: HeistFilmInfo[] }[] | null;
+  /** when it's over: all questions, also those not reached */
+  reveal: { question: Question }[] | null;
 };
 
 /**

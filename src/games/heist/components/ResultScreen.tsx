@@ -95,7 +95,7 @@ export function ResultScreen({
         {t.heist.yourFilms}
       </h2>
       <ol className="mt-4 w-full space-y-3 text-left">
-        {state.reveal?.map(({ question, films }, i) => {
+        {state.reveal?.map(({ question }, i) => {
           const film = state.answers[i]?.film;
           return (
             <li
@@ -120,12 +120,6 @@ export function ResultScreen({
                       {t.money(film.revenue)}
                     </span>
                   )}
-                </p>
-                <p className="mt-1 text-sm text-white/50">
-                  {t.heist.couldHave}{" "}
-                  {films
-                    .map((f) => `${title(f)} (${t.money(f.revenue)})`)
-                    .join(" · ")}
                 </p>
               </div>
             </li>

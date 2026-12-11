@@ -389,7 +389,6 @@ export const sk: Messages = {
     ],
     yourFilms: "Tvoje filmy",
     noAnswer: "žiadny film",
-    couldHave: "Sedeli by aj:",
     ranking: {
       title: "Dnešná partia",
       first:

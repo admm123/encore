@@ -3,9 +3,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db/client";
 import { gameSessions, heistGames } from "@/db/schema";
 import { QUESTION_SECONDS } from "../config";
-import { getLocale } from "@/i18n/server";
-import { tagIn } from "../lib/catalog";
-import { fits, WELL_KNOWN } from "../lib/daily";
+import { fits } from "../lib/daily";
 import type {
   HeistAction,
   HeistFilmInfo,
@@ -20,7 +18,6 @@ const GAME = "heist";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 /** An answer may arrive a little late: the way over the network isn't the player's fault. */
 const GRACE_SECONDS = 4;
-const FILMS_IN_REVEAL = 4;
 
 type Game = typeof heistGames.$inferSelect;
 
@@ -191,7 +188,7 @@ export async function playHeist(
 }
 
 async function toState(game: Game): Promise<HeistState> {
-  const [{ list, byId }, locale] = await Promise.all([getFilms(), getLocale()]);
+  const { byId } = await getFilms();
   const info = (id: number): HeistFilmInfo | null => {
     const f = byId.get(id);
     return f
@@ -224,34 +221,10 @@ async function toState(game: Game): Promise<HeistState> {
       question: game.questions[i],
       film: id === null ? null : info(id),
     })),
+    // the result lists all questions, also those not reached; no other films are shown
     reveal:
       game.status === "playing"
         ? null
-        : game.questions.map((question) => {
-            const right = list.filter(
-              (f) =>
-                f.revenue !== null &&
-                f.ratings >= WELL_KNOWN &&
-                !game.filmIds.includes(f.id) &&
-                question.tags.every((t) => f.tags.includes(tagIn(t, locale))),
-            );
-            // from the small ones to the big ones, spread over all that are well known
-            const known = right
-              .slice(0, 12)
-              .sort((a, b) => a.revenue! - b.revenue!);
-            const step = Math.max(
-              1,
-              (known.length - 1) / (FILMS_IN_REVEAL - 1),
-            );
-            const films = [
-              ...new Set(
-                Array.from(
-                  { length: FILMS_IN_REVEAL },
-                  (_, i) => known[Math.round(i * step)],
-                ),
-              ),
-            ].filter(Boolean);
-            return { question, films: films.map((f) => info(f.id)!) };
-          }),
+        : game.questions.map((question) => ({ question })),
   };
 }
