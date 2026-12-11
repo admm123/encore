@@ -57,8 +57,9 @@ export function PlayScreen({
     phase === "caught" ? "caught" : phase === "escaped" ? "escaped" : null;
 
   return (
+    // the whole screen is the street; header, money and the question float above it
     <motion.main
-      className="relative z-10 mx-auto flex max-w-2xl flex-col gap-4 px-4 py-4 sm:gap-6 sm:px-6 sm:py-8"
+      className="relative z-10 h-[calc(100dvh-var(--nav-h))] min-h-[540px] overflow-hidden"
       initial={{ opacity: 0, scale: 0.96 }}
       animate={
         alarm && !still
@@ -70,37 +71,26 @@ export function PlayScreen({
         alarm ? { x: { duration: 0.6 } } : { duration: 0.4, ease: "easeOut" }
       }
     >
-      {/* phones: while typing, the keyboard needs the room; one line says the same */}
-      {open && (
-        <p className="flex items-center justify-between gap-2 text-sm tabular-nums text-white/70 sm:hidden">
-          <span>
-            {number}/{state.questionCount}
+      <Street
+        vault={vault}
+        from={before}
+        to={total}
+        ending={ending}
+        onDone={() => ending === "escaped" && onResult()}
+      />
+      <div className="relative mx-auto flex max-w-2xl flex-col gap-2 px-3 pt-2 sm:gap-3 sm:px-6 sm:pt-4">
+        <header className="flex items-center justify-between drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
+          <button
+            onClick={onHome}
+            className="font-display text-lg font-extrabold tracking-tight opacity-90 hover:opacity-100"
+          >
+            The Heist<span className="text-emerald-400">.</span>
+          </button>
+          <span className="flex items-center gap-3 text-sm text-white/70">
+            {t.heist.question(number, state.questionCount)}
+            <SoundToggle />
           </span>
-          <span className="flex-1 text-right">
-            {t.heist.inBag}: {t.money(total)} ·{" "}
-            <strong className="text-emerald-300">
-              {t.heist.left(t.money(vault - total))}
-            </strong>
-          </span>
-          <SoundToggle className="size-8" />
-        </p>
-      )}
-      <header
-        className={`flex items-center justify-between ${open ? "max-sm:hidden" : ""}`}
-      >
-        <button
-          onClick={onHome}
-          className="font-display text-lg font-extrabold tracking-tight opacity-90 hover:opacity-100"
-        >
-          The Heist<span className="text-emerald-400">.</span>
-        </button>
-        <span className="flex items-center gap-3 text-sm text-white/60">
-          {t.heist.question(number, state.questionCount)}
-          <SoundToggle />
-        </span>
-      </header>
-
-      <div className={`flex flex-col gap-3 ${open ? "max-sm:hidden" : ""}`}>
+        </header>
         <VaultMeter
           key={`meter-${answers.length}`}
           from={before}
@@ -108,49 +98,42 @@ export function PlayScreen({
           vault={vault}
           seconds={seconds}
         />
-        <Street
-          vault={vault}
-          from={before}
-          to={total}
-          ending={ending}
-          onDone={() => ending === "escaped" && onResult()}
-        />
-      </div>
 
-      {open ? (
-        <OpenQuestion
-          key={`open-${answers.length}`}
-          text={questionText(question, locale)}
-          number={number}
-          secondsLeft={state.secondsLeft}
-          percent={percentOf(total, vault)}
-          onMove={move}
-        />
-      ) : bailed && phase === "escaped" ? (
-        <section className="flex flex-col items-center gap-5 rounded-3xl border border-white/10 bg-black/45 p-6 text-center shadow-2xl backdrop-blur-md">
-          <p className="font-display text-2xl font-bold">{t.heist.getaway}</p>
-          <button onClick={onResult} className="btn-primary px-10">
-            {t.round.results}
-          </button>
-        </section>
-      ) : (
-        last && (
-          <AfterAnswer
-            key={`after-${answers.length}`}
-            state={state}
-            seconds={seconds}
-            text={questionText(last.question, locale)}
+        {open ? (
+          <OpenQuestion
+            key={`open-${answers.length}`}
+            text={questionText(question, locale)}
+            number={number}
+            secondsLeft={state.secondsLeft}
+            percent={percentOf(total, vault)}
             onMove={move}
-            onCounted={onCounted}
-            onResult={onResult}
           />
-        )
-      )}
-      {error && (
-        <p role="alert" className="text-center text-sm text-red-300">
-          {error}
-        </p>
-      )}
+        ) : bailed && phase === "escaped" ? (
+          <section className="flex flex-col items-center gap-4 rounded-3xl border border-white/10 bg-[#070a1c]/70 p-5 text-center shadow-2xl backdrop-blur-md">
+            <p className="font-display text-2xl font-bold">{t.heist.getaway}</p>
+            <button onClick={onResult} className="btn-primary px-10">
+              {t.round.results}
+            </button>
+          </section>
+        ) : (
+          last && (
+            <AfterAnswer
+              key={`after-${answers.length}`}
+              state={state}
+              seconds={seconds}
+              text={questionText(last.question, locale)}
+              onMove={move}
+              onCounted={onCounted}
+              onResult={onResult}
+            />
+          )
+        )}
+        {error && (
+          <p role="alert" className="text-center text-sm text-red-300">
+            {error}
+          </p>
+        )}
+      </div>
     </motion.main>
   );
 }
@@ -213,8 +196,8 @@ function OpenQuestion({
   };
 
   return (
-    <section className="flex flex-col items-center gap-3 rounded-3xl border border-white/10 bg-black/45 p-4 text-center shadow-2xl backdrop-blur-md sm:gap-5 sm:p-7">
-      <h2 className="font-display text-2xl font-bold leading-tight text-balance sm:text-4xl">
+    <section className="flex flex-col items-center gap-2 rounded-3xl border border-white/10 bg-[#070a1c]/70 p-4 text-center shadow-2xl backdrop-blur-md sm:gap-3 sm:p-5">
+      <h2 className="font-display text-xl font-bold leading-tight text-balance sm:text-3xl">
         {text}
       </h2>
       <div className="flex w-full items-center gap-3" role="timer">
@@ -306,17 +289,17 @@ function AfterAnswer({
   }, [film]);
 
   return (
-    <section className="flex flex-col items-center gap-6 rounded-3xl border border-white/10 bg-black/45 p-5 text-center shadow-2xl backdrop-blur-md sm:p-7">
+    <section className="flex flex-col items-center gap-3 rounded-3xl border border-white/10 bg-[#070a1c]/70 p-4 text-center shadow-2xl backdrop-blur-md sm:gap-4 sm:p-5">
       <p className="text-white/60">{text}</p>
       {film ? (
         <div className="flex items-center gap-5 text-left">
-          <FilmPoster film={film} className="w-24 sm:w-28" />
+          <FilmPoster film={film} className="w-14 sm:w-20" />
           <div>
-            <p className="font-display text-2xl font-bold leading-tight">
+            <p className="font-display text-xl font-bold leading-tight sm:text-2xl">
               {(locale === "sk" && film.titleSk) || film.title}
             </p>
             <p className="text-white/50">{film.year}</p>
-            <p className="font-display mt-2 text-2xl font-extrabold tabular-nums text-emerald-300">
+            <p className="font-display mt-1 text-xl font-extrabold tabular-nums text-emerald-300 sm:text-2xl">
               + {t.money(film.revenue)}
             </p>
           </div>
@@ -324,15 +307,11 @@ function AfterAnswer({
       ) : (
         <p className="font-display text-2xl font-bold">{t.heist.timeUp}</p>
       )}
-      {rank && level !== null && (
+      {counted && rank && level !== null && (
         <motion.div
           className="-my-2 flex flex-col items-center gap-1"
           initial={{ opacity: 0, scale: 2.2, rotate: -14 }}
-          animate={
-            counted
-              ? { opacity: 1, scale: 1, rotate: -4 }
-              : { opacity: 0, scale: 2.2, rotate: -14 }
-          }
+          animate={{ opacity: 1, scale: 1, rotate: -4 }}
           transition={{ type: "spring", stiffness: 380, damping: 18 }}
         >
           <span
@@ -353,47 +332,51 @@ function AfterAnswer({
           </span>
         </motion.div>
       )}
-      <div
-        className={`flex w-full flex-col items-center gap-4 transition-opacity duration-300 ${counted ? "" : "invisible opacity-0"}`}
-      >
-        {over ? (
-          <>
-            {state.phase === "caught" && (
-              <p
-                role="alert"
-                className="font-display text-3xl font-extrabold text-red-400"
-              >
-                {t.heist.caught}
-              </p>
-            )}
-            <button onClick={onResult} className="btn-primary px-10">
-              {t.round.results}
-            </button>
-          </>
-        ) : (
-          <>
-            {next === state.questionCount && percent > 0 && (
-              <p className="text-lg font-semibold">{t.heist.lastOne}</p>
-            )}
-            <div className="flex w-full flex-col items-center justify-center gap-3 sm:flex-row">
-              <button
-                onClick={() => onMove({ action: "next" })}
-                className="btn-primary px-10"
-              >
-                {t.heist.next(next)}
-              </button>
-              {percent > 0 && (
-                <button
-                  onClick={() => onMove({ action: "escape" })}
-                  className="btn-ghost px-8"
+      {counted && (
+        <motion.div
+          className="flex w-full flex-col items-center gap-3"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+        >
+          {over ? (
+            <>
+              {state.phase === "caught" && (
+                <p
+                  role="alert"
+                  className="font-display text-3xl font-extrabold text-red-400"
                 >
-                  {t.heist.run(percent)}
-                </button>
+                  {t.heist.caught}
+                </p>
               )}
-            </div>
-          </>
-        )}
-      </div>
+              <button onClick={onResult} className="btn-primary px-10">
+                {t.round.results}
+              </button>
+            </>
+          ) : (
+            <>
+              {next === state.questionCount && percent > 0 && (
+                <p className="text-lg font-semibold">{t.heist.lastOne}</p>
+              )}
+              <div className="flex w-full flex-col items-center justify-center gap-3 sm:flex-row">
+                <button
+                  onClick={() => onMove({ action: "next" })}
+                  className="btn-primary px-10"
+                >
+                  {t.heist.next(next)}
+                </button>
+                {percent > 0 && (
+                  <button
+                    onClick={() => onMove({ action: "escape" })}
+                    className="btn-ghost px-8"
+                  >
+                    {t.heist.run(percent)}
+                  </button>
+                )}
+              </div>
+            </>
+          )}
+        </motion.div>
+      )}
     </section>
   );
 }

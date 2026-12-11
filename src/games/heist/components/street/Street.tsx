@@ -39,6 +39,11 @@ const ROBBER_AT = 0.3;
 const MID = 0.6;
 const FAR = 0.25;
 const GROUND = 44;
+/** the street is drawn this tall and scaled to the screen (sky above it) */
+const WORLD_H = 210;
+/** how big the street may get: up to half the screen's height, never too wide for the screen */
+const scaleFor = (w: number, h: number) =>
+  Math.max(1, Math.min(1.9, (h * 0.5) / WORLD_H, w / 330));
 const RUN = ["run0", "run1", "run2", "run1"];
 const POSES = [
   "idle",
@@ -87,7 +92,9 @@ export function Street({
   const t = useT();
   const still = useReducedMotion();
   const box = useRef<HTMLDivElement>(null);
+  /** visible width of the street, in street px */
   const width = useMotionValue(640);
+  const [scale, setScale] = useState(1);
   const robber = useMotionValue(toX(from, vault));
   const van = useMotionValue(ROUTE - VAN_W);
   const camera = useTransform(
@@ -108,7 +115,11 @@ export function Street({
   useLayoutEffect(() => {
     const el = box.current;
     if (!el) return;
-    const measure = () => width.set(el.clientWidth || 640);
+    const measure = () => {
+      const s = scaleFor(el.clientWidth, el.clientHeight);
+      setScale(s);
+      width.set((el.clientWidth || 640) / s);
+    };
     measure();
     const watch = new ResizeObserver(measure);
     watch.observe(el);
@@ -213,111 +224,125 @@ export function Street({
     <div
       ref={box}
       aria-hidden
-      className="relative h-48 w-full overflow-hidden rounded-3xl border border-white/10 bg-[linear-gradient(to_bottom,#070a1c_0%,#151a3d_65%,#262049_100%)] shadow-2xl sm:h-52"
+      className="absolute inset-0 overflow-hidden bg-[linear-gradient(to_bottom,#05071a_0%,#0f1433_45%,#1d1d45_80%,#2a2150_100%)]"
     >
       {/* sky: moon and stars stay put */}
-      <div className="absolute top-4 right-8 size-10 rounded-full bg-[#fdf6d8] shadow-[0_0_40px_rgba(253,246,216,0.5)]" />
+      <div className="absolute top-[18%] right-[8%] size-14 rounded-full bg-[#fdf6d8] shadow-[0_0_60px_rgba(253,246,216,0.45)] sm:size-20" />
       {world.stars.map(([x, y, s], i) => (
         <span
           key={i}
           className="absolute rounded-full bg-white/70"
-          style={{ left: `${x}%`, top: y, width: s, height: s }}
+          style={{ left: `${x}%`, top: `${y}%`, width: s, height: s }}
         />
       ))}
 
-      <motion.div className="absolute inset-0" style={{ x: farX }}>
-        {world.far}
-      </motion.div>
-      <motion.div
-        className="absolute inset-x-0"
-        style={{ x: midX, bottom: GROUND + 4 }}
+      {/* the street, scaled to the screen */}
+      <div
+        className="absolute bottom-0 left-0 origin-bottom-left"
+        style={{
+          width: `${100 / scale}%`,
+          height: WORLD_H,
+          transform: `scale(${scale})`,
+        }}
       >
-        {world.mid}
-      </motion.div>
-
-      {/* the street: sidewalk and road */}
-      <div className="absolute inset-x-0 bottom-0 h-[52px] bg-[#1b1e30]">
-        <div className="absolute inset-x-0 top-0 h-3 bg-[#363b57]" />
-        <div className="absolute inset-x-0 top-3 h-[3px] bg-[#4a5075]" />
-      </div>
-      <motion.div
-        className="absolute inset-x-0 bottom-0 h-[52px]"
-        style={{ x: streetX }}
-      >
-        {world.road}
-      </motion.div>
-      <motion.div
-        className="absolute inset-x-0"
-        style={{ x: streetX, bottom: GROUND }}
-      >
-        {world.street}
-        <PoliceBlock x={POLICE_AT} />
-        <motion.div
-          className="absolute bottom-[-30px]"
-          style={{ x: van, zIndex: 2 }}
-        >
-          <Van lights={vanLights} />
+        <motion.div className="absolute inset-0" style={{ x: farX }}>
+          {world.far}
         </motion.div>
-      </motion.div>
+        <motion.div
+          className="absolute inset-x-0"
+          style={{ x: midX, bottom: GROUND + 4 }}
+        >
+          {world.mid}
+        </motion.div>
 
-      {/* the robber, always at the same place on the screen */}
-      <motion.div
-        className="absolute"
-        style={{ left: `${ROBBER_AT * 100}%`, bottom: GROUND - 6, zIndex: 3 }}
-        animate={
-          scene === "gone"
-            ? { y: -26, x: 30, scale: 0.7, opacity: 0 }
-            : { y: 0, x: 0, scale: 1, opacity: 1 }
-        }
-        transition={{ duration: 0.35 }}
-      >
-        <div className="relative -translate-x-1/2">
-          {/* the bag on his back grows with the money */}
-          <motion.div
-            className="absolute origin-bottom-right"
-            style={{ width: 38, height: 40, right: 22, bottom: 34 }}
-            animate={
-              scene === "caught"
-                ? { scale: 1 + fill * 0.6, y: 30, x: -14, rotate: -70 }
-                : {
-                    scale: 0.6 + fill * 0.8,
-                    y: running ? [0, -3, 0] : 0,
-                    rotate: running ? -8 : 0,
-                    x: 0,
-                  }
-            }
-            transition={
-              running
-                ? {
-                    y: { duration: 0.2, repeat: Infinity },
-                    scale: { duration: 0.6 },
-                  }
-                : { duration: 0.5 }
-            }
-          >
-            <Bag />
-          </motion.div>
-          {/* all poses are loaded at once, only one is shown: no flicker while running */}
-          {POSES.map((p) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={p}
-              src={`/images/heist/robber/${p}.webp`}
-              alt=""
-              width={60}
-              height={80}
-              className={`block h-20 w-[60px] ${p === pose ? "relative" : "absolute inset-0 opacity-0"}`}
-              draggable={false}
-            />
-          ))}
-          {running && <Dust />}
+        {/* the street: sidewalk and road */}
+        <div className="absolute inset-x-0 bottom-0 h-[52px] bg-[#1b1e30]">
+          <div className="absolute inset-x-0 top-0 h-3 bg-[#363b57]" />
+          <div className="absolute inset-x-0 top-3 h-[3px] bg-[#4a5075]" />
         </div>
-      </motion.div>
+        <motion.div
+          className="absolute inset-x-0 bottom-0 h-[52px]"
+          style={{ x: streetX }}
+        >
+          {world.road}
+        </motion.div>
+        <motion.div
+          className="absolute inset-x-0"
+          style={{ x: streetX, bottom: GROUND }}
+        >
+          {world.street}
+          <PoliceBlock x={POLICE_AT} />
+          <motion.div
+            className="absolute bottom-[-30px]"
+            style={{ x: van, zIndex: 2 }}
+          >
+            <Van lights={vanLights} />
+          </motion.div>
+        </motion.div>
 
-      {/* caught: the money flies, police lights all over */}
+        {/* the robber, always at the same place on the screen */}
+        <motion.div
+          className="absolute"
+          style={{ left: `${ROBBER_AT * 100}%`, bottom: GROUND - 6, zIndex: 3 }}
+          animate={
+            scene === "gone"
+              ? { y: -26, x: 30, scale: 0.7, opacity: 0 }
+              : { y: 0, x: 0, scale: 1, opacity: 1 }
+          }
+          transition={{ duration: 0.35 }}
+        >
+          <div className="relative -translate-x-1/2">
+            {/* the bag on his back grows with the money */}
+            <motion.div
+              className="absolute origin-bottom-right"
+              style={{ width: 40, height: 42, right: 30, bottom: 18 }}
+              animate={
+                scene === "caught"
+                  ? { scale: 1 + fill * 0.6, y: 30, x: -14, rotate: -70 }
+                  : {
+                      scale: 0.6 + fill * 0.8,
+                      y: running ? [0, -3, 0] : 0,
+                      rotate: running ? -8 : 0,
+                      x: 0,
+                    }
+              }
+              transition={
+                running
+                  ? {
+                      y: { duration: 0.2, repeat: Infinity },
+                      scale: { duration: 0.6 },
+                    }
+                  : { duration: 0.5 }
+              }
+            >
+              <Bag />
+            </motion.div>
+            {/* all poses are loaded at once, only one is shown: no flicker while running */}
+            {POSES.map((p) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={p}
+                src={`/images/heist/robber/${p}.webp`}
+                alt=""
+                width={60}
+                height={80}
+                className={`block h-20 w-[60px] ${p === pose ? "relative" : "absolute inset-0 opacity-0"}`}
+                draggable={false}
+              />
+            ))}
+            {running && <Dust />}
+          </div>
+        </motion.div>
+
+        {/* caught: the money flies, police lights all over */}
+        {scene === "caught" && (
+          <>
+            <Burst />
+          </>
+        )}
+      </div>
       {scene === "caught" && (
         <>
-          <Burst />
           <div className="heist-police pointer-events-none absolute inset-0 bg-red-600/25" />
           <div
             className="heist-police pointer-events-none absolute inset-0 bg-blue-600/25"
@@ -530,10 +555,10 @@ function useWorld(
       ),
     );
 
-    // stars, in percent of the width so they stay put
-    const stars: [number, number, number][] = Array.from({ length: 26 }, () => [
+    // stars, in percent of the screen so they stay put
+    const stars: [number, number, number][] = Array.from({ length: 60 }, () => [
       r() * 100,
-      6 + r() * 70,
+      2 + r() * 55,
       r() > 0.8 ? 2 : 1,
     ]);
     return { far, mid, street, road, stars };

@@ -36,14 +36,14 @@ export function VaultMeter({
 
   const over = shown > vault;
   return (
-    <div className="w-full">
+    <div className="w-full drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
       <div className="flex items-end justify-between gap-4">
         <div className="text-left">
           <p className="text-xs uppercase tracking-widest text-white/50">
             {t.heist.inBag}
           </p>
           <p
-            className={`font-display text-3xl font-extrabold tabular-nums sm:text-4xl ${over ? "text-red-400" : "text-emerald-300"}`}
+            className={`font-display text-2xl font-extrabold tabular-nums sm:text-4xl ${over ? "text-red-400" : "text-emerald-300"}`}
           >
             {t.money(shown)}
           </p>
@@ -52,7 +52,7 @@ export function VaultMeter({
           <p className="text-xs uppercase tracking-widest text-white/50">
             {t.heist.inVault}
           </p>
-          <p className="font-display text-xl font-bold tabular-nums sm:text-2xl">
+          <p className="font-display text-lg font-bold tabular-nums sm:text-2xl">
             {t.money(vault)}
           </p>
         </div>
