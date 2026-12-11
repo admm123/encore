@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import type { DayRow } from "./queries";
 
 const BAR = "#338ced"; // validated against the dark surface (dataviz palette, dark blue)
 const shortDate = (day: string) =>
@@ -10,10 +9,18 @@ const shortDate = (day: string) =>
     timeZone: "UTC",
   });
 
-/** Unique visitors per day: one series, bars with a hover tooltip, table view below. */
-export function VisitorsChart({ days }: { days: DayRow[] }) {
+export type ChartDay = {
+  day: string;
+  value: number;
+  /** more about the day, in the tooltip and the table */
+  more?: { label: string; value: number }[];
+};
+
+/** One number per day: one series, bars with a hover tooltip, table view below. */
+export function DayChart({ days, unit }: { days: ChartDay[]; unit: string }) {
   const [hover, setHover] = useState<number | null>(null);
-  const max = Math.max(1, ...days.map((d) => d.visitors));
+  const max = Math.max(1, ...days.map((d) => d.value));
+  const extra = days[0]?.more?.map((m) => m.label) ?? [];
   const active = hover !== null ? days[hover] : null;
 
   return (
@@ -28,13 +35,13 @@ export function VisitorsChart({ days }: { days: DayRow[] }) {
               key={d.day}
               className="flex h-full flex-1 cursor-default items-end"
               onMouseEnter={() => setHover(i)}
-              aria-label={`${shortDate(d.day)}: ${d.visitors} visitors`}
+              aria-label={`${shortDate(d.day)}: ${d.value} ${unit}`}
             >
               <div
                 className="w-full rounded-t-[4px] transition-opacity"
                 style={{
-                  height: `${(d.visitors / max) * 100}%`,
-                  minHeight: d.visitors > 0 ? 2 : 0,
+                  height: `${(d.value / max) * 100}%`,
+                  minHeight: d.value > 0 ? 2 : 0,
                   backgroundColor: BAR,
                   opacity: hover === null || hover === i ? 1 : 0.45,
                 }}
@@ -56,14 +63,14 @@ export function VisitorsChart({ days }: { days: DayRow[] }) {
           >
             <p className="font-semibold">{shortDate(active.day)}</p>
             <p className="text-white/70">
-              <span className="font-semibold text-white">
-                {active.visitors}
-              </span>{" "}
-              visitors
+              <span className="font-semibold text-white">{active.value}</span>{" "}
+              {unit}
             </p>
-            <p className="text-white/70">
-              {active.views} page views · {active.games} games
-            </p>
+            {active.more && (
+              <p className="text-white/70">
+                {active.more.map((m) => `${m.value} ${m.label}`).join(" · ")}
+              </p>
+            )}
           </div>
         )}
       </div>
@@ -80,18 +87,24 @@ export function VisitorsChart({ days }: { days: DayRow[] }) {
           <thead className="text-white/40">
             <tr>
               <th className="py-1 font-medium">Day</th>
-              <th className="text-right font-medium">Visitors</th>
-              <th className="text-right font-medium">Page views</th>
-              <th className="text-right font-medium">Games</th>
+              <th className="text-right font-medium capitalize">{unit}</th>
+              {extra.map((label) => (
+                <th key={label} className="text-right font-medium capitalize">
+                  {label}
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody className="tabular-nums">
             {[...days].reverse().map((d) => (
               <tr key={d.day} className="border-t border-white/5">
                 <td className="py-1">{d.day}</td>
-                <td className="text-right">{d.visitors}</td>
-                <td className="text-right">{d.views}</td>
-                <td className="text-right">{d.games}</td>
+                <td className="text-right">{d.value}</td>
+                {d.more?.map((m) => (
+                  <td key={m.label} className="text-right">
+                    {m.value}
+                  </td>
+                ))}
               </tr>
             ))}
           </tbody>

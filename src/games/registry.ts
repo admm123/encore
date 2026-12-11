@@ -15,6 +15,8 @@ export type GameInfo = {
   /** Tailwind gradient classes for the game's card */
   gradient: string;
   status: GameStatus;
+  /** a new one every day, the same for everyone: promoted on the home pages (see games/daily.ts) */
+  daily?: true;
 };
 
 export const GAMES: GameInfo[] = [
@@ -51,9 +53,16 @@ export const GAMES: GameInfo[] = [
     tenant: "movies",
     title: "The Heist",
     gradient: "from-lime-300 via-emerald-500 to-teal-700",
+    daily: true,
     // still being built: playable on the developer's computer only
     status: process.env.NODE_ENV === "development" ? "live" : "coming-soon",
   },
 ];
+
+/** The daily games that can be played now, of one tenant or all. */
+export const dailyGames = (tenant?: GameInfo["tenant"]) =>
+  GAMES.filter(
+    (g) => g.daily && g.status === "live" && (!tenant || g.tenant === tenant),
+  );
 
 export const gameHref = (game: GameInfo) => `/games/${game.slug}`;

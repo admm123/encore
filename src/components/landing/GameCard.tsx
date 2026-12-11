@@ -30,6 +30,11 @@ export async function GameCard({
           game={game}
           className="h-12 w-12 transition duration-300 group-hover:scale-110 short:h-10 short:w-10"
         />
+        {game.daily && (
+          <span className="ml-auto mr-2 rounded-full bg-amber-300 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-black">
+            {t.daily.label}
+          </span>
+        )}
         <span
           aria-hidden
           className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-sm transition duration-300 group-hover:bg-white group-hover:text-black"

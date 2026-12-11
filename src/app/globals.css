@@ -66,24 +66,6 @@ body:has(main[data-home]) .site-footer {
   display: none;
 }
 
-/* header numbers: in the bar on computers, a second line on the home pages of smaller screens */
-.nav-stats {
-  display: none;
-}
-body:has(main[data-home]) .nav-stats {
-  display: flex;
-}
-@media (min-width: 64rem) {
-  .nav-stats {
-    display: flex;
-  }
-}
-@media (max-width: 63.99rem) {
-  :root:has(main[data-home]) {
-    --nav-h: 5rem;
-  }
-}
-
 /* start page: two big cards; the one under the pointer (or focused) grows, the other steps back */
 body:has(main[data-picker]) .tenant-switch {
   display: none;

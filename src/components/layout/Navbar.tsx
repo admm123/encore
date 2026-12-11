@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { LanguageSwitch } from "@/components/layout/LanguageSwitch";
-import { NavStats } from "@/components/layout/NavStats";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { SITE } from "@/config/site";
 import { TENANTS, tenantGames, tenantOf } from "@/config/tenants";
@@ -40,8 +39,6 @@ export function Navbar() {
           <span className="inline-block h-6 w-6 rounded-full bg-gradient-to-br from-amber-400 via-pink-500 to-cyan-400 ring-4 ring-white/10" />
           {SITE.name}
         </Link>
-
-        <NavStats />
 
         <div className="flex h-14 items-center gap-1 sm:gap-3">
           {/* hidden on the start page (globals.css): the cards are the switch there */}

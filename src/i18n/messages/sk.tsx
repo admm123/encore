@@ -38,17 +38,6 @@ export const sk: Messages = {
     games: "Hry",
     comingSoon: "Už čoskoro",
     language: "Jazyk",
-    stats: "Encore v číslach",
-    visitors: (n) => [
-      plural(n, "návštevník", "návštevníci", "návštevníkov"),
-      "",
-    ],
-    played: (n) => [plural(n, "hra", "hry", "hier"), ""],
-    today: "dnes",
-    right: (n) => [
-      plural(n, "správny tip", "správne tipy", "správnych tipov"),
-      "",
-    ],
   },
   footer: {
     nonCommercial: "Bezplatný nekomerčný projekt. Bez reklám, bez zisku.",
@@ -77,6 +66,15 @@ export const sk: Messages = {
   },
 
   start: { title: "Čo si zahráme?" },
+  daily: {
+    label: "Denná hra",
+    waiting: "Dnešná hra na teba čaká",
+    done: "Na dnes hotovo",
+    next: (time) => `Ďalšia o ${time}`,
+    left: (time) => `Zostáva ${time}`,
+    play: "Hrať",
+    see: "Tvoj výsledok",
+  },
   tenants: {
     songs: {
       name: "Hudba",

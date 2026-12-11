@@ -56,6 +56,7 @@ export const topPages = () =>
 
 export const gamesSummary = () =>
   rows<{
+    slug: string;
     game: string;
     started: number;
     finished: number;
@@ -63,7 +64,7 @@ export const gamesSummary = () =>
     avgRounds: number;
     bestScore: number | null;
   }>(sql`
-    select g.title as game,
+    select g.slug, g.title as game,
       count(s.id)::int as started,
       count(s.id) filter (where s.status = 'finished')::int as finished,
       coalesce(round(avg(s.player_count), 1), 0)::float as "avgPlayers",
@@ -214,3 +215,108 @@ export const missedTops = () =>
     group by t.artist, t.title
     having count(p.id) > 0
     order by count(p.id) filter (where p.points = 10)::float / count(p.id), count(p.id) desc limit 10`);
+
+/* ------------------------------------------------------------- One game */
+
+export type GameDay = { day: string; started: number; finished: number };
+
+/** Games of one kind per day, the last `days` days (UTC), days without games included. */
+export const gameByDay = (slug: string, days = 30) =>
+  rows<GameDay>(sql`
+    with d as (select generate_series(current_date - ${days - 1}::int, current_date, '1 day')::date as day)
+    select to_char(d.day, 'YYYY-MM-DD') as day,
+      count(s.id)::int as started,
+      count(s.id) filter (where s.status = 'finished')::int as finished
+    from d left join game_sessions s on s.game_slug = ${slug} and s.started_at::date = d.day
+    group by d.day order by d.day`);
+
+export const gameTotals = async (slug: string) =>
+  (
+    await rows<{
+      started: number;
+      finished: number;
+      today: number;
+      week: number;
+      solo: number;
+      avgRounds: number;
+      last: string | null;
+    }>(sql`
+    select count(*)::int as started,
+      count(*) filter (where status = 'finished')::int as finished,
+      count(*) filter (where started_at::date = current_date)::int as today,
+      count(*) filter (where started_at > now() - interval '7 days')::int as week,
+      count(*) filter (where player_count = 1)::int as solo,
+      coalesce(round(avg(rounds_played), 1), 0)::float as "avgRounds",
+      to_char(max(started_at), 'YYYY-MM-DD HH24:MI') as last
+    from game_sessions where game_slug = ${slug}`)
+  )[0];
+
+/** What was played most: edition, genre, daily or practice, … */
+export const gameVariants = (slug: string) =>
+  rows<{ variant: string; started: number; finished: number }>(sql`
+    select coalesce(variant, '–') as variant, count(*)::int as started,
+      count(*) filter (where status = 'finished')::int as finished
+    from game_sessions where game_slug = ${slug}
+    group by variant order by started desc limit 15`);
+
+/* ------------------------------------------------------- Higher or Lower */
+
+/** How long the streaks get (finished games). */
+export const streaks = () =>
+  rows<{ streak: number; games: number }>(sql`
+    select scores[1] as streak, count(*)::int as games from game_sessions
+    where game_slug = 'higher-lower' and status = 'finished'
+    group by scores[1] order by scores[1]`);
+
+/* -------------------------------------------------------------- The Heist */
+
+/** Each daily vault: how many played, and how it went. */
+export const heistDays = () =>
+  rows<{
+    day: string;
+    vault: number;
+    players: number;
+    escaped: number;
+    caught: number;
+    avgShare: number | null;
+    best: number | null;
+  }>(sql`
+    select to_char(d.day, 'YYYY-MM-DD') as day, d.vault::float as vault,
+      count(g.session_id)::int as players,
+      count(*) filter (where g.status = 'escaped')::int as escaped,
+      count(*) filter (where g.status = 'caught')::int as caught,
+      floor(avg(100.0 * g.total / d.vault) filter (where g.status = 'escaped'))::int as "avgShare",
+      floor(max(100.0 * g.total / d.vault) filter (where g.status = 'escaped'))::int as best
+    from heist_days d left join heist_games g on g.day = d.day
+    group by d.day, d.vault order by d.day desc limit 30`);
+
+/** Daily and practice heists together. */
+export const heistOutcomes = async () =>
+  (
+    await rows<{
+      daily: number;
+      practice: number;
+      escaped: number;
+      caught: number;
+      playing: number;
+      timeouts: number;
+      answers: number;
+    }>(sql`
+    select count(*) filter (where day is not null)::int as daily,
+      count(*) filter (where day is null)::int as practice,
+      count(*) filter (where status = 'escaped')::int as escaped,
+      count(*) filter (where status = 'caught')::int as caught,
+      count(*) filter (where status = 'playing')::int as playing,
+      coalesce(sum((select count(*) from jsonb_array_elements(film_ids) e where e = 'null'::jsonb)), 0)::int as timeouts,
+      coalesce(sum(jsonb_array_length(film_ids)), 0)::int as answers
+    from heist_games`)
+  )[0];
+
+/** Films players type most. */
+export const heistTopFilms = () =>
+  rows<{ title: string; year: number; picks: number }>(sql`
+    select f.title, f.year, count(*)::int as picks
+    from heist_games g, jsonb_array_elements(g.film_ids) e
+    join heist_films f on f.id = (e #>> '{}')::int
+    where e <> 'null'::jsonb
+    group by f.id order by picks desc, f.title limit 15`);

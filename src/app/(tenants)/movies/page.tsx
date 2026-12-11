@@ -1,10 +1,12 @@
 import { getT } from "@/i18n/server";
 import type { Metadata } from "next";
 import { HomeShell, PhotoCredit } from "@/components/landing/HomeShell";
+import { DailyBanner } from "@/components/landing/DailyBanner";
 import { GameCard, MoreToComeCard } from "@/components/landing/GameCard";
 import { FilmReel } from "@/components/ui/FilmReel";
 import { tenantGames } from "@/config/tenants";
 import { getPlaysByGame } from "@/lib/stats/public-stats";
+import { dailyGames } from "@/games/registry";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = (await getT()).tenants.movies;
@@ -39,9 +41,13 @@ export default async function MoviesHome() {
         <p className="mt-4 text-xs font-semibold uppercase tracking-[0.15em] sm:text-sm sm:tracking-[0.3em] text-white/50">
           {t.tenants.movies.slogan}
         </p>
+        <DailyBanner
+          games={dailyGames("movies")}
+          className="mt-10 w-full max-w-2xl short:mt-7"
+        />
         <ul
           aria-label={t.nav.games}
-          className="mt-10 grid w-full max-w-2xl grid-cols-2 gap-3 text-left short:mt-7"
+          className="mt-4 grid w-full max-w-2xl grid-cols-2 gap-3 text-left short:mt-3"
         >
           {games.map((game) => (
             <li key={game.slug}>

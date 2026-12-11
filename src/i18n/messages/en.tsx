@@ -34,12 +34,6 @@ export const en = {
     games: "Games",
     comingSoon: "Coming soon",
     language: "Language",
-    stats: "Encore in numbers",
-    // [label, rest of the label on wider screens]
-    visitors: (n: number) => [plural(n, "visitor", "visitors"), ""],
-    played: (n: number) => [plural(n, "game", "games"), "played"],
-    today: "today",
-    right: (n: number) => ["right", plural(n, "guess", "guesses")],
   },
   footer: {
     nonCommercial: "Free, non-commercial hobby project. No ads, no income.",
@@ -68,6 +62,15 @@ export const en = {
   },
 
   start: { title: "What are we playing?" },
+  daily: {
+    label: "Daily",
+    waiting: "Today's game is waiting for you",
+    done: "Done for today",
+    next: (time: string) => `Next one in ${time}`,
+    left: (time: string) => `${time} left`,
+    play: "Play",
+    see: "Your result",
+  },
   tenants: {
     songs: {
       name: "Songs",
