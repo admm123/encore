@@ -11,6 +11,8 @@ export const SNIPPET_START = 0.4; // intro snippets start ~12 s into the 30 s pr
 export const SAFETY_SKIP_MS = 8000; // move on if a preview never starts playing
 /** After everyone picked, show the result this long, then go to the next round. */
 export const AUTO_NEXT_MS = { solo: 3000, group: 6000 };
+/** Song games: the winning song plays this long before the next round (alone or in a group). */
+export const SONG_REVEAL_MS = 10_000;
 
 /** Game lengths to choose from, in games that deal random rounds. */
 export const ROUND_COUNTS = [5, 10, 20] as const;

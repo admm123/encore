@@ -5,7 +5,13 @@ import { useEffect, useMemo, useState } from "react";
 import type { PreviewPlayer } from "@/lib/audio/usePreviewPlayer";
 import { fetchTrackMeta } from "@/lib/deezer";
 import { shuffle } from "@/lib/random";
-import { POINTS, SAFETY_SKIP_MS, SNIPPET_MS, SNIPPET_START } from "../config";
+import {
+  POINTS,
+  SAFETY_SKIP_MS,
+  SNIPPET_MS,
+  SNIPPET_START,
+  SONG_REVEAL_MS,
+} from "../config";
 import type { RoundTexts } from "../texts";
 import type { GuessRound, Pick, Player, RoundTheme, Song } from "../types";
 import { CoverBackdrop } from "./CoverBackdrop";
@@ -293,6 +299,7 @@ export function GuessRoundScreen({
                 players={players}
                 picks={picks}
                 onNext={onNext}
+                waitMs={SONG_REVEAL_MS}
               />
             )}
           </AnimatePresence>

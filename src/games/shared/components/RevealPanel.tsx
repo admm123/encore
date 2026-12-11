@@ -40,6 +40,7 @@ export function RevealPanel({
   onNext,
   art,
   soloWaitMs = AUTO_NEXT_MS.solo,
+  waitMs: fixedWaitMs,
 }: {
   round: GuessRound;
   texts: RoundTexts;
@@ -49,6 +50,8 @@ export function RevealPanel({
   /** picture of the winner; default: the song's cover as a spinning record */
   art?: React.ReactNode;
   soloWaitMs?: number;
+  /** the same wait alone and in a group (song games: time to hear the winner) */
+  waitMs?: number;
 }) {
   const { round: t } = useT();
   const solo = players.length === 1;
@@ -62,7 +65,7 @@ export function RevealPanel({
       : soloPoints === POINTS.second
         ? STYLES.runnerUp
         : STYLES.miss;
-  const waitMs = solo ? soloWaitMs : AUTO_NEXT_MS.group;
+  const waitMs = fixedWaitMs ?? (solo ? soloWaitMs : AUTO_NEXT_MS.group);
 
   const [cover, setCover] = useState<string | null>(null);
   const ownArt = !!art;
