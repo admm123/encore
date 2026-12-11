@@ -20,6 +20,8 @@
     "db:setup": "npm run db:up && npm run db:migrate && npm run db:seed",
     "db:setup:neon": "node --env-file=.env.neon -e \"if (!/neon\\.tech/.test(process.env.DATABASE_URL ?? '')) { console.error('.env.neon has no Neon DATABASE_URL (is the file saved?)'); process.exit(1) }\" && node --env-file=.env.neon node_modules/drizzle-kit/bin.cjs migrate && tsx --env-file=.env.neon src/db/seed.ts",
     "db:studio": "drizzle-kit studio",
+    "db:wipe-stats:prod": "tsx --env-file=.env.neon src/db/wipe-stats.ts prod",
+    "db:wipe-stats:local": "tsx --env-file=.env src/db/wipe-stats.ts local",
     "pipeline:most-played": "node pipeline/most-played/hardstyle-uptempo/03-listenbrainz-listens.mjs && node pipeline/most-played/hardstyle-uptempo/04-build-output.mjs"
   },
   "dependencies": {
