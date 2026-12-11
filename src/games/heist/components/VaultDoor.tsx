@@ -9,9 +9,18 @@ const around = (n: number, r: number) =>
     return [100 + Math.cos(a) * r, 100 + Math.sin(a) * r] as const;
   });
 
+/** when the door has swung open, the view flies in through it (seconds) */
+const DIVE_AT = 1.45;
+const DIVE_FOR = 0.95;
+/** the door stands open (ms): the heist may begin, the view flies in meanwhile */
+export const OPEN_MS = 1550;
+/** how long the whole opening takes, in ms: wheel, door, flying in */
+export const OPENING_MS = (DIVE_AT + DIVE_FOR) * 1000;
+
 /**
- * A round steel vault door. `opening`: the wheel turns, then the door swings open on its hinge
- * and the gold light inside shines out (about 1.5 s).
+ * A round steel vault door. `opening`: the wheel turns, the door swings open on its hinge and
+ * the vault's gold light shines out, then the view flies in through the doorway until the vault
+ * fills the screen (OPENING_MS).
  */
 export function VaultDoor({
   opening,
@@ -22,21 +31,57 @@ export function VaultDoor({
 }) {
   const still = useReducedMotion();
   return (
-    <div aria-hidden className={`relative [perspective:900px] ${className}`}>
-      {/* the inside: dark, with the gold of the vault shining out */}
-      <div className="absolute inset-[6%] rounded-full bg-[radial-gradient(circle,#fde68a_0%,#f59e0b_25%,#78350f_55%,#0a0a0a_75%)] shadow-[inset_0_0_30px_rgba(0,0,0,0.9)]" />
+    <motion.div
+      aria-hidden
+      className={`relative [perspective:900px] ${className}`}
+      animate={{ scale: opening && !still ? 18 : 1 }}
+      transition={
+        opening
+          ? { delay: DIVE_AT, duration: DIVE_FOR, ease: [0.55, 0, 0.9, 0.4] }
+          : { duration: 0 }
+      }
+    >
+      {/* the inside: the vault's rows of boxes in gold light, seen through the doorway */}
+      <div className="absolute inset-[6%] overflow-hidden rounded-full bg-[#1a1206] shadow-[inset_0_0_30px_rgba(0,0,0,0.9)]">
+        <div className="absolute inset-0 bg-[url(/images/heist/vault-boxes.webp)] bg-cover bg-center opacity-90 sepia" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(253,230,138,0.85)_0%,rgba(245,158,11,0.45)_30%,rgba(120,53,15,0.35)_55%,rgba(10,10,10,0.9)_78%)]" />
+        {/* the light grows as we fly in */}
+        <motion.div
+          className="absolute inset-0 bg-amber-100"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: opening && !still ? [0, 0, 0.45] : 0 }}
+          transition={
+            opening
+              ? {
+                  delay: DIVE_AT,
+                  duration: DIVE_FOR,
+                  times: [0, 0.55, 1],
+                  ease: "easeIn",
+                }
+              : { duration: 0 }
+          }
+        />
+      </div>
       <motion.div
         className="relative"
         style={{ transformOrigin: "4% 50%" }}
         animate={
           opening
-            ? { rotateY: still ? 0 : -112, opacity: still ? 0.3 : 1 }
+            ? still
+              ? { opacity: 0.3 }
+              : { rotateY: -112, opacity: [1, 1, 0] }
             : { rotateY: 0, opacity: 1 }
         }
         transition={{
           delay: still ? 0 : 0.75,
           duration: 0.8,
           ease: [0.5, 0, 0.3, 1],
+          // the open door leaf fades away once the view flies past it
+          opacity: {
+            delay: 0.75,
+            duration: DIVE_AT - 0.75 + 0.25,
+            times: [0, 0.75, 1],
+          },
         }}
       >
         <svg
@@ -169,6 +214,6 @@ export function VaultDoor({
           />
         </svg>
       </motion.div>
-    </div>
+    </motion.div>
   );
 }

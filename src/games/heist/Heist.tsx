@@ -3,6 +3,7 @@ import { AnimatePresence, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useT } from "@/i18n/client";
 import { Intro } from "./components/Intro";
+import { OPEN_MS, OPENING_MS } from "./components/VaultDoor";
 import { PlayScreen } from "./components/PlayScreen";
 import { ResultScreen } from "./components/ResultScreen";
 import { Scene, type Mood } from "./components/Scene";
@@ -29,7 +30,6 @@ export type Refusal = {
 const isOver = (s: HeistState | null) =>
   s?.phase === "escaped" || s?.phase === "caught";
 /** how long the vault door takes to open */
-const OPENING_MS = 1600;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**
@@ -110,8 +110,10 @@ export default function Heist({ day, vault }: { day: string; vault: number }) {
       sound.play("door", { delay: 0.75 });
     }
     try {
-      await Promise.all([loadFilms(), opens && !still && wait(OPENING_MS)]);
-      const next = await load();
+      // the heist is asked for once the door is open; the screen changes after flying in
+      const flown = opens && !still && wait(OPENING_MS);
+      await Promise.all([loadFilms(), opens && !still && wait(OPEN_MS)]);
+      const [next] = await Promise.all([load(), flown]);
       if (!isOver(next)) sound.startMusic();
       update(next);
       setSeen(next.total);

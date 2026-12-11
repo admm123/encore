@@ -22,7 +22,7 @@ export function DailyBadge({ games }: { games: GameInfo[] }) {
 
   if (unplayed === 0) return null;
   return (
-    <span className="mt-4 flex w-fit items-center gap-2 rounded-full border border-amber-300/60 bg-amber-300/15 px-3 py-1.5 text-xs font-bold text-amber-200 shadow-[0_0_24px_-4px] shadow-amber-300/60 backdrop-blur-md sm:text-sm">
+    <span className="mt-3 flex w-fit items-center gap-2 text-sm font-semibold text-amber-200 [text-shadow:0_0_12px_rgb(252_211_77/0.5)] sm:text-base">
       <span aria-hidden className="relative flex h-2 w-2">
         <span className="absolute inset-0 animate-ping rounded-full bg-amber-300 opacity-75 motion-reduce:hidden" />
         <span className="relative h-2 w-2 rounded-full bg-amber-300" />
