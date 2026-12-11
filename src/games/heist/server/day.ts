@@ -46,8 +46,23 @@ async function stored(day: string): Promise<HeistDay | null> {
   return row ?? null;
 }
 
+/**
+ * Only on the own computer (npm run dev): a vault that replaces today's, to try other questions.
+ * Kept on globalThis, so the page and the API (separate bundles) see the same one.
+ */
+const dev = globalThis as { heistDevDay?: { day: string } & HeistDay };
+const isDev = process.env.NODE_ENV === "development";
+
+/** Only on the own computer: new random questions and amount for today. */
+export async function shuffleToday() {
+  if (!isDev) return;
+  const day = today();
+  dev.heistDevDay = { day, ...(await getPracticeVault()) };
+}
+
 /** The vault of a day. The first visitor of the day triggers building it; from then on it never changes. */
 export async function getDay(day = today()): Promise<HeistDay> {
+  if (isDev && dev.heistDevDay?.day === day) return dev.heistDevDay;
   const existing = await stored(day);
   if (existing) return existing;
 

@@ -24,6 +24,7 @@ import {
   PoliceBlock,
   Tree,
   Van,
+  VAN_SCALE,
   Warehouse,
   seeded,
 } from "./art";
@@ -33,7 +34,7 @@ const ROUTE = 3200;
 const ZONE = ROUTE / 5;
 /** the police wait this far behind the van */
 const POLICE_AT = ROUTE + 230;
-const VAN_W = 124;
+const VAN_W = 124 * VAN_SCALE;
 /** where on the screen the robber runs (share of the width) */
 const ROBBER_AT = 0.3;
 const MID = 0.6;
@@ -273,7 +274,7 @@ export function Street({
           {world.street}
           <PoliceBlock x={POLICE_AT} />
           <motion.div
-            className="absolute bottom-[-30px]"
+            className="absolute bottom-[-34px]"
             style={{ x: van, zIndex: 2 }}
           >
             <Van lights={vanLights} />

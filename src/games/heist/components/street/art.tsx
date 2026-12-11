@@ -344,14 +344,18 @@ export function Bank({ x }: { x: number }) {
   );
 }
 
+/** the van and the police car are drawn small and shown this much bigger */
+export const VAN_SCALE = 1.6;
+const POLICE_SCALE = 1.4;
+
 export function Van({ lights = false }: { lights?: boolean }) {
   return (
     <svg
-      width={124}
-      height={70}
+      width={124 * VAN_SCALE}
+      height={70 * VAN_SCALE}
       viewBox="0 0 124 70"
       aria-hidden
-      className="block"
+      className="block overflow-visible"
     >
       <path
         d="M4 14 Q4 6 12 6 H80 Q88 6 94 14 L112 32 Q120 34 120 42 V54 H4 Z"
@@ -393,10 +397,10 @@ export function Van({ lights = false }: { lights?: boolean }) {
 
 export function PoliceBlock({ x }: { x: number }) {
   return (
-    <div style={at(x, 6)} aria-hidden>
+    <div style={at(x, -26)} aria-hidden>
       <svg
-        width={170}
-        height={78}
+        width={170 * POLICE_SCALE}
+        height={78 * POLICE_SCALE}
         viewBox="0 0 170 78"
         className="block overflow-visible"
       >

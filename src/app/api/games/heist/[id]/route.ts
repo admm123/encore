@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { deleteHeist, playHeist, readHeist } from "@/games/heist/server/game";
+import { playHeist, readHeist } from "@/games/heist/server/game";
 import { MAX_SAME_NAME } from "@/games/heist/lib/search";
 import type { HeistAction } from "@/games/heist/types";
 import { badRequest, readJson } from "@/lib/tracking/guard";
@@ -16,14 +16,6 @@ export async function GET(_req: Request, { params }: Context) {
   const state = await readHeist((await params).id);
   return state
     ? NextResponse.json(state, { headers: { "cache-control": "no-store" } })
-    : noGame();
-}
-
-/** Only on the own computer (npm run dev): deletes a heist, to play today's vault again. */
-export async function DELETE(_req: Request, { params }: Context) {
-  if (process.env.NODE_ENV !== "development") return noGame();
-  return (await deleteHeist((await params).id))
-    ? new NextResponse(null, { status: 204 })
     : noGame();
 }
 

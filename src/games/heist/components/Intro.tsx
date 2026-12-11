@@ -103,7 +103,7 @@ export function Intro({
           disabled={busy}
           className="mt-3 rounded-full border border-dashed border-amber-300/50 px-4 py-1.5 text-xs text-amber-200 hover:bg-amber-300/10"
         >
-          Reset today&apos;s heist (only on your computer)
+          New questions for today (only on your computer)
         </button>
       )}
       <div className="mt-8">

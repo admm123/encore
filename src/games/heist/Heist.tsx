@@ -7,8 +7,9 @@ import { PlayScreen } from "./components/PlayScreen";
 import { ResultScreen } from "./components/ResultScreen";
 import { Scene, type Mood } from "./components/Scene";
 import { SoundToggle } from "./components/SoundToggle";
+import { useRouter } from "next/navigation";
 import {
-  deleteHeist,
+  devReset,
   HeistError,
   loadFilms,
   playHeist,
@@ -133,14 +134,15 @@ export default function Heist({ day, vault }: { day: string; vault: number }) {
     });
 
   /** on the own computer only: forget today's heist, to play it again */
+  const router = useRouter();
   const reset = async () => {
-    if (!daily) return;
     setBusy(true);
     try {
-      await deleteHeist(daily.id);
+      await devReset(daily?.id);
       store({ daily: undefined });
       setDaily(null);
       setState(null);
+      router.refresh(); // the page brings the new amount
     } catch {
       setError(true);
     } finally {
@@ -209,11 +211,7 @@ export default function Heist({ day, vault }: { day: string; vault: number }) {
             error={error ? t.heist.error : null}
             onDaily={() => (daily ? openDaily() : start(false))}
             onPractice={() => start(true)}
-            onReset={
-              process.env.NODE_ENV === "development" && daily
-                ? reset
-                : undefined
-            }
+            onReset={process.env.NODE_ENV === "development" ? reset : undefined}
           />
         )}
         {screen === "play" && state && (

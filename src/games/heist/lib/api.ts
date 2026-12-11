@@ -42,10 +42,14 @@ export function loadFilms() {
   return films;
 }
 
-/** only works on the own computer (npm run dev) */
-export async function deleteHeist(id: string) {
-  const res = await fetch(`${URL}/${id}`, { method: "DELETE" });
-  if (!res.ok && res.status !== 404) throw new HeistError(res.status);
+/** only works on the own computer (npm run dev): forget today's heist, new questions */
+export async function devReset(id: string | undefined) {
+  const res = await fetch(`${URL}/dev-reset`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id }),
+  });
+  if (!res.ok) throw new HeistError(res.status);
 }
 
 export const readRanking = (id: string) =>

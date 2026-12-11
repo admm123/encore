@@ -184,7 +184,11 @@ export const tagIn = (tag: string, locale: Locale) =>
 const capital = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 /** "A comedy from the 90s with Jim Carrey" / "Komédia z 90. rokov, v ktorej hrá Jim Carrey" */
-export function questionText(q: Question, locale: Locale): string {
+/** The question as the player reads it; it trails off ("A sequel with Samuel L. Jackson…"). */
+export const questionText = (q: Question, locale: Locale) =>
+  `${sentence(q, locale)}…`;
+
+function sentence(q: Question, locale: Locale): string {
   let noun: (typeof NOUNS)[keyof typeof NOUNS] = NOUNS.film;
   const parts: string[] = [];
   let person = "";
