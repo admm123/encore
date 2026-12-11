@@ -362,7 +362,7 @@ export const en = {
     loading: "Cracking the lock…",
     error: "That didn't work. Please try again in a moment.",
     question: (n: number, total: number) => `Question ${n} of ${total}`,
-    placeholder: "Type a film…",
+    placeholder: "Type a film (English or Slovak name)…",
     label: "Film title",
     unknown: "We don't know a film like that.",
     didYouMean: "Did you mean",

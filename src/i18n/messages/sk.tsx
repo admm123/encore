@@ -350,7 +350,7 @@ export const sk: Messages = {
     loading: "Otvárame zámok…",
     error: "Nepodarilo sa. Skús to o chvíľu znova.",
     question: (n, total) => `${n}. otázka z ${total}`,
-    placeholder: "Napíš film…",
+    placeholder: "Napíš film (slovenský alebo anglický názov)…",
     label: "Názov filmu",
     unknown: "Taký film nepoznáme.",
     didYouMean: "Myslel si",
