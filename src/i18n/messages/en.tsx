@@ -367,7 +367,29 @@ export const en = {
     didYouMean: "Did you mean",
     enterYes: "Enter = yes",
     sound: "Sound",
-    credits: { photos: "Photos", edited: "edited", sounds: "Music and sounds" },
+    /** smallest to biggest haul, see lib/ranks.ts */
+    ranks: [
+      "Loose Change",
+      "Pickpocket",
+      "Cat Burglar",
+      "Safecracker",
+      "Bank Robber",
+      "Mastermind",
+      "Heist of the Century",
+    ],
+    rankOf: (place: number, of: number) =>
+      of === 1
+        ? "The only film that fits"
+        : `No. ${place} of ${of} films that fit`,
+    getaway: "The getaway car is here!",
+    /** the parts of town the robber runs through */
+    zones: ["Downtown", "City Park", "River Bridge", "Suburbs", "The Docks"],
+    credits: {
+      photos: "Photos",
+      edited: "edited",
+      robber: "Robber",
+      sounds: "Music and sounds",
+    },
     rejected: {
       wrong: (film: string) =>
         `${film} doesn't fit the question. Try another one!`,

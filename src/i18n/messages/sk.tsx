@@ -361,7 +361,33 @@ export const sk: Messages = {
     didYouMean: "Myslel si",
     enterYes: "Enter = áno",
     sound: "Zvuk",
-    credits: { photos: "Fotky", edited: "upravená", sounds: "Hudba a zvuky" },
+    ranks: [
+      "Drobné",
+      "Vreckár",
+      "Lezec",
+      "Kasár",
+      "Bankový lupič",
+      "Mozog gangu",
+      "Lúpež storočia",
+    ],
+    rankOf: (place, of) =>
+      of === 1
+        ? "Jediný film, ktorý sedí"
+        : `${place}. z ${of} filmov, ktoré sedia`,
+    getaway: "Auto na útek je tu!",
+    zones: [
+      "Centrum",
+      "Mestský park",
+      "Most cez rieku",
+      "Predmestie",
+      "Prístav",
+    ],
+    credits: {
+      photos: "Fotky",
+      edited: "upravená",
+      robber: "Lupič",
+      sounds: "Hudba a zvuky",
+    },
     rejected: {
       wrong: (film) => `${film} – tento film nesedí. Skús iný!`,
       used: (film) => `${film} – tento film už v taške máš.`,

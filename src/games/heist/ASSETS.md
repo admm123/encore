@@ -9,6 +9,10 @@ All files are stored on our own site (nothing is loaded from other servers). Che
 | `vault-boxes.webp` | "University National Bank building - safe deposit boxes 01" by Joe Mabel, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:University_National_Bank_building_-_safe_deposit_boxes_01.jpg); darkened, tinted, blurred | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): credit + link shown in the game (`components/Credits.tsx`); our edited version is under the same licence |
 | `getaway.webp`     | "Highway light trains at night" by Jamie Street (Unsplash), [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Highway_light_trains_at_night_(Unsplash).jpg>)                                                         | CC0                                                                                                                                                                       |
 
+## The robber (`public/images/heist/robber/`)
+
+The "Male person" from [Toon Characters](https://kenney.nl/assets/toon-characters) by Kenney (www.kenney.nl), CC0 (free for any use, credit not required). Poses converted to small WebP files.
+
 ## Music and sounds (`public/sounds/heist/`), all from [Mixkit](https://mixkit.co/)
 
 Mixkit Stock Music Free License / Sound Effects Free License: free for personal and commercial projects, no credit required (we credit anyway).
@@ -27,4 +31,4 @@ Mixkit Stock Music Free License / Sound Effects Free License: free for personal 
 | `getaway.mp3` | sfx 1538, "Fast car drive by"                   |
 | `win.mp3`     | sfx 2000, "Melodic gold price"                  |
 
-The vault door, laser beams, police lights, banknotes and the ranking graph are drawn in code.
+The vault door, the whole street (town, park, river, suburbs, docks), the van, the police, the money bag and the ranking graph are drawn in code.

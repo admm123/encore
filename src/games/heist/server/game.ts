@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db/client";
 import { gameSessions, heistGames } from "@/db/schema";
 import { QUESTION_SECONDS } from "../config";
+import type { Question } from "../lib/catalog";
 import { fits } from "../lib/daily";
 import type {
   HeistAction,
@@ -188,7 +189,17 @@ export async function playHeist(
 }
 
 async function toState(game: Game): Promise<HeistState> {
-  const { byId } = await getFilms();
+  const { list, byId } = await getFilms();
+  /** the film's place by earnings among all films with known earnings that fit the question */
+  const rank = (id: number, question: Question) => {
+    const film = byId.get(id);
+    if (film?.revenue == null) return null;
+    const fitting = list.filter((f) => f.revenue !== null && fits(f, question));
+    return {
+      place: 1 + fitting.filter((f) => f.revenue! > film.revenue!).length,
+      of: fitting.length,
+    };
+  };
   const info = (id: number): HeistFilmInfo | null => {
     const f = byId.get(id);
     return f
@@ -220,6 +231,7 @@ async function toState(game: Game): Promise<HeistState> {
     answers: game.filmIds.map((id, i) => ({
       question: game.questions[i],
       film: id === null ? null : info(id),
+      rank: id === null ? null : rank(id, game.questions[i]),
     })),
     // the result lists all questions, also those not reached; no other films are shown
     reveal:

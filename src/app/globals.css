@@ -191,31 +191,7 @@ body:has(main[data-picker]) .tenant-switch {
   }
 }
 
-/* The Heist: laser beams, police lights, the slow drift of the photos */
-@keyframes heist-sweep {
-  0%,
-  100% {
-    transform: rotate(var(--from));
-  }
-  50% {
-    transform: rotate(var(--to));
-  }
-}
-@keyframes heist-flicker {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  48% {
-    opacity: 0.75;
-  }
-  50% {
-    opacity: 0.35;
-  }
-  52% {
-    opacity: 0.9;
-  }
-}
+/* The Heist: police lights, the slow drift of the photos, dust behind the robber */
 @keyframes heist-police {
   0%,
   42% {
@@ -246,11 +222,6 @@ body:has(main[data-picker]) .tenant-switch {
     opacity: 0.55;
   }
 }
-.heist-beam {
-  animation:
-    heist-sweep var(--speed) ease-in-out infinite,
-    heist-flicker 3.7s linear infinite;
-}
 .heist-police {
   animation: heist-police 1s linear infinite;
 }
@@ -260,11 +231,24 @@ body:has(main[data-picker]) .tenant-switch {
 .heist-pulse {
   animation: heist-pulse 1.2s ease-in-out infinite;
 }
+@keyframes heist-dust {
+  from {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0.8;
+  }
+  to {
+    transform: translate(-34px, -10px) scale(1.8);
+    opacity: 0;
+  }
+}
+.heist-dust {
+  animation: heist-dust 0.45s ease-out infinite;
+}
 @media (prefers-reduced-motion: reduce) {
-  .heist-beam,
   .heist-police,
   .heist-drift,
-  .heist-pulse {
+  .heist-pulse,
+  .heist-dust {
     animation: none;
   }
 }

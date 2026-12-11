@@ -30,6 +30,10 @@ export function Credits() {
       >
         Jamie Street
       </a>{" "}
+      (CC0) · {c.robber}:{" "}
+      <a className={link} href="https://kenney.nl/assets/toon-characters">
+        Kenney
+      </a>{" "}
       (CC0) · {c.sounds}:{" "}
       <a className={link} href="https://mixkit.co/">
         Mixkit

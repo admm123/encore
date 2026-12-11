@@ -15,6 +15,9 @@ const SOUNDS = {
   siren: "siren",
   getaway: "getaway",
   win: "win",
+  steps: "steps",
+  whistle: "whistle",
+  slam: "slam",
 } as const;
 export type SoundName = Exclude<keyof typeof SOUNDS, "music">;
 
@@ -31,6 +34,9 @@ const LEVEL: Record<keyof typeof SOUNDS, number> = {
   siren: 0.35,
   getaway: 0.7,
   win: 0.6,
+  steps: 0.55,
+  whistle: 0.8,
+  slam: 0.6,
 };
 /** the music file fades out at its end: it loops before that */
 const LOOP = { start: 0.4, end: 93 };
@@ -108,7 +114,11 @@ export function unlock() {
 /** Plays a sound once; `seconds` cuts it short (with a quick fade). Returns a way to stop it. */
 export function play(
   name: SoundName,
-  { seconds, delay = 0 }: { seconds?: number; delay?: number } = {},
+  {
+    seconds,
+    delay = 0,
+    rate = 1,
+  }: { seconds?: number; delay?: number; rate?: number } = {},
 ): () => void {
   if (!ctx || !master) return () => {};
   let source: AudioBufferSourceNode | null = null;
@@ -120,6 +130,7 @@ export function play(
     if (!buffer || stopped || !ctx) return;
     source = ctx.createBufferSource();
     source.buffer = buffer;
+    source.playbackRate.value = rate;
     source.connect(gain);
     const at = ctx.currentTime + delay;
     source.start(at);

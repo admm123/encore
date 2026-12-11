@@ -1,19 +1,20 @@
 "use client";
 import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useLocale, useT } from "@/i18n/client";
 import { QUESTION_SECONDS } from "../config";
 import { questionText } from "../lib/catalog";
 import { percentOf } from "../lib/percent";
+import { rankLevel } from "../lib/ranks";
 import * as sound from "../lib/sound";
 import type { Suggestion } from "../lib/search";
 import type { Refusal } from "../Heist";
 import type { HeistAction, HeistState, Rejection } from "../types";
 import { FilmInput } from "./FilmInput";
-import { CashBurst } from "./CashBurst";
 import { FilmPoster } from "./FilmPoster";
 import { SoundToggle } from "./SoundToggle";
-import { COUNT_SECONDS, VaultMeter } from "./VaultMeter";
+import { Street, runSeconds } from "./street/Street";
+import { VaultMeter } from "./VaultMeter";
 
 export function PlayScreen({
   state,
@@ -42,6 +43,18 @@ export function PlayScreen({
   const last = answers.at(-1);
   const before = open ? total : total - (last?.film?.revenue ?? 0);
   const number = open ? answers.length + 1 : answers.length;
+  const seconds = runSeconds(before, total, vault);
+  /** the player ran with the money: the van comes, then the result */
+  const [bailed, setBailed] = useState(false);
+  const move = useCallback(
+    (m: HeistAction) => {
+      if (m.action === "escape") setBailed(true);
+      return onMove(m);
+    },
+    [onMove],
+  );
+  const ending =
+    phase === "caught" ? "caught" : phase === "escaped" ? "escaped" : null;
 
   return (
     <motion.main
@@ -87,12 +100,20 @@ export function PlayScreen({
         </span>
       </header>
 
-      <div className={open ? "max-sm:hidden" : ""}>
+      <div className={`flex flex-col gap-3 ${open ? "max-sm:hidden" : ""}`}>
         <VaultMeter
           key={`meter-${answers.length}`}
           from={before}
           total={total}
           vault={vault}
+          seconds={seconds}
+        />
+        <Street
+          vault={vault}
+          from={before}
+          to={total}
+          ending={ending}
+          onDone={() => ending === "escaped" && onResult()}
         />
       </div>
 
@@ -103,15 +124,23 @@ export function PlayScreen({
           number={number}
           secondsLeft={state.secondsLeft}
           percent={percentOf(total, vault)}
-          onMove={onMove}
+          onMove={move}
         />
+      ) : bailed && phase === "escaped" ? (
+        <section className="flex flex-col items-center gap-5 rounded-3xl border border-white/10 bg-black/45 p-6 text-center shadow-2xl backdrop-blur-md">
+          <p className="font-display text-2xl font-bold">{t.heist.getaway}</p>
+          <button onClick={onResult} className="btn-primary px-10">
+            {t.round.results}
+          </button>
+        </section>
       ) : (
         last && (
           <AfterAnswer
             key={`after-${answers.length}`}
             state={state}
+            seconds={seconds}
             text={questionText(last.question, locale)}
-            onMove={onMove}
+            onMove={move}
             onCounted={onCounted}
             onResult={onResult}
           />
@@ -234,12 +263,15 @@ function OpenQuestion({
 /** The film and its money; once it's counted: go on, run, or the end. */
 function AfterAnswer({
   state,
+  seconds,
   text,
   onMove,
   onCounted,
   onResult,
 }: {
   state: HeistState;
+  /** how long the run and the counting take */
+  seconds: number;
   text: string;
   onMove: (move: HeistAction) => Promise<Refusal | undefined>;
   onCounted: (state: HeistState) => void;
@@ -247,7 +279,8 @@ function AfterAnswer({
 }) {
   const t = useT();
   const locale = useLocale();
-  const film = state.answers.at(-1)!.film;
+  const { film, rank } = state.answers.at(-1)!;
+  const level = rank && rankLevel(rank.place, rank.of);
   const [counted, setCounted] = useState(!film);
   const over = state.phase !== "decision";
   const next = state.answers.length + 1;
@@ -256,13 +289,13 @@ function AfterAnswer({
   // the money is counted (with sound); then the room learns how it went
   useEffect(() => {
     if (!film) return;
-    const stop = sound.play("count", { seconds: COUNT_SECONDS });
+    const stop = sound.play("count", { seconds });
     const timer = setTimeout(
       () => {
         setCounted(true);
         onCounted(state);
       },
-      COUNT_SECONDS * 1000 + 200,
+      seconds * 1000 + 200,
     );
     return () => {
       stop();
@@ -277,10 +310,7 @@ function AfterAnswer({
       <p className="text-white/60">{text}</p>
       {film ? (
         <div className="flex items-center gap-5 text-left">
-          <div className="relative">
-            <FilmPoster film={film} className="w-24 sm:w-28" />
-            <CashBurst />
-          </div>
+          <FilmPoster film={film} className="w-24 sm:w-28" />
           <div>
             <p className="font-display text-2xl font-bold leading-tight">
               {(locale === "sk" && film.titleSk) || film.title}
@@ -293,6 +323,35 @@ function AfterAnswer({
         </div>
       ) : (
         <p className="font-display text-2xl font-bold">{t.heist.timeUp}</p>
+      )}
+      {rank && level !== null && (
+        <motion.div
+          className="-my-2 flex flex-col items-center gap-1"
+          initial={{ opacity: 0, scale: 2.2, rotate: -14 }}
+          animate={
+            counted
+              ? { opacity: 1, scale: 1, rotate: -4 }
+              : { opacity: 0, scale: 2.2, rotate: -14 }
+          }
+          transition={{ type: "spring", stiffness: 380, damping: 18 }}
+        >
+          <span
+            className={`font-display rounded-lg border-[3px] px-4 py-1 text-2xl font-black tracking-wide uppercase sm:text-3xl ${
+              level === 6
+                ? "border-amber-300 text-amber-300 shadow-[0_0_30px_rgba(252,211,77,0.45)]"
+                : level >= 4
+                  ? "border-emerald-300 text-emerald-300"
+                  : level >= 2
+                    ? "border-sky-300 text-sky-300"
+                    : "border-white/50 text-white/70"
+            }`}
+          >
+            {t.heist.ranks[level]}
+          </span>
+          <span className="text-sm text-white/55">
+            {t.heist.rankOf(rank.place, rank.of)}
+          </span>
+        </motion.div>
       )}
       <div
         className={`flex w-full flex-col items-center gap-4 transition-opacity duration-300 ${counted ? "" : "invisible opacity-0"}`}

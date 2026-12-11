@@ -23,7 +23,12 @@ export type HeistState = {
   question: Question | null;
   secondsLeft: number;
   /** film null: time ran out */
-  answers: { question: Question; film: HeistFilmInfo | null }[];
+  answers: {
+    question: Question;
+    film: HeistFilmInfo | null;
+    /** where the film's earnings stand among all films that fit the question (1 = the most) */
+    rank: { place: number; of: number } | null;
+  }[];
   /** when it's over: all questions, also those not reached */
   reveal: { question: Question }[] | null;
 };

@@ -84,16 +84,13 @@ export default function Heist({ day, vault }: { day: string; vault: number }) {
   const heat = screen === "play" && state ? Math.min(1, seen / state.vault) : 0;
   useEffect(() => sound.setHeat(heat), [heat]);
 
-  // the end: sirens or the getaway car
+  // the end: sirens, or a fanfare for a great haul (the getaway car was heard on the street)
   useEffect(() => {
     if (screen !== "result" || !state) return;
     sound.stopMusic(1.2);
     if (state.phase === "caught") return sound.play("siren", { seconds: 7 });
-    if (state.total === 0) return;
-    const stops = [sound.play("getaway")];
     if (percentOf(state.total, state.vault) >= 85)
-      stops.push(sound.play("win", { delay: 1.4 }));
-    return () => stops.forEach((stop) => stop());
+      return sound.play("win", { delay: 0.6 });
   }, [screen, state]);
 
   /**
@@ -150,8 +147,7 @@ export default function Heist({ day, vault }: { day: string; vault: number }) {
           sound.play("wrong");
           return { why: reply.rejected, choices: reply.choices };
         }
-        update(reply.state);
-        if (move.action === "escape") setScreen("result");
+        update(reply.state); // running away: the street plays the getaway first
       } catch {
         setError(true);
       } finally {
