@@ -46,6 +46,14 @@ export const GAMES: GameInfo[] = [
     gradient: "from-amber-300 via-orange-500 to-red-600",
     status: "live",
   },
+  {
+    slug: "heist",
+    tenant: "movies",
+    title: "The Heist",
+    gradient: "from-lime-300 via-emerald-500 to-teal-700",
+    // still being built: playable on the developer's computer only
+    status: process.env.NODE_ENV === "development" ? "live" : "coming-soon",
+  },
 ];
 
 export const gameHref = (game: GameInfo) => `/games/${game.slug}`;

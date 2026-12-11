@@ -335,3 +335,23 @@ export const heistDays = pgTable("heist_days", {
   vault: bigint("vault", { mode: "number" }).notNull(),
   createdAt: createdAt(),
 });
+
+/** One heist, daily or practice. All its state is here: the browser only ever sees what it may know. */
+export const heistGames = pgTable(
+  "heist_games",
+  {
+    sessionId: uuid("session_id")
+      .primaryKey()
+      .references(() => gameSessions.id, { onDelete: "cascade" }),
+    day: date("day"), // null: a practice heist with its own questions
+    questions: jsonb("questions").$type<Question[]>().notNull(),
+    vault: bigint("vault", { mode: "number" }).notNull(),
+    /** one entry per question so far; null: time ran out */
+    filmIds: jsonb("film_ids").$type<(number | null)[]>().notNull().default([]),
+    total: bigint("total", { mode: "number" }).notNull().default(0),
+    /** when the open question was shown; null: between two questions, or over */
+    askedAt: timestamp("asked_at", { withTimezone: true }),
+    status: text("status", { enum: ["playing", "escaped", "caught"] }).notNull().default("playing"),
+  },
+  (t) => [index("heist_games_day").on(t.day, t.status)],
+);

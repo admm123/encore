@@ -26,9 +26,11 @@ export const sk: Messages = {
   number: (n) => full.format(n),
   compact: (n) => compact.format(n),
   money: (dollars) =>
-    dollars >= 1e9
-      ? `${decimal(dollars / 1e9, 2)} mld. $`
-      : `${decimal(dollars / 1e6, 1)} mil. $`,
+    dollars === 0
+      ? "0 $"
+      : dollars >= 1e9
+        ? `${decimal(dollars / 1e9, 2)} mld. $`
+        : `${decimal(dollars / 1e6, 1)} mil. $`,
   pts: (n) => plural(n, "bod", "body", "bodov"),
   date: (d) => d.toLocaleDateString("sk", { dateStyle: "long" }),
 
@@ -119,6 +121,11 @@ export const sk: Messages = {
       tagline: "Ktorý z 10 filmov zarobil najviac?",
       description:
         "Filmová hra: uhádni, ktorý z 10 známych filmov zarobil na celom svete najviac. V každej hre nové filmy, samostatne alebo s kamarátmi.",
+    },
+    heist: {
+      tagline: "Menuj filmy, naplň tašku a nespusti alarm",
+      description:
+        "Denná filmová hra: vymenuj päť filmov. Koľko zarobili, toľko si dáš do tašky. Dostaň sa čo najbližšie k sume v trezore, ale nikdy nie nad ňu.",
     },
   },
 
@@ -330,6 +337,56 @@ export const sk: Messages = {
       "Slušné, ale pár filmových večerov by neuškodilo. 🎟️",
       "Je čas na filmový maratón! 🎬",
     ],
+  },
+  heist: {
+    daily: (date) => `Trezor na ${date}`,
+    practice: "Cvičná lúpež",
+    inVault: "V trezore je",
+    rules: (seconds) => [
+      "Päť otázok. Na každú odpovedz filmom.",
+      "Koľko film zarobil v kinách, toľko si dáš do tašky.",
+      "Dostaň sa čo najbližšie k sume v trezore. Ak ju prekročíš, spustí sa alarm a prídeš o všetko.",
+      `Na otázku máš ${seconds} sekúnd a s peniazmi môžeš kedykoľvek utiecť.`,
+    ],
+    start: "Otvoriť trezor",
+    startPractice: "Cvičná lúpež",
+    resume: "Pokračovať v lúpeži",
+    once: "Jeden trezor denne, pre všetkých rovnaký. Cvičiť môžeš, koľko chceš.",
+    loading: "Otvárame zámok…",
+    error: "Nepodarilo sa. Skús to o chvíľu znova.",
+    question: (n, total) => `${n}. otázka z ${total}`,
+    placeholder: "Napíš film…",
+    label: "Názov filmu",
+    unknown: "Taký film nepoznáme.",
+    didYouMean: "Myslíš toto?",
+    rejected: {
+      wrong: (film) => `${film} – tento film nesedí. Skús iný!`,
+      used: (film) => `${film} – tento film už v taške máš.`,
+      "no-earnings": (film) =>
+        `${film} – sedí, ale nevieme, koľko zarobil v kinách. Skús iný!`,
+    },
+    inBag: "V taške",
+    left: (money) => `Chýba ${money}`,
+    over: (money) => `O ${money} viac`,
+    timeUp: "Čas vypršal! Do tašky nejde nič.",
+    next: (n) => `${n}. otázka →`,
+    run: (percent) => `Utiecť s ${percent} %`,
+    lastOne: "Ostáva jedna otázka. Riskneš to, alebo utečieš?",
+    escaped: "Podarilo sa ti utiecť!",
+    empty: "Odchádzaš s prázdnou taškou.",
+    caught: "Alarm! Chytili ťa.",
+    ofVault: (percent) => `${percent} % trezora`,
+    lost: (money) => `V taške bolo ${money}. Všetko je preč.`,
+    verdicts: [
+      "Dokonalý zločin. Nikto sa to nikdy nedozvie. 💎",
+      "Profesionálna práca! 🕶️",
+      "Nie zlé, ale v trezore toho ešte veľa ostalo. 💰",
+      "To sotva zaplatí únikové auto. 🚗",
+    ],
+    yourFilms: "Tvoje filmy",
+    noAnswer: "žiadny film",
+    couldHave: "Sedeli by aj:",
+    tomorrow: "Ďalší trezor sa otvorí o polnoci.",
   },
   legal: {
     updated: (date) => `Naposledy aktualizované: ${date}`,

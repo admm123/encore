@@ -36,6 +36,14 @@ const SYMBOLS: Record<string, ReactNode> = {
       />
     </>
   ),
+  // a vault door with its wheel
+  heist: (
+    <>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
+      <circle cx="12" cy="12" r="3.4" />
+      <path d="M12 5.8v2.8M12 15.4v2.8M5.8 12h2.8M15.4 12h2.8" />
+    </>
+  ),
 };
 
 export function GameIcon({

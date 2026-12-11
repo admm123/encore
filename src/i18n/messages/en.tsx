@@ -21,9 +21,11 @@ export const en = {
   compact: (n: number) => compact.format(n),
   /** 2743577587 → "$2.74B", 103290500 → "$103.3M" */
   money: (dollars: number) =>
-    dollars >= 1e9
-      ? `$${(dollars / 1e9).toFixed(2)}B`
-      : `$${(dollars / 1e6).toFixed(1)}M`,
+    dollars === 0
+      ? "$0"
+      : dollars >= 1e9
+        ? `$${(dollars / 1e9).toFixed(2)}B`
+        : `$${(dollars / 1e6).toFixed(1)}M`,
   /** the word after a number of points */
   pts: (n: number): string => plural(n, "pt", "pts"),
   date: (d: Date) => d.toLocaleDateString("en-GB", { dateStyle: "long" }),
@@ -112,6 +114,11 @@ export const en = {
       tagline: "Which of these 10 films made the most?",
       description:
         "Movie game: guess which of 10 well-known films made the most money worldwide. New films every game, alone or with friends.",
+    },
+    heist: {
+      tagline: "Name films, fill the bag, don't trip the alarm",
+      description:
+        "Daily movie game: name five films. What they earned goes into your bag. Get as close to the vault's amount as you can, but never above it.",
     },
   },
 
@@ -336,6 +343,57 @@ export const en = {
       "Solid, but a few more movie nights won't hurt. 🎟️",
       "Time for a movie marathon! 🎬",
     ],
+  },
+  heist: {
+    daily: (date: string) => `The vault of ${date}`,
+    practice: "Practice heist",
+    inVault: "In the vault",
+    rules: (seconds: number) => [
+      "Five questions. Answer each one with a film.",
+      "What the film earned in cinemas goes into your bag.",
+      "Get as close to the vault's amount as you can. Go over it, and the alarm rings: everything is lost.",
+      `You have ${seconds} seconds per question, and you can run with the money at any time.`,
+    ],
+    start: "Open the vault",
+    startPractice: "Practice heist",
+    resume: "Continue the heist",
+    once: "One vault a day, the same for everyone. You can practise as often as you like.",
+    loading: "Cracking the lock…",
+    error: "That didn't work. Please try again in a moment.",
+    question: (n: number, total: number) => `Question ${n} of ${total}`,
+    placeholder: "Type a film…",
+    label: "Film title",
+    unknown: "We don't know a film like that.",
+    didYouMean: "Did you mean…?",
+    rejected: {
+      wrong: (film: string) =>
+        `${film} doesn't fit the question. Try another one!`,
+      used: (film: string) => `${film} is already in your bag.`,
+      "no-earnings": (film: string) =>
+        `${film} fits, but has no known cinema earnings. Try another one!`,
+    },
+    inBag: "In the bag",
+    left: (money: string) => `${money} to go`,
+    over: (money: string) => `${money} too much`,
+    timeUp: "Time's up! Nothing goes into the bag.",
+    next: (n: number) => `Question ${n} →`,
+    run: (percent: number) => `Run with ${percent}%`,
+    lastOne: "One question left. Risk it or run?",
+    escaped: "You got away!",
+    empty: "You left with an empty bag.",
+    caught: "Alarm! You're caught.",
+    ofVault: (percent: number) => `${percent}% of the vault`,
+    lost: (money: string) => `You had ${money} in the bag. All gone.`,
+    verdicts: [
+      "The perfect crime. Nobody will ever know. 💎",
+      "A professional job! 🕶️",
+      "Not bad, but there was a lot left in there. 💰",
+      "That barely pays for the getaway car. 🚗",
+    ],
+    yourFilms: "Your films",
+    noAnswer: "no film",
+    couldHave: "Would have counted:",
+    tomorrow: "The next vault opens at midnight.",
   },
   legal: {
     updated: (date: string) => `Last updated: ${date}`,

@@ -1,0 +1,40 @@
+import { NextResponse } from "next/server";
+import { playHeist, readHeist } from "@/games/heist/server/game";
+import type { HeistAction } from "@/games/heist/types";
+import { badRequest, readJson } from "@/lib/tracking/guard";
+import { allow } from "@/lib/tracking/rate-limit";
+
+type Context = { params: Promise<{ id: string }> };
+const MOVES_PER_MINUTE = 90;
+
+const noGame = () =>
+  NextResponse.json({ error: "no such game" }, { status: 404 });
+
+/** The game as it is now, e.g. after a reload. */
+export async function GET(_req: Request, { params }: Context) {
+  const state = await readHeist((await params).id);
+  return state
+    ? NextResponse.json(state, { headers: { "cache-control": "no-store" } })
+    : noGame();
+}
+
+/** One move, see HeistAction. */
+export async function POST(req: Request, { params }: Context) {
+  const { id } = await params;
+  const move = parseMove(await readJson<Record<string, unknown>>(req));
+  if (!move) return badRequest("bad move");
+  if (!allow(`heist-move:${id}`, MOVES_PER_MINUTE))
+    return new NextResponse(null, { status: 429 });
+  const reply = await playHeist(id, move);
+  return reply ? NextResponse.json(reply) : noGame();
+}
+
+function parseMove(body: Record<string, unknown> | null): HeistAction | null {
+  const { action, number, filmId } = body ?? {};
+  if (action === "next" || action === "escape") return { action };
+  if (!Number.isInteger(number)) return null;
+  if (action === "timeout") return { action, number: number as number };
+  if (action === "answer" && Number.isInteger(filmId))
+    return { action, number: number as number, filmId: filmId as number };
+  return null;
+}
