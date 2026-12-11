@@ -5,7 +5,9 @@ import { useLocale, useT } from "@/i18n/client";
 import { questionText } from "../lib/catalog";
 import { percentOf } from "../lib/percent";
 import type { HeistFilmInfo, HeistState } from "../types";
+import { Credits } from "./Credits";
 import { FilmPoster } from "./FilmPoster";
+import { Ranking } from "./Ranking";
 
 export function ResultScreen({
   state,
@@ -42,7 +44,7 @@ export function ResultScreen({
           : t.heist.practice}
       </p>
       <h1
-        className={`font-display mt-2 text-4xl font-extrabold tracking-tight sm:text-6xl ${caught ? "text-red-400" : ""}`}
+        className={`font-display mt-2 text-4xl font-extrabold tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)] sm:text-6xl ${caught ? "text-red-400" : ""}`}
       >
         {caught
           ? t.heist.caught
@@ -57,7 +59,7 @@ export function ResultScreen({
       ) : (
         state.total > 0 && (
           <>
-            <p className="font-display mt-4 text-5xl font-extrabold tabular-nums text-emerald-300 sm:text-7xl">
+            <p className="font-display mt-4 text-5xl font-extrabold tabular-nums text-emerald-300 drop-shadow-[0_0_30px_rgba(110,231,183,0.45)] sm:text-7xl">
               {t.money(state.total)}
             </p>
             <p className="mt-2 text-lg font-semibold">
@@ -87,6 +89,7 @@ export function ResultScreen({
       {state.day && (
         <p className="mt-4 text-sm text-white/50">{t.heist.tomorrow}</p>
       )}
+      {state.day && <Ranking id={state.id} />}
 
       <h2 className="font-display mt-12 self-start text-xl font-bold">
         {t.heist.yourFilms}
@@ -97,7 +100,7 @@ export function ResultScreen({
           return (
             <li
               key={i}
-              className="flex gap-4 rounded-2xl border border-white/10 bg-white/5 p-4"
+              className="flex gap-4 rounded-2xl border border-white/10 bg-black/45 p-4 backdrop-blur-sm"
             >
               {film && <FilmPoster film={film} className="w-14" />}
               <div className="min-w-0 flex-1">
@@ -129,6 +132,9 @@ export function ResultScreen({
           );
         })}
       </ol>
+      <div className="mt-10">
+        <Credits />
+      </div>
     </motion.main>
   );
 }

@@ -1,145 +1,103 @@
 "use client";
-import {
-  useDeferredValue,
-  useEffect,
-  useId,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale, useT } from "@/i18n/client";
 import { loadFilms } from "../lib/api";
-import { MIN_LETTERS, searchFilms, type Suggestion } from "../lib/search";
+import { matchTyped, type Match, type Suggestion } from "../lib/search";
 
-/** Type a film and pick it from the suggestions (mouse, touch, or ↑ ↓ Enter). */
+/**
+ * Type a film and press Enter. No list while typing: the player has to know the film.
+ * A typing error or half a title gets a small question ("Did you mean …? Enter = yes"):
+ * Enter again (or a tap on it) takes that film; typing on makes it go away.
+ */
 export function FilmInput({
   disabled,
   onPick,
 }: {
   disabled: boolean;
-  onPick: (film: Suggestion) => void;
+  /** films of the typed name: usually one, more when several films share it */
+  onPick: (films: Suggestion[]) => void;
 }) {
   const t = useT();
   const locale = useLocale();
-  const listId = useId();
   const input = useRef<HTMLInputElement>(null);
-  const [index, setIndex] = useState<Awaited<
-    ReturnType<typeof loadFilms>
-  > | null>(null);
   const [typed, setTyped] = useState("");
-  const [active, setActive] = useState(0);
-  const query = useDeferredValue(typed);
+  /** what Enter found for the text `for`; shown while the text stays the same */
+  const [hint, setHint] = useState<{ for: string; match: Match } | null>(null);
+  const shown = hint?.for === typed ? hint.match : null;
 
   useEffect(() => {
-    let gone = false;
-    loadFilms().then(
-      (i) => !gone && setIndex(i),
-      () => {},
-    );
     input.current?.focus({ preventScroll: true });
-    return () => {
-      gone = true;
-    };
   }, []);
 
-  const found = useMemo(
-    () => (index ? searchFilms(index, query) : []),
-    [index, query],
-  );
-  const title = (f: Suggestion) => (locale === "sk" && f.titleSk) || f.title;
-  const other = (f: Suggestion) =>
-    f.titleSk && f.titleSk !== f.title
-      ? locale === "sk"
-        ? f.title
-        : f.titleSk
-      : null;
-
-  const pick = (film: Suggestion | undefined) => {
-    if (!film || disabled) return;
+  const pick = (films: Suggestion[]) => {
     setTyped("");
-    setActive(0);
+    setHint(null);
     input.current?.focus({ preventScroll: true });
-    onPick(film);
+    onPick(films);
   };
-  const searching = query.trim().length >= MIN_LETTERS && index !== null;
+
+  const enter = async () => {
+    if (disabled || !typed.trim()) return;
+    if (shown?.kind === "guess") return pick([shown.film]);
+    const text = typed;
+    const index = await loadFilms().catch(() => null);
+    if (!index) return;
+    const match = matchTyped(index, text);
+    if (match.kind === "exact") pick(match.films);
+    else setHint({ for: text, match });
+  };
+
+  const name = (f: Suggestion) => (locale === "sk" && f.titleSk) || f.title;
 
   return (
     <div className="w-full text-left">
       <input
         ref={input}
-        role="combobox"
         aria-label={t.heist.label}
-        aria-expanded={found.length > 0}
-        aria-controls={listId}
-        aria-activedescendant={
-          found[active] ? `${listId}-${active}` : undefined
-        }
-        aria-autocomplete="list"
+        aria-describedby="heist-hint"
         autoComplete="off"
         autoCorrect="off"
+        autoCapitalize="off"
         spellCheck={false}
         enterKeyHint="go"
         maxLength={80}
         value={typed}
         placeholder={t.heist.placeholder}
-        onChange={(e) => {
-          setTyped(e.target.value);
-          setActive(0);
-        }}
+        onChange={(e) => setTyped(e.target.value)}
         onKeyDown={(e) => {
-          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          if (e.key === "Enter" && !e.nativeEvent.isComposing) {
             e.preventDefault();
-            if (found.length)
-              setActive(
-                (active + (e.key === "ArrowDown" ? 1 : found.length - 1)) %
-                  found.length,
-              );
-          } else if (e.key === "Enter" && !e.nativeEvent.isComposing) {
-            e.preventDefault();
-            // fast typing: the list may still show the matches of the text before
-            if (query === typed) pick(found[active]);
-          }
+            void enter();
+          } else if (e.key === "Escape") setHint(null);
         }}
-        className="w-full rounded-2xl border border-white/20 bg-black/40 px-5 py-3 text-lg sm:py-4 outline-none transition placeholder:text-white/40 focus:border-emerald-300"
+        className="w-full rounded-2xl border border-white/20 bg-black/50 px-5 py-3 text-lg outline-none backdrop-blur-sm transition placeholder:text-white/40 focus:border-emerald-300 sm:py-4"
       />
-      {searching && (found.length === 0 || found[0].fuzzy) && (
-        <p className="px-5 pt-2 text-sm text-white/60">
-          {found.length ? t.heist.didYouMean : t.heist.unknown}
-        </p>
-      )}
-      <ul
-        id={listId}
-        role="listbox"
-        aria-label={t.heist.label}
-        className={
-          found.length
-            ? "mt-2 overflow-hidden rounded-2xl border border-white/15 bg-[#0d1513]"
-            : "hidden"
-        }
+      <div
+        id="heist-hint"
+        aria-live="polite"
+        className="min-h-7 px-5 pt-1.5 text-sm"
       >
-        {found.map((f, i) => (
-          <li
-            key={f.id}
-            id={`${listId}-${i}`}
-            role="option"
-            aria-selected={i === active}
-            onPointerMove={() => setActive(i)}
+        {shown?.kind === "guess" && (
+          <button
+            type="button"
             onMouseDown={
-              (e) => e.preventDefault() /* the keyboard stays open on phones */
+              (e) => e.preventDefault() /* keeps the keyboard open */
             }
-            onClick={() => pick(f)}
-            className={`flex cursor-pointer items-baseline gap-2 px-5 py-2.5 sm:py-3 ${i === active ? "bg-emerald-400/20" : ""}`}
+            onClick={() => pick([shown.film])}
+            className="text-left text-white/70 hover:text-white"
           >
-            <span className="min-w-0 truncate font-semibold">{title(f)}</span>
-            <span className="shrink-0 text-sm text-white/50">{f.year}</span>
-            {other(f) && (
-              <span className="hidden min-w-0 truncate text-sm text-white/40 sm:inline">
-                {other(f)}
-              </span>
-            )}
-          </li>
-        ))}
-      </ul>
+            {t.heist.didYouMean}{" "}
+            <strong className="text-white">{name(shown.film)}</strong>{" "}
+            <span className="text-white/50">({shown.film.year})</span>?{" "}
+            <span className="ml-1 rounded border border-white/25 px-1.5 py-px text-xs text-emerald-300">
+              {t.heist.enterYes}
+            </span>
+          </button>
+        )}
+        {shown?.kind === "none" && (
+          <span className="text-white/60">{t.heist.unknown}</span>
+        )}
+      </div>
     </div>
   );
 }

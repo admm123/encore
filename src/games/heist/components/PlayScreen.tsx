@@ -1,29 +1,40 @@
 "use client";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { useLocale, useT } from "@/i18n/client";
 import { QUESTION_SECONDS } from "../config";
 import { questionText } from "../lib/catalog";
 import { percentOf } from "../lib/percent";
+import * as sound from "../lib/sound";
 import type { Suggestion } from "../lib/search";
+import type { Refusal } from "../Heist";
 import type { HeistAction, HeistState, Rejection } from "../types";
 import { FilmInput } from "./FilmInput";
+import { CashBurst } from "./CashBurst";
 import { FilmPoster } from "./FilmPoster";
+import { SoundToggle } from "./SoundToggle";
 import { COUNT_SECONDS, VaultMeter } from "./VaultMeter";
 
 export function PlayScreen({
   state,
+  alarm,
   error,
   onMove,
+  onCounted,
   onResult,
   onHome,
 }: {
   state: HeistState;
+  /** caught: the room shakes */
+  alarm: boolean;
   error: string | null;
-  onMove: (move: HeistAction) => Promise<Rejection | undefined>;
+  onMove: (move: HeistAction) => Promise<Refusal | undefined>;
+  /** the money of the last film has been counted */
+  onCounted: (state: HeistState) => void;
   onResult: () => void;
   onHome: () => void;
 }) {
+  const still = useReducedMotion();
   const t = useT();
   const locale = useLocale();
   const { phase, question, answers, total, vault } = state;
@@ -35,23 +46,30 @@ export function PlayScreen({
   return (
     <motion.main
       className="relative z-10 mx-auto flex max-w-2xl flex-col gap-4 px-4 py-4 sm:gap-6 sm:px-6 sm:py-8"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
+      initial={{ opacity: 0, scale: 0.96 }}
+      animate={
+        alarm && !still
+          ? { opacity: 1, scale: 1, x: [0, -14, 12, -10, 8, -5, 3, 0] }
+          : { opacity: 1, scale: 1 }
+      }
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.25 }}
+      transition={
+        alarm ? { x: { duration: 0.6 } } : { duration: 0.4, ease: "easeOut" }
+      }
     >
       {/* phones: while typing, the keyboard needs the room; one line says the same */}
       {open && (
-        <p className="flex justify-between text-sm tabular-nums text-white/70 sm:hidden">
+        <p className="flex items-center justify-between gap-2 text-sm tabular-nums text-white/70 sm:hidden">
           <span>
             {number}/{state.questionCount}
           </span>
-          <span>
+          <span className="flex-1 text-right">
             {t.heist.inBag}: {t.money(total)} ·{" "}
             <strong className="text-emerald-300">
               {t.heist.left(t.money(vault - total))}
             </strong>
           </span>
+          <SoundToggle className="size-8" />
         </p>
       )}
       <header
@@ -63,8 +81,9 @@ export function PlayScreen({
         >
           The Heist<span className="text-emerald-400">.</span>
         </button>
-        <span className="text-sm text-white/60">
+        <span className="flex items-center gap-3 text-sm text-white/60">
           {t.heist.question(number, state.questionCount)}
+          <SoundToggle />
         </span>
       </header>
 
@@ -93,6 +112,7 @@ export function PlayScreen({
             state={state}
             text={questionText(last.question, locale)}
             onMove={onMove}
+            onCounted={onCounted}
             onResult={onResult}
           />
         )
@@ -117,7 +137,7 @@ function OpenQuestion({
   number: number;
   secondsLeft: number;
   percent: number;
-  onMove: (move: HeistAction) => Promise<Rejection | undefined>;
+  onMove: (move: HeistAction) => Promise<Refusal | undefined>;
 }) {
   const t = useT();
   const locale = useLocale();
@@ -125,9 +145,17 @@ function OpenQuestion({
   const [refused, setRefused] = useState<{
     film: string;
     why: Rejection;
+    /** films of the same name that all fit: the player picks the year */
+    choices: Suggestion[];
   } | null>(null);
   const [sending, setSending] = useState(false);
   const up = left <= 0;
+
+  // the clock ticks through the last seconds
+  const hurry = left > 0 && left <= 5.5;
+  useEffect(() => {
+    if (hurry) return sound.play("tick", { seconds: 5.5 });
+  }, [hurry]);
 
   // keeps trying until the server agrees that the time is over
   useEffect(() => {
@@ -138,20 +166,25 @@ function OpenQuestion({
     return () => clearInterval(again);
   }, [up, number, onMove]);
 
-  const answer = async (film: Suggestion) => {
+  const answer = async (films: Suggestion[]) => {
     setSending(true);
     setRefused(null);
-    const why = await onMove({ action: "answer", number, filmId: film.id });
-    if (why)
+    const refusal = await onMove({
+      action: "answer",
+      number,
+      filmIds: films.map((f) => f.id),
+    });
+    if (refusal)
       setRefused({
-        film: (locale === "sk" && film.titleSk) || film.title,
-        why,
+        film: (locale === "sk" && films[0].titleSk) || films[0].title,
+        why: refusal.why,
+        choices: films.filter((f) => refusal.choices?.includes(f.id)),
       });
     setSending(false);
   };
 
   return (
-    <section className="flex flex-col items-center gap-3 text-center sm:gap-5">
+    <section className="flex flex-col items-center gap-3 rounded-3xl border border-white/10 bg-black/45 p-4 text-center shadow-2xl backdrop-blur-md sm:gap-5 sm:p-7">
       <h2 className="font-display text-2xl font-bold leading-tight text-balance sm:text-4xl">
         {text}
       </h2>
@@ -172,6 +205,20 @@ function OpenQuestion({
       <p role="status" className="min-h-6 text-amber-300">
         {refused && t.heist.rejected[refused.why](refused.film)}
       </p>
+      {refused?.why === "choose" && (
+        <div className="-mt-2 flex flex-wrap justify-center gap-2">
+          {refused.choices.map((f) => (
+            <button
+              key={f.id}
+              disabled={sending || up}
+              onClick={() => answer([f])}
+              className="btn-glass"
+            >
+              {(locale === "sk" && f.titleSk) || f.title} · {f.year}
+            </button>
+          ))}
+        </div>
+      )}
       {percent > 0 && (
         <button
           onClick={() => onMove({ action: "escape" })}
@@ -189,11 +236,13 @@ function AfterAnswer({
   state,
   text,
   onMove,
+  onCounted,
   onResult,
 }: {
   state: HeistState;
   text: string;
-  onMove: (move: HeistAction) => Promise<Rejection | undefined>;
+  onMove: (move: HeistAction) => Promise<Refusal | undefined>;
+  onCounted: (state: HeistState) => void;
   onResult: () => void;
 }) {
   const t = useT();
@@ -204,21 +253,34 @@ function AfterAnswer({
   const next = state.answers.length + 1;
   const percent = percentOf(state.total, state.vault);
 
+  // the money is counted (with sound); then the room learns how it went
   useEffect(() => {
     if (!film) return;
+    const stop = sound.play("count", { seconds: COUNT_SECONDS });
     const timer = setTimeout(
-      () => setCounted(true),
+      () => {
+        setCounted(true);
+        onCounted(state);
+      },
       COUNT_SECONDS * 1000 + 200,
     );
-    return () => clearTimeout(timer);
+    return () => {
+      stop();
+      clearTimeout(timer);
+    };
+    // once per answer: `state` changes with it
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [film]);
 
   return (
-    <section className="flex flex-col items-center gap-6 text-center">
+    <section className="flex flex-col items-center gap-6 rounded-3xl border border-white/10 bg-black/45 p-5 text-center shadow-2xl backdrop-blur-md sm:p-7">
       <p className="text-white/60">{text}</p>
       {film ? (
         <div className="flex items-center gap-5 text-left">
-          <FilmPoster film={film} className="w-24 sm:w-28" />
+          <div className="relative">
+            <FilmPoster film={film} className="w-24 sm:w-28" />
+            <CashBurst />
+          </div>
           <div>
             <p className="font-display text-2xl font-bold leading-tight">
               {(locale === "sk" && film.titleSk) || film.title}

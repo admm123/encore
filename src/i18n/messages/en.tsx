@@ -364,13 +364,18 @@ export const en = {
     placeholder: "Type a film…",
     label: "Film title",
     unknown: "We don't know a film like that.",
-    didYouMean: "Did you mean…?",
+    didYouMean: "Did you mean",
+    enterYes: "Enter = yes",
+    sound: "Sound",
+    credits: { photos: "Photos", edited: "edited", sounds: "Music and sounds" },
     rejected: {
       wrong: (film: string) =>
         `${film} doesn't fit the question. Try another one!`,
       used: (film: string) => `${film} is already in your bag.`,
       "no-earnings": (film: string) =>
         `${film} fits, but has no known cinema earnings. Try another one!`,
+      choose: (film: string) =>
+        `More than one film called ${film} fits. Which one do you mean?`,
     },
     inBag: "In the bag",
     left: (money: string) => `${money} to go`,
@@ -394,6 +399,22 @@ export const en = {
     noAnswer: "no film",
     couldHave: "Would have counted:",
     tomorrow: "The next vault opens at midnight.",
+    ranking: {
+      title: "Today's crew",
+      first:
+        "You're the first to finish today's vault. Come back later to see how the others did!",
+      place: (place: number, players: number) =>
+        `Place ${place} of ${players} today`,
+      better: (percent: number) => `Better than ${percent}% of today's players`,
+      players: (n: number) => (n === 1 ? "1 player" : `${n} players`),
+      you: "You",
+      percent: (n: number) => `${n}%`,
+      axis: "Share of the vault taken",
+      caughtNote: "Caught players count as 0%.",
+      step: (from: number, to: number) => `${from}–${to}%`,
+      chart: (players: number, mine: number) =>
+        `How ${players} players did today, by the share of the vault they took. Your result: ${mine}%.`,
+    },
   },
   legal: {
     updated: (date: string) => `Last updated: ${date}`,

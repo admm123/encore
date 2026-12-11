@@ -358,12 +358,16 @@ export const sk: Messages = {
     placeholder: "Napíš film…",
     label: "Názov filmu",
     unknown: "Taký film nepoznáme.",
-    didYouMean: "Myslíš toto?",
+    didYouMean: "Myslel si",
+    enterYes: "Enter = áno",
+    sound: "Zvuk",
+    credits: { photos: "Fotky", edited: "upravená", sounds: "Hudba a zvuky" },
     rejected: {
       wrong: (film) => `${film} – tento film nesedí. Skús iný!`,
       used: (film) => `${film} – tento film už v taške máš.`,
       "no-earnings": (film) =>
         `${film} – sedí, ale nevieme, koľko zarobil v kinách. Skús iný!`,
+      choose: (film) => `Sedí viac filmov s názvom ${film}. Ktorý myslíš?`,
     },
     inBag: "V taške",
     left: (money) => `Chýba ${money}`,
@@ -386,6 +390,21 @@ export const sk: Messages = {
     yourFilms: "Tvoje filmy",
     noAnswer: "žiadny film",
     couldHave: "Sedeli by aj:",
+    ranking: {
+      title: "Dnešná partia",
+      first:
+        "Si prvý, kto dnes dokončil tento trezor. Vráť sa neskôr a uvidíš, ako dopadli ostatní!",
+      place: (place, players) => `${place}. miesto z ${players} dnes`,
+      better: (percent) => `Lepší ako ${percent} % dnešných hráčov`,
+      players: (n) => `${n} ${plural(n, "hráč", "hráči", "hráčov")}`,
+      you: "Ty",
+      percent: (n) => `${n} %`,
+      axis: "Koľko z trezoru si odniesli",
+      caughtNote: "Chytení hráči sa rátajú ako 0 %.",
+      step: (from, to) => `${from}–${to} %`,
+      chart: (players, mine) =>
+        `Výsledky dnešných hráčov (${players}) podľa toho, koľko z trezoru si odniesli. Tvoj výsledok: ${mine} %.`,
+    },
     tomorrow: "Ďalší trezor sa otvorí o polnoci.",
   },
   legal: {

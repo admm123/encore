@@ -60,14 +60,15 @@ export function VaultMeter({
           </p>
         </div>
       </div>
-      <div className="relative mt-3 h-5 rounded-full bg-white/10">
+      <div className="relative mt-3 h-5 rounded-full border border-white/10 bg-black/50">
         <motion.div
           style={{ width }}
-          className={`h-full rounded-full ${over ? "bg-red-500" : "bg-emerald-400"}`}
+          className={`h-full rounded-full ${over ? "bg-gradient-to-r from-red-700 to-red-400 shadow-[0_0_20px_rgba(248,113,113,0.6)]" : "bg-gradient-to-r from-emerald-600 via-emerald-400 to-lime-300 shadow-[0_0_18px_rgba(110,231,183,0.35)]"}`}
         />
+        {/* the alarm's laser: touch it and it's over */}
         <span
           aria-hidden
-          className="absolute -inset-y-1.5 w-1 rounded bg-red-500"
+          className="heist-pulse absolute -inset-y-2 w-[3px] rounded bg-red-400 shadow-[0_0_10px_3px_rgba(255,40,40,0.75)]"
           style={{ left: `${LIMIT_AT * 100}%` }}
         />
       </div>

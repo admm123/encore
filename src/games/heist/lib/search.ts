@@ -1,8 +1,8 @@
 import type { FilmEntry } from "../types";
 
 /**
- * Finds films while typing: in English, Slovak and Czech, without accents, with typing errors.
- * Suggestions only follow the letters, they never say whether a film fits the question.
+ * Finds the film a player typed: in English, Slovak and Czech, without accents, with typing errors.
+ * It only follows the letters, it never says whether a film fits the question.
  */
 export type Suggestion = {
   id: number;
@@ -10,6 +10,8 @@ export type Suggestion = {
   titleSk: string | null;
   year: number;
   /** found despite a typing error */ fuzzy: boolean;
+  /** one of the film's names, exactly as typed (apart from accents, case and "The") */
+  exact: boolean;
 };
 type Name = { text: string; words: string[]; compact: string };
 type Indexed = { film: FilmEntry; names: Name[] };
@@ -172,5 +174,46 @@ export function searchFilms(
       titleSk: titleSk || null,
       year,
       fuzzy: rank >= 10,
+      exact: rank === 0,
     }));
+}
+
+/**
+ * What Enter does with the typed text:
+ * - exact: these films carry exactly that name (several: same name, different years); they are sent
+ * - guess: the film the player most likely meant; asked first ("Did you mean …?")
+ * - none: nothing comes close
+ * A year at the end picks among films of the same name: "the lion king 2019".
+ */
+export type Match =
+  | { kind: "exact"; films: Suggestion[] }
+  | { kind: "guess"; film: Suggestion }
+  | { kind: "none" };
+/** at most this many films of the same name are sent */
+export const MAX_SAME_NAME = 5;
+const YEAR_AT_END = /[\s(]+((?:19|20)\d\d)\)?\s*$/;
+
+export function matchTyped(index: Indexed[], typed: string): Match {
+  const tries: { text: string; year: number | null }[] = [
+    { text: typed, year: null },
+  ];
+  const year = typed.match(YEAR_AT_END);
+  if (year?.index)
+    tries.push({ text: typed.slice(0, year.index), year: Number(year[1]) });
+  const found = tries.map(({ text, year }) =>
+    searchFilms(index, text, 40).filter(
+      (f) => year === null || Math.abs(f.year - year) <= 1,
+    ),
+  );
+  // "2012" and "Blade Runner 2049" are names: the whole text comes first
+  for (const [i, films] of found.entries()) {
+    const exact = films.filter(
+      (f) => f.exact && (tries[i].year === null || f.year === tries[i].year),
+    );
+    if (exact.length)
+      return { kind: "exact", films: exact.slice(0, MAX_SAME_NAME) };
+  }
+  for (const films of found)
+    if (films.length) return { kind: "guess", film: films[0] };
+  return { kind: "none" };
 }

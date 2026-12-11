@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { playHeist, readHeist } from "@/games/heist/server/game";
+import { MAX_SAME_NAME } from "@/games/heist/lib/search";
 import type { HeistAction } from "@/games/heist/types";
 import { badRequest, readJson } from "@/lib/tracking/guard";
 import { allow } from "@/lib/tracking/rate-limit";
@@ -30,11 +31,21 @@ export async function POST(req: Request, { params }: Context) {
 }
 
 function parseMove(body: Record<string, unknown> | null): HeistAction | null {
-  const { action, number, filmId } = body ?? {};
+  const { action, number, filmIds } = body ?? {};
   if (action === "next" || action === "escape") return { action };
   if (!Number.isInteger(number)) return null;
   if (action === "timeout") return { action, number: number as number };
-  if (action === "answer" && Number.isInteger(filmId))
-    return { action, number: number as number, filmId: filmId as number };
+  if (
+    action === "answer" &&
+    Array.isArray(filmIds) &&
+    filmIds.length >= 1 &&
+    filmIds.length <= MAX_SAME_NAME &&
+    filmIds.every((id) => Number.isInteger(id))
+  )
+    return {
+      action,
+      number: number as number,
+      filmIds: [...new Set(filmIds as number[])],
+    };
   return null;
 }

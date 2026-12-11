@@ -1,5 +1,11 @@
 import { indexFilms } from "./search";
-import type { FilmEntry, HeistAction, HeistReply, HeistState } from "../types";
+import type {
+  FilmEntry,
+  HeistAction,
+  HeistRanking,
+  HeistReply,
+  HeistState,
+} from "../types";
 
 async function json<T>(url: string, body?: unknown): Promise<T> {
   const res = await fetch(
@@ -35,3 +41,6 @@ export function loadFilms() {
   films.catch(() => (films = null)); // try again next time
   return films;
 }
+
+export const readRanking = (id: string) =>
+  json<HeistRanking>(`${URL}/${id}/ranking`);

@@ -1,11 +1,12 @@
 "use client";
-import { AnimatePresence } from "motion/react";
+import { AnimatePresence, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { GlowBackdrop } from "@/components/ui/GlowBackdrop";
 import { useT } from "@/i18n/client";
 import { Intro } from "./components/Intro";
 import { PlayScreen } from "./components/PlayScreen";
 import { ResultScreen } from "./components/ResultScreen";
+import { Scene, type Mood } from "./components/Scene";
+import { SoundToggle } from "./components/SoundToggle";
 import {
   HeistError,
   loadFilms,
@@ -13,11 +14,21 @@ import {
   readHeist,
   startHeist,
 } from "./lib/api";
+import { percentOf } from "./lib/percent";
 import { loadSaved, store } from "./lib/saved";
-import type { HeistAction, HeistState, Rejection } from "./types";
+import * as sound from "./lib/sound";
+import type { HeistAction, HeistReply, HeistState } from "./types";
+
+export type Refusal = {
+  why: NonNullable<HeistReply["rejected"]>;
+  choices?: number[];
+};
 
 const isOver = (s: HeistState | null) =>
   s?.phase === "escaped" || s?.phase === "caught";
+/** how long the vault door takes to open */
+const OPENING_MS = 1600;
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**
  * The Heist: five questions, each answered with a film. Its earnings go into the bag; the closer
@@ -25,12 +36,18 @@ const isOver = (s: HeistState | null) =>
  */
 export default function Heist({ day, vault }: { day: string; vault: number }) {
   const t = useT();
+  const still = useReducedMotion();
   const [state, setState] = useState<HeistState | null>(null);
   const [screen, setScreen] = useState<"intro" | "play" | "result">("intro");
   /** today's heist of this browser; undefined: still looking */
   const [daily, setDaily] = useState<HeistState | null | undefined>(undefined);
   const [busy, setBusy] = useState(false);
+  const [opening, setOpening] = useState(false);
   const [error, setError] = useState(false);
+  /** money in the bag as far as the player has seen it counted (the lasers follow it) */
+  const [seen, setSeen] = useState(0);
+  /** the alarm went off: the last film was too much and its count has finished */
+  const [alarm, setAlarm] = useState(false);
   const sending = useRef(false);
 
   useEffect(() => {
@@ -50,6 +67,7 @@ export default function Heist({ day, vault }: { day: string; vault: number }) {
     look().then((s) => !gone && setDaily(s));
     return () => {
       gone = true;
+      sound.stopMusic(0.3);
     };
   }, [day]);
 
@@ -63,46 +81,75 @@ export default function Heist({ day, vault }: { day: string; vault: number }) {
     window.scrollTo(0, 0);
   }, [screen, state?.phase, state?.answers.length]);
 
-  const start = async (practice: boolean) => {
+  const heat = screen === "play" && state ? Math.min(1, seen / state.vault) : 0;
+  useEffect(() => sound.setHeat(heat), [heat]);
+
+  // the end: sirens or the getaway car
+  useEffect(() => {
+    if (screen !== "result" || !state) return;
+    sound.stopMusic(1.2);
+    if (state.phase === "caught") return sound.play("siren", { seconds: 7 });
+    if (state.total === 0) return;
+    const stops = [sound.play("getaway")];
+    if (percentOf(state.total, state.vault) >= 85)
+      stops.push(sound.play("win", { delay: 1.4 }));
+    return () => stops.forEach((stop) => stop());
+  }, [screen, state]);
+
+  /**
+   * Opens the vault door (picture and sound) while the film names load, then `load`s the heist:
+   * a new heist's clock only starts once the door is open.
+   */
+  const enter = async (opens: boolean, load: () => Promise<HeistState>) => {
     if (busy) return;
+    sound.unlock();
     setBusy(true);
     setError(false);
+    if (opens) {
+      setOpening(true);
+      sound.play("lock");
+      sound.play("door", { delay: 0.75 });
+    }
     try {
-      await loadFilms(); // the clock starts with the heist: the suggestions must be there
-      const next = await startHeist(practice);
-      if (next.day) store({ daily: { day: next.day, id: next.id } });
+      await Promise.all([loadFilms(), opens && !still && wait(OPENING_MS)]);
+      const next = await load();
+      if (!isOver(next)) sound.startMusic();
       update(next);
-      setScreen("play");
+      setSeen(next.total);
+      setAlarm(false);
+      setScreen(isOver(next) ? "result" : "play");
     } catch {
       setError(true);
       setScreen("intro");
     } finally {
       setBusy(false);
+      setOpening(false);
     }
   };
 
-  const openDaily = () => {
-    if (!daily) return;
-    // the clock went on meanwhile: ask for the newest state
-    setBusy(true);
-    Promise.all([readHeist(daily.id), loadFilms()])
-      .then(([s]) => {
-        update(s);
-        setScreen(isOver(s) ? "result" : "play");
-      })
-      .catch(() => setError(true))
-      .finally(() => setBusy(false));
-  };
+  const start = (practice: boolean) =>
+    enter(true, async () => {
+      const next = await startHeist(practice);
+      if (next.day) store({ daily: { day: next.day, id: next.id } });
+      return next;
+    });
 
-  /** Sends a move; returns why a film was refused. */
+  // the clock went on meanwhile: ask for the newest state
+  const openDaily = () =>
+    daily && enter(!isOver(daily), () => readHeist(daily.id));
+
+  /** Sends a move; returns why a film was refused (and the films to choose from). */
   const play = useCallback(
-    async (move: HeistAction): Promise<Rejection | undefined> => {
+    async (move: HeistAction): Promise<Refusal | undefined> => {
       if (!state || sending.current) return;
       sending.current = true;
       setError(false);
       try {
         const reply = await playHeist(state.id, move);
-        if (reply.rejected) return reply.rejected;
+        if (reply.rejected) {
+          sound.play("wrong");
+          return { why: reply.rejected, choices: reply.choices };
+        }
         update(reply.state);
         if (move.action === "escape") setScreen("result");
       } catch {
@@ -114,16 +161,29 @@ export default function Heist({ day, vault }: { day: string; vault: number }) {
     [state, update],
   );
 
+  /** the money of the last film has been counted in front of the player */
+  const counted = useCallback((s: HeistState) => {
+    setSeen(s.total);
+    if (s.phase === "caught") {
+      setAlarm(true);
+      sound.stopMusic(0.2);
+      sound.play("alarm", { seconds: 3.5 });
+    } else sound.play("cash");
+  }, []);
+
+  const mood: Mood =
+    state?.phase === "caught" && (alarm || screen === "result")
+      ? "caught"
+      : screen === "result" && state?.phase === "escaped" && state.total > 0
+        ? "escaped"
+        : "vault";
+
   return (
     <div className="relative min-h-[calc(100dvh-var(--nav-h))] overflow-hidden">
-      <GlowBackdrop
-        a="#065f46"
-        b={
-          state?.phase === "caught" && screen === "result"
-            ? "#b91c1c"
-            : "#134e4a"
-        }
-      />
+      <Scene mood={mood} heat={screen === "intro" ? 0.15 : heat} />
+      {screen !== "play" && (
+        <SoundToggle className="absolute top-3 right-3 z-20 sm:top-5 sm:right-5" />
+      )}
       <AnimatePresence mode="wait">
         {screen === "intro" && (
           <Intro
@@ -132,6 +192,7 @@ export default function Heist({ day, vault }: { day: string; vault: number }) {
             vault={vault}
             daily={daily}
             busy={busy}
+            opening={opening}
             error={error ? t.heist.error : null}
             onDaily={() => (daily ? openDaily() : start(false))}
             onPractice={() => start(true)}
@@ -141,10 +202,15 @@ export default function Heist({ day, vault }: { day: string; vault: number }) {
           <PlayScreen
             key={`play-${state.id}`}
             state={state}
+            alarm={alarm}
             error={error ? t.heist.error : null}
             onMove={play}
+            onCounted={counted}
             onResult={() => setScreen("result")}
-            onHome={() => setScreen("intro")}
+            onHome={() => {
+              sound.stopMusic(0.5);
+              setScreen("intro");
+            }}
           />
         )}
         {screen === "result" && state && (

@@ -28,14 +28,22 @@ export type HeistState = {
   reveal: { question: Question; films: HeistFilmInfo[] }[] | null;
 };
 
-/** Why a film wasn't taken; the clock keeps running and another one can be tried. */
-export type Rejection = "wrong" | "used" | "no-earnings";
+/**
+ * Why a film wasn't taken; the clock keeps running and another one can be tried.
+ * choose: several films of that name fit, the player picks one (HeistReply.choices).
+ */
+export type Rejection = "wrong" | "used" | "no-earnings" | "choose";
 export type HeistAction =
-  | { action: "answer"; number: number; filmId: number }
+  /** filmIds: the films of the typed name (usually one), the first that fits counts */
+  | { action: "answer"; number: number; filmIds: number[] }
   | { action: "timeout"; number: number }
   | { action: "next" }
   | { action: "escape" };
-export type HeistReply = { state: HeistState; rejected?: Rejection };
+export type HeistReply = {
+  state: HeistState;
+  rejected?: Rejection;
+  choices?: number[];
+};
 
 /** A film that can be typed: [id, title, Slovak title or 0, year, other names]. */
 export type FilmEntry = [
@@ -45,3 +53,17 @@ export type FilmEntry = [
   year: number,
   aliases: string[],
 ];
+
+/** How a finished daily heist compares with everybody else's of that day (no names, only results). */
+export type HeistRanking = {
+  /** finished heists of the day, this one included */
+  players: number;
+  /** 1 = the best; equal results share a place */
+  place: number;
+  /** share of the other players with a smaller result, whole percent; null when alone */
+  beaten: number | null;
+  /** this heist's share of the vault; 0 when caught */
+  mine: number;
+  /** players per step of 10 %: 0–9, 10–19, …, 90–100 (caught count as 0) */
+  counts: number[];
+};

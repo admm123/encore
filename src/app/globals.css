@@ -190,3 +190,81 @@ body:has(main[data-picker]) .tenant-switch {
     animation: none;
   }
 }
+
+/* The Heist: laser beams, police lights, the slow drift of the photos */
+@keyframes heist-sweep {
+  0%,
+  100% {
+    transform: rotate(var(--from));
+  }
+  50% {
+    transform: rotate(var(--to));
+  }
+}
+@keyframes heist-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 0.35;
+  }
+  52% {
+    opacity: 0.9;
+  }
+}
+@keyframes heist-police {
+  0%,
+  42% {
+    opacity: 1;
+  }
+  50%,
+  92% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes heist-drift {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes heist-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+.heist-beam {
+  animation:
+    heist-sweep var(--speed) ease-in-out infinite,
+    heist-flicker 3.7s linear infinite;
+}
+.heist-police {
+  animation: heist-police 1s linear infinite;
+}
+.heist-drift {
+  animation: heist-drift 24s ease-out both;
+}
+.heist-pulse {
+  animation: heist-pulse 1.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .heist-beam,
+  .heist-police,
+  .heist-drift,
+  .heist-pulse {
+    animation: none;
+  }
+}

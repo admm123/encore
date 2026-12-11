@@ -89,7 +89,13 @@ export async function playHeist(
   if (!UUID.test(id)) return null;
   const films = await getFilms();
   const result = await db.transaction(
-    async (tx): Promise<{ game: Game; rejected?: Rejection } | null> => {
+    async (
+      tx,
+    ): Promise<{
+      game: Game;
+      rejected?: Rejection;
+      choices?: number[];
+    } | null> => {
       // the lock makes double clicks wait for each other
       const [game] = await tx
         .select()
@@ -99,8 +105,7 @@ export async function playHeist(
       if (!game) return null;
       const number = game.filmIds.length + 1;
       const change = moveOf(game, number);
-      if (!change || "rejected" in change)
-        return { game, rejected: change?.rejected };
+      if (!change || "rejected" in change) return { game, ...change };
 
       const [changed] = await tx
         .update(heistGames)
@@ -120,13 +125,17 @@ export async function playHeist(
     },
   );
   return (
-    result && { state: await toState(result.game), rejected: result.rejected }
+    result && {
+      state: await toState(result.game),
+      rejected: result.rejected,
+      choices: result.choices,
+    }
   );
 
   function moveOf(
     game: Game,
     number: number,
-  ): Partial<Game> | { rejected: Rejection } | null {
+  ): Partial<Game> | { rejected: Rejection; choices?: number[] } | null {
     if (game.status !== "playing") return null;
     const open = game.askedAt !== null;
     const last = number === game.questions.length;
@@ -151,13 +160,21 @@ export async function playHeist(
             askedAt: null,
             ...(last && { status: "escaped" as const }),
           };
-        const film = films.byId.get(move.filmId);
-        if (!film) return null;
-        if (game.filmIds.includes(film.id)) return { rejected: "used" };
-        if (!fits(film, game.questions[number - 1]))
-          return { rejected: "wrong" };
-        if (film.revenue === null) return { rejected: "no-earnings" };
-        const total = game.total + film.revenue;
+        // films of the same name: the one that fits counts; if several fit, the player picks
+        const named = move.filmIds.flatMap((id) => films.byId.get(id) ?? []);
+        if (!named.length) return null;
+        const fresh = named.filter((f) => !game.filmIds.includes(f.id));
+        if (!fresh.length) return { rejected: "used" };
+        const fitting = fresh.filter((f) =>
+          fits(f, game.questions[number - 1]),
+        );
+        if (!fitting.length) return { rejected: "wrong" };
+        const counting = fitting.filter((f) => f.revenue !== null);
+        if (!counting.length) return { rejected: "no-earnings" };
+        if (counting.length > 1)
+          return { rejected: "choose", choices: counting.map((f) => f.id) };
+        const film = counting[0];
+        const total = game.total + film.revenue!;
         return {
           filmIds: [...game.filmIds, film.id],
           total,
