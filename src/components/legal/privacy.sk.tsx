@@ -83,6 +83,12 @@ export function PrivacySk({ owner }: { owner: ReturnType<typeof siteOwner> }) {
           tipy a body. Mená hráčov sa neukladajú.
         </li>
         <li>
+          <strong>The Heist:</strong> filmy napísané ako odpovede, kedy sa
+          zobrazila každá otázka (pre 30-sekundové odpočítavanie) a ako lúpež
+          skončila. Z týchto výsledkov sa počíta denné poradie; ukazuje len,
+          koľko hráčov dosiahlo aký podiel trezoru, nikdy nie kto.
+        </li>
+        <li>
           <strong>Nefunkčné ukážky:</strong> číslo pesničky na Deezeri, ktorej
           ukážka sa nedala prehrať.
         </li>
@@ -125,11 +131,13 @@ export function PrivacySk({ owner }: { owner: ReturnType<typeof siteOwner> }) {
         Encore si v lokálnom úložisku prehliadača pamätá niekoľko vecí, aby
         stránka fungovala tak, ako ju necháš: zadané mená hráčov, rozohranú hru,
         nedávno hrané pesničky a filmy (aby ďalšia hra priniesla nové), či je
-        zapnutá hudba na úvodnej stránke a tvoj súhlas s Deezerom. Tieto údaje
-        zostávajú v tvojom zariadení. Iba zoznam nedávno hraných pesničiek alebo
-        filmov sa pošle pri rozdávaní novej hry; neukladáme ho. Sú technicky
-        nevyhnutné pre funkcie, ktoré používaš (§ 25 ods. 2 č. 2 TDDDG).
-        Kedykoľvek ich môžeš vymazať v nastaveniach prehliadača.
+        zapnutá hudba na úvodnej stránke, tvoj súhlas s Deezerom a pri hre The
+        Heist: ktorú lúpež si dnes hral a či je už skončená (jeden trezor denne;
+        úvodná stránka ukáže, či ešte čaká) a či je zvuk hry vypnutý. Tieto
+        údaje zostávajú v tvojom zariadení. Iba zoznam nedávno hraných pesničiek
+        alebo filmov sa pošle pri rozdávaní novej hry; neukladáme ho. Sú
+        technicky nevyhnutné pre funkcie, ktoré používaš (§ 25 ods. 2 č. 2
+        TDDDG). Kedykoľvek ich môžeš vymazať v nastaveniach prehliadača.
       </p>
       <p>
         Ak si jazyk zvolíš prepínačom EN / SK, uložíme tvoju voľbu („en“ alebo

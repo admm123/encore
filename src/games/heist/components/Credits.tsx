@@ -3,7 +3,7 @@ import { useT } from "@/i18n/client";
 
 const link = "underline decoration-white/20 hover:text-white/70";
 
-/** Where the photos, music and sounds come from (the photo licences ask for this). */
+/** Where the photos, posters, music and sounds come from (the photo licences ask for this; TMDB's own notice is in the site footer). */
 export function Credits() {
   const t = useT();
   const c = t.heist.credits;
@@ -37,7 +37,12 @@ export function Credits() {
       (CC0) · {c.sounds}:{" "}
       <a className={link} href="https://mixkit.co/">
         Mixkit
+      </a>{" "}
+      · {c.films}:{" "}
+      <a className={link} href="https://www.themoviedb.org/">
+        TMDB
       </a>
+      , Wikipedia, Wikidata
     </p>
   );
 }

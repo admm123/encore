@@ -1,6 +1,6 @@
 # The Heist: pictures and sounds
 
-All files are stored on our own site (nothing is loaded from other servers). Checked 11 December 2026.
+All files are stored on our own site (nothing is loaded from other servers). Checked 11 December 2026; the three sounds added later and the TMDB note on the same day.
 
 ## Photos (`public/images/heist/`)
 
@@ -30,5 +30,12 @@ Mixkit Stock Music Free License / Sound Effects Free License: free for personal 
 | `siren.mp3`   | sfx 1641, "Police siren"                        |
 | `getaway.mp3` | sfx 1538, "Fast car drive by"                   |
 | `win.mp3`     | sfx 2000, "Melodic gold price"                  |
+| `steps.mp3`   | sfx 1274, "Crunchy road fast walking loop"      |
+| `whistle.mp3` | sfx 605, "Human whistle"                        |
+| `slam.mp3`    | sfx 1564, "Car door slam"                       |
+
+## Posters and film details
+
+Posters and Slovak titles from [TMDB](https://www.themoviedb.org/) (API terms: non-commercial use, attribution; posters pass through our server, `src/app/api/movies/poster`). Earnings and film details from Wikipedia and Wikidata. Credited in the game (`components/Credits.tsx`); TMDB's logo and required sentence are in the site footer and on the Terms page.
 
 The vault door, the whole street (town, park, river, suburbs, docks), the van, the police, the money bag and the ranking graph are drawn in code.

@@ -390,6 +390,7 @@ export const en = {
       edited: "edited",
       robber: "Robber",
       sounds: "Music and sounds",
+      films: "Posters and film details",
     },
     rejected: {
       wrong: (film: string) =>

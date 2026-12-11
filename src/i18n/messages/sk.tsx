@@ -382,6 +382,7 @@ export const sk: Messages = {
       edited: "upravená",
       robber: "Lupič",
       sounds: "Hudba a zvuky",
+      films: "Plagáty a údaje o filmoch",
     },
     rejected: {
       wrong: (film) => `${film} – tento film nesedí. Skús iný!`,

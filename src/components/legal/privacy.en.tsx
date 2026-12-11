@@ -80,6 +80,12 @@ export function PrivacyEn({ owner }: { owner: ReturnType<typeof siteOwner> }) {
           are not stored.
         </li>
         <li>
+          <strong>The Heist:</strong> the films typed as answers, when each
+          question was shown (for the 30-second clock) and how the heist ended.
+          The day&apos;s ranking is computed from these results; it only shows
+          how many players reached which share of the vault, never who.
+        </li>
+        <li>
           <strong>Broken previews:</strong> the Deezer id of a song whose
           preview could not be played.
         </li>
@@ -122,11 +128,14 @@ export function PrivacyEn({ owner }: { owner: ReturnType<typeof siteOwner> }) {
         Encore saves a few things in your browser&apos;s local storage so the
         site works the way you left it: the player names you entered, a game in
         progress, recently played songs and films (so new games bring new
-        songs), whether the home page music is on, and your Deezer consent. This
-        data stays on your device. Only the list of recently played songs or
-        films is sent along when a new game is dealt; we don&apos;t store it. It
-        is technically necessary for the functions you use (§ 25 (2) no. 2
-        TDDDG). You can delete it at any time in your browser settings.
+        songs), whether the home page music is on, your Deezer consent, and for
+        The Heist: which heist you played today and whether it is over (one
+        vault a day; the home page shows if it is still waiting) and whether the
+        game&apos;s sound is muted. This data stays on your device. Only the
+        list of recently played songs or films is sent along when a new game is
+        dealt; we don&apos;t store it. It is technically necessary for the
+        functions you use (§ 25 (2) no. 2 TDDDG). You can delete it at any time
+        in your browser settings.
       </p>
       <p>
         If you pick a language with the EN / SK switch, we store your choice

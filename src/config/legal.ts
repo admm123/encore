@@ -23,4 +23,4 @@ export function siteOwner() {
   };
 }
 
-export const LEGAL_UPDATED = new Date("2026-12-10");
+export const LEGAL_UPDATED = new Date("2026-12-11");
