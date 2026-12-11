@@ -22,6 +22,10 @@ import { loadSaved, store } from "./lib/saved";
 import * as sound from "./lib/sound";
 import type { HeistAction, HeistReply, HeistState } from "./types";
 
+/** today's heist in this browser, and whether it is over (the home pages show it) */
+const remember = (s: HeistState) =>
+  s.day && store({ daily: { day: s.day, id: s.id, done: isOver(s) } });
+
 export type Refusal = {
   why: NonNullable<HeistReply["rejected"]>;
   choices?: number[];
@@ -66,7 +70,11 @@ export default function Heist({ day, vault }: { day: string; vault: number }) {
         return null;
       }
     };
-    look().then((s) => !gone && setDaily(s));
+    look().then((s) => {
+      if (gone) return;
+      setDaily(s);
+      if (s?.day) remember(s);
+    });
     return () => {
       gone = true;
       sound.stopMusic(0.3);
@@ -75,7 +83,10 @@ export default function Heist({ day, vault }: { day: string; vault: number }) {
 
   const update = useCallback((next: HeistState) => {
     setState(next);
-    if (next.day) setDaily(next);
+    if (next.day) {
+      setDaily(next);
+      remember(next);
+    }
   }, []);
 
   // every screen and every question begins at the top, also on phones
@@ -131,7 +142,6 @@ export default function Heist({ day, vault }: { day: string; vault: number }) {
   const start = (practice: boolean) =>
     enter(true, async () => {
       const next = await startHeist(practice);
-      if (next.day) store({ daily: { day: next.day, id: next.id } });
       return next;
     });
 
