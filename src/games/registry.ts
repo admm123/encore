@@ -55,7 +55,7 @@ export const GAMES: GameInfo[] = [
     gradient: "from-lime-300 via-emerald-500 to-teal-700",
     daily: true,
     // still being built: playable on the developer's computer only
-    status: process.env.NODE_ENV === "development" ? "live" : "coming-soon",
+    status: "live",
   },
 ];
 
