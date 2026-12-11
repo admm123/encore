@@ -1,9 +1,9 @@
 "use client";
-import { AnimatePresence, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useT } from "@/i18n/client";
 import { Intro } from "./components/Intro";
-import { OPEN_MS, OPENING_MS } from "./components/VaultDoor";
+import { DIVE_AT, DIVE_FOR, OPEN_MS, OPENING_MS } from "./components/VaultDoor";
 import { PlayScreen } from "./components/PlayScreen";
 import { ResultScreen } from "./components/ResultScreen";
 import { Scene, type Mood } from "./components/Scene";
@@ -241,6 +241,18 @@ export default function Heist({ day, vault }: { day: string; vault: number }) {
           />
         )}
       </AnimatePresence>
+      {/* flying into the vault the screen goes black; the game then comes out of the dark */}
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-30 bg-black"
+        initial={false}
+        animate={{ opacity: opening && !still ? 1 : 0 }}
+        transition={
+          opening
+            ? { delay: DIVE_AT, duration: DIVE_FOR, ease: [0.4, 0, 0.8, 0.6] }
+            : { duration: 1, ease: "easeOut" }
+        }
+      />
     </div>
   );
 }

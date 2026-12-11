@@ -1,6 +1,6 @@
 import { getT } from "@/i18n/server";
 import Link from "next/link";
-import { GameIcon } from "@/components/ui/GameIcon";
+import { DailyCardAction, PlaySign } from "./DailyCardAction";
 import { gameHref, type GameInfo } from "@/games/registry";
 
 const CARD =
@@ -25,22 +25,15 @@ export async function GameCard({
         aria-hidden
         className={`absolute -right-10 -top-10 -z-10 h-32 w-32 rounded-full bg-gradient-to-br ${game.gradient} opacity-25 blur-2xl transition duration-500 group-hover:scale-150 group-hover:opacity-60`}
       />
-      <span className="flex items-center justify-between">
-        <GameIcon
-          game={game}
-          className="h-12 w-12 transition duration-300 group-hover:scale-110 short:h-10 short:w-10"
-        />
-        {game.daily && (
-          <span className="ml-auto mr-2 rounded-full bg-amber-300 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-black">
+      <span className="flex min-h-8 items-center justify-between gap-2">
+        {game.daily ? (
+          <span className="rounded-full bg-amber-300 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-black">
             {t.daily.label}
           </span>
+        ) : (
+          <span />
         )}
-        <span
-          aria-hidden
-          className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-sm transition duration-300 group-hover:bg-white group-hover:text-black"
-        >
-          ▶
-        </span>
+        {game.daily ? <DailyCardAction slug={game.slug} /> : <PlaySign />}
       </span>
       <span className="font-display mt-3 text-lg font-bold leading-tight short:mt-2">
         {game.title}

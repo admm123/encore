@@ -60,7 +60,7 @@ export const YEARS = Array.from({ length: 47 }, (_, i) => `year:${1980 + i}`);
 
 /** A second genre: "a comedy that is also a horror film". */
 export const ALSO: Record<string, Phrase> = {
-  "also:comedy": { en: "that is also a comedy", sk: "a zároveň komédia" },
+  "also:comedy": { en: "that is also a comedy", sk: "a zároveň komédiu" },
   "also:action": {
     en: "that is also an action film",
     sk: "a zároveň akčný film",
@@ -181,10 +181,18 @@ export type Question = {
 export const tagIn = (tag: string, locale: Locale) =>
   /^(title|letter):/.test(tag) ? `${locale}/${tag}` : tag;
 
-const capital = (s: string) => s[0].toUpperCase() + s.slice(1);
+/** How a question starts. The same question always starts the same way. */
+const ASK = {
+  en: ["Name", "Type", "Think of", "Pick"],
+  sk: ["Napíš", "Uveď", "Spomeň si na", "Zadaj"],
+};
+/** Slovak words that change after "Napíš …" (accusative) */
+const ACCUSATIVE: Record<string, string> = { komédia: "komédiu" };
 
-/** "A comedy from the 90s with Jim Carrey" / "Komédia z 90. rokov, v ktorej hrá Jim Carrey" */
-/** The question as the player reads it; it trails off ("A sequel with Samuel L. Jackson…"). */
+/**
+ * The question as the player reads it, a whole sentence that trails off:
+ * "Name a comedy from the 90s starring Jim Carrey…" / "Napíš komédiu z 90. rokov, v ktorej hrá Jim Carrey…"
+ */
 export const questionText = (q: Question, locale: Locale) =>
   `${sentence(q, locale)}…`;
 
@@ -208,6 +216,8 @@ function sentence(q: Question, locale: Locale): string {
       );
     else person = kind;
   }
+  const seed = [...q.tags.join("+")].reduce((h, c) => h + c.charCodeAt(0), 0);
+  const ask = ASK[locale][seed % ASK[locale].length];
   if (locale === "sk") {
     const { form } = noun;
     const which =
@@ -217,16 +227,17 @@ function sentence(q: Question, locale: Locale): string {
           : "v ktorom hrá"
         : { m: "ktorý", f: "ktorú", n: "ktoré" }[form] + " režíruje";
     return (
-      capital([noun.sk, ...parts].join(" ")) +
+      [ask, ACCUSATIVE[noun.sk] ?? noun.sk, ...parts].join(" ") +
       (person ? `, ${which} ${q.person}` : "")
     );
   }
-  const article = /^[aeiou]/.test(noun.en) ? "An" : "A";
+  const article = /^[aeiou]/.test(noun.en) ? "an" : "a";
   return [
+    ask,
     article,
     noun.en,
     ...parts,
-    person && `${person === "actor" ? "with" : "directed by"} ${q.person}`,
+    person && `${person === "actor" ? "starring" : "directed by"} ${q.person}`,
   ]
     .filter(Boolean)
     .join(" ");

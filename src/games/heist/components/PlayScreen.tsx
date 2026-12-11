@@ -60,7 +60,8 @@ export function PlayScreen({
     // the whole screen is the street; header, money and the question float above it
     <motion.main
       className="relative z-10 h-[calc(100dvh-var(--nav-h))] min-h-[540px] overflow-hidden"
-      initial={{ opacity: 0, scale: 0.96 }}
+      // out of the dark vault: the view comes from close up and pulls back
+      initial={{ opacity: 0, scale: still ? 1 : 1.6 }}
       animate={
         alarm && !still
           ? { opacity: 1, scale: 1, x: [0, -14, 12, -10, 8, -5, 3, 0] }
@@ -68,7 +69,9 @@ export function PlayScreen({
       }
       exit={{ opacity: 0 }}
       transition={
-        alarm ? { x: { duration: 0.6 } } : { duration: 0.4, ease: "easeOut" }
+        alarm
+          ? { x: { duration: 0.6 } }
+          : { duration: 1.1, ease: [0.16, 1, 0.3, 1] }
       }
     >
       <Street

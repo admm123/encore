@@ -68,14 +68,9 @@ export const sk: Messages = {
   start: { title: "Čo si zahráme?" },
   daily: {
     label: "Denná hra",
-    waiting: "Dnešná hra na teba čaká",
-    done: "Na dnes hotovo",
-    next: (time) => `Ďalšia o ${time}`,
-    left: (time) => `Zostáva ${time}`,
     unplayed: (n) =>
       `${n} ${plural(n, "denná hra", "denné hry", "denných hier")} ${plural(n, "čaká", "čakajú", "čaká")} na teba`,
-    play: "Hrať",
-    see: "Tvoj výsledok",
+    allPlayed: (time) => `Všetky denné hry máš zahrané · nové o ${time}`,
   },
   tenants: {
     songs: {

@@ -7,6 +7,7 @@ import {
   allQuestions,
   buildDay,
   fits,
+  MEMORY_DAYS,
   pickByFame,
   WELL_KNOWN,
   type HeistFilm,
@@ -42,16 +43,17 @@ console.log(
 );
 
 const past: Question[][] = [];
-const seen = new Set<string>();
+const seen = new Map<string, number>(); // question → the day it was last asked
 const vaults: number[] = [];
 const asked: string[] = [];
-let [repeated, caught, best] = [0, 0, 0];
+let [repeated, tooSoon, caught, best] = [0, 0, 0, 0];
 for (let day = 1; day <= days; day++) {
   const { questions, vault } = buildDay(candidates, past);
   for (const q of questions) {
     const text = questionText(q, "en");
     if (seen.has(text)) repeated++;
-    seen.add(text);
+    if (day - (seen.get(text) ?? -Infinity) <= MEMORY_DAYS) tooSoon++;
+    seen.set(text, day);
   }
   vaults.push(vault);
   const answers = questions.map((q) =>
@@ -97,7 +99,7 @@ for (let day = 1; day <= days; day++) {
   past.unshift(questions);
 }
 console.log(
-  `\n${days} days: ${seen.size} different questions, ${repeated} repeated; vaults ${million(Math.min(...vaults))}–${million(Math.max(...vaults))}`,
+  `\n${days} days: ${seen.size} different questions, ${repeated} repeated (${tooSoon} within ${MEMORY_DAYS} days); vaults ${million(Math.min(...vaults))}–${million(Math.max(...vaults))}`,
 );
 console.log(
   `first film that comes to mind: caught ${Math.round(caught / days)}%; a careful player who knows every amount: ${Math.round(best / days)}% of the vault`,

@@ -8,7 +8,6 @@ import {
   NOUNS,
   tagIn,
   TOPICS,
-  YEARS,
   type Question,
 } from "./catalog";
 
@@ -29,8 +28,12 @@ export type HeistDay = { questions: Question[]; vault: number };
 export const QUESTIONS_PER_DAY = 5;
 /** Rated this often on TMDB: a film that most film fans know. */
 export const WELL_KNOWN = 2000;
+/** A question needs this many well-known right answers: then nearly everyone can think of one. */
+const ENOUGH = 15;
+/** for title questions, in each language */
+const ENOUGH_TITLES = 12;
 /** How many past days a new day looks at; questions never come back within it. */
-export const MEMORY_DAYS = 365;
+export const MEMORY_DAYS = 180;
 /** Days until a single topic, person, … may appear again in another combination. */
 const REST_DAYS: Record<string, number> = {
   actor: 90,
@@ -77,7 +80,11 @@ export function allQuestions(
     const answers = having(sets);
     const known = answers.filter((f) => f.ratings >= WELL_KNOWN);
     const small = known.filter((f) => f.revenue < 100e6).length;
-    if (known.length < 8 || small < 2 || !known.some((f) => f.revenue > 150e6))
+    if (
+      known.length < ENOUGH ||
+      small < 2 ||
+      !known.some((f) => f.revenue > 150e6)
+    )
       return;
     // title questions: enough films for players of each language
     if (
@@ -85,7 +92,7 @@ export function allQuestions(
         (l) =>
           known.filter((f) =>
             tags.every((t) => f.tags.includes(tagIn(t, l.id))),
-          ).length < 6,
+          ).length < ENOUGH_TITLES,
       )
     )
       return;
@@ -109,7 +116,6 @@ export function allQuestions(
   }
   for (const g of genres) {
     for (const d of times) add(1, [g, d]);
-    for (const y of YEARS) add(1, [g, y]);
     for (const a of Object.keys(ALSO))
       // "a comedy that is also a love story", but not the same pair the other way round
       if (
@@ -118,19 +124,16 @@ export function allQuestions(
         ) &&
         a.slice(5) !== g.slice(6)
       )
-        for (const d of [null, ...times]) add(3, [g, ...(d ? [d] : []), a]);
+        add(3, [g, a]);
   }
-  for (const y of YEARS) add(1, [y]);
   for (const t of topics) {
     add(2, [t]);
     for (const other of [...genres, ...times]) add(2, [other, t]);
-    for (const g of genres) for (const d of times) add(2, [g, d, t]);
   }
   for (const e of extras) {
     const slot = /^(title|letter)/.test(e) ? 4 : 3;
     if (kindOf(e) !== "letter") add(slot, [e]);
     for (const other of [...genres, ...times]) add(slot, [other, e]);
-    for (const g of genres) for (const d of times) add(slot, [g, d, e]);
   }
   return [...result.values()];
 }

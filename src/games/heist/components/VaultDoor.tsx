@@ -10,17 +10,16 @@ const around = (n: number, r: number) =>
   });
 
 /** when the door has swung open, the view flies in through it (seconds) */
-const DIVE_AT = 1.45;
-const DIVE_FOR = 0.95;
+export const DIVE_AT = 1.45;
+export const DIVE_FOR = 0.95;
 /** the door stands open (ms): the heist may begin, the view flies in meanwhile */
 export const OPEN_MS = 1550;
 /** how long the whole opening takes, in ms: wheel, door, flying in */
 export const OPENING_MS = (DIVE_AT + DIVE_FOR) * 1000;
 
 /**
- * A round steel vault door. `opening`: the wheel turns, the door swings open on its hinge and
- * the vault's gold light shines out, then the view flies in through the doorway until the vault
- * fills the screen (OPENING_MS).
+ * A round steel vault door. `opening`: the wheel turns, the door swings open on its hinge, then
+ * the view flies into the black doorway (OPENING_MS); the game darkens the screen meanwhile.
  */
 export function VaultDoor({
   opening,
@@ -41,27 +40,8 @@ export function VaultDoor({
           : { duration: 0 }
       }
     >
-      {/* the inside: the vault's rows of boxes in gold light, seen through the doorway */}
-      <div className="absolute inset-[6%] overflow-hidden rounded-full bg-[#1a1206] shadow-[inset_0_0_30px_rgba(0,0,0,0.9)]">
-        <div className="absolute inset-0 bg-[url(/images/heist/vault-boxes.webp)] bg-cover bg-center opacity-90 sepia" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(253,230,138,0.85)_0%,rgba(245,158,11,0.45)_30%,rgba(120,53,15,0.35)_55%,rgba(10,10,10,0.9)_78%)]" />
-        {/* the light grows as we fly in */}
-        <motion.div
-          className="absolute inset-0 bg-amber-100"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: opening && !still ? [0, 0, 0.45] : 0 }}
-          transition={
-            opening
-              ? {
-                  delay: DIVE_AT,
-                  duration: DIVE_FOR,
-                  times: [0, 0.55, 1],
-                  ease: "easeIn",
-                }
-              : { duration: 0 }
-          }
-        />
-      </div>
+      {/* the inside: black, the view flies into it */}
+      <div className="absolute inset-[6%] rounded-full bg-[radial-gradient(circle,#000_0%,#000_60%,#0d0d0f_85%)] shadow-[inset_0_0_30px_rgba(0,0,0,0.95)]" />
       <motion.div
         className="relative"
         style={{ transformOrigin: "4% 50%" }}

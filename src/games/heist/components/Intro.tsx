@@ -39,7 +39,8 @@ export function Intro({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: opening ? 0.5 : 0.3 }}
+      // after flying into the vault the screen is black: gone at once
+      transition={{ duration: opening ? 0 : 0.3 }}
     >
       {/* in front of everything: when it opens, the view flies in through it */}
       <VaultDoor opening={opening} className="z-20 mb-6 size-28 sm:size-40" />
