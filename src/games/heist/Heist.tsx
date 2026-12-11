@@ -8,6 +8,7 @@ import { ResultScreen } from "./components/ResultScreen";
 import { Scene, type Mood } from "./components/Scene";
 import { SoundToggle } from "./components/SoundToggle";
 import {
+  deleteHeist,
   HeistError,
   loadFilms,
   playHeist,
@@ -131,6 +132,22 @@ export default function Heist({ day, vault }: { day: string; vault: number }) {
       return next;
     });
 
+  /** on the own computer only: forget today's heist, to play it again */
+  const reset = async () => {
+    if (!daily) return;
+    setBusy(true);
+    try {
+      await deleteHeist(daily.id);
+      store({ daily: undefined });
+      setDaily(null);
+      setState(null);
+    } catch {
+      setError(true);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   // the clock went on meanwhile: ask for the newest state
   const openDaily = () =>
     daily && enter(!isOver(daily), () => readHeist(daily.id));
@@ -192,6 +209,11 @@ export default function Heist({ day, vault }: { day: string; vault: number }) {
             error={error ? t.heist.error : null}
             onDaily={() => (daily ? openDaily() : start(false))}
             onPractice={() => start(true)}
+            onReset={
+              process.env.NODE_ENV === "development" && daily
+                ? reset
+                : undefined
+            }
           />
         )}
         {screen === "play" && state && (

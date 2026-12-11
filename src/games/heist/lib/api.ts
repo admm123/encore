@@ -42,5 +42,11 @@ export function loadFilms() {
   return films;
 }
 
+/** only works on the own computer (npm run dev) */
+export async function deleteHeist(id: string) {
+  const res = await fetch(`${URL}/${id}`, { method: "DELETE" });
+  if (!res.ok && res.status !== 404) throw new HeistError(res.status);
+}
+
 export const readRanking = (id: string) =>
   json<HeistRanking>(`${URL}/${id}/ranking`);

@@ -16,6 +16,7 @@ export function Intro({
   error,
   onDaily,
   onPractice,
+  onReset,
 }: {
   day: string;
   vault: number;
@@ -27,6 +28,8 @@ export function Intro({
   error: string | null;
   onDaily: () => void;
   onPractice: () => void;
+  /** only on the own computer (npm run dev): delete today's heist */
+  onReset?: () => void;
 }) {
   const t = useT();
   const over = daily?.phase === "escaped" || daily?.phase === "caught";
@@ -94,6 +97,15 @@ export function Intro({
       <p className="mt-6 text-xs text-white/50">
         {over ? t.heist.tomorrow : t.heist.once}
       </p>
+      {onReset && (
+        <button
+          onClick={onReset}
+          disabled={busy}
+          className="mt-3 rounded-full border border-dashed border-amber-300/50 px-4 py-1.5 text-xs text-amber-200 hover:bg-amber-300/10"
+        >
+          Reset today&apos;s heist (only on your computer)
+        </button>
+      )}
       <div className="mt-8">
         <Credits />
       </div>

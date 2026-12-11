@@ -58,6 +58,16 @@ export async function startHeist(practice: boolean): Promise<HeistState> {
   return toState(game);
 }
 
+/** Deletes a heist (only for trying the game out on the own computer, see the route). */
+export async function deleteHeist(id: string): Promise<boolean> {
+  if (!UUID.test(id)) return false;
+  const gone = await db
+    .delete(gameSessions)
+    .where(eq(gameSessions.id, id))
+    .returning({ id: gameSessions.id });
+  return gone.length > 0;
+}
+
 /** The game as it is now; null: there is no such game. */
 export async function readHeist(id: string): Promise<HeistState | null> {
   if (!UUID.test(id)) return null;
