@@ -3,6 +3,8 @@ import Link from "next/link";
 import { FilmReel } from "@/components/ui/FilmReel";
 import { Vinyl } from "@/components/ui/Vinyl";
 import type { TenantInfo } from "@/config/tenants";
+import { dailyGames } from "@/games/registry";
+import { DailyBadge } from "./DailyBadge";
 
 const EQ_BARS = [0.5, 0.9, 0.65, 1, 0.45, 0.8, 0.6, 0.95, 0.5, 0.75, 0.4, 0.85];
 
@@ -62,6 +64,7 @@ export async function TenantCard({ tenant }: { tenant: TenantInfo }) {
           .
         </span>
       </h2>
+      <DailyBadge games={dailyGames(tenant.id)} />
       <div className="mt-4 flex items-center justify-between gap-4">
         <p className="text-sm text-white/70 sm:text-base">{t.tagline}</p>
         <span className="tenant-arrow flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 text-xl">

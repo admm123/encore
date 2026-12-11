@@ -72,6 +72,8 @@ export const sk: Messages = {
     done: "Na dnes hotovo",
     next: (time) => `Ďalšia o ${time}`,
     left: (time) => `Zostáva ${time}`,
+    unplayed: (n) =>
+      `${n} ${plural(n, "denná hra", "denné hry", "denných hier")} ${plural(n, "čaká", "čakajú", "čaká")} na teba`,
     play: "Hrať",
     see: "Tvoj výsledok",
   },
