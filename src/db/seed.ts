@@ -12,7 +12,7 @@ import { Pool } from "pg";
 import { EDITIONS } from "../games/hit-of-the-year/editions";
 import { GENRES } from "../games/most-played/genres";
 import { GAMES } from "../games/registry";
-import { editions, games, mostPlayedGenres, mostPlayedTracks, movies, roundSongs, rounds, songs } from "./schema";
+import { editions, games, heistFilms, heistPeople, mostPlayedGenres, mostPlayedTracks, movies, roundSongs, rounds, songs } from "./schema";
 
 type RoundFile = {
   year: number;
@@ -136,6 +136,16 @@ async function main() {
     await tx.delete(movies);
     await tx.insert(movies).values(films);
     console.log(`box office: ${films.length} films, ${films.filter((m) => m.poster).length} posters`);
+
+    // The Heist: all films that can be typed and the people asked for (replaced as a whole)
+    const heist = <T>(file: string): T =>
+      JSON.parse(fs.readFileSync(path.join(process.cwd(), "pipeline/heist/output", file), "utf8"));
+    const heistPool = heist<(typeof heistFilms.$inferInsert)[]>("films.json");
+    await tx.delete(heistFilms);
+    for (let i = 0; i < heistPool.length; i += 1000) await tx.insert(heistFilms).values(heistPool.slice(i, i + 1000));
+    await tx.delete(heistPeople);
+    await tx.insert(heistPeople).values(heist<(typeof heistPeople.$inferInsert)[]>("people.json"));
+    console.log(`the heist: ${heistPool.length} films, ${heistPool.filter((f) => f.revenue).length} with earnings`);
   });
   console.log(`games: ${GAMES.length}, editions: ${EDITIONS.length}, genres: ${GENRES.length}`);
 }

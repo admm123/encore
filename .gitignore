@@ -45,3 +45,6 @@ data/*.log
 
 # env files (the example is shared)
 !.env.example
+
+# raw film data of The Heist (about 10 MB, fetched again by its pipeline)
+/pipeline/heist/data/

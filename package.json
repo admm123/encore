@@ -9,6 +9,7 @@
     "lint": "eslint",
     "pipeline:rounds": "node pipeline/hit-of-the-year/10-build-rounds.mjs",
     "pipeline:movies": "node --env-file=.env pipeline/box-office/03-tmdb.mjs && node pipeline/box-office/04-build-pool.mjs",
+    "pipeline:heist": "node --env-file=.env pipeline/heist/01-tmdb.mjs && node pipeline/heist/02-wikipedia.mjs && tsx pipeline/heist/03-build.ts",
     "pipeline:check-previews": "node pipeline/hit-of-the-year/11-check-previews.mjs",
     "typecheck": "tsc --noEmit",
     "db:up": "docker compose up -d --wait",

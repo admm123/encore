@@ -7,6 +7,7 @@ import {
   date,
   index,
   integer,
+  jsonb,
   pgTable,
   primaryKey,
   serial,
@@ -16,6 +17,7 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
+import type { Question } from "@/games/heist/lib/catalog";
 
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
 
@@ -301,3 +303,35 @@ export const boxOfficePicks = pgTable(
   },
   (t) => [uniqueIndex("bo_picks_session_round_seat").on(t.sessionId, t.roundNumber, t.playerSeat)],
 );
+
+/* -------------------------------------------------------------- The Heist */
+
+/** Every film that can be typed, keyed by its TMDB id (from pipeline/heist). */
+export const heistFilms = pgTable("heist_films", {
+  id: integer("id").primaryKey(),
+  title: text("title").notNull(),
+  titleSk: text("title_sk"), // null: same as the English one, or unknown
+  /** Czech and original titles, so they are found too */
+  aliases: text("aliases").array().notNull(),
+  year: smallint("year").notNull(),
+  poster: text("poster"),
+  ratings: integer("ratings").notNull(),
+  /** worldwide, US dollars; null: no known cinema earnings (streaming films, …) */
+  revenue: bigint("revenue", { mode: "number" }),
+  /** what is true for the film, e.g. {genre:comedy,decade:1990,actor:31} */
+  tags: text("tags").array().notNull(),
+});
+
+/** The stars and directors that questions ask for. */
+export const heistPeople = pgTable("heist_people", {
+  tag: text("tag").primaryKey(), // "actor:31"
+  name: text("name").notNull(),
+});
+
+/** The vault of each day, the same for everyone; made when the first visitor of the day comes. */
+export const heistDays = pgTable("heist_days", {
+  day: date("day").primaryKey(), // Slovak time
+  questions: jsonb("questions").$type<Question[]>().notNull(),
+  vault: bigint("vault", { mode: "number" }).notNull(),
+  createdAt: createdAt(),
+});
