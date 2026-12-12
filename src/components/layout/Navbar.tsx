@@ -31,13 +31,14 @@ export function Navbar() {
 
   return (
     <nav className="sticky top-0 z-40 h-[var(--nav-h)] border-b border-white/10 bg-[#07070c]/70 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 sm:px-6">
         <Link
           href="/"
           className="font-display flex h-14 items-center gap-2 text-xl font-extrabold tracking-tight"
         >
-          <span className="inline-block h-6 w-6 rounded-full bg-gradient-to-br from-amber-400 via-pink-500 to-cyan-400 ring-4 ring-white/10" />
-          {SITE.name}
+          <span className="inline-block h-6 w-6 shrink-0 rounded-full bg-gradient-to-br from-amber-400 via-pink-500 to-cyan-400 ring-4 ring-white/10" />
+          {/* very narrow phones: the round logo alone, so the menu stays on one line */}
+          <span className="max-[399px]:sr-only">{SITE.name}</span>
         </Link>
 
         <div className="flex h-14 items-center gap-1 sm:gap-3">

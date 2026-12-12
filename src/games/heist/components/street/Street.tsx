@@ -1,11 +1,5 @@
 "use client";
-import {
-  animate,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useTransform,
-} from "motion/react";
+import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useT } from "@/i18n/client";
 import * as sound from "../../lib/sound";
@@ -91,7 +85,6 @@ export function Street({
   onDone?: () => void;
 }) {
   const t = useT();
-  const still = useReducedMotion();
   const box = useRef<HTMLDivElement>(null);
   /** visible width of the street, in street px */
   const width = useMotionValue(640);
@@ -137,11 +130,9 @@ export function Street({
       return;
     }
     setArrived(false);
-    if (still) {
-      robber.set(target);
-      setArrived(true);
-      return;
-    }
+    // the run is the game telling what happened: it plays also when the phone asks for less
+    // motion (Android's "Remove animations", often switched on by battery saver, iPhone's
+    // "Reduce motion"); the vault zoom, the shaking and the flashing lights respect it
     setRunning(true);
     let frame = 0;
     const legs = setInterval(() => setPose(RUN[frame++ % RUN.length]), 95);
@@ -179,8 +170,7 @@ export function Street({
   useEffect(() => {
     if (!ending || !arrived) return;
     const timers: ReturnType<typeof setTimeout>[] = [];
-    const later = (ms: number, f: () => void) =>
-      timers.push(setTimeout(f, still ? 0 : ms));
+    const later = (ms: number, f: () => void) => timers.push(setTimeout(f, ms));
     if (ending === "caught") {
       setScene("caught");
       setPose("hurt");
@@ -197,7 +187,7 @@ export function Street({
       later(500, () => {
         sound.play("getaway");
         void animate(van, stop, {
-          duration: still ? 0 : 1,
+          duration: 1,
           ease: [0.2, 0.8, 0.3, 1],
         });
       });
@@ -208,7 +198,7 @@ export function Street({
       later(1900, () => setScene("gone"));
       later(2200, () => {
         void animate(van, stop + w * 1.6, {
-          duration: still ? 0 : 1.3,
+          duration: 1.3,
           ease: [0.6, 0, 0.9, 0.6],
         });
       });
