@@ -22,6 +22,8 @@
     "db:studio": "drizzle-kit studio",
     "db:wipe-stats:prod": "tsx --env-file=.env.neon src/db/wipe-stats.ts prod",
     "db:wipe-stats:local": "tsx --env-file=.env src/db/wipe-stats.ts local",
+    "db:reset-heist:prod": "tsx --env-file=.env.neon src/db/reset-heist.ts prod",
+    "db:reset-heist:local": "tsx --env-file=.env src/db/reset-heist.ts local",
     "pipeline:most-played": "node pipeline/most-played/hardstyle-uptempo/03-listenbrainz-listens.mjs && node pipeline/most-played/hardstyle-uptempo/04-build-output.mjs"
   },
   "dependencies": {

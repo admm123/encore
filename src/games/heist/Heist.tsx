@@ -65,7 +65,11 @@ export default function Heist({ day, vault }: { day: string; vault: number }) {
       try {
         return await readHeist(saved.id);
       } catch (e) {
-        if (e instanceof HeistError && e.status === 404) return null;
+        if (e instanceof HeistError && e.status === 404) {
+          // gone (the heist was reset): this browser hasn't played today's vault
+          store({ daily: undefined });
+          return null;
+        }
         setError(true);
         return null;
       }
