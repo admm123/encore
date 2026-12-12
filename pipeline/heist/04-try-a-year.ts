@@ -28,13 +28,7 @@ const [days, sample] = [
 const million = (n: number) => `$${Math.round(n / 1e6).toLocaleString("en")}M`;
 
 const candidates = allQuestions(films, readJson("output/people.json"));
-const slots = [
-  "star",
-  "genre + time",
-  "topic",
-  "director, two genres, studio, length, language",
-  "title",
-];
+const slots = ["star", "genre + time", "topic", "two genres, studio", "title"];
 console.log(
   `${candidates.length} possible questions:`,
   slots

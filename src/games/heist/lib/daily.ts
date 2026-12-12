@@ -6,6 +6,7 @@ import {
   EXTRAS,
   LETTERS,
   NOUNS,
+  STARS,
   tagIn,
   TOPICS,
   type Question,
@@ -30,10 +31,18 @@ export const QUESTIONS_PER_DAY = 5;
 export const WELL_KNOWN = 2000;
 /** A question needs this many well-known right answers: then nearly everyone can think of one. */
 const ENOUGH = 15;
+/** A star question needs this many well-known films in our list (STARS says who is a star). */
+const STAR_FILMS = 12;
+/**
+ * Labels never asked: players should find an answer easily, the hard part is the amount.
+ * Who directed a film, small studios, running time and language are too hard to know.
+ */
+const TOO_HARD =
+  /^(director:|length:|language:|studio:(a24|blumhouse|ghibli)$|title:long$)/;
 /** for title questions, in each language */
 const ENOUGH_TITLES = 12;
 /** How many past days a new day looks at; questions never come back within it. */
-export const MEMORY_DAYS = 180;
+export const MEMORY_DAYS = 90;
 /** Days until a single topic, person, … may appear again in another combination. */
 const REST_DAYS: Record<string, number> = {
   actor: 90,
@@ -74,6 +83,7 @@ export function allQuestions(
 
   const result = new Map<string, Candidate>();
   const add = (slot: number, tags: string[], person?: string) => {
+    if (tags.some((t) => TOO_HARD.test(t))) return;
     const sets = tags.map((t) => byTag.get(t) ?? new Set<HeistFilm>());
     const having = (wanted: Set<HeistFilm>[]) =>
       [...wanted[0]].filter((f) => wanted.every((set) => set.has(f)));
@@ -81,7 +91,7 @@ export function allQuestions(
     const known = answers.filter((f) => f.ratings >= WELL_KNOWN);
     const small = known.filter((f) => f.revenue < 100e6).length;
     if (
-      known.length < ENOUGH ||
+      known.length < (person ? STAR_FILMS : ENOUGH) ||
       small < 2 ||
       !known.some((f) => f.revenue > 150e6)
     )
@@ -109,11 +119,9 @@ export function allQuestions(
     result.set(key(q), q);
   };
 
-  for (const { tag, name } of people) {
-    const slot = kindOf(tag) === "actor" ? 0 : 3;
-    add(slot, [tag], name);
-    for (const other of [...genres, ...times]) add(slot, [other, tag], name);
-  }
+  // stars alone: "a film starring Tom Hanks", nothing narrower
+  for (const { tag, name } of people)
+    if (kindOf(tag) === "actor" && STARS.has(name)) add(0, [tag], name);
   for (const g of genres) {
     for (const d of times) add(1, [g, d]);
     for (const a of Object.keys(ALSO))
@@ -127,13 +135,15 @@ export function allQuestions(
         add(3, [g, a]);
   }
   for (const t of topics) {
+    // "a film with dinosaurs", "an animated film with dragons"; not with a time, that is too narrow
     add(2, [t]);
-    for (const other of [...genres, ...times]) add(2, [other, t]);
+    for (const g of genres) add(2, [g, t]);
   }
+  // titles: alone ("a film starting with S") or with a time; studios alone ("a film by Pixar")
   for (const e of extras) {
-    const slot = /^(title|letter)/.test(e) ? 4 : 3;
-    if (kindOf(e) !== "letter") add(slot, [e]);
-    for (const other of [...genres, ...times]) add(slot, [other, e]);
+    const title = /^(title|letter)/.test(e);
+    add(title ? 4 : 3, [e]);
+    if (title) for (const d of times) add(4, [d, e]);
   }
   return [...result.values()];
 }
