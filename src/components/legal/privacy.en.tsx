@@ -131,11 +131,12 @@ export function PrivacyEn({ owner }: { owner: ReturnType<typeof siteOwner> }) {
         songs), whether the home page music is on, your Deezer consent, and for
         The Heist: which heist you played today and whether it is over (one
         vault a day; the home page shows if it is still waiting) and whether the
-        game&apos;s sound is muted. This data stays on your device. Only the
-        list of recently played songs or films is sent along when a new game is
-        dealt; we don&apos;t store it. It is technically necessary for the
-        functions you use (§ 25 (2) no. 2 TDDDG). You can delete it at any time
-        in your browser settings.
+        game&apos;s sound is muted, plus the practice questions you were shown
+        lately (so practice brings new ones). This data stays on your device.
+        Only the list of recently played songs or films, and of seen practice
+        questions, is sent along when a new game is dealt; we don&apos;t store
+        it. It is technically necessary for the functions you use (§ 25 (2) no.
+        2 TDDDG). You can delete it at any time in your browser settings.
       </p>
       <p>
         If you pick a language with the EN / SK switch, we store your choice

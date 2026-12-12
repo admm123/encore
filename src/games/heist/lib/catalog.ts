@@ -251,6 +251,9 @@ export type Question = {
   person?: string;
 };
 
+/** One name per question, whatever the order of its labels: "decade:1990+genre:comedy". */
+export const questionKey = (q: Question) => [...q.tags].sort().join("+");
+
 /** Title questions accept the English and the Slovak title; this tag says it's true in one language. */
 export const tagIn = (tag: string, locale: Locale) =>
   /^(title|letter):/.test(tag) ? `${locale}/${tag}` : tag;

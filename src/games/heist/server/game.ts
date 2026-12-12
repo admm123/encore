@@ -28,11 +28,15 @@ const secondsLeft = (game: Game) =>
     : 0;
 
 /** Opens today's vault or a practice one; the clock of the first question starts. */
-export async function startHeist(practice: boolean): Promise<HeistState> {
+/** `seen`: for practice, questions the player saw lately (they come only when nothing else is left). */
+export async function startHeist(
+  practice: boolean,
+  seen: ReadonlySet<string> = new Set(),
+): Promise<HeistState> {
   const day = practice ? null : today();
   const { questions, vault } = day
     ? await getDay(day)
-    : await getPracticeVault();
+    : await getPracticeVault(seen);
   const game = await db.transaction(async (tx) => {
     const [session] = await tx
       .insert(gameSessions)

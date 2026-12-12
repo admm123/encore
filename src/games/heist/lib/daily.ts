@@ -6,6 +6,7 @@ import {
   EXTRAS,
   LETTERS,
   NOUNS,
+  questionKey as key,
   STARS,
   tagIn,
   TOPICS,
@@ -63,7 +64,6 @@ const REST_DAYS: Record<string, number> = {
 
 type Candidate = Question & { slot: number; known: HeistFilm[]; small: number };
 
-const key = (q: Question) => [...q.tags].sort().join("+");
 const kindOf = (tag: string) => tag.split(":")[0];
 
 /** All questions the films allow, checked once: enough well-known answers, from flops to blockbusters. */
@@ -122,7 +122,10 @@ export function allQuestions(
   // stars alone: "a film starring Tom Hanks", nothing narrower
   for (const { tag, name } of people)
     if (kindOf(tag) === "actor" && STARS.has(name)) add(0, [tag], name);
+  // the easiest of all: "a film from the 90s", "a comedy"
+  for (const d of times) add(1, [d]);
   for (const g of genres) {
+    add(3, [g]);
     for (const d of times) add(1, [g, d]);
     for (const a of Object.keys(ALSO))
       // "a comedy that is also a love story", but not the same pair the other way round
@@ -144,15 +147,22 @@ export function allQuestions(
     const title = /^(title|letter)/.test(e);
     add(title ? 4 : 3, [e]);
     if (title) for (const d of times) add(4, [d, e]);
+    // "a comedy starting with S"
+    if (kindOf(e) === "letter") for (const g of genres) add(4, [g, e]);
   }
   return [...result.values()];
 }
 
-/** `past`: the questions of earlier days, yesterday first. `random`: 0–1, like Math.random. */
+/**
+ * `past`: the questions of earlier days, yesterday first. `random`: 0–1, like Math.random.
+ * `avoid`: questions this player saw lately (practice, by questionKey): drawn only when nothing
+ * else is left.
+ */
 export function buildDay(
   candidates: Candidate[],
   past: Question[][],
   random: () => number = Math.random,
+  avoid: ReadonlySet<string> = new Set(),
 ): HeistDay {
   const lastSeen = new Map<string, number>(); // tag, or a whole question → days ago
   past.forEach((questions, i) => {
@@ -185,15 +195,10 @@ export function buildDay(
           lastSeen.get(key(b))! > lastSeen.get(key(a))! ? b : a,
         ),
       ];
-    // first the main label, then one of its questions: a star with ten combinations isn't drawn ten times as often
-    const groups = Map.groupBy(options, (q) => q.tags.at(-1)!);
-    const group = [...groups.values()][Math.floor(random() * groups.size)];
-    // short questions are nicer: those with three labels are drawn less often
-    const shortest = Math.min(...group.map((q) => q.tags.length));
-    const short = group.filter(
-      (q) => q.tags.length <= (random() < 0.75 ? Math.max(2, shortest) : 3),
-    );
-    chosen.push(short[Math.floor(random() * short.length)]);
+    // every question of the kind has the same chance; ones the player saw lately only if nothing else is left
+    const fresh = options.filter((q) => !avoid.has(key(q)));
+    const pool = fresh.length ? fresh : options;
+    chosen.push(pool[Math.floor(random() * pool.length)]);
   }
 
   // the question with the most small films comes last: the end is about filling the last gap

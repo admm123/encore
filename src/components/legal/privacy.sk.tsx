@@ -133,11 +133,13 @@ export function PrivacySk({ owner }: { owner: ReturnType<typeof siteOwner> }) {
         nedávno hrané pesničky a filmy (aby ďalšia hra priniesla nové), či je
         zapnutá hudba na úvodnej stránke, tvoj súhlas s Deezerom a pri hre The
         Heist: ktorú lúpež si dnes hral a či je už skončená (jeden trezor denne;
-        úvodná stránka ukáže, či ešte čaká) a či je zvuk hry vypnutý. Tieto
+        úvodná stránka ukáže, či ešte čaká) a či je zvuk hry vypnutý, ako aj
+        nedávno zobrazené cvičné otázky (aby cvičenie prinieslo nové). Tieto
         údaje zostávajú v tvojom zariadení. Iba zoznam nedávno hraných pesničiek
-        alebo filmov sa pošle pri rozdávaní novej hry; neukladáme ho. Sú
-        technicky nevyhnutné pre funkcie, ktoré používaš (§ 25 ods. 2 č. 2
-        TDDDG). Kedykoľvek ich môžeš vymazať v nastaveniach prehliadača.
+        alebo filmov a videných cvičných otázok sa pošle pri rozdávaní novej
+        hry; neukladáme ho. Sú technicky nevyhnutné pre funkcie, ktoré používaš
+        (§ 25 ods. 2 č. 2 TDDDG). Kedykoľvek ich môžeš vymazať v nastaveniach
+        prehliadača.
       </p>
       <p>
         Ak si jazyk zvolíš prepínačom EN / SK, uložíme tvoju voľbu („en“ alebo

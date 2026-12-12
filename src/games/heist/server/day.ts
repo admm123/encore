@@ -84,7 +84,14 @@ export async function getDay(day = today()): Promise<HeistDay> {
   return (await stored(day))!;
 }
 
-/** A vault for practice, without the questions of today. */
-export async function getPracticeVault(): Promise<HeistDay> {
-  return buildDay(await getCandidates(), [(await getDay()).questions]);
+/** A vault for practice, without the questions of today and, if it can, none the player saw lately. */
+export async function getPracticeVault(
+  seen: ReadonlySet<string> = new Set(),
+): Promise<HeistDay> {
+  return buildDay(
+    await getCandidates(),
+    [(await getDay()).questions],
+    Math.random,
+    seen,
+  );
 }

@@ -18,13 +18,17 @@ import {
   startHeist,
 } from "./lib/api";
 import { percentOf } from "./lib/percent";
-import { loadSaved, store } from "./lib/saved";
+import { questionKey } from "./lib/catalog";
+import { loadSaved, sawQuestion, store } from "./lib/saved";
 import * as sound from "./lib/sound";
 import type { HeistAction, HeistReply, HeistState } from "./types";
 
 /** today's heist in this browser, and whether it is over (the home pages show it) */
-const remember = (s: HeistState) =>
-  s.day && store({ daily: { day: s.day, id: s.id, done: isOver(s) } });
+/** today's heist and whether it is over (the home pages show it); practice questions as seen */
+const remember = (s: HeistState) => {
+  if (s.day) store({ daily: { day: s.day, id: s.id, done: isOver(s) } });
+  else if (s.question) sawQuestion(questionKey(s.question));
+};
 
 export type Refusal = {
   why: NonNullable<HeistReply["rejected"]>;
@@ -87,10 +91,8 @@ export default function Heist({ day, vault }: { day: string; vault: number }) {
 
   const update = useCallback((next: HeistState) => {
     setState(next);
-    if (next.day) {
-      setDaily(next);
-      remember(next);
-    }
+    if (next.day) setDaily(next);
+    remember(next);
   }, []);
 
   // every screen and every question begins at the top, also on phones
@@ -145,7 +147,7 @@ export default function Heist({ day, vault }: { day: string; vault: number }) {
 
   const start = (practice: boolean) =>
     enter(true, async () => {
-      const next = await startHeist(practice);
+      const next = await startHeist(practice, loadSaved().seen);
       return next;
     });
 

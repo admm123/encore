@@ -28,8 +28,9 @@ export class HeistError extends Error {
 }
 
 const URL = "/api/games/heist";
-export const startHeist = (practice: boolean) =>
-  json<HeistState>(URL, { practice });
+/** `seen`: practice questions this browser saw lately; the server draws others if it can */
+export const startHeist = (practice: boolean, seen: string[] = []) =>
+  json<HeistState>(URL, { practice, seen });
 export const readHeist = (id: string) => json<HeistState>(`${URL}/${id}`);
 export const playHeist = (id: string, move: HeistAction) =>
   json<HeistReply>(`${URL}/${id}`, move);
