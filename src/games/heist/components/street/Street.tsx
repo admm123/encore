@@ -47,8 +47,9 @@ const POSES = [
   "run1",
   "run2",
   "jump",
-  "hurt",
-  "fallDown",
+  "flinch",
+  "handsUp",
+  "cuffed",
   "cheer1",
 ];
 
@@ -177,9 +178,11 @@ export function Street({
     const later = (ms: number, f: () => void) => timers.push(setTimeout(f, ms));
     if (ending === "caught") {
       setScene("caught");
-      setPose("hurt");
-      later(500, () => setPose("fallDown"));
-      later(2600, () => onDone?.());
+      // the arrest: he flinches, puts his hands up, then stands there in handcuffs
+      setPose("flinch");
+      later(450, () => setPose("handsUp"));
+      later(1600, () => setPose("cuffed"));
+      later(3000, () => onDone?.());
     } else {
       setScene("pickup");
       setPose("cheer1");

@@ -11,7 +11,7 @@ All files are stored on our own site (nothing is loaded from other servers). Che
 
 ## The robber (`public/images/heist/robber/`)
 
-The "Male person" from [Toon Characters](https://kenney.nl/assets/toon-characters) by Kenney (www.kenney.nl), CC0 (free for any use, credit not required). Poses converted to small WebP files.
+The "Male person" from [Toon Characters](https://kenney.nl/assets/toon-characters) by Kenney (www.kenney.nl), CC0 (free for any use, credit not required). Poses converted to small WebP files; `flinch`, `handsUp` and `cuffed` are the pack's `hit`, `cheer0` and `behindBack` (the arrest).
 
 ## Music and sounds (`public/sounds/heist/`), all from [Mixkit](https://mixkit.co/)
 
