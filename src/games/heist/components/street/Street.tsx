@@ -103,7 +103,12 @@ export function Street({
   const [scene, setScene] = useState<"run" | "caught" | "pickup" | "gone">(
     "run",
   );
-  const [arrived, setArrived] = useState(false);
+  /**
+   * The money he has run to. Not a yes/no: when the alarm answer comes, the new money and the
+   * ending arrive together, and the last scene must wait for this run, not count the last one.
+   */
+  const [arrivedAt, setArrivedAt] = useState<number | null>(null);
+  const arrived = arrivedAt === to;
   const fill = Math.min(1.15, to / vault);
 
   useLayoutEffect(() => {
@@ -126,10 +131,9 @@ export function Street({
     const seconds = runSeconds(from, to, vault);
     if (target <= robber.get() + 1 || !seconds) {
       robber.set(Math.max(robber.get(), target));
-      setArrived(true);
+      setArrivedAt(to);
       return;
     }
-    setArrived(false);
     // the run is the game telling what happened: it plays also when the phone asks for less
     // motion (Android's "Remove animations", often switched on by battery saver, iPhone's
     // "Reduce motion"); the vault zoom, the shaking and the flashing lights respect it
@@ -145,7 +149,7 @@ export function Street({
       clearInterval(legs);
       setRunning(false);
       setPose("idle");
-      setArrived(true);
+      setArrivedAt(to);
     });
     return () => {
       run.stop();
@@ -263,9 +267,12 @@ export function Street({
         >
           {world.street}
           <PoliceBlock x={POLICE_AT} />
+          {/* caught: the driver has fled, no van waits for him */}
           <motion.div
             className="absolute bottom-[-34px]"
             style={{ x: van, zIndex: 2 }}
+            animate={{ opacity: ending === "caught" ? 0 : 1 }}
+            transition={{ duration: 0.4 }}
           >
             <Van lights={vanLights} />
           </motion.div>
@@ -289,7 +296,8 @@ export function Street({
               style={{ width: 40, height: 42, right: 30, bottom: 18 }}
               animate={
                 scene === "caught"
-                  ? { scale: 1 + fill * 0.6, y: 30, x: -14, rotate: -70 }
+                  ? // dropped: it lands on the street behind him
+                    { scale: 0.6 + fill * 0.8, y: 10, x: -34, rotate: -28 }
                   : {
                       scale: 0.6 + fill * 0.8,
                       y: running ? [0, -3, 0] : 0,
