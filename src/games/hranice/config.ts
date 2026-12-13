@@ -6,9 +6,11 @@ export const MAX_PLAYERS = 4;
 export const CAPITAL_TOWERS = 3;
 /** questions per battle and side: round 1 for both, round 2 for both, … */
 export const BATTLE_ROUNDS = 3;
-/** seconds to answer one question */
-export const ANSWER_SECONDS = 15;
-/** how often a question is about Europe in general instead of the territory */
-export const EUROPE_SHARE = 0.2;
+/** of the questions, this share is about history (2 history : 1 anything else) */
+export const HISTORY_SHARE = 2 / 3;
+/** a free territory's question: this often the answer is typed instead of chosen */
+export const TYPED_SHARE = 0.5;
+/** how often a question is about Europe in general or another country instead of the territory */
+export const EUROPE_SHARE = 0.3;
 /** after an answer, the right one stays visible this long */
 export const FEEDBACK_MS = 1800;

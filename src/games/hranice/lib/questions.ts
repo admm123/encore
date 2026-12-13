@@ -1,4 +1,4 @@
-import { EUROPE_SHARE } from "../config";
+import { EUROPE_SHARE, HISTORY_SHARE } from "../config";
 import type { Question } from "../types";
 
 /** Questions of one territory and a handful about Europe, as the server sends them. */
@@ -19,7 +19,8 @@ export function battleLevel(round: number): Question["level"] {
 
 /**
  * One question of a level: one not asked in this game and not about a thing in `avoid`
- * (the other questions of the battle). Sometimes about Europe in general. If the level has none
+ * (the other questions of the battle). Two of three are about history. Sometimes about Europe in
+ * general. With `typed`, one whose answer can be typed, if there is one. If the level has none
  * left, the nearest level helps out; only then may a question come again.
  */
 export function pickQuestion(
@@ -27,17 +28,37 @@ export function pickQuestion(
   level: Question["level"],
   asked: Set<string>,
   avoid: Set<string>,
+  { typed = false } = {},
 ): Question {
+  const topic = Math.random() < HISTORY_SHARE ? "history" : "general";
   const fresh = (q: Question) => !asked.has(q.id) && !avoid.has(q.item);
-  const europe = pool.europe.filter(
-    (q) => fresh(q) && q.level <= Math.max(2, level),
-  );
-  if (europe.length && Math.random() < EUROPE_SHARE) return random(europe);
-  for (const distance of [0, 1, 2, 3]) {
-    const options = pool.country.filter(
-      (q) => fresh(q) && Math.abs(q.level - level) === distance,
+  const from = (fits: (q: Question) => boolean) => {
+    const europe = pool.europe.filter(
+      (q) => fresh(q) && fits(q) && q.level <= Math.max(2, level),
     );
-    if (options.length) return random(options);
+    if (europe.length && Math.random() < EUROPE_SHARE) return random(europe);
+    for (const distance of [0, 1, 2, 3]) {
+      const options = pool.country.filter(
+        (q) => fresh(q) && fits(q) && Math.abs(q.level - level) === distance,
+      );
+      if (options.length) return random(options);
+    }
+    return null;
+  };
+  // what matters most comes first: typed if asked for, then the topic
+  const wishes: ((q: Question) => boolean)[] = [
+    ...(typed
+      ? [
+          (q: Question) => !!q.typed && q.topic === topic,
+          (q: Question) => !!q.typed,
+        ]
+      : []),
+    (q) => q.topic === topic,
+    () => true,
+  ];
+  for (const fits of wishes) {
+    const q = from(fits);
+    if (q) return q;
   }
   const unused = [...pool.country, ...pool.europe].filter(
     (q) => !avoid.has(q.item),

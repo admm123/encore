@@ -11,6 +11,7 @@ const questions = readJson(DIR + "output/questions.json").map(({ item, ...q }) =
 writeJson(DIR + "../../src/games/hranice/data/questions.json", questions);
 console.log(`${questions.length} questions written`);
 
+
 const FLAGS = DIR + "../../public/images/flags/";
 fs.mkdirSync(FLAGS, { recursive: true });
 fs.mkdirSync(DIR + "data/flags", { recursive: true });
@@ -35,3 +36,30 @@ for (const c of COUNTRIES) {
   await sharp(raw, { density: 300 }).resize({ height: 120 }).webp({ quality: 85 }).toFile(out);
 }
 console.log("flags:", fs.readdirSync(FLAGS).length);
+
+// what a typed answer may be: every country and every capital, under all the names people use
+const ALIASES = {
+  GB: ["UK", "Great Britain", "Britain", "England", "Scotland", "Wales", "Veľká Británia", "Británia", "Anglicko", "Škótsko", "Wales"],
+  CZ: ["Czech Republic", "Česká republika", "Czechia"],
+  NL: ["Holland", "Nizozemsko", "Netherlands"],
+  MK: ["Macedonia", "Macedónsko"],
+  BA: ["Bosnia", "Bosna"],
+  MD: ["Moldavia"],
+  BY: ["Belorussia", "Bielorusko", "Belarus"],
+  RU: ["Russian Federation", "Ruská federácia"],
+  DE: ["Deutschland"],
+  CH: ["Swiss"],
+  IE: ["Eire", "Republic of Ireland"],
+};
+const CAPITAL_ALIASES = { UA: ["Kiev", "Kyjiv"], MD: ["Kishinev", "Chisinau"], BY: ["Minsk"], RU: ["Moskva"], PL: ["Warszawa"], CZ: ["Praha"], RO: ["Bucuresti"], DK: ["København"], PT: ["Lisboa"], IT: ["Roma"], AT: ["Wien"], BE: ["Bruxelles", "Brussel"] };
+const capitalNames = {};
+for (const r of facts.capital) {
+  const c = COUNTRIES.find((x) => x.qid === r.country);
+  if (!c) continue;
+  capitalNames[c.code] = [...new Set([...(capitalNames[c.code] ?? []), r.en, r.sk, r.mul, ...(CAPITAL_ALIASES[c.code] ?? [])].filter(Boolean))];
+}
+const countryNames = Object.fromEntries(
+  COUNTRIES.map((c) => [c.code, [...new Set([c.en.replace(/^the /, ""), c.sk, ...(ALIASES[c.code] ?? [])])]]),
+);
+writeJson(DIR + "../../src/games/hranice/data/answers.json", { country: countryNames, capital: capitalNames });
+console.log("answers.json written:", Object.keys(capitalNames).length, "capitals");

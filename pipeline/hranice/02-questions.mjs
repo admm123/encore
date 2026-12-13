@@ -89,6 +89,7 @@ const usedItems = new Set();
  */
 function add(country, kind, level, item, text, choices, extra = {}, fame = 0) {
   if (choices.length < 4) return false;
+  if (questions.some((q) => q.id === `${country ?? "EU"}-${kind}-${item}`)) return false;
   const four = choices.slice(0, 4);
   for (const lang of ["en", "sk"]) if (new Set(four.map((c) => norm(c[lang]))).size < 4) return false;
   questions.push({
@@ -100,9 +101,24 @@ function add(country, kind, level, item, text, choices, extra = {}, fame = 0) {
     fame,
     en: { q: text.en, choices: four.map((c) => c.en) },
     sk: { q: text.sk, choices: four.map((c) => c.sk) },
+    topic: HISTORY_KINDS.has(kind) ? "history" : "general",
+    ...typedFor(kind, country, choices[0], item),
     ...extra,
   });
   return true;
+}
+/** kinds about the past: the game asks 2 of these for 1 of the others */
+const HISTORY_KINDS = new Set(["inYU", "inSU", "inCS", "inAH", "eu", "nato", "battle", "battleWhere", "battleYear", "eventWhere", "eventYear", "leader", "leaderOf", "oldState", "oldStateEnd", "inFederation", "notInFederation", "historyYear"]);
+/** answers that a player may type instead of choosing: a country, a capital (by its country's code) */
+const ANSWERS_A_COUNTRY = /Of$|^(battleWhere|eventWhere|leaderOf|oldState)$/;
+function typedFor(kind, country, right) {
+  if (kind === "capital") return { typed: { kind: "capital", code: country } };
+  if ((kind === "eu" || kind === "nato") && /^\d{4}$/.test(right.en)) return { typed: { kind: "year", year: +right.en, tol: 0 } };
+  if (ANSWERS_A_COUNTRY.test(kind) && kind !== "regionOf") {
+    const code = COUNTRIES.find((c) => countryName(c).en === right.en)?.code;
+    if (code) return { typed: { kind: "country", code } };
+  }
+  return {};
 }
 
 /**
@@ -387,6 +403,12 @@ for (const { kind, take, list, fwd, back, harder = 0 } of KINDS) {
   }
 }
 
+for (const q of questions)
+  if (q.kind.startsWith("person")) {
+    const p = facts.people.find((r) => r.v === q.item.replace(/r$/, ""));
+    if (p?.born && +p.born.slice(0, 4) < 1900) q.topic = "history";
+  }
+
 // ---------- Europe in general ----------
 
 const LANDLOCKED = new Set("AT CH CZ SK HU RS MK MD BY LU".split(" "));
@@ -446,13 +468,16 @@ most("longestRiver", t("Which of these rivers is the longest?", "Ktorá z týcht
 most("highestMountain", t("Which of these mountains is the highest?", "Ktorý z týchto vrchov je najvyšší?"), thingPool("mountains", 45, false), 100);
 most("biggestCity", t("Which of these cities has the most inhabitants?", "Ktoré z týchto miest má najviac obyvateľov?"), thingPool("cities", 120, true), 140);
 
+await import("./history.mjs").then((m) => m.history({ add, rows, facts, wrongNear, wrongCountries, countryName, byQid, byCode, rings, near, shuffle, random, norm, t, levelOf, codes, named, oneOf }));
+
 // ---------- levels ----------
 // So far `level` says how famous the answer is. Every country gets the same mix: of its questions
 // the best known 55% are easy, then 25% medium, 15% hard and 5% very hard; the order is the fame
 // level first, then the number of Wikipedias writing about the thing.
 const SHARES = [0.55, 0.25, 0.15, 0.05];
-for (const c of COUNTRIES.map((c) => c.code)) {
-  const mine = questions.filter((q) => q.country === c).sort((a, b) => a.level - b.level || b.fame - a.fame);
+for (const [c, topic] of [...COUNTRIES.map((c) => c.code), null].flatMap((c) => [[c, "history"], [c, "general"]])) {
+  if (c === null && topic === "general") continue; // Europe in general: its levels are already set
+  const mine = questions.filter((q) => q.country === c && q.topic === topic).sort((a, b) => a.level - b.level || b.fame - a.fame);
   let at = 0;
   SHARES.forEach((share, i) => {
     const end = i === SHARES.length - 1 ? mine.length : at + Math.round(share * mine.length);
@@ -466,17 +491,18 @@ for (const q of questions) delete q.fame;
 writeJson(DIR + "output/questions.json", questions);
 const show = process.argv.slice(2);
 const pct = (n, all) => `${Math.round((n / all) * 100)}%`;
-console.log(`${questions.length} questions`);
+console.log(`${questions.length} questions; history ${questions.filter((q) => q.topic === "history").length}; can be typed ${questions.filter((q) => q.typed).length}`);
 const lv = (list) => [1, 2, 3, 4].map((l) => list.filter((q) => q.level === l).length);
 const all = lv(questions);
 console.log(`levels: easy ${all[0]} (${pct(all[0], questions.length)}), medium ${all[1]} (${pct(all[1], questions.length)}), hard ${all[2]} (${pct(all[2], questions.length)}), very hard ${all[3]} (${pct(all[3], questions.length)})`);
 { const e = questions.filter((q) => !q.country); console.log(`Europe in general: ${e.length} (${lv(e).join("/")}) ·`, Object.entries(Object.groupBy(e, (q) => q.kind)).map(([k, v]) => `${k} ${v.length}`).join(", ")); }
 console.log("per country (easy/medium/hard/very hard):");
 console.log(COUNTRIES.map((c) => { const l = lv(questions.filter((q) => q.country === c.code)); return `${c.code} ${l.reduce((a, b) => a + b)} (${l.join("/")})`; }).join(" · "));
+console.log("history per country:", COUNTRIES.map((c) => `${c.code} ${questions.filter((q) => q.country === c.code && q.topic === "history").length}`).join(" · "));
 for (const code of show) {
   for (const level of [1, 2, 3, 4]) {
     console.log(`\n=== ${code}, level ${level}`);
     for (const q of questions.filter((q) => (q.country ?? "EU") === code && q.level === level))
-      console.log(`  [${q.kind}] ${q.en.q} → ${q.en.choices[0]} (${q.en.choices.slice(1).join(", ")})\n      ${q.sk.q} → ${q.sk.choices[0]} (${q.sk.choices.slice(1).join(", ")})`);
+      console.log(`  [${q.kind}${q.topic === "history" ? " H" : ""}${q.typed ? " T:" + (q.typed.code ?? q.typed.year) : ""}] ${q.en.q} → ${q.en.choices[0]} (${q.en.choices.slice(1).join(", ")})\n      ${q.sk.q} → ${q.sk.choices[0]} (${q.sk.choices.slice(1).join(", ")})`);
   }
 }

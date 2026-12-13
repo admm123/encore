@@ -16,7 +16,15 @@ export type Question = {
   flags?: string[];
   /** "Whose flag is this?": the flag to show */
   flag?: string;
+  topic: "history" | "general";
+  /** the answer can also be typed: a country or a capital (by its country), or a year */
+  typed?: TypedAnswer;
 };
+
+export type TypedAnswer =
+  | { kind: "country" | "capital"; code: string }
+  /** `tol`: how many years off still counts */
+  | { kind: "year"; year: number; tol: number };
 
 export type HranicePlayer = Player & {
   capital: string | null;

@@ -4,14 +4,29 @@ import type { Question } from "../types";
 
 const QUESTIONS = ALL as Question[];
 const BY_COUNTRY = Map.groupBy(QUESTIONS, (q) => q.country ?? "EU");
-const EUROPE_SAMPLE = 60;
+const SAMPLE = 60;
 
-/** All questions of a territory and a random handful about Europe in general (null: unknown code). */
+/** "In which country is St. Vitus Cathedral?" while fighting for Czechia: the answer is on screen */
+const answersItself = (q: Question, code: string) =>
+  q.typed?.kind === "country" && q.typed.code === code;
+const sample = (list: Question[], n: number) =>
+  [...list].sort(() => Math.random() - 0.5).slice(0, n);
+
+/**
+ * The questions of a territory (without those whose answer is the territory itself) and a random
+ * handful of others: about Europe in general, and about other countries that answer with a
+ * country (null: unknown code).
+ */
 export function questionsFor(code: string) {
-  const country = code !== "EU" ? BY_COUNTRY.get(code) : undefined;
-  if (!country) return null;
-  const europe = [...(BY_COUNTRY.get("EU") ?? [])]
-    .sort(() => Math.random() - 0.5)
-    .slice(0, EUROPE_SAMPLE);
+  const own = code !== "EU" ? BY_COUNTRY.get(code) : undefined;
+  if (!own) return null;
+  const country = own.filter((q) => !answersItself(q, q.country ?? ""));
+  const elsewhere = QUESTIONS.filter(
+    (q) => q.country && q.country !== code && answersItself(q, q.country),
+  );
+  const europe = [
+    ...sample(BY_COUNTRY.get("EU") ?? [], SAMPLE),
+    ...sample(elsewhere, SAMPLE),
+  ];
   return { country, europe };
 }

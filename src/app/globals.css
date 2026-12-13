@@ -246,14 +246,6 @@ body:has(main[data-picker]) .tenant-switch {
   --font-display: "Fredoka Variable", "Inter Variable", sans-serif;
   font-family: var(--font-display);
 }
-.hr-march {
-  animation: hr-march 0.9s linear infinite;
-}
-@keyframes hr-march {
-  to {
-    stroke-dashoffset: -17;
-  }
-}
 .hr-bob {
   animation: hr-bob 1.4s ease-in-out infinite;
 }
@@ -287,7 +279,6 @@ body:has(main[data-picker]) .tenant-switch {
   box-shadow: 0 8px 0 #1c2541;
 }
 @media (prefers-reduced-motion: reduce) {
-  .hr-march,
   .hr-bob {
     animation: none;
   }

@@ -2,7 +2,7 @@
 import { motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useT } from "@/i18n/client";
-import { ANSWER_SECONDS, FEEDBACK_MS } from "../config";
+import { FEEDBACK_MS } from "../config";
 import { shuffled } from "../lib/questions";
 import type { Question } from "../types";
 import { INK } from "./theme";
@@ -12,8 +12,9 @@ export type Answer = { right: boolean; ms: number; answered: boolean };
 const flagSrc = (code: string) => `/images/flags/${code.toLowerCase()}.webp`;
 
 /**
- * One question with 4 choices (keys 1–4 work too) and a clock. After the answer the right one
- * lights up for a moment, then `onDone`.
+ * One question with 4 choices (keys 1–4 work too). No clock to see: the time is only measured, for
+ * a battle where both answer right. After the answer the right one lights up for a moment, then
+ * `onDone`.
  */
 export function QuestionCard({
   question,
@@ -30,18 +31,16 @@ export function QuestionCard({
   const { order, right } = useMemo(() => shuffled(question), [question]);
   const text = question[locale];
   const started = useRef(performance.now());
-  const [picked, setPicked] = useState<number | null | undefined>(undefined);
-  const [left, setLeft] = useState(ANSWER_SECONDS);
+  const [picked, setPicked] = useState<number | undefined>(undefined);
   const done = useRef(onDone);
   done.current = onDone;
 
-  const answer = (slot: number | null) => {
+  const answer = (slot: number) => {
     if (picked !== undefined) return;
     const ms = performance.now() - started.current;
     setPicked(slot);
     setTimeout(
-      () =>
-        done.current({ right: slot === right, ms, answered: slot !== null }),
+      () => done.current({ right: slot === right, ms, answered: true }),
       FEEDBACK_MS,
     );
   };
@@ -49,70 +48,30 @@ export function QuestionCard({
   answerRef.current = answer;
 
   useEffect(() => {
-    const id = setInterval(() => {
-      const rest =
-        ANSWER_SECONDS - (performance.now() - started.current) / 1000;
-      setLeft(Math.max(0, rest));
-      if (rest <= 0) answerRef.current(null);
-    }, 100);
     const key = (e: KeyboardEvent) => {
       const n = Number(e.key);
       if (n >= 1 && n <= 4) answerRef.current(n - 1);
     };
     window.addEventListener("keydown", key);
-    return () => {
-      clearInterval(id);
-      window.removeEventListener("keydown", key);
-    };
+    return () => window.removeEventListener("keydown", key);
   }, []);
 
   const over = picked !== undefined;
   const won = over && picked === right;
-  const status = !over
-    ? null
-    : picked === null
-      ? t.timeUp
-      : won
-        ? t.right
-        : t.wrong;
-  const hurry = left < 4 && !over;
+  const status = !over ? null : won ? t.right : t.wrong;
 
   return (
     <div className="w-full">
-      {/* the clock: a fuse that burns down */}
-      <div className="flex items-center gap-3">
-        <div
-          className="h-5 flex-1 overflow-hidden rounded-full border-[3px] bg-white"
-          style={{ borderColor: INK }}
-        >
-          <div
-            className="h-full transition-[width] duration-100 ease-linear"
-            style={{
-              width: `${(over ? 0 : left / ANSWER_SECONDS) * 100}%`,
-              backgroundColor: hurry ? "#ef4444" : color,
-            }}
-          />
-        </div>
-        <motion.span
-          animate={hurry ? { scale: [1, 1.25, 1] } : { scale: 1 }}
-          transition={hurry ? { repeat: Infinity, duration: 0.5 } : undefined}
-          className="flex h-11 w-11 items-center justify-center rounded-full border-[3px] bg-white font-display text-lg font-bold tabular-nums"
-          style={{ borderColor: INK, color: hurry ? "#dc2626" : INK }}
-          aria-label={over ? undefined : t.timeLeft(Math.ceil(left))}
-        >
-          {over ? "·" : Math.ceil(left)}
-        </motion.span>
-      </div>
       {question.flag && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={flagSrc(question.flag)}
           alt=""
-          className="mx-auto mt-5 h-24 -rotate-2 rounded-lg border-4"
+          className="mx-auto mb-2 h-24 -rotate-2 rounded-lg border-4"
           style={{ borderColor: INK, boxShadow: `0 5px 0 ${INK}` }}
         />
       )}
-      <h2 className="mt-5 text-balance text-center font-display text-2xl font-bold sm:text-3xl">
+      <h2 className="mt-3 text-balance text-center font-display text-2xl font-bold sm:text-3xl">
         {text.q}
       </h2>
       <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">

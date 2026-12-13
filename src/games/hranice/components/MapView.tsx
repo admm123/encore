@@ -196,17 +196,17 @@ export function MapView({
           />
         ))}
 
-        {/* what you can choose: a marching outline in your colour */}
+        {/* what you can choose: a little lighter, nothing more */}
         {TERRITORIES.filter((tr) => options.has(tr.code)).map((tr) => (
           <path
             key={tr.code}
             d={tr.d}
-            fill="none"
-            stroke={turnColor}
-            strokeWidth={4}
-            strokeDasharray="10 7"
+            fill="#fff"
+            fillOpacity={0.35}
+            stroke="#fff"
+            strokeOpacity={0.8}
+            strokeWidth={2}
             strokeLinejoin="round"
-            className="hr-march"
             pointerEvents="none"
           />
         ))}

@@ -124,6 +124,43 @@ const facts = {
   companies: await things("companies", "Q4830453", { minLinks: 25 }),
   clubs: await things("clubs", "Q476028", { minLinks: 30 }),
   food: await things("food", "Q2095", { minLinks: 20, via: "wdt:P495" }),
+
+  // ---------- history ----------
+  // battles and sieges, where they happened (today's country) and when; the war they belong to
+  battles: await query(
+    "battles",
+    `SELECT ?country ?v ?en ?sk ?mul ?links ?date ?start ?war ?coord WHERE { ${VALUES}
+      ?v wdt:P31/wdt:P279* wd:Q178561 . ?v wdt:P17|wdt:P276/wdt:P17 ?country .
+      ?v wikibase:sitelinks ?links . FILTER(?links >= 12)
+      OPTIONAL { ?v wdt:P585 ?date } OPTIONAL { ?v wdt:P580 ?start } OPTIONAL { ?v wdt:P361 ?war }
+      OPTIONAL { ?v wdt:P625 ?coord } ${LABELS("v")} }`,
+  ),
+  // wars, revolutions, uprisings, coups, treaties: a country and a year
+  events: await query(
+    "events",
+    `SELECT ?country ?v ?type ?en ?sk ?mul ?links ?date ?start ?end WHERE { ${VALUES}
+      VALUES ?type { wd:Q198 wd:Q10931 wd:Q124734 wd:Q45382 wd:Q131569 wd:Q625298 }
+      ?v wdt:P31/wdt:P279* ?type . ?v wdt:P17|wdt:P276/wdt:P17 ?country .
+      ?v wikibase:sitelinks ?links . FILTER(?links >= 15)
+      OPTIONAL { ?v wdt:P585 ?date } OPTIONAL { ?v wdt:P580 ?start } OPTIONAL { ?v wdt:P582 ?end }
+      ${LABELS("v")} }`,
+  ),
+  // who held the country's top offices, and when (head of state: P1906, of government: P1313)
+  leaders: await query(
+    "leaders",
+    `SELECT ?country ?role ?office ?v ?en ?sk ?mul ?links ?start ?end WHERE { ${VALUES}
+      VALUES (?role ?prop) { ("state" wdt:P1906) ("government" wdt:P1313) }
+      ?country ?prop ?office . ?v p:P39 ?s . ?s ps:P39 ?office . ?s pq:P580 ?start .
+      OPTIONAL { ?s pq:P582 ?end } ?v wikibase:sitelinks ?links . ${LABELS("v")} }`,
+  ),
+  // states of the past whose capital lies in one of today's countries
+  oldStates: await query(
+    "oldStates",
+    `SELECT ?country ?v ?en ?sk ?mul ?links ?from ?to ?cap WHERE { ${VALUES}
+      ?v wdt:P31/wdt:P279* wd:Q3024240 . ?v wdt:P36 ?cap . ?cap wdt:P17 ?country .
+      ?v wikibase:sitelinks ?links . FILTER(?links >= 25)
+      OPTIONAL { ?v wdt:P571 ?from } OPTIONAL { ?v wdt:P576 ?to } ${LABELS("v")} }`,
+  ),
 };
 writeJson(DIR + "output/facts.json", facts);
 console.log("output/facts.json written");

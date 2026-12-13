@@ -29,7 +29,7 @@ const SAME: Record<string, string> = {
 };
 const FILLER = new Set(["the", "a", "an", "of", "and"]);
 
-const split = (s: string) =>
+export const split = (s: string) =>
   s
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
@@ -59,14 +59,14 @@ export function indexFilms(films: FilmEntry[]): Indexed[] {
 }
 
 /** Typing errors allowed for a text of this length. */
-const errorsFor = (length: number) =>
+export const errorsFor = (length: number) =>
   length < 4 ? 0 : length < 7 ? 1 : length < 12 ? 2 : 3;
 
 /**
  * The fewest errors (missing, extra, wrong or swapped letters) between `typed` and the start of `name`;
  * Infinity when more than `max`. With `whole`, the name must end there too.
  */
-function errors(
+export function errors(
   typed: string,
   name: string,
   max: number,

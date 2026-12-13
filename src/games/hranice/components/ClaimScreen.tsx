@@ -2,10 +2,12 @@
 import { useMemo } from "react";
 import { useLocale, useT } from "@/i18n/client";
 import { TERRITORY } from "../lib/map";
+import { TYPED_SHARE } from "../config";
 import { claimLevel, pickQuestion } from "../lib/questions";
 import type { HranicePlayer } from "../types";
 import { Loading, Panel, PlayerName } from "./Panel";
 import { QuestionCard } from "./QuestionCard";
+import { TypedCard } from "./TypedCard";
 import { INK } from "./theme";
 import { usePool } from "./usePool";
 
@@ -25,7 +27,15 @@ export function ClaimScreen({
   const locale = useLocale();
   const { pool, failed, retry } = usePool(code);
   const question = useMemo(
-    () => pool && pickQuestion(pool, claimLevel(), new Set(asked), new Set()),
+    () => {
+      if (!pool) return null;
+      // half the time the answer is typed, if the question allows it
+      const typed = Math.random() < TYPED_SHARE;
+      const q = pickQuestion(pool, claimLevel(), new Set(asked), new Set(), {
+        typed,
+      });
+      return { q, typed: typed && !!q.typed };
+    },
     // one question per visit: not again when `asked` changes
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [pool],
@@ -45,11 +55,17 @@ export function ClaimScreen({
         </h2>
         <PlayerName name={player.name} color={player.color} />
       </div>
-      {question ? (
-        <QuestionCard
-          question={question}
+      {question?.typed && question.q.typed ? (
+        <TypedCard
+          question={{ ...question.q, typed: question.q.typed }}
           color={player.color}
-          onDone={(a) => onDone(a.right, question.id)}
+          onDone={(a) => onDone(a.right, question.q.id)}
+        />
+      ) : question ? (
+        <QuestionCard
+          question={question.q}
+          color={player.color}
+          onDone={(a) => onDone(a.right, question.q.id)}
         />
       ) : (
         <Loading failed={failed} retry={retry} />
