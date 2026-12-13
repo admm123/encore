@@ -43,7 +43,7 @@ export function Sidebar({
   const t = useT().hranice;
   const player = state.players[state.turn];
   return (
-    <aside className="flex w-full flex-col gap-4 lg:w-80">
+    <aside className="pointer-events-none absolute top-4 right-4 bottom-4 z-10 flex w-80 max-w-[calc(100%-2rem)] flex-col gap-4 overflow-y-auto *:pointer-events-auto">
       {state.phase !== "over" && (
         <motion.div
           key={`${state.turn}${state.phase}`}

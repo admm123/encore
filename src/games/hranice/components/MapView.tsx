@@ -1,6 +1,6 @@
 "use client";
 import { motion } from "motion/react";
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useLocale, useT } from "@/i18n/client";
 import { MAP_SIZE, OTHER_LAND, TERRITORIES, TERRITORY } from "../lib/map";
 import type { GameState } from "../types";
@@ -26,6 +26,30 @@ export type MapAnim = {
 };
 export const FLY_MS = 1100;
 export const FILL_MS = 1500;
+/** how far the sea goes past the map's edges (map units) */
+const SEA_PAD = 4000;
+/** the land is drawn up to x 1030 and y 922: past that, east and south, it is all land */
+const BEYOND = [
+  { x: 1029, y: -SEA_PAD, width: SEA_PAD, height: 2 * SEA_PAD },
+  { x: -SEA_PAD, y: 921, width: 2 * SEA_PAD, height: SEA_PAD },
+];
+/** room kept free on the right for the cards on wide screens, and around the map (px) */
+const CARDS_PX = 368;
+const GAP_PX = 16;
+
+/** the part of the board to show so the map fits, centred in the space left of the cards */
+function viewFor(w: number, h: number) {
+  const { width: mw, height: mh } = MAP_SIZE;
+  if (!w || !h) return `0 0 ${mw} ${mh}`;
+  const right = w >= 1024 ? CARDS_PX : 0;
+  // the full height: the map's top and bottom edges fall on the screen's
+  const s = Math.min((w - right - 2 * GAP_PX) / mw, h / mh);
+  const vw = w / s;
+  const vh = h / s;
+  const x = -((w - right) / s - mw) / 2;
+  const y = -(vh - mh) / 2;
+  return `${x} ${y} ${vw} ${vh}`;
+}
 
 function Flight({ anim }: { anim: MapAnim }) {
   const [x0, y0] = anim.from!;
@@ -128,6 +152,15 @@ export function MapView({
   const t = useT().hranice;
   const locale = useLocale();
   const box = useRef<HTMLDivElement>(null);
+  const [view, setView] = useState(() => viewFor(0, 0));
+  useLayoutEffect(() => {
+    const el = box.current!;
+    const fit = () => setView(viewFor(el.clientWidth, el.clientHeight));
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const [hover, setHover] = useState<{
     code: string;
     x: number;
@@ -167,21 +200,11 @@ export function MapView({
   });
 
   return (
-    <div
-      ref={box}
-      className="relative mx-auto"
-      style={{
-        maxWidth: `calc((100dvh - var(--nav-h) - 2rem) * ${MAP_SIZE.width / MAP_SIZE.height})`,
-      }}
-    >
+    <div ref={box} className="relative h-full w-full">
       <svg
-        viewBox={`0 0 ${MAP_SIZE.width} ${MAP_SIZE.height}`}
-        className="block h-auto w-full rounded-[2rem] border-4"
-        style={{
-          borderColor: INK,
-          backgroundColor: SEA,
-          boxShadow: `0 8px 0 ${INK}`,
-        }}
+        viewBox={view}
+        className="block h-full w-full"
+        style={{ backgroundColor: SEA }}
         role="img"
         aria-label="Europe"
       >
@@ -216,45 +239,61 @@ export function MapView({
             <circle cx={3} cy={3} r={1.4} fill={INK} opacity={0.12} />
           </pattern>
         </defs>
-        <rect width="100%" height="100%" fill="url(#hr-waves)" />
-
-        {/* the board's edge: all land again, lower and in ink */}
-        <g transform="translate(0 6)" fill={INK}>
-          <path d={OTHER_LAND} />
-          {TERRITORIES.map((tr) => (
-            <path key={tr.code} d={tr.d} />
-          ))}
-        </g>
-        <path
-          d={OTHER_LAND}
-          fill={OTHER}
-          stroke={INK}
-          strokeWidth={2}
-          strokeLinejoin="round"
+        <rect
+          x={-SEA_PAD}
+          y={-SEA_PAD}
+          width={MAP_SIZE.width + 2 * SEA_PAD}
+          height={MAP_SIZE.height + 2 * SEA_PAD}
+          fill="url(#hr-waves)"
         />
-        <path d={OTHER_LAND} fill="url(#hr-dots)" pointerEvents="none" />
-
-        {TERRITORIES.map((tr) => (
+        {/* past the map's data, east and south, the land goes on (Asia, Africa): not in the game */}
+        {BEYOND.map((r, i) => (
+          <g key={i}>
+            <rect {...r} fill={OTHER} />
+            <rect {...r} fill="url(#hr-dots)" />
+          </g>
+        ))}
+        <g>
+          {/* the board's edge: all land again, lower and in ink */}
+          <g transform="translate(0 6)" fill={INK}>
+            <path d={OTHER_LAND} />
+            {TERRITORIES.map((tr) => (
+              <path key={tr.code} d={tr.d} />
+            ))}
+          </g>
           <path
-            key={tr.code}
-            d={tr.d}
-            fill={colorOf(tr.code)}
+            d={OTHER_LAND}
+            fill={OTHER}
             stroke={INK}
-            strokeWidth={2.5}
+            strokeWidth={2}
             strokeLinejoin="round"
-            style={{ transition: "fill 600ms" }}
-            {...events(tr.code)}
           />
-        ))}
-        {/* free land is a little grainy, like paper */}
-        {TERRITORIES.filter((tr) => state.owner[tr.code] === null).map((tr) => (
-          <path
-            key={tr.code}
-            d={tr.d}
-            fill="url(#hr-dots)"
-            pointerEvents="none"
-          />
-        ))}
+          <path d={OTHER_LAND} fill="url(#hr-dots)" pointerEvents="none" />
+
+          {TERRITORIES.map((tr) => (
+            <path
+              key={tr.code}
+              d={tr.d}
+              fill={colorOf(tr.code)}
+              stroke={INK}
+              strokeWidth={2.5}
+              strokeLinejoin="round"
+              style={{ transition: "fill 600ms" }}
+              {...events(tr.code)}
+            />
+          ))}
+          {/* free land is a little grainy, like paper */}
+          {TERRITORIES.filter((tr) => state.owner[tr.code] === null).map(
+            (tr) => (
+              <path
+                key={tr.code}
+                d={tr.d}
+                fill="url(#hr-dots)"
+                pointerEvents="none"
+              />
+            ),
+          )}
+        </g>
 
         {/* what you can choose: a light wash and an edge in the colour of the player on turn */}
         {TERRITORIES.filter((tr) => options.has(tr.code)).map((tr) => (
