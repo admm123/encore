@@ -164,7 +164,7 @@ body:has(main[data-picker]) .tenant-switch {
 }
 /* the globe's meridians turn: each one narrows to a line and widens again, one after another */
 .globe-meridian {
-  transform-origin: 100px 90px;
+  transform-origin: 100px 100px;
   transform: scaleX(var(--globe-start, 1));
 }
 .globe-spinning .globe-meridian,

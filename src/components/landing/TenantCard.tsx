@@ -4,8 +4,6 @@ import { FilmReel } from "@/components/ui/FilmReel";
 import { Globe } from "@/components/ui/Globe";
 import { Vinyl } from "@/components/ui/Vinyl";
 import type { TenantInfo } from "@/config/tenants";
-import { dailyGames } from "@/games/registry";
-import { DailyBadge } from "./DailyBadge";
 
 const DOT = {
   songs: "from-fuchsia-400 to-cyan-300",
@@ -81,7 +79,6 @@ export async function TenantCard({ tenant }: { tenant: TenantInfo }) {
           →
         </span>
       </div>
-      <DailyBadge games={dailyGames(tenant.id)} />
     </Link>
   );
 }

@@ -64,10 +64,6 @@ export const en = {
   start: { title: "What are we playing?" },
   daily: {
     label: "Daily",
-    unplayed: (n: number) =>
-      `${n} ${plural(n, "daily game", "daily games")} not played yet`,
-    allPlayed: (time: string) =>
-      `You played all daily games · new ones in ${time}`,
   },
   tenants: {
     songs: {

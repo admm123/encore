@@ -68,9 +68,6 @@ export const sk: Messages = {
   start: { title: "Čo si zahráme?" },
   daily: {
     label: "Denná hra",
-    unplayed: (n) =>
-      `${n} ${plural(n, "denná hra", "denné hry", "denných hier")} ${plural(n, "čaká", "čakajú", "čaká")} na teba`,
-    allPlayed: (time) => `Všetky denné hry máš zahrané · nové o ${time}`,
   },
   tenants: {
     songs: {
