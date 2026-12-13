@@ -499,6 +499,7 @@ export const en = {
     typeYear: "Type a year",
     answer: "Answer",
     dontKnow: "I don't know",
+    funFact: "Fun fact",
     didYouMean: (name: string) => `Did you mean ${name}? Enter = yes`,
     unknownCountry: "We don't know that country. Check the spelling.",
     unknownCapital: "We don't know that city. Check the spelling.",
@@ -537,7 +538,7 @@ export const en = {
     winner: (name: string) => `${name} rules Europe!`,
     playAgain: "Play again",
     credits:
-      "Map: Natural Earth · Facts: Wikidata · Flags: Wikimedia Commons · Context: Wikipedia (CC BY-SA 4.0, shortened)",
+      "Map: Natural Earth · Facts: Wikidata · Flags: Wikimedia Commons · Fun facts: partly Wikipedia (CC BY-SA 4.0)",
   },
   legal: {
     updated: (date: string) => `Last updated: ${date}`,

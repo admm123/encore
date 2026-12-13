@@ -1,12 +1,17 @@
-// Hranice, step 6: a little context before every question, in English and Slovak: the opening
-// sentences of the Wikipedia article the question is about, with everything that would give the
-// answer away blanked out ("___"): the answer country, its adjectives and its capital, the year,
-// the name asked for. Questions about Europe as a whole get a sentence written by hand.
+// Hranice, step 6: a fun fact before every question, in English and Slovak, that never gives the
+// answer away:
+// - a question about a country ("What is the capital of Ukraine?", "Which of these lakes is in
+//   Austria?") gets a fact about that country, written by hand (country-facts.mjs);
+// - a question about a named person, place, battle or event ("In which country was Einstein
+//   born?", "Battle of Stalingrad: in which year…?") gets a sentence or two from the opening of its
+//   Wikipedia article: only sentences that do not name the answer (or a year near it);
+// - a question about Europe as a whole gets a fact about Europe.
+// A question about a named subject with no such sentence in both languages is left out.
 // Run after step 2 (it rewrites its output). Reads output/questions.json and data/wiki-*.json (step 5), writes output/questions.json with
 // `context` (a question without context in both languages is left out) and prints a sample.
 import { readJson, writeJson } from "../lib.mjs";
 import { COUNTRIES } from "./countries.mjs";
-import { DATE_ARTICLES } from "./date-articles.mjs";
+import { EUROPE_FACTS, EUROPE_KIND, FACTS } from "./country-facts.mjs";
 
 const DIR = new URL(".", import.meta.url).pathname;
 const questions = readJson(DIR + "output/questions.json");
@@ -18,7 +23,6 @@ const wiki = {
 const dates = readJson(DIR + "data/wiki-dates-en.json");
 const answers = readJson(DIR + "../../src/games/hranice/data/answers.json");
 const byCode = new Map(COUNTRIES.map((c) => [c.code, c]));
-const BLANK = "___";
 
 // ---------- what gives a country away ----------
 /** English words (whole), Slovak stems (any ending): names, adjectives, people */
@@ -148,203 +152,151 @@ function sentences(text) {
   }
   return out.map((s) => s.trim()).filter(Boolean);
 }
-function blank(s, forms) {
-  for (const f of forms) s = s.replace(f, BLANK);
-  return s.replace(/___(?:[\s-]*___)+/g, BLANK).replace(/___-\p{L}+/gu, BLANK);
-}
-const MIN = 70;
-const MAX = 260;
-/** a few sentences of `text` with `forms` blanked, starting at sentence `from` */
-function context(text, forms, from = 0, skip = null) {
-  const all = sentences(plain(text));
-  if (!all.length) return null;
-  const order = [
-    ...all.slice(from % all.length),
-    ...all.slice(0, from % all.length),
-  ];
+const has = (s, forms) => forms.some((f) => ((f.lastIndex = 0), f.test(s)));
+const ONE = 160;
+const TWO = 230;
+const PRONOUN =
+  /^(He|She|It|They|His|Her|Its|Their|This|These|The latter|Ten|Tá|To|Jeho|Jej|Ich)\b/;
+/** the first sentence or two of `text` that name none of `forms` */
+function fromArticle(text, forms) {
   let out = "";
-  for (const s of order) {
-    if (skip?.test(s)) continue;
-    const b = blank(s, forms);
-    const blanks = (b.match(/___/g) ?? []).length;
-    if (
-      b.length < 25 ||
-      blanks > 3 ||
-      b.length > 300 ||
-      b.replace(/___/g, "").length < b.length * 0.6
-    )
+  for (const s of sentences(plain(text))) {
+    if (s.length < 30 || s.length > 220 || has(s, forms) || /[:;]$/.test(s))
       continue;
-    if (out && out.length + b.length > MAX) break;
-    out = out ? out + " " + b : b;
-    if (out.length >= MIN) break;
+    if (!out && PRONOUN.test(s)) continue;
+    if (out && out.length + s.length > TWO) break;
+    out = out ? out + " " + s : s;
+    if (out.length >= ONE / 2) break;
   }
-  return out.length >= 40 ? out : null;
+  return out || null;
 }
 
-// ---------- by hand: Europe as a whole ----------
+// ---------- which questions get what ----------
 const t = (en, sk) => ({ en, sk });
-const EUROPE = {
-  mostPeople: t(
-    "Europe's countries differ hugely: Russia has over 140 million people, Malta just over half a million.",
-    "Európske krajiny sa veľmi líšia: Rusko má vyše 140 miliónov obyvateľov, Malta len niečo vyše pol milióna.",
-  ),
-  largest: t(
-    "Russia is by far the largest country in Europe, while Malta is the smallest country in this game.",
-    "Rusko je zďaleka najväčšia krajina Európy, Malta je najmenšia krajina v tejto hre.",
-  ),
-  inEu: t(
-    "The European Union has 27 member states. The United Kingdom left it in 2020, and some countries, like Norway and Switzerland, never joined.",
-    "Európska únia má 27 členských štátov. Spojené kráľovstvo z nej v roku 2020 vystúpilo a niektoré krajiny, napríklad Nórsko a Švajčiarsko, nikdy nevstúpili.",
-  ),
-  euro: t(
-    "The euro is the money of most EU countries, but some members, such as Poland, Czechia and Sweden, keep their own currency.",
-    "Euro je menou väčšiny krajín EÚ, no niektoré, napríklad Poľsko, Česko a Švédsko, si ponechávajú vlastnú menu.",
-  ),
-  landlocked: t(
-    "Ten countries in this game have no sea coast at all. For centuries, access to the sea decided trade, wars and wealth.",
-    "Desať krajín v tejto hre nemá vôbec more. Prístup k moru celé storočia rozhodoval o obchode, vojnách aj bohatstve.",
-  ),
-  notNato: t(
-    "NATO was founded in 1949 by 12 countries. Its newest members are Finland (2023) and Sweden (2024).",
-    "NATO založilo v roku 1949 dvanásť krajín. Najnovšími členmi sú Fínsko (2023) a Švédsko (2024).",
-  ),
-  inYU: t(
-    "Yugoslavia was a federation in the Balkans, founded in 1918. It broke apart in wars during the 1990s.",
-    "Juhoslávia bola federácia na Balkáne, ktorá vznikla v roku 1918. V 90. rokoch sa rozpadla vo vojnách.",
-  ),
-  inSU: t(
-    "The Soviet Union was founded in 1922 and broke up in 1991 into 15 independent countries.",
-    "Sovietsky zväz vznikol v roku 1922 a v roku 1991 sa rozpadol na 15 nezávislých štátov.",
-  ),
-  inCS: t(
-    "Czechoslovakia was founded in 1918 and split peacefully at the start of 1993 – the 'Velvet Divorce'.",
-    "Československo vzniklo v roku 1918 a na začiatku roka 1993 sa pokojne rozdelilo – hovorí sa o „zamatovom rozvode“.",
-  ),
-  inAH: t(
-    "Austria-Hungary was the Habsburgs' dual monarchy from 1867 until it collapsed at the end of World War I in 1918.",
-    "Rakúsko-Uhorsko bolo dualistickou monarchiou Habsburgovcov od roku 1867 až do rozpadu na konci prvej svetovej vojny v roku 1918.",
-  ),
-  longestRiver: t(
-    "Rivers were Europe's first highways: cities, trade and borders grew along them.",
-    "Rieky boli prvými diaľnicami Európy – pozdĺž nich rástli mestá, obchod aj hranice.",
-  ),
-  highestMountain: t(
-    "Europe's highest peaks rise in the Alps, the Caucasus and the Pyrenees; many were first climbed only in the 18th and 19th centuries.",
-    "Najvyššie vrchy Európy sú v Alpách, na Kaukaze a v Pyrenejach; mnohé ľudia prvý raz zdolali až v 18. a 19. storočí.",
-  ),
-  biggestCity: t(
-    "Europe's big cities grew fastest in the 19th century, when industry drew millions of people from the countryside.",
-    "Veľké mestá Európy rástli najrýchlejšie v 19. storočí, keď priemysel prilákal z vidieka milióny ľudí.",
-  ),
-};
-EUROPE.notEu = EUROPE.inEu;
-EUROPE.noEuro = EUROPE.euro;
-EUROPE.coast = EUROPE.landlocked;
-
-// ---------- which article, what to blank ----------
-/** sentences that give these questions away whatever is blanked */
+/** questions that name a subject: their facts come from its article */
+const NAMED = new Set([
+  ...[
+    "capitalOf",
+    "cityOf",
+    "personOf",
+    "landmarkOf",
+    "parkOf",
+    "lakeOf",
+    "islandOf",
+    "companyOf",
+    "clubOf",
+    "foodOf",
+  ],
+  ...["battleWhere", "eventWhere", "leaderOf", "oldState", "region"],
+  ...["battleYear", "eventYear", "oldStateEnd", "historyYear"],
+]);
+/** country facts that would give these away */
 const SKIP = {
-  population: /\d/,
-  area: /\d/,
-  neighbour: /border|neighbo|hranič|sused|\bwith\b.*\band\b.*\band\b/i,
-  eu: /\d{4}|European Union|EU\b|Európsk|EÚ/i,
-  nato: /\d{4}|NATO/i,
-  phone: /\+\d/,
+  population: /\d|million|milión|people|ľud|obyvat/i,
+  area: /\d|large|small|veľk|mal/i,
+  neighbour: /border|neighbo|hranič|sused/i,
+  eu: /\d{4}|European Union|\bEU\b|Európsk|EÚ/,
+  nato: /\d{4}|NATO/,
+  flag: /flag|vlajk|colou?r|farb/i,
+  capital: /capital|hlavn/i,
+  currency: /euro|coin|minc|mena|menou/i,
+  language: /language|speak|spoken|jazyk|hovor|-čin/i,
+  domain: /internet|online/i,
 };
-const COUNTRY_LEVEL = new Set([
-  "neighbour",
-  "flag",
-  "flagOf",
-  "domain",
-  "phone",
-  "population",
-  "area",
-  "eu",
-  "nato",
-]);
-const RIDDLE = new Set([
-  "city",
-  "person",
-  "landmark",
-  "park",
-  "lake",
-  "island",
-  "mountain",
-  "river",
-  "company",
-  "club",
-  "food",
-  "battle",
-  "leader",
-  "capital",
-  "currency",
-  "language",
-  "highest",
-  "region",
-]);
 const seed = (s) =>
   [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 const textOf = (lang, title) => (title ? (wiki[lang][title]?.text ?? "") : "");
+const pick = (list, q) => list[seed(q.id) % list.length];
 
-function articles(q) {
-  if (q.kind === "historyYear") {
-    const en = q.wiki;
-    return { en, sk: dates[en]?.sk ?? null, enText: dates[en]?.text ?? "" };
-  }
-  const qid = COUNTRY_LEVEL.has(q.kind)
-    ? byCode.get(q.country).qid
-    : /^Q\d+/.exec(q.item)?.[0];
-  return { en: links[qid]?.en ?? null, sk: links[qid]?.sk ?? null };
+/** everything a fact must not name: the choices (and their parts), in both languages */
+function choiceForms(q, lang) {
+  const own = q.country
+    ? [
+        ...answers.country[q.country],
+        byCode.get(q.country).en,
+        byCode.get(q.country).sk,
+      ]
+    : [];
+  const forms = [];
+  for (const l of ["en", "sk"])
+    for (const c of q[l].choices)
+      if (!own.includes(c)) forms.push(...nameForms(c, lang));
+  if (q.typed?.kind === "capital")
+    forms.push(
+      ...answers.capital[q.typed.code].flatMap((n) => nameForms(n, lang)),
+    );
+  return forms;
 }
 
-function contextFor(q) {
-  if (EUROPE[q.kind]) return EUROPE[q.kind];
-  const a = articles(q);
+function countryFact(q) {
+  const ok = FACTS[q.country].filter(([en, sk]) => {
+    if (SKIP[q.kind]?.test(en) || SKIP[q.kind]?.test(sk)) return false;
+    if (q.typed?.kind === "year") {
+      const near = (s) =>
+        [...s.matchAll(/\d{3,4}/g)].some(
+          (m) => Math.abs(Number(m[0]) - q.typed.year) < 60,
+        );
+      if (near(en) || near(sk)) return false;
+    }
+    return !has(en, choiceForms(q, "en")) && !has(sk, choiceForms(q, "sk"));
+  });
+  return ok.length ? t(...pick(ok, q)) : null;
+}
+
+function articleFact(q) {
+  let en, sk, enText;
+  if (q.kind === "historyYear")
+    ((en = q.wiki), (sk = dates[en]?.sk), (enText = dates[en]?.text));
+  else {
+    const qid = /^Q\d+/.exec(q.item)?.[0];
+    ((en = links[qid]?.en), (sk = links[qid]?.sk));
+  }
   const out = {};
   for (const lang of ["en", "sk"]) {
     const text =
-      lang === "en" && a.enText !== undefined
-        ? a.enText
-        : textOf(lang, a[lang]);
+      lang === "en" && enText !== undefined
+        ? enText
+        : textOf(lang, lang === "en" ? en : sk);
     if (!text) return null;
     const forms = [];
-    if (q.typed?.kind === "country" || q.kind === "neighbour") {
-      const right =
-        q.typed?.code ??
-        COUNTRIES.find(
-          (c) =>
-            c.en.replace(/^the /, "") === q.en.choices[0] ||
-            c.sk === q.sk.choices[0],
-        )?.code;
-      if (right)
-        forms.push(...countryForms(right, lang, q.en.q + " " + q.sk.q));
+    if (q.typed?.kind === "country")
+      forms.push(...countryForms(q.typed.code, lang, q.en.q + " " + q.sk.q));
+    if (q.typed?.kind === "year") {
+      const y = q.typed.year;
+      // the year, or any year close to it (it would narrow the answer down)
+      forms.push({
+        test: (s) =>
+          [...s.matchAll(/\d{3,4}/g)].some(
+            (m) => Math.abs(Number(m[0]) - y) < 60,
+          ),
+        lastIndex: 0,
+      });
+      forms.push(
+        /\b(1[0-9]|20|[1-9])(st|nd|rd|th)\s+century|\b\d{1,2}\.\s*stor/i,
+      );
     }
-    if (q.typed?.kind === "year")
-      forms.push(new RegExp(`(?<!\\d)${q.typed.year}(?!\\d)`, "g"));
-    if (q.kind === "eu" || q.kind === "nato")
-      forms.push(new RegExp(`(?<!\\d)${q.en.choices[0]}(?!\\d)`, "g"));
-    // sentences that would give these away are skipped (see SKIP), not blanked
-    if (q.kind === "domain" || q.kind === "phone")
-      forms.push(new RegExp(esc(q.en.choices[0]), "gi"));
-    if (RIDDLE.has(q.kind))
+    if (q.kind === "region")
       forms.push(
-        ...nameForms(q[lang].choices[0], lang),
-        ...nameForms(q.en.choices[0], lang),
+        ...q.en.choices.slice(0, 1).flatMap((c) => nameForms(c, lang)),
+        ...nameForms(q.sk.choices[0], lang),
       );
-    if (q.kind === "capital")
-      forms.push(
-        ...answers.capital[q.country].flatMap((n) => nameForms(n, lang)),
-      );
-    const c = context(
-      text,
-      forms,
-      COUNTRY_LEVEL.has(q.kind) ? 1 + (seed(q.id) % 5) : 0,
-      SKIP[q.kind],
-    );
+    const c = fromArticle(text, forms);
     if (!c) return null;
     out[lang] = c;
   }
   return out;
+}
+
+function contextFor(q) {
+  if (EUROPE_KIND[q.kind])
+    return t(...pick(EUROPE_FACTS[EUROPE_KIND[q.kind]], q));
+  if (NAMED.has(q.kind)) {
+    const a = articleFact(q);
+    if (a) return a;
+    // a year question can fall back on the country (its facts are checked for nearby years)
+    if (q.typed?.kind !== "year" || !q.country) return null;
+  }
+  return q.country ? countryFact(q) : null;
 }
 
 const kept = [];
@@ -355,33 +307,6 @@ for (const q of questions) {
   else lost[q.kind] = (lost[q.kind] ?? 0) + 1;
 }
 for (const q of kept) delete q.wiki;
-if (process.env.WHY) {
-  const why = {};
-  for (const q of questions.filter((q) => q.kind === process.env.WHY)) {
-    const a = articles(q);
-    const r = !a.en
-      ? "no en article"
-      : !a.sk
-        ? "no sk article"
-        : !textOf("en", a.en)
-          ? "no en text"
-          : !textOf("sk", a.sk)
-            ? "no sk text"
-            : contextFor(q)
-              ? "ok"
-              : "filtered";
-    why[r] = (why[r] ?? 0) + 1;
-    if (r === "filtered" && why[r] < 4)
-      console.log(
-        q.en.q,
-        "|",
-        plain(textOf("en", a.en)).slice(0, 300),
-        "|",
-        plain(textOf("sk", a.sk)).slice(0, 300),
-      );
-  }
-  console.log(process.env.WHY, why);
-}
 writeJson(DIR + "output/questions.json", kept);
 console.log(
   `${kept.length} of ${questions.length} questions have context; history ${kept.filter((q) => q.topic === "history").length}`,
@@ -403,8 +328,12 @@ console.log(
 const show = process.argv[2];
 if (show)
   for (const q of kept
-    .filter((q) => (q.country ?? "EU") === show)
-    .slice(0, Number(process.argv[3] ?? 40)))
+    .filter(
+      (q) =>
+        (q.country ?? "EU") === show &&
+        (!process.argv[3] || q.kind === process.argv[3]),
+    )
+    .slice(0, 30))
     console.log(
       `\n[${q.kind}] ${q.context.en}\n  ${q.en.q} → ${q.en.choices[0]}\n  ${q.context.sk}\n  ${q.sk.q} → ${q.sk.choices[0]}`,
     );
