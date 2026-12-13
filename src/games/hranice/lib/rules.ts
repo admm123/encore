@@ -6,7 +6,7 @@ import { CODES, TERRITORY } from "./map";
  * The rules of Hranice, without any screen:
  * - Everyone picks a capital (not next to another capital). It has 3 towers.
  * - On your turn you choose a territory next to yours. A free one: one question, right = yours.
- *   An enemy's: a battle (3 rounds). While a free territory borders you, you take free ones first.
+ *   An enemy's (as soon as your lands touch): a battle (3 rounds).
  * - A battle won takes the territory; against a capital it breaks one tower. The last tower:
  *   the capital falls, its player is out and all their land goes to the winner.
  * - The game ends when one player is left.
@@ -45,13 +45,11 @@ export function capitalOptions(s: GameState): string[] {
   );
 }
 
-/** What the player on turn may choose: free territories next to theirs, else enemy ones. */
+/** What the player on turn may choose: every territory touching theirs, free or an enemy's. */
 export function targets(s: GameState): string[] {
   if (s.phase === "capitals") return capitalOptions(s);
   if (s.phase !== "play") return [];
-  const near = around(s, s.turn);
-  const free = near.filter((c) => s.owner[c] === null);
-  return free.length ? free : near;
+  return around(s, s.turn);
 }
 
 /** the next player still in the game who can do something; their turn */

@@ -1,9 +1,13 @@
 "use client";
+import { motion } from "motion/react";
 import { useT } from "@/i18n/client";
 import { MAX_NAME_LENGTH } from "@/games/shared/config";
 import { makePlayer } from "@/games/shared/lib/players";
 import type { Player } from "@/games/shared/types";
 import { MAX_PLAYERS, MIN_PLAYERS } from "../config";
+import { Castle } from "./Castle";
+import { Token } from "./Panel";
+import { INK } from "./theme";
 
 /** Before the game: the rules and 2–4 players. */
 export function Setup({
@@ -22,45 +26,65 @@ export function Setup({
   const h = t.hranice;
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col items-center gap-8 px-4 py-10">
-      <div className="text-center">
-        <h1 className="font-display text-6xl font-extrabold tracking-tight sm:text-7xl">
+      <div className="flex flex-col items-center text-center">
+        <div className="flex items-end gap-1" aria-hidden>
+          {["#fbbf24", "#f472b6", "#22d3ee"].map((c, i) => (
+            <motion.svg
+              key={c}
+              viewBox="-24 -42 48 58"
+              className={i === 1 ? "h-20 w-16" : "h-14 w-12"}
+              initial={{ y: 40, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{
+                delay: 0.1 * i,
+                type: "spring",
+                stiffness: 300,
+                damping: 12,
+              }}
+            >
+              <Castle color={c} towers={3} />
+            </motion.svg>
+          ))}
+        </div>
+        <motion.h1
+          initial={{ scale: 0.6, rotate: -4 }}
+          animate={{ scale: 1, rotate: -2 }}
+          transition={{ type: "spring", stiffness: 260, damping: 10 }}
+          className="font-display text-7xl font-bold tracking-tight text-[#fff6e0] sm:text-8xl"
+          style={{ textShadow: "0 6px 0 #f97316, 0 10px 0 #7c2d12" }}
+        >
           Hranice
-          <span className="bg-gradient-to-r from-amber-300 to-orange-500 bg-clip-text text-transparent">
-            .
-          </span>
-        </h1>
-        <p className="mt-3 text-white/60">{h.tagline}</p>
+        </motion.h1>
+        <p className="mt-4 text-lg font-medium text-white/80">{h.tagline}</p>
       </div>
       {onResume && (
         <button
           onClick={onResume}
-          className="rounded-full bg-white px-8 py-3 text-lg font-semibold text-black"
+          className="hr-btn rounded-full bg-amber-300 px-8 py-3 font-display text-xl font-bold text-[#1c2541]"
         >
           {h.resume}
         </button>
       )}
       <div className="grid w-full gap-6 md:grid-cols-[1.2fr_1fr]">
-        <ol className="space-y-3 rounded-3xl border border-white/10 bg-white/[0.04] p-6 text-sm leading-relaxed text-white/75">
+        <ol className="hr-card space-y-3 rounded-[2rem] p-6 leading-relaxed">
           {h.rules.map((rule, i) => (
             <li key={i} className="flex gap-3">
-              <span className="font-display font-bold text-amber-300">
+              <span
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-[3px] bg-amber-300 text-sm font-bold"
+                style={{ borderColor: INK }}
+              >
                 {i + 1}
               </span>
               <span>{rule}</span>
             </li>
           ))}
         </ol>
-        <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
-          <h2 className="font-display text-lg font-bold">{h.players}</h2>
-          <ul className="mt-3 space-y-2">
+        <div className="hr-card rounded-[2rem] p-6">
+          <h2 className="font-display text-2xl font-bold">{h.players}</h2>
+          <ul className="mt-3 space-y-3">
             {players.map((p, i) => (
               <li key={p.id} className="flex items-center gap-2">
-                <span
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold text-black"
-                  style={{ backgroundColor: p.color }}
-                >
-                  {i + 1}
-                </span>
+                <Token name={p.name || `${i + 1}`} color={p.color} size={40} />
                 <input
                   value={p.name}
                   onChange={(e) =>
@@ -78,7 +102,8 @@ export function Setup({
                   placeholder={t.players.name(i + 1)}
                   maxLength={MAX_NAME_LENGTH}
                   aria-label={t.players.nickname(i + 1)}
-                  className="min-w-0 flex-1 rounded-xl border border-white/10 bg-black/30 px-3 py-2 font-semibold outline-none placeholder:text-white/30 focus:border-white/40"
+                  className="min-w-0 flex-1 rounded-xl border-[3px] bg-white px-3 py-2 font-semibold outline-none placeholder:text-[#1c2541]/35 focus:ring-4 focus:ring-amber-300"
+                  style={{ borderColor: INK }}
                 />
                 {players.length > MIN_PLAYERS && (
                   <button
@@ -86,7 +111,7 @@ export function Setup({
                       onChange(players.filter((x) => x.id !== p.id))
                     }
                     aria-label={t.players.remove(i + 1)}
-                    className="h-9 w-9 shrink-0 rounded-full text-white/40 hover:bg-white/10 hover:text-white"
+                    className="h-9 w-9 shrink-0 rounded-full font-bold opacity-50 hover:bg-[#1c2541]/10 hover:opacity-100"
                   >
                     ✕
                   </button>
@@ -103,21 +128,22 @@ export function Setup({
                   players.length;
                 onChange([...players, makePlayer(seat)]);
               }}
-              className="mt-3 w-full rounded-xl border border-dashed border-white/20 py-2 text-sm font-semibold text-white/60 hover:border-white/40 hover:text-white"
+              className="mt-3 w-full rounded-xl border-[3px] border-dashed py-2 font-semibold opacity-60 hover:opacity-100"
+              style={{ borderColor: INK }}
             >
               {t.players.add}
             </button>
           )}
-          <p className="mt-3 text-xs text-white/50">{h.playersNote}</p>
+          <p className="mt-3 text-sm opacity-60">{h.playersNote}</p>
           <button
             onClick={onStart}
-            className="mt-5 w-full rounded-full bg-gradient-to-r from-amber-300 to-orange-500 py-3 text-lg font-bold text-black"
+            className="hr-btn mt-5 w-full rounded-full bg-orange-400 py-3 font-display text-xl font-bold"
           >
             {onResume ? h.newGame : h.start}
           </button>
         </div>
       </div>
-      <p className="text-center text-xs text-white/30">{h.credits}</p>
+      <p className="text-center text-xs text-white/40">{h.credits}</p>
     </div>
   );
 }

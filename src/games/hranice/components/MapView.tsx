@@ -1,131 +1,363 @@
 "use client";
-import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { useRef, useState } from "react";
 import { useLocale, useT } from "@/i18n/client";
 import { MAP_SIZE, OTHER_LAND, TERRITORIES, TERRITORY } from "../lib/map";
 import type { GameState } from "../types";
+import { Castle } from "./Castle";
+import { FREE, INK, OTHER, SEA, WAVE } from "./theme";
 
-const FREE = "#2b3242";
+const flagSrc = (code: string) => `/images/flags/${code.toLowerCase()}.webp`;
+
+/** a round badge over a territory you can choose: "?" for a free one, swords for a battle */
+function Badge({
+  at,
+  battle,
+  color,
+}: {
+  at: [number, number];
+  battle: boolean;
+  color: string;
+}) {
+  return (
+    <g transform={`translate(${at[0]} ${at[1]})`} pointerEvents="none">
+      <g className="hr-bob">
+        <circle
+          r={13}
+          fill={battle ? "#ef4444" : "#fff"}
+          stroke={INK}
+          strokeWidth={2.5}
+        />
+        {battle ? (
+          <g stroke={INK} strokeWidth={2.6} strokeLinecap="round">
+            <path d="M-6 -6L6 6M6 -6L-6 6" />
+            <path d="M-7 2l5 5M7 2l-5 5" stroke="#fff" strokeWidth={2} />
+          </g>
+        ) : (
+          <text
+            y={6}
+            textAnchor="middle"
+            fontSize={18}
+            fontWeight={700}
+            fill={color}
+            stroke={INK}
+            strokeWidth={0.8}
+          >
+            ?
+          </text>
+        )}
+      </g>
+    </g>
+  );
+}
 
 /**
- * Europe: every territory in its owner's colour, capitals with their towers. Territories in
- * `options` can be clicked (a white outline); `focus` is the one being fought over.
+ * Europe as a cartoon board: every territory in its owner's colour, capitals as castles.
+ * Territories in `options` can be clicked (marching outline and a badge); `focus` is the one
+ * being fought over; `flash` pops when a territory has just changed hands.
  */
 export function MapView({
   state,
   options,
   focus,
+  flash,
   onPick,
 }: {
   state: GameState;
   options: Set<string>;
   focus?: string | null;
+  flash?: { code: string; key: string } | null;
   onPick?: (code: string) => void;
 }) {
   const t = useT().hranice;
   const locale = useLocale();
-  const [hover, setHover] = useState<string | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const [hover, setHover] = useState<{
+    code: string;
+    x: number;
+    y: number;
+  } | null>(null);
   const colorOf = (code: string) => {
     const o = state.owner[code];
     return o === null || o === undefined ? FREE : state.players[o].color;
   };
+  const turnColor = state.players[state.turn]?.color ?? "#fff";
   const capitals = state.players
     .map((p, i) => ({ code: p.capital, player: i }))
     .filter(
       (c): c is { code: string; player: number } =>
         !!c.code && state.towers[c.code] !== undefined,
     );
-  const hovered = hover ? TERRITORY.get(hover) : null;
-  const owner = hover ? state.owner[hover] : null;
+  const hovered = hover ? TERRITORY.get(hover.code)! : null;
+  const owner = hover ? state.owner[hover.code] : null;
+  const lifted = hover && options.has(hover.code) ? hovered : null;
+
+  const track = (code: string) => (e: React.MouseEvent) => {
+    const r = box.current!.getBoundingClientRect();
+    setHover({ code, x: e.clientX - r.left, y: e.clientY - r.top });
+  };
+  const leave = (code: string) => () =>
+    setHover((h) => (h?.code === code ? null : h));
+  const events = (code: string) => ({
+    "data-code": code,
+    onClick: () => options.has(code) && onPick?.(code),
+    onMouseMove: track(code),
+    onMouseLeave: leave(code),
+    className: options.has(code) ? "cursor-pointer" : undefined,
+  });
 
   return (
-    <div className="relative">
+    <div
+      ref={box}
+      className="relative mx-auto"
+      style={{
+        maxWidth: `calc((100dvh - var(--nav-h) - 2rem) * ${MAP_SIZE.width / MAP_SIZE.height})`,
+      }}
+    >
       <svg
         viewBox={`0 0 ${MAP_SIZE.width} ${MAP_SIZE.height}`}
-        className="block h-auto max-h-[calc(100dvh-var(--nav-h)-2rem)] w-full rounded-3xl bg-[radial-gradient(ellipse_at_40%_40%,#12203a,#070b14)]"
+        className="block h-auto w-full rounded-[2rem] border-4"
+        style={{
+          borderColor: INK,
+          backgroundColor: SEA,
+          boxShadow: `0 8px 0 ${INK}`,
+        }}
         role="img"
         aria-label="Europe"
       >
-        <path d={OTHER_LAND} fill="#161a22" />
-        {TERRITORIES.map((tr) => {
-          const can = options.has(tr.code);
-          return (
+        <defs>
+          <pattern
+            id="hr-waves"
+            width={90}
+            height={46}
+            patternUnits="userSpaceOnUse"
+          >
             <path
-              key={tr.code}
-              data-code={tr.code}
-              d={tr.d}
-              fill={colorOf(tr.code)}
-              fillOpacity={state.owner[tr.code] === null ? 1 : 0.88}
-              stroke={can || focus === tr.code ? "#fff" : "#070b14"}
-              strokeWidth={can ? 2 : focus === tr.code ? 3 : 1}
-              strokeLinejoin="round"
-              className={`transition-[fill,stroke] duration-500 ${can ? "cursor-pointer hover:brightness-125" : ""} ${hover === tr.code ? "brightness-125" : ""}`}
-              onClick={() => can && onPick?.(tr.code)}
-              onMouseEnter={() => setHover(tr.code)}
-              onMouseLeave={() => setHover((h) => (h === tr.code ? null : h))}
+              d="M8 14q6 -6 12 0t12 0"
+              fill="none"
+              stroke={WAVE}
+              strokeWidth={2.5}
+              strokeLinecap="round"
             />
-          );
-        })}
+            <path
+              d="M53 37q6 -6 12 0t12 0"
+              fill="none"
+              stroke={WAVE}
+              strokeWidth={2.5}
+              strokeLinecap="round"
+            />
+          </pattern>
+          <pattern
+            id="hr-dots"
+            width={14}
+            height={14}
+            patternUnits="userSpaceOnUse"
+          >
+            <circle cx={3} cy={3} r={1.4} fill={INK} opacity={0.12} />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#hr-waves)" />
+
+        {/* the board's edge: all land again, lower and in ink */}
+        <g transform="translate(0 6)" fill={INK}>
+          <path d={OTHER_LAND} />
+          {TERRITORIES.map((tr) => (
+            <path key={tr.code} d={tr.d} />
+          ))}
+        </g>
+        <path
+          d={OTHER_LAND}
+          fill={OTHER}
+          stroke={INK}
+          strokeWidth={2}
+          strokeLinejoin="round"
+        />
+        <path d={OTHER_LAND} fill="url(#hr-dots)" pointerEvents="none" />
+
+        {TERRITORIES.map((tr) => (
+          <path
+            key={tr.code}
+            d={tr.d}
+            fill={colorOf(tr.code)}
+            stroke={INK}
+            strokeWidth={2.5}
+            strokeLinejoin="round"
+            style={{ transition: "fill 600ms" }}
+            {...events(tr.code)}
+          />
+        ))}
+        {/* free land is a little grainy, like paper */}
+        {TERRITORIES.filter((tr) => state.owner[tr.code] === null).map((tr) => (
+          <path
+            key={tr.code}
+            d={tr.d}
+            fill="url(#hr-dots)"
+            pointerEvents="none"
+          />
+        ))}
+
+        {/* what you can choose: a marching outline in your colour */}
+        {TERRITORIES.filter((tr) => options.has(tr.code)).map((tr) => (
+          <path
+            key={tr.code}
+            d={tr.d}
+            fill="none"
+            stroke={turnColor}
+            strokeWidth={4}
+            strokeDasharray="10 7"
+            strokeLinejoin="round"
+            className="hr-march"
+            pointerEvents="none"
+          />
+        ))}
+        {focus && (
+          <path
+            d={TERRITORY.get(focus)!.d}
+            fill="none"
+            stroke="#fff"
+            strokeWidth={6}
+            strokeLinejoin="round"
+            pointerEvents="none"
+          />
+        )}
+
+        {/* the one under the mouse comes up off the board */}
+        {lifted && (
+          <g pointerEvents="none">
+            <path d={lifted.d} transform="translate(0 6)" fill={INK} />
+            <path
+              d={lifted.d}
+              transform="translate(0 -3)"
+              fill={colorOf(lifted.code)}
+              stroke={INK}
+              strokeWidth={3}
+              strokeLinejoin="round"
+            />
+            <path
+              d={lifted.d}
+              transform="translate(0 -3)"
+              fill="#fff"
+              opacity={0.25}
+            />
+          </g>
+        )}
+
         {/* tiny ones get a dot to click */}
         {TERRITORIES.filter((tr) => tr.small).map((tr) => (
           <circle
             key={tr.code}
-            data-code={tr.code}
             cx={tr.label[0]}
             cy={tr.label[1]}
-            r={8}
+            r={9}
             fill={colorOf(tr.code)}
-            stroke={options.has(tr.code) ? "#fff" : "#070b14"}
-            strokeWidth={2}
-            className={options.has(tr.code) ? "cursor-pointer" : ""}
-            onClick={() => options.has(tr.code) && onPick?.(tr.code)}
-            onMouseEnter={() => setHover(tr.code)}
-            onMouseLeave={() => setHover((h) => (h === tr.code ? null : h))}
+            stroke={options.has(tr.code) ? turnColor : INK}
+            strokeWidth={3}
+            {...events(tr.code)}
           />
         ))}
+
+        <AnimatePresence>
+          {flash && (
+            <motion.path
+              key={flash.key}
+              d={TERRITORY.get(flash.code)!.d}
+              fill="#fff"
+              stroke="#fff"
+              strokeWidth={6}
+              pointerEvents="none"
+              style={{ transformBox: "fill-box", transformOrigin: "center" }}
+              initial={{ opacity: 0.9, scale: 1.25 }}
+              animate={{ opacity: 0, scale: 1 }}
+              transition={{ duration: 0.7, ease: "easeOut" }}
+            />
+          )}
+        </AnimatePresence>
+
+        {TERRITORIES.filter(
+          (tr) => options.has(tr.code) && state.phase === "play",
+        ).map((tr) => (
+          <Badge
+            key={tr.code}
+            at={tr.label}
+            battle={state.owner[tr.code] !== null}
+            color={turnColor}
+          />
+        ))}
+
         {capitals.map(({ code, player }) => {
           const [x, y] = TERRITORY.get(code)!.label;
-          const towers = state.towers[code];
           return (
-            <g
+            <motion.g
               key={code}
-              transform={`translate(${x} ${y})`}
               pointerEvents="none"
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ type: "spring", stiffness: 400, damping: 14 }}
+              style={{ x, y }}
             >
               <circle
-                r={15}
-                fill="#0b0f18"
+                cy={-6}
+                r={27}
+                fill="#fff6e0"
+                stroke={INK}
+                strokeWidth={3}
+              />
+              <circle
+                cy={-6}
+                r={21}
+                fill="none"
                 stroke={state.players[player].color}
-                strokeWidth={2.5}
+                strokeWidth={3}
               />
-              {/* a little castle */}
-              <path
-                d="M-8 6V-4h3v3h3v-3h4v3h3v-3h3V6z"
-                fill={state.players[player].color}
-              />
-              {Array.from({ length: towers }, (_, i) => (
-                <rect
-                  key={i}
-                  x={-9 + i * 7}
-                  y={18}
-                  width={5}
-                  height={5}
-                  rx={1}
-                  fill={state.players[player].color}
+              <g transform="translate(0 -4) scale(0.72)">
+                <Castle
+                  color={state.players[player].color}
+                  towers={state.towers[code]}
                 />
-              ))}
-            </g>
+              </g>
+            </motion.g>
           );
         })}
+
+        {/* a compass in the Atlantic, for the look */}
+        <g transform="translate(70 830)" pointerEvents="none" opacity={0.85}>
+          <circle r={30} fill={SEA} stroke={WAVE} strokeWidth={3} />
+          <path d="M0 -26L7 0L0 26L-7 0Z" fill={WAVE} />
+          <path d="M0 -26L7 0H-7Z" fill="#fff" />
+          <path d="M-26 0L0 -6L26 0L0 6Z" fill={WAVE} opacity={0.7} />
+        </g>
       </svg>
-      {hovered && (
-        <div className="pointer-events-none absolute left-4 top-4 rounded-xl bg-black/70 px-3 py-2 text-sm backdrop-blur">
-          <div className="font-bold">{hovered.name[locale]}</div>
-          <div className="text-white/60">
-            {owner === null || owner === undefined
-              ? t.free
-              : t.ownedBy(state.players[owner].name)}
-            {state.towers[hover!] !== undefined &&
-              ` · ${t.capital} · ${t.towers(state.towers[hover!])}`}
+
+      {hovered && hover && (
+        <div
+          className="pointer-events-none absolute z-20 flex items-center gap-2 rounded-2xl border-[3px] px-3 py-2 text-sm"
+          style={{
+            left: Math.min(hover.x + 16, (box.current?.clientWidth ?? 0) - 200),
+            top: hover.y + 16,
+            borderColor: INK,
+            backgroundColor: "#fff6e0",
+            color: INK,
+            boxShadow: `0 4px 0 ${INK}`,
+          }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={flagSrc(hovered.code)}
+            alt=""
+            className="h-6 rounded-sm border-2"
+            style={{ borderColor: INK }}
+          />
+          <div>
+            <div className="font-display font-bold leading-tight">
+              {hovered.name[locale]}
+            </div>
+            <div className="text-xs opacity-70">
+              {owner === null || owner === undefined
+                ? t.free
+                : t.ownedBy(state.players[owner].name)}
+              {state.towers[hover.code] !== undefined &&
+                ` · ${t.capital} · ${t.towers(state.towers[hover.code])}`}
+            </div>
           </div>
         </div>
       )}

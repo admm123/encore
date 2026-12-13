@@ -3,8 +3,9 @@ import { motion } from "motion/react";
 import { useLocale, useT } from "@/i18n/client";
 import { TERRITORY } from "../lib/map";
 import type { GameEvent, GameState } from "../types";
+import { INK } from "./theme";
 
-/** What just happened, over the map for a few seconds. */
+/** What just happened: a ribbon that drops onto the map for a few seconds. */
 export function EventBanner({
   event,
   state,
@@ -17,7 +18,11 @@ export function EventBanner({
   const name = (i: number) => state.players[i].name;
   const land =
     "country" in event ? TERRITORY.get(event.country)!.name[locale] : "";
-  const color = state.players[event.player].color;
+  const color =
+    event.kind === "claimFailed"
+      ? "#fff6e0"
+      : state.players[event.player].color;
+  const big = event.kind === "capitalFell" || event.kind === "towerHit";
   const [title, detail] =
     event.kind === "claimed"
       ? [t.claimed, `${land} → ${name(event.player)}`]
@@ -36,20 +41,24 @@ export function EventBanner({
                   ]
                 : ["", t.skipped(name(event.player))];
   return (
-    <motion.div
-      role="status"
-      initial={{ opacity: 0, y: -16, scale: 0.95 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -10 }}
-      className="pointer-events-none absolute left-1/2 top-4 z-30 -translate-x-1/2 rounded-2xl border bg-black/80 px-6 py-3 text-center backdrop-blur"
-      style={{ borderColor: color }}
-    >
-      {title && (
-        <p className="font-display text-2xl font-extrabold" style={{ color }}>
-          {title}
-        </p>
-      )}
-      <p className="text-sm text-white/80">{detail}</p>
-    </motion.div>
+    <div className="pointer-events-none absolute inset-x-0 top-6 z-30 flex justify-center">
+      <motion.div
+        role="status"
+        initial={{ y: -120, rotate: -8, scale: 0.8 }}
+        animate={{ y: 0, rotate: -2, scale: big ? 1.1 : 1 }}
+        exit={{ y: -40, opacity: 0, scale: 0.9 }}
+        transition={{ type: "spring", stiffness: 380, damping: 14 }}
+        className="rounded-2xl border-4 px-7 py-3 text-center"
+        style={{
+          borderColor: INK,
+          backgroundColor: color,
+          color: INK,
+          boxShadow: `0 6px 0 ${INK}`,
+        }}
+      >
+        {title && <p className="font-display text-3xl font-bold">{title}</p>}
+        <p className="font-semibold">{detail}</p>
+      </motion.div>
+    </div>
   );
 }
