@@ -1,11 +1,21 @@
-import type { CSSProperties } from "react";
+"use client";
 
-const MERIDIANS = 6;
-const PARALLELS = [-60, -30, 0, 30, 60];
+import { useEffect, useRef } from "react";
+// where the land is: [longitude, latitude] every ~3°, from NASA's "Whole world – land and
+// oceans" map (public domain)
+import LAND from "./globe-dots.json";
+
+/** the latitude facing us (Europe), and where the turning starts (degrees east) */
+const VIEW_LAT = 35;
+const START_LON = -15;
+/** one turn in this many seconds */
+const TURN_SECONDS = 30;
+const RAD = Math.PI / 180;
 
 /**
- * A globe, the world tenant's counterpart of the Vinyl and the FilmReel. With `spinning` its
- * meridians turn (styles: .globe-* in globals.css).
+ * A globe, the world tenant's counterpart of the Vinyl and the FilmReel: a dark metal ball with
+ * the continents as glowing dots, Europe facing us. It turns when `spinning` is set, or while its
+ * tenant card is hovered; never with reduced motion.
  */
 export function Globe({
   size,
@@ -14,68 +24,126 @@ export function Globe({
   size: number;
   spinning?: boolean;
 }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const el = canvas.current;
+    if (!el) return;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let turning = !!spinning;
+    let frame = 0;
+    let last = 0;
+    let turned = START_LON * RAD;
+
+    const scale = Math.min(devicePixelRatio || 1, 2);
+    const px = Math.round(size * scale);
+    el.width = px;
+    el.height = px;
+    const ctx = el.getContext("2d")!;
+    const c = px / 2;
+    const r = px * 0.48;
+    const sinT = Math.sin(VIEW_LAT * RAD),
+      cosT = Math.cos(VIEW_LAT * RAD);
+    const points = (LAND as [number, number][]).map(([lon, lat]) => [
+      lon * RAD,
+      Math.cos(lat * RAD),
+      Math.sin(lat * RAD),
+    ]);
+
+    // the metal ball, its light and its rim, like the film reel
+    const ball = ctx.createRadialGradient(
+      c - r * 0.35,
+      c - r * 0.4,
+      r * 0.05,
+      c,
+      c,
+      r,
+    );
+    ball.addColorStop(0, "#4a4a54");
+    ball.addColorStop(0.55, "#1d1d24");
+    ball.addColorStop(1, "#0b0b10");
+    const land = ctx.createLinearGradient(c - r, c - r, c + r, c + r);
+    land.addColorStop(0, "#fcd34d");
+    land.addColorStop(0.55, "#f97316");
+    land.addColorStop(1, "#dc2626");
+
+    function draw(now: number) {
+      frame = 0;
+      if (last && turning && !still)
+        turned += ((now - last) / 1000) * ((2 * Math.PI) / TURN_SECONDS);
+      last = turning ? now : 0;
+      ctx.clearRect(0, 0, px, px);
+      ctx.beginPath();
+      ctx.arc(c, c, r, 0, 2 * Math.PI);
+      ctx.fillStyle = ball;
+      ctx.fill();
+
+      ctx.fillStyle = land;
+      const dot = r * 0.026;
+      for (const [lon, cosLat, sinLat] of points) {
+        const a = lon + turned;
+        const x = cosLat * Math.sin(a);
+        const z0 = cosLat * Math.cos(a);
+        // turn the Earth's axis towards us, so Europe sits in the middle
+        const y = sinLat * cosT - z0 * sinT;
+        const z = sinLat * sinT + z0 * cosT;
+        if (z <= 0.02) continue;
+        ctx.globalAlpha = 0.25 + 0.75 * z;
+        ctx.beginPath();
+        ctx.arc(c + x * r, c - y * r, dot * (0.45 + 0.55 * z), 0, 2 * Math.PI);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // a soft shine on top and a thin rim
+      const shine = ctx.createRadialGradient(
+        c - r * 0.4,
+        c - r * 0.45,
+        0,
+        c - r * 0.4,
+        c - r * 0.45,
+        r * 0.7,
+      );
+      shine.addColorStop(0, "rgba(255,255,255,0.14)");
+      shine.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = shine;
+      ctx.beginPath();
+      ctx.arc(c, c, r, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.lineWidth = r * 0.03;
+      ctx.strokeStyle = "rgba(255,255,255,0.12)";
+      ctx.stroke();
+
+      if (turning && !still) frame = requestAnimationFrame(draw);
+    }
+    frame = requestAnimationFrame(draw);
+
+    const card = el.closest(".tenant-card");
+    const hover = (on: boolean) => () => {
+      turning = on || !!spinning;
+      if (turning && !frame) frame = requestAnimationFrame(draw);
+    };
+    const enter = hover(true);
+    const leave = hover(false);
+    card?.addEventListener("mouseenter", enter);
+    card?.addEventListener("mouseleave", leave);
+    card?.addEventListener("focusin", enter);
+    card?.addEventListener("focusout", leave);
+    return () => {
+      cancelAnimationFrame(frame);
+      card?.removeEventListener("mouseenter", enter);
+      card?.removeEventListener("mouseleave", leave);
+      card?.removeEventListener("focusin", enter);
+      card?.removeEventListener("focusout", leave);
+    };
+  }, [size, spinning]);
+
   return (
-    <svg
+    <canvas
+      ref={canvas}
       aria-hidden
-      viewBox="0 0 200 200"
-      width={size}
-      height={size}
-      className={`rounded-full drop-shadow-[0_0_40px_rgba(249,115,22,0.35)] ${spinning ? "globe-spinning" : ""}`}
-    >
-      <defs>
-        <radialGradient id="globe-sea" cx="0.35" cy="0.3" r="0.8">
-          <stop offset="0" stopColor="#fdba74" />
-          <stop offset="0.55" stopColor="#c2410c" />
-          <stop offset="1" stopColor="#3b1206" />
-        </radialGradient>
-      </defs>
-      <circle cx="100" cy="100" r="92" fill="url(#globe-sea)" />
-      <g
-        fill="none"
-        stroke="rgba(255,237,213,0.55)"
-        strokeWidth="1.5"
-        vectorEffect="non-scaling-stroke"
-      >
-        {PARALLELS.map((lat) => {
-          const rad = (lat * Math.PI) / 180;
-          return (
-            <ellipse
-              key={lat}
-              cx="100"
-              cy={(100 - 92 * Math.sin(rad)).toFixed(2)}
-              rx={(92 * Math.cos(rad)).toFixed(2)}
-              ry={(14 * Math.cos(rad)).toFixed(2)}
-            />
-          );
-        })}
-        {Array.from({ length: MERIDIANS }, (_, i) => (
-          <ellipse
-            key={i}
-            className="globe-meridian"
-            cx="100"
-            cy="100"
-            rx="92"
-            ry="92"
-            vectorEffect="non-scaling-stroke"
-            style={
-              {
-                // still: spread around the globe; turning: one after another, 30° apart
-                "--globe-start": Math.cos((i * Math.PI) / MERIDIANS).toFixed(3),
-                animationDelay: `${(-i * 12) / (2 * MERIDIANS)}s`,
-              } as CSSProperties
-            }
-          />
-        ))}
-      </g>
-      <circle
-        cx="100"
-        cy="100"
-        r="92"
-        fill="none"
-        stroke="rgba(255,237,213,0.8)"
-        strokeWidth="2"
-      />
-      <ellipse cx="72" cy="58" rx="30" ry="16" fill="rgba(255,255,255,0.12)" />
-    </svg>
+      className="rounded-full drop-shadow-[0_0_40px_rgba(0,0,0,0.7)]"
+      style={{ width: size, height: size }}
+    />
   );
 }
