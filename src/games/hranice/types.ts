@@ -17,6 +17,8 @@ export type Question = {
   /** "Whose flag is this?": the flag to show */
   flag?: string;
   topic: "history" | "general";
+  /** a little about the subject before the question, the answer blanked out as "___" */
+  context?: { en: string; sk: string };
   /** the answer can also be typed: a country or a capital (by its country), or a year */
   typed?: TypedAnswer;
 };

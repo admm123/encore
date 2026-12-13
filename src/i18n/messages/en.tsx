@@ -536,7 +536,8 @@ export const en = {
     },
     winner: (name: string) => `${name} rules Europe!`,
     playAgain: "Play again",
-    credits: "Map: Natural Earth · Facts: Wikidata · Flags: Wikimedia Commons",
+    credits:
+      "Map: Natural Earth · Facts: Wikidata · Flags: Wikimedia Commons · Context: Wikipedia (CC BY-SA 4.0, shortened)",
   },
   legal: {
     updated: (date: string) => `Last updated: ${date}`,

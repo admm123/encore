@@ -6,6 +6,7 @@ import { FEEDBACK_MS } from "../config";
 import { judge, readTyped, type Typed } from "../lib/typed";
 import type { Question, TypedAnswer } from "../types";
 import type { Answer } from "./QuestionCard";
+import { Context } from "./Context";
 import { INK } from "./theme";
 
 /**
@@ -90,6 +91,7 @@ export function TypedCard({
           style={{ borderColor: INK, boxShadow: `0 5px 0 ${INK}` }}
         />
       )}
+      {question.context && <Context text={question.context[locale]} />}
       <h2 className="mt-3 text-balance text-center font-display text-2xl font-bold sm:text-3xl">
         {text.q}
       </h2>

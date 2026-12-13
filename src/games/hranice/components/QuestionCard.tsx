@@ -5,6 +5,7 @@ import { useLocale, useT } from "@/i18n/client";
 import { FEEDBACK_MS } from "../config";
 import { shuffled } from "../lib/questions";
 import type { Question } from "../types";
+import { Context } from "./Context";
 import { INK } from "./theme";
 
 export type Answer = { right: boolean; ms: number; answered: boolean };
@@ -71,6 +72,7 @@ export function QuestionCard({
           style={{ borderColor: INK, boxShadow: `0 5px 0 ${INK}` }}
         />
       )}
+      {question.context && <Context text={question.context[locale]} />}
       <h2 className="mt-3 text-balance text-center font-display text-2xl font-bold sm:text-3xl">
         {text.q}
       </h2>

@@ -525,7 +525,7 @@ export const sk: Messages = {
     winner: (name) => `${name} vládne Európe!`,
     playAgain: "Hrať znova",
     credits:
-      "Mapa: Natural Earth · Fakty: Wikidata · Vlajky: Wikimedia Commons",
+      "Mapa: Natural Earth · Fakty: Wikidata · Vlajky: Wikimedia Commons · Kontext: Wikipédia (CC BY-SA 4.0, skrátené)",
   },
   legal: {
     updated: (date) => `Naposledy aktualizované: ${date}`,
