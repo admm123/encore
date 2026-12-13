@@ -90,6 +90,14 @@ export const sk: Messages = {
         "Krátke filmové minihry. Uhádni kasové trháky, poraz kamarátov a daj si ešte jedno kolo.",
       credits: "Tržby a údaje o filmoch: Wikipedia a Wikidata · Plagáty: TMDB",
     },
+    world: {
+      name: "Svet",
+      tagline: "Dobi Európu tým, čo vieš",
+      slogan: "Vedomostné minihry. Ešte jedno kolo.",
+      description:
+        "Krátke vedomostné minihry. Dobíjaj krajiny, poraz kamarátov a daj si ešte jedno kolo.",
+      credits: "Údaje o krajinách: Wikidata",
+    },
   },
   cards: {
     plays: (n) => `Hrané ${full.format(n)}×`,
@@ -121,6 +129,11 @@ export const sk: Messages = {
       tagline: "Menuj filmy, naplň tašku a nespusti alarm",
       description:
         "Denná filmová hra: vymenuj päť filmov. Koľko zarobili, toľko si dáš do tašky. Dostaň sa čo najbližšie k sume v trezore, ale nikdy nie nad ňu.",
+    },
+    hranice: {
+      tagline: "Dobi Európu otázku po otázke",
+      description:
+        "Vedomostná hra pre 2 – 4 hráčov pri jednom počítači: vyber si hlavné mesto, obsadzuj krajiny a vyhrávaj bitky otázkami o území, o ktoré sa bojuje.",
     },
   },
 

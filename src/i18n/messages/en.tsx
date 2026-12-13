@@ -88,6 +88,14 @@ export const en = {
       credits:
         "Box office and film details from Wikipedia and Wikidata · Posters from TMDB",
     },
+    world: {
+      name: "World",
+      tagline: "Conquer Europe with what you know",
+      slogan: "Knowledge minigames. One more round.",
+      description:
+        "Quick knowledge minigames. Conquer countries, beat your friends, play one more round.",
+      credits: "Facts about countries from Wikidata",
+    },
   },
   cards: {
     plays: (n: number) => `${full.format(n)} ${plural(n, "play", "plays")}`,
@@ -120,6 +128,11 @@ export const en = {
       tagline: "Name films, fill the bag, don't trip the alarm",
       description:
         "Daily movie game: name five films. What they earned goes into your bag. Get as close to the vault's amount as you can, but never above it.",
+    },
+    hranice: {
+      tagline: "Conquer Europe, one question at a time",
+      description:
+        "Knowledge game for 2–4 players at one computer: pick a capital, claim countries and win battles with questions about the land you fight over.",
     },
   },
 

@@ -1,17 +1,23 @@
 import { getT } from "@/i18n/server";
 import Link from "next/link";
 import { FilmReel } from "@/components/ui/FilmReel";
+import { Globe } from "@/components/ui/Globe";
 import { Vinyl } from "@/components/ui/Vinyl";
 import type { TenantInfo } from "@/config/tenants";
 import { dailyGames } from "@/games/registry";
 import { DailyBadge } from "./DailyBadge";
 
+const DOT = {
+  songs: "from-fuchsia-400 to-cyan-300",
+  movies: "from-amber-300 to-red-500",
+  world: "from-sky-300 to-emerald-400",
+};
 const EQ_BARS = [0.5, 0.9, 0.65, 1, 0.45, 0.8, 0.6, 0.95, 0.5, 0.75, 0.4, 0.85];
 
 /**
  * A big card on the start page. On hover (or keyboard focus) it grows while its neighbour steps
  * back, the picture zooms in and its own extra appears: an equalizer for songs, the projector's
- * beam for movies. Styles: .tenant-* in globals.css.
+ * beam for movies, a turning globe for the world. Styles: .tenant-* in globals.css.
  */
 export async function TenantCard({ tenant }: { tenant: TenantInfo }) {
   const t = (await getT()).tenants[tenant.id];
@@ -30,7 +36,7 @@ export async function TenantCard({ tenant }: { tenant: TenantInfo }) {
         aria-hidden
         className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/25 to-black/10"
       />
-      {!songs && (
+      {tenant.id === "movies" && (
         <div aria-hidden className="tenant-beam absolute inset-0 -z-10" />
       )}
 
@@ -38,7 +44,13 @@ export async function TenantCard({ tenant }: { tenant: TenantInfo }) {
         aria-hidden
         className="tenant-disc absolute right-6 top-6 sm:right-9 sm:top-9"
       >
-        {songs ? <Vinyl size={96} /> : <FilmReel size={96} />}
+        {songs ? (
+          <Vinyl size={96} />
+        ) : tenant.id === "movies" ? (
+          <FilmReel size={96} />
+        ) : (
+          <Globe size={96} />
+        )}
       </div>
 
       {songs && (
@@ -59,7 +71,7 @@ export async function TenantCard({ tenant }: { tenant: TenantInfo }) {
       <h2 className="font-display text-5xl font-extrabold leading-none tracking-tight sm:text-7xl">
         {t.name}
         <span
-          className={`bg-gradient-to-r bg-clip-text text-transparent ${songs ? "from-fuchsia-400 to-cyan-300" : "from-amber-300 to-red-500"}`}
+          className={`bg-gradient-to-r bg-clip-text text-transparent ${DOT[tenant.id]}`}
         >
           .
         </span>

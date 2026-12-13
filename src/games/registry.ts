@@ -10,7 +10,7 @@ export type GameInfo = {
   /** its texts are in src/i18n/messages (games.<slug>) */
   slug: keyof Messages["games"];
   /** which world the game belongs to (see config/tenants.ts) */
-  tenant: "songs" | "movies";
+  tenant: "songs" | "movies" | "world";
   title: string;
   /** Tailwind gradient classes for the game's card */
   gradient: string;
@@ -56,6 +56,14 @@ export const GAMES: GameInfo[] = [
     daily: true,
     // still being built: playable on the developer's computer only
     status: "live",
+  },
+  {
+    slug: "hranice",
+    tenant: "world",
+    title: "Hranice",
+    gradient: "from-sky-300 via-cyan-500 to-emerald-600",
+    // still being built: playable on the developer's computer only
+    status: process.env.NODE_ENV === "development" ? "live" : "coming-soon",
   },
 ];
 

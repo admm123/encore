@@ -4,7 +4,7 @@ import { TenantCard } from "@/components/landing/TenantCard";
 import { LegalLinks } from "@/components/layout/LegalLinks";
 import { TENANTS } from "@/config/tenants";
 
-/** Start page: pick a world, songs or movies. */
+/** Start page: pick a world (songs, movies, …). */
 export default async function StartPage() {
   const t = await getT();
   return (
@@ -24,6 +24,12 @@ export default async function StartPage() {
       <div className="px-4 pb-4 pt-5 text-center text-[11px] text-white/30 short:pb-2 short:pt-3">
         {t.footer.photos}: <PhotoCredit photo="concert" /> ·{" "}
         <PhotoCredit photo="cinema" />
+        {TENANTS.some((tenant) => tenant.id === "world") && (
+          <>
+            {" "}
+            · <PhotoCredit photo="earth" />
+          </>
+        )}
         <LegalLinks className="mt-1" />
       </div>
     </main>

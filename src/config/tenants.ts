@@ -1,7 +1,7 @@
 import { GAMES, gameHref, type GameInfo } from "@/games/registry";
 
 /**
- * The two worlds of the site. "/" lets the visitor pick one; each has its own home page and its
+ * The worlds of the site. "/" lets the visitor pick one; each has its own home page and its
  * own games (GameInfo.tenant in the games registry). Texts: src/i18n/messages (tenants.<id>).
  */
 export type TenantId = GameInfo["tenant"];
@@ -24,6 +24,16 @@ export const TENANTS: TenantInfo[] = [
     href: "/movies",
     card: "/images/card-movies.webp",
   },
+  // still being built: shown on the developer's computer only
+  ...(process.env.NODE_ENV === "development"
+    ? [
+        {
+          id: "world" as const,
+          href: "/world",
+          card: "/images/card-world.webp",
+        },
+      ]
+    : []),
 ];
 
 export const tenantGames = (tenant: TenantId): GameInfo[] =>

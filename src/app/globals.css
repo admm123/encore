@@ -90,6 +90,9 @@ body:has(main[data-picker]) .tenant-switch {
 .tenant-movies {
   --tenant-glow: rgba(239, 68, 68, 0.4);
 }
+.tenant-world {
+  --tenant-glow: rgba(56, 189, 248, 0.4);
+}
 .tenant-eq > span {
   transform-origin: bottom;
   animation: tenant-eq 0.9s ease-in-out infinite alternate;
@@ -158,6 +161,36 @@ body:has(main[data-picker]) .tenant-switch {
   background: #fff;
   color: #000;
   transform: translateX(6px);
+}
+/* the globe's meridians turn: each one narrows to a line and widens again, one after another */
+.globe-meridian {
+  transform-origin: 100px 100px;
+  transform: scaleX(var(--globe-start, 1));
+}
+.globe-spinning .globe-meridian,
+.tenant-card:is(:hover, :focus-visible) .globe-meridian {
+  animation: globe-turn 12s linear infinite;
+}
+@keyframes globe-turn {
+  0% {
+    transform: scaleX(1);
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  }
+  50% {
+    transform: scaleX(-1);
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+.tenant-world.tenant-card:is(:hover, :focus-visible) .tenant-disc {
+  transform: scale(1.2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .globe-meridian {
+    animation: none !important;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .tenant-card,

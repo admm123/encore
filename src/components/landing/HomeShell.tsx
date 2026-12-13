@@ -53,6 +53,10 @@ const PHOTOS = {
     by: "Felix Mooneeram / Unsplash",
     href: "https://commons.wikimedia.org/wiki/File:Disused_Cinema_(Unsplash).jpg",
   },
+  earth: {
+    by: "NASA",
+    href: "https://commons.wikimedia.org/wiki/File:ISS-53_Southern_Europe_with_the_%27boot%27_of_Italy_at_night.jpg",
+  },
 };
 
 export function PhotoCredit({ photo }: { photo: keyof typeof PHOTOS }) {
