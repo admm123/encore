@@ -243,6 +243,91 @@ export function history(h) {
       );
   }
 
+  // ---------- which came first ----------
+  // four dated events of a country's past (or Europe's), far enough apart to be told apart
+  const dated = [...battles, ...events].filter((x) => x.year > 0);
+  /** "zo Slovenska" → "Slovenska" */
+  const of = (c) => c.from.replace(/^zo? /, "");
+  const ORDER = [
+    {
+      kind: "first",
+      pickFirst: (a, b) => a.year - b.year,
+      ask: (c) =>
+        c
+          ? t(
+              `Which of these from ${c.en}'s history happened first?`,
+              `Čo z dejín ${of(c)} sa stalo najskôr?`,
+            )
+          : t("Which of these happened first?", "Čo z tohto sa stalo najskôr?"),
+    },
+    {
+      kind: "last",
+      pickFirst: (a, b) => b.year - a.year,
+      ask: (c) =>
+        c
+          ? t(
+              `Which of these from ${c.en}'s history happened last?`,
+              `Čo z dejín ${of(c)} sa stalo najneskôr?`,
+            )
+          : t(
+              "Which of these happened most recently?",
+              "Čo z tohto sa stalo najneskôr?",
+            ),
+    },
+  ];
+  /** sets of 4 with years at least `gap` apart, each event used once per kind */
+  function sets(list, n, gap) {
+    const out = [];
+    const used = new Set();
+    for (let tries = 0; out.length < n && tries < n * 30; tries++) {
+      const free = shuffle(list.filter((x) => !used.has(x.v)));
+      const four = [];
+      for (const x of free)
+        if (
+          four.every(
+            (y) =>
+              Math.abs(y.year - x.year) >= gap &&
+              norm(y.names.en) !== norm(x.names.en),
+          )
+        ) {
+          four.push(x);
+          if (four.length === 4) break;
+        }
+      if (four.length < 4) break;
+      four.forEach((x) => used.add(x.v));
+      out.push(four);
+    }
+    return out;
+  }
+  for (const c of [...codes.map((code) => byCode.get(code)), null]) {
+    const mine = c
+      ? dated.filter((x) => x.codes.has(c.code))
+      : dated.filter((x) => x.links >= 60);
+    // each set once: by turns the first or the last
+    sets(mine, c ? 16 : 80, c ? 15 : 40).forEach((four, i) => {
+      const o = ORDER[i % 2];
+      {
+        const sorted = [...four].sort(o.pickFirst);
+        const links = Math.min(...four.map((x) => x.links));
+        add(
+          c?.code ?? null,
+          o.kind,
+          Math.min(4, levelOf(links) + 1),
+          o.kind +
+            ":" +
+            four
+              .map((x) => x.v)
+              .sort()
+              .join(","),
+          o.ask(c),
+          sorted.map((x) => x.names),
+          {},
+          links,
+        );
+      }
+    });
+  }
+
   // ---------- who led the country ----------
   const terms = new Map(); // "SK state" → terms
   const ledWhere = new Map(); // person → countries they led
@@ -373,7 +458,9 @@ export function history(h) {
       r.en &&
       (r.sk ?? r.mul) &&
       !/^Q\d+$/.test(r.en) &&
-      !untranslated(r.en, r.sk ?? r.mul),
+      !untranslated(r.en, r.sk ?? r.mul) &&
+      // no Slovak name, only the local one ("Mbretnija Shqiptare")
+      !(!r.sk && r.mul !== r.en),
   );
   for (const s of states) {
     if (caps.get(s.v).size !== 1) continue;
@@ -382,25 +469,39 @@ export function history(h) {
     const names = { en: clean(s.en), sk: upperFirst(clean(s.sk ?? s.mul)) };
     // "Kingdom of Hungary": the answer is in the question
     const stem = (x) => norm(x).slice(0, 5);
-    if (
+    const named =
       norm(names.en).includes(stem(countryName(c).en)) ||
-      norm(names.sk).includes(stem(c.sk).slice(0, 4))
-    )
-      continue;
+      norm(names.sk).includes(stem(c.sk).slice(0, 4));
     const level = levelOf(s.links);
-    add(
-      code,
-      "oldState",
-      level,
-      s.v + "r",
-      t(
-        `${names.en}: in which of today's countries was its capital?`,
-        `${names.sk} – hlavné mesto tohto štátu leží dnes v ktorej krajine?`,
-      ),
-      [countryName(c), ...wrongCountries(code)],
-      {},
-      s.links,
-    );
+    const begin = yearOf(s.from);
+    if (begin !== null && begin > 0 && begin <= NOW && !byHand(names.en))
+      add(
+        code,
+        "oldStateStart",
+        level,
+        s.v + "f",
+        t(
+          `${names.en}: in which year was this state founded?`,
+          `${names.sk} – v ktorom roku tento štát vznikol?`,
+        ),
+        years(begin),
+        typedYear(begin),
+        s.links,
+      );
+    if (!named)
+      add(
+        code,
+        "oldState",
+        level,
+        s.v + "r",
+        t(
+          `${names.en}: in which of today's countries was its capital?`,
+          `${names.sk} – hlavné mesto tohto štátu leží dnes v ktorej krajine?`,
+        ),
+        [countryName(c), ...wrongCountries(code)],
+        {},
+        s.links,
+      );
     const end = yearOf(s.to, true);
     if (end !== null && end > 0 && end <= NOW)
       add(

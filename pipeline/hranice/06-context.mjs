@@ -11,7 +11,23 @@
 // `context` (a question without context in both languages is left out) and prints a sample.
 import { readJson, writeJson } from "../lib.mjs";
 import { COUNTRIES } from "./countries.mjs";
-import { EUROPE_FACTS, EUROPE_KIND, FACTS } from "./country-facts.mjs";
+import {
+  EUROPE_FACTS as EUROPE_1,
+  EUROPE_KIND,
+  FACTS as FACTS_1,
+} from "./country-facts.mjs";
+import { MORE_EUROPE, MORE_FACTS } from "./country-facts-2.mjs";
+
+const FACTS = Object.fromEntries(
+  Object.entries(FACTS_1).map(([c, list]) => [c, [...list, ...MORE_FACTS[c]]]),
+);
+const EUROPE_FACTS = Object.fromEntries(
+  [...new Set([...Object.keys(EUROPE_1), ...Object.keys(MORE_EUROPE)])].map(
+    (k) => [k, [...(EUROPE_1[k] ?? []), ...(MORE_EUROPE[k] ?? [])]],
+  ),
+);
+EUROPE_KIND.first = "past";
+EUROPE_KIND.last = "past";
 
 const DIR = new URL(".", import.meta.url).pathname;
 const questions = readJson(DIR + "output/questions.json");
@@ -288,8 +304,18 @@ function articleFact(q) {
 }
 
 function contextFor(q) {
-  if (EUROPE_KIND[q.kind])
-    return t(...pick(EUROPE_FACTS[EUROPE_KIND[q.kind]], q));
+  if (EUROPE_KIND[q.kind] && (!q.country || q.kind === "flagOf")) {
+    const pool = EUROPE_FACTS[EUROPE_KIND[q.kind]];
+    // none that names one of the choices ("Mont Blanc is the highest…")
+    const forms = (lang) => [
+      ...choiceForms(q, lang),
+      ...(q.kind === "flagOf" ? countryForms(q.country, lang) : []),
+    ];
+    const ok = pool.filter(
+      ([en, sk]) => !has(en, forms("en")) && !has(sk, forms("sk")),
+    );
+    return ok.length ? t(...pick(ok, q)) : null;
+  }
   if (NAMED.has(q.kind)) {
     const a = articleFact(q);
     if (a) return a;

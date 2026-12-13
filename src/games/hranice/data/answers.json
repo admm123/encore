@@ -1,99 +1,345 @@
 {
-  "country": {
-    "IS": ["Iceland", "Island"],
-    "NO": ["Norway", "Nórsko"],
-    "SE": ["Sweden", "Švédsko"],
-    "FI": ["Finland", "Fínsko"],
-    "DK": ["Denmark", "Dánsko"],
-    "GB": [
-      "United Kingdom",
-      "Spojené kráľovstvo",
-      "UK",
-      "Great Britain",
-      "Britain",
-      "England",
-      "Scotland",
-      "Wales",
-      "Veľká Británia",
-      "Británia",
-      "Anglicko",
-      "Škótsko"
-    ],
-    "IE": ["Ireland", "Írsko", "Eire", "Republic of Ireland"],
-    "PT": ["Portugal", "Portugalsko"],
-    "ES": ["Spain", "Španielsko"],
-    "FR": ["France", "Francúzsko"],
-    "BE": ["Belgium", "Belgicko"],
-    "NL": ["Netherlands", "Holandsko", "Holland", "Nizozemsko"],
-    "LU": ["Luxembourg", "Luxembursko"],
-    "DE": ["Germany", "Nemecko", "Deutschland"],
-    "CH": ["Switzerland", "Švajčiarsko", "Swiss"],
-    "AT": ["Austria", "Rakúsko"],
-    "IT": ["Italy", "Taliansko"],
-    "MT": ["Malta"],
-    "CZ": ["Czechia", "Česko", "Czech Republic", "Česká republika"],
-    "SK": ["Slovakia", "Slovensko"],
-    "PL": ["Poland", "Poľsko"],
-    "HU": ["Hungary", "Maďarsko"],
-    "SI": ["Slovenia", "Slovinsko"],
-    "HR": ["Croatia", "Chorvátsko"],
-    "BA": ["Bosnia and Herzegovina", "Bosna a Hercegovina", "Bosnia", "Bosna"],
-    "RS": ["Serbia", "Srbsko"],
-    "ME": ["Montenegro", "Čierna Hora"],
-    "AL": ["Albania", "Albánsko"],
-    "MK": ["North Macedonia", "Severné Macedónsko", "Macedonia", "Macedónsko"],
-    "GR": ["Greece", "Grécko"],
-    "BG": ["Bulgaria", "Bulharsko"],
-    "RO": ["Romania", "Rumunsko"],
-    "MD": ["Moldova", "Moldavsko", "Moldavia"],
-    "UA": ["Ukraine", "Ukrajina"],
-    "BY": ["Belarus", "Bielorusko", "Belorussia"],
-    "LT": ["Lithuania", "Litva"],
-    "LV": ["Latvia", "Lotyšsko"],
-    "EE": ["Estonia", "Estónsko"],
-    "RU": ["Russia", "Rusko", "Russian Federation", "Ruská federácia"],
-    "CY": ["Cyprus"]
-  },
-  "capital": {
-    "CZ": ["Prague", "Praha"],
-    "BA": ["Sarajevo"],
-    "HR": ["Zagreb", "Záhreb"],
-    "GR": ["Athens", "Atény"],
-    "AT": ["Vienna", "Viedeň", "Wien"],
-    "DK": ["Copenhagen", "Kodaň", "København"],
-    "SE": ["Stockholm", "Štokholm"],
-    "FI": ["Helsinki"],
-    "IE": ["Dublin"],
-    "IS": ["Reykjavík"],
-    "EE": ["Tallinn"],
-    "LV": ["Riga", "Rīga"],
-    "SK": ["Bratislava"],
-    "HU": ["Budapest", "Budapešť"],
-    "LU": ["Luxembourg", "Luxemburg"],
-    "UA": ["Kyiv", "Kyjev", "Kiev", "Kyjiv"],
-    "RO": ["Bucharest", "Bukurešť", "Bucuresti"],
-    "AL": ["Tirana"],
-    "MD": ["Chișinău", "Kišiňov", "Kishinev", "Chisinau"],
-    "LT": ["Vilnius"],
-    "IT": ["Rome", "Rím", "Roma"],
-    "BY": ["Minsk"],
-    "ME": ["Podgorica"],
-    "MT": ["Valletta"],
-    "BE": ["Brussels", "Brusel", "Bruxelles", "Brussel"],
-    "PL": ["Warsaw", "Varšava", "Warszawa"],
-    "ES": ["Madrid"],
-    "RS": ["Belgrade", "Belehrad"],
-    "MK": ["Skopje"],
-    "CY": ["Nicosia", "Nikózia"],
-    "SI": ["Ljubljana", "Ľubľana"],
-    "BG": ["Sofia"],
-    "NO": ["Oslo"],
-    "PT": ["Lisbon", "Lisabon", "Lisboa"],
-    "DE": ["Berlin", "Berlín"],
-    "RU": ["Moscow", "Moskva"],
-    "CH": ["Bern"],
-    "NL": ["Amsterdam"],
-    "GB": ["London", "Londýn"],
-    "FR": ["Paris", "Paríž"]
-  }
+ "country": {
+  "IS": [
+   "Iceland",
+   "Island"
+  ],
+  "NO": [
+   "Norway",
+   "Nórsko"
+  ],
+  "SE": [
+   "Sweden",
+   "Švédsko"
+  ],
+  "FI": [
+   "Finland",
+   "Fínsko"
+  ],
+  "DK": [
+   "Denmark",
+   "Dánsko"
+  ],
+  "GB": [
+   "United Kingdom",
+   "Spojené kráľovstvo",
+   "UK",
+   "Great Britain",
+   "Britain",
+   "England",
+   "Scotland",
+   "Wales",
+   "Veľká Británia",
+   "Británia",
+   "Anglicko",
+   "Škótsko"
+  ],
+  "IE": [
+   "Ireland",
+   "Írsko",
+   "Eire",
+   "Republic of Ireland"
+  ],
+  "PT": [
+   "Portugal",
+   "Portugalsko"
+  ],
+  "ES": [
+   "Spain",
+   "Španielsko"
+  ],
+  "FR": [
+   "France",
+   "Francúzsko"
+  ],
+  "BE": [
+   "Belgium",
+   "Belgicko"
+  ],
+  "NL": [
+   "Netherlands",
+   "Holandsko",
+   "Holland",
+   "Nizozemsko"
+  ],
+  "LU": [
+   "Luxembourg",
+   "Luxembursko"
+  ],
+  "DE": [
+   "Germany",
+   "Nemecko",
+   "Deutschland"
+  ],
+  "CH": [
+   "Switzerland",
+   "Švajčiarsko",
+   "Swiss"
+  ],
+  "AT": [
+   "Austria",
+   "Rakúsko"
+  ],
+  "IT": [
+   "Italy",
+   "Taliansko"
+  ],
+  "MT": [
+   "Malta"
+  ],
+  "CZ": [
+   "Czechia",
+   "Česko",
+   "Czech Republic",
+   "Česká republika"
+  ],
+  "SK": [
+   "Slovakia",
+   "Slovensko"
+  ],
+  "PL": [
+   "Poland",
+   "Poľsko"
+  ],
+  "HU": [
+   "Hungary",
+   "Maďarsko"
+  ],
+  "SI": [
+   "Slovenia",
+   "Slovinsko"
+  ],
+  "HR": [
+   "Croatia",
+   "Chorvátsko"
+  ],
+  "BA": [
+   "Bosnia and Herzegovina",
+   "Bosna a Hercegovina",
+   "Bosnia",
+   "Bosna"
+  ],
+  "RS": [
+   "Serbia",
+   "Srbsko"
+  ],
+  "ME": [
+   "Montenegro",
+   "Čierna Hora"
+  ],
+  "AL": [
+   "Albania",
+   "Albánsko"
+  ],
+  "MK": [
+   "North Macedonia",
+   "Severné Macedónsko",
+   "Macedonia",
+   "Macedónsko"
+  ],
+  "GR": [
+   "Greece",
+   "Grécko"
+  ],
+  "BG": [
+   "Bulgaria",
+   "Bulharsko"
+  ],
+  "RO": [
+   "Romania",
+   "Rumunsko"
+  ],
+  "MD": [
+   "Moldova",
+   "Moldavsko",
+   "Moldavia"
+  ],
+  "UA": [
+   "Ukraine",
+   "Ukrajina"
+  ],
+  "BY": [
+   "Belarus",
+   "Bielorusko",
+   "Belorussia"
+  ],
+  "LT": [
+   "Lithuania",
+   "Litva"
+  ],
+  "LV": [
+   "Latvia",
+   "Lotyšsko"
+  ],
+  "EE": [
+   "Estonia",
+   "Estónsko"
+  ],
+  "RU": [
+   "Russia",
+   "Rusko",
+   "Russian Federation",
+   "Ruská federácia"
+  ],
+  "CY": [
+   "Cyprus"
+  ]
+ },
+ "capital": {
+  "CZ": [
+   "Prague",
+   "Praha"
+  ],
+  "BA": [
+   "Sarajevo"
+  ],
+  "HR": [
+   "Zagreb",
+   "Záhreb"
+  ],
+  "GR": [
+   "Athens",
+   "Atény"
+  ],
+  "AT": [
+   "Vienna",
+   "Viedeň",
+   "Wien"
+  ],
+  "DK": [
+   "Copenhagen",
+   "Kodaň",
+   "København"
+  ],
+  "SE": [
+   "Stockholm",
+   "Štokholm"
+  ],
+  "FI": [
+   "Helsinki"
+  ],
+  "IE": [
+   "Dublin"
+  ],
+  "IS": [
+   "Reykjavík"
+  ],
+  "EE": [
+   "Tallinn"
+  ],
+  "LV": [
+   "Riga",
+   "Rīga"
+  ],
+  "SK": [
+   "Bratislava"
+  ],
+  "HU": [
+   "Budapest",
+   "Budapešť"
+  ],
+  "LU": [
+   "Luxembourg",
+   "Luxemburg"
+  ],
+  "UA": [
+   "Kyiv",
+   "Kyjev",
+   "Kiev",
+   "Kyjiv"
+  ],
+  "RO": [
+   "Bucharest",
+   "Bukurešť",
+   "Bucuresti"
+  ],
+  "AL": [
+   "Tirana"
+  ],
+  "MD": [
+   "Chișinău",
+   "Kišiňov",
+   "Kishinev",
+   "Chisinau"
+  ],
+  "LT": [
+   "Vilnius"
+  ],
+  "IT": [
+   "Rome",
+   "Rím",
+   "Roma"
+  ],
+  "BY": [
+   "Minsk"
+  ],
+  "ME": [
+   "Podgorica"
+  ],
+  "MT": [
+   "Valletta"
+  ],
+  "BE": [
+   "Brussels",
+   "Brusel",
+   "Bruxelles",
+   "Brussel"
+  ],
+  "PL": [
+   "Warsaw",
+   "Varšava",
+   "Warszawa"
+  ],
+  "ES": [
+   "Madrid"
+  ],
+  "RS": [
+   "Belgrade",
+   "Belehrad"
+  ],
+  "MK": [
+   "Skopje"
+  ],
+  "CY": [
+   "Nicosia",
+   "Nikózia"
+  ],
+  "SI": [
+   "Ljubljana",
+   "Ľubľana"
+  ],
+  "BG": [
+   "Sofia"
+  ],
+  "NO": [
+   "Oslo"
+  ],
+  "PT": [
+   "Lisbon",
+   "Lisabon",
+   "Lisboa"
+  ],
+  "DE": [
+   "Berlin",
+   "Berlín"
+  ],
+  "RU": [
+   "Moscow",
+   "Moskva"
+  ],
+  "CH": [
+   "Bern"
+  ],
+  "NL": [
+   "Amsterdam"
+  ],
+  "GB": [
+   "London",
+   "Londýn"
+  ],
+  "FR": [
+   "Paris",
+   "Paríž"
+  ]
+ }
 }
