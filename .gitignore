@@ -48,3 +48,6 @@ data/*.log
 
 # raw film data of The Heist (about 10 MB, fetched again by its pipeline)
 /pipeline/heist/data/
+# raw Wikidata answers of Hranice (fetched again by its pipeline)
+/pipeline/hranice/data/
+/pipeline/hranice/output/facts.json
