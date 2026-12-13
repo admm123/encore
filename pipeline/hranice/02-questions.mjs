@@ -3,7 +3,7 @@
 // (1 easy … 4 very hard) and the country it is about (null: Europe in general).
 // Writes output/questions.json and prints a report. Run: node pipeline/hranice/02-questions.mjs [CODE …]
 import { readJson, writeJson } from "../lib.mjs";
-import { COUNTRIES } from "./countries.mjs";
+import { COUNTRIES, SEA } from "./countries.mjs";
 
 const DIR = new URL(".", import.meta.url).pathname;
 const facts = readJson(DIR + "output/facts.json");
@@ -57,7 +57,7 @@ function rows(kind, { english = true, minLinks = 0 } = {}) {
 
 // ---------- the map: which countries are near (for believable wrong answers) ----------
 
-const SEA = [["IS", "NO"], ["IS", "GB"], ["GB", "FR"], ["GB", "NL"], ["GB", "BE"], ["IE", "GB"], ["MT", "IT"], ["CY", "GR"], ["DK", "SE"], ["DK", "NO"], ["EE", "FI"], ["SE", "PL"], ["IT", "AL"], ["IT", "HR"]];
+
 const border = new Map(COUNTRIES.map((c) => [c.code, new Set()]));
 for (const r of facts.neighbour) {
   const a = byQid.get(r.country), b = byQid.get(r.v);
@@ -220,14 +220,12 @@ for (const c of COUNTRIES) {
   }
   const flag = facts.flag.find((r) => r.country === qid);
   if (flag) {
-    const file = decodeURIComponent(flag.v.split("/").pop());
-    const flagOf = (x) => decodeURIComponent(facts.flag.find((r) => r.country === byCode.get(x).qid)?.v.split("/").pop() ?? "");
     const wrong = wrongCountries(code).map((w) => COUNTRIES.find((x) => countryName(x).en === w.en).code);
     // the choices are pictures: the game shows the flag files, the names are for the report
     add(code, "flag", 1, "flag", t(`Which is the flag of ${c.en}?`, `Ktorá je vlajka ${c.gen}?`),
       [code, ...wrong].map((x) => ({ en: countryName(byCode.get(x)).en, sk: byCode.get(x).sk })),
-      { images: [file, ...wrong.map(flagOf)] });
-    add(code, "flagOf", 1, "flagr", t("Whose flag is this?", "Čia je táto vlajka?"), [name, ...wrongCountries(code)], { image: file });
+      { flags: [code, ...wrong] });
+    add(code, "flagOf", 1, "flagr", t("Whose flag is this?", "Čia je táto vlajka?"), [name, ...wrongCountries(code)], { flag: code });
   }
   const domain = domains.find((r) => r.country === qid);
   if (domain)

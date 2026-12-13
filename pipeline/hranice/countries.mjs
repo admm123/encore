@@ -43,3 +43,8 @@ export const COUNTRIES = [
   ["RU", "Q159", "Russia", "Rusko", "Ruska", "v Rusku", "z Ruska"],
   ["CY", "Q229", "Cyprus", "Cyprus", "Cypru", "na Cypre", "z Cypru"],
 ].map(([code, qid, en, sk, gen, loc, from]) => ({ code, qid, en, sk, gen, loc, from }));
+
+/** Neighbours across the sea (ferries, bridges, tunnels): islands and peninsulas aren't cut off. */
+export const SEA = [["IS", "NO"], ["IS", "GB"], ["GB", "FR"], ["GB", "NL"], ["GB", "BE"], ["IE", "GB"], ["MT", "IT"], ["CY", "GR"], ["DK", "SE"], ["DK", "NO"], ["EE", "FI"], ["SE", "PL"], ["IT", "AL"], ["IT", "HR"]];
+/** Land borders Wikidata misses because Kosovo is drawn as part of Serbia here */
+export const LAND = [["RS", "AL"]];

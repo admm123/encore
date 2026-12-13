@@ -123,11 +123,11 @@
     "Rusko"
    ]
   },
-  "images": [
-   "Flag of Iceland.svg",
-   "Flag of Norway.svg",
-   "Flag of the United Kingdom (3-5).svg",
-   "Flag of Russia.svg"
+  "flags": [
+   "IS",
+   "NO",
+   "GB",
+   "RU"
   ]
  },
  {
@@ -154,7 +154,7 @@
     "Dánsko"
    ]
   },
-  "image": "Flag of Iceland.svg"
+  "flag": "IS"
  },
  {
   "id": "IS-domain-domain",
@@ -530,11 +530,11 @@
     "Island"
    ]
   },
-  "images": [
-   "Flag of Norway.svg",
-   "Flag of Sweden.svg",
-   "Flag of Finland.svg",
-   "Flag of Iceland.svg"
+  "flags": [
+   "NO",
+   "SE",
+   "FI",
+   "IS"
   ]
  },
  {
@@ -561,7 +561,7 @@
     "Dánsko"
    ]
   },
-  "image": "Flag of Norway.svg"
+  "flag": "NO"
  },
  {
   "id": "NO-domain-domain",
@@ -1037,11 +1037,11 @@
     "Rusko"
    ]
   },
-  "images": [
-   "Flag of Sweden.svg",
-   "Flag of Norway.svg",
-   "Flag of Poland.svg",
-   "Flag of Russia.svg"
+  "flags": [
+   "SE",
+   "NO",
+   "PL",
+   "RU"
   ]
  },
  {
@@ -1068,7 +1068,7 @@
     "Fínsko"
    ]
   },
-  "image": "Flag of Sweden.svg"
+  "flag": "SE"
  },
  {
   "id": "SE-domain-domain",
@@ -1569,11 +1569,11 @@
     "Nórsko"
    ]
   },
-  "images": [
-   "Flag of Finland.svg",
-   "Flag of Estonia.svg",
-   "Flag of Russia.svg",
-   "Flag of Norway.svg"
+  "flags": [
+   "FI",
+   "EE",
+   "RU",
+   "NO"
   ]
  },
  {
@@ -1600,7 +1600,7 @@
     "Rusko"
    ]
   },
-  "image": "Flag of Finland.svg"
+  "flag": "FI"
  },
  {
   "id": "FI-domain-domain",
@@ -2076,11 +2076,11 @@
     "Švédsko"
    ]
   },
-  "images": [
-   "Flag of Denmark.svg",
-   "Flag of Germany.svg",
-   "Flag of Norway.svg",
-   "Flag of Sweden.svg"
+  "flags": [
+   "DK",
+   "DE",
+   "NO",
+   "SE"
   ]
  },
  {
@@ -2107,7 +2107,7 @@
     "Švédsko"
    ]
   },
-  "image": "Flag of Denmark.svg"
+  "flag": "DK"
  },
  {
   "id": "DK-domain-domain",
@@ -2533,11 +2533,11 @@
     "Holandsko"
    ]
   },
-  "images": [
-   "Flag of the United Kingdom (3-5).svg",
-   "Flag of Iceland.svg",
-   "Flag of France.svg",
-   "Flag of the Netherlands.svg"
+  "flags": [
+   "GB",
+   "IS",
+   "FR",
+   "NL"
   ]
  },
  {
@@ -2564,7 +2564,7 @@
     "Island"
    ]
   },
-  "image": "Flag of the United Kingdom (3-5).svg"
+  "flag": "GB"
  },
  {
   "id": "GB-domain-domain",
@@ -2965,11 +2965,11 @@
     "Holandsko"
    ]
   },
-  "images": [
-   "Flag of Ireland.svg",
-   "Flag of the United Kingdom (3-5).svg",
-   "Flag of Iceland.svg",
-   "Flag of the Netherlands.svg"
+  "flags": [
+   "IE",
+   "GB",
+   "IS",
+   "NL"
   ]
  },
  {
@@ -2996,7 +2996,7 @@
     "Francúzsko"
    ]
   },
-  "image": "Flag of Ireland.svg"
+  "flag": "IE"
  },
  {
   "id": "IE-domain-domain",
@@ -3372,11 +3372,11 @@
     "Nemecko"
    ]
   },
-  "images": [
-   "Flag of Portugal (official).svg",
-   "Flag of Spain.svg",
-   "Flag of France.svg",
-   "Flag of Germany.svg"
+  "flags": [
+   "PT",
+   "ES",
+   "FR",
+   "DE"
   ]
  },
  {
@@ -3403,7 +3403,7 @@
     "Švajčiarsko"
    ]
   },
-  "image": "Flag of Portugal (official).svg"
+  "flag": "PT"
  },
  {
   "id": "PT-domain-domain",
@@ -3854,11 +3854,11 @@
     "Švajčiarsko"
    ]
   },
-  "images": [
-   "Flag of Spain.svg",
-   "Flag of France.svg",
-   "Flag of Portugal (official).svg",
-   "Flag of Switzerland.svg"
+  "flags": [
+   "ES",
+   "FR",
+   "PT",
+   "CH"
   ]
  },
  {
@@ -3885,7 +3885,7 @@
     "Nemecko"
    ]
   },
-  "image": "Flag of Spain.svg"
+  "flag": "ES"
  },
  {
   "id": "ES-domain-domain",
@@ -4386,11 +4386,11 @@
     "Švajčiarsko"
    ]
   },
-  "images": [
-   "Flag of France.svg",
-   "Flag of Belgium.svg",
-   "Flag of Spain.svg",
-   "Flag of Switzerland.svg"
+  "flags": [
+   "FR",
+   "BE",
+   "ES",
+   "CH"
   ]
  },
  {
@@ -4417,7 +4417,7 @@
     "Španielsko"
    ]
   },
-  "image": "Flag of France.svg"
+  "flag": "FR"
  },
  {
   "id": "FR-domain-domain",
@@ -4968,11 +4968,11 @@
     "Holandsko"
    ]
   },
-  "images": [
-   "Flag of Belgium.svg",
-   "Flag of the United Kingdom (3-5).svg",
-   "Flag of France.svg",
-   "Flag of the Netherlands.svg"
+  "flags": [
+   "BE",
+   "GB",
+   "FR",
+   "NL"
   ]
  },
  {
@@ -4999,7 +4999,7 @@
     "Nemecko"
    ]
   },
-  "image": "Flag of Belgium.svg"
+  "flag": "BE"
  },
  {
   "id": "BE-domain-domain",
@@ -5350,11 +5350,11 @@
     "Nemecko"
    ]
   },
-  "images": [
-   "Flag of the Netherlands.svg",
-   "Flag of Belgium.svg",
-   "Flag of the United Kingdom (3-5).svg",
-   "Flag of Germany.svg"
+  "flags": [
+   "NL",
+   "BE",
+   "GB",
+   "DE"
   ]
  },
  {
@@ -5381,7 +5381,7 @@
     "Nemecko"
    ]
   },
-  "image": "Flag of the Netherlands.svg"
+  "flag": "NL"
  },
  {
   "id": "NL-domain-domain",
@@ -5882,11 +5882,11 @@
     "Belgicko"
    ]
   },
-  "images": [
-   "Flag of Luxembourg.svg",
-   "Flag of Germany.svg",
-   "Flag of France.svg",
-   "Flag of Belgium.svg"
+  "flags": [
+   "LU",
+   "DE",
+   "FR",
+   "BE"
   ]
  },
  {
@@ -5913,7 +5913,7 @@
     "Francúzsko"
    ]
   },
-  "image": "Flag of Luxembourg.svg"
+  "flag": "LU"
  },
  {
   "id": "LU-domain-domain",
@@ -6314,11 +6314,11 @@
     "Švajčiarsko"
    ]
   },
-  "images": [
-   "Flag of Germany.svg",
-   "Flag of the Netherlands.svg",
-   "Flag of Poland.svg",
-   "Flag of Switzerland.svg"
+  "flags": [
+   "DE",
+   "NL",
+   "PL",
+   "CH"
   ]
  },
  {
@@ -6345,7 +6345,7 @@
     "Švajčiarsko"
    ]
   },
-  "image": "Flag of Germany.svg"
+  "flag": "DE"
  },
  {
   "id": "DE-domain-domain",
@@ -6896,11 +6896,11 @@
     "Nemecko"
    ]
   },
-  "images": [
-   "Flag of Switzerland.svg",
-   "Flag of France.svg",
-   "Flag of Austria.svg",
-   "Flag of Germany.svg"
+  "flags": [
+   "CH",
+   "FR",
+   "AT",
+   "DE"
   ]
  },
  {
@@ -6927,7 +6927,7 @@
     "Francúzsko"
    ]
   },
-  "image": "Flag of Switzerland.svg"
+  "flag": "CH"
  },
  {
   "id": "CH-domain-domain",
@@ -7378,11 +7378,11 @@
     "Slovensko"
    ]
   },
-  "images": [
-   "Flag of Austria.svg",
-   "Flag of the Czech Republic.svg",
-   "Flag of Germany.svg",
-   "Flag of Slovakia.svg"
+  "flags": [
+   "AT",
+   "CZ",
+   "DE",
+   "SK"
   ]
  },
  {
@@ -7409,7 +7409,7 @@
     "Maďarsko"
    ]
   },
-  "image": "Flag of Austria.svg"
+  "flag": "AT"
  },
  {
   "id": "AT-domain-domain",
@@ -7885,11 +7885,11 @@
     "Albánsko"
    ]
   },
-  "images": [
-   "Flag of Italy.svg",
-   "Flag of Malta.svg",
-   "Flag of France.svg",
-   "Flag of Albania.svg"
+  "flags": [
+   "IT",
+   "MT",
+   "FR",
+   "AL"
   ]
  },
  {
@@ -7916,7 +7916,7 @@
     "Rakúsko"
    ]
   },
-  "image": "Flag of Italy.svg"
+  "flag": "IT"
  },
  {
   "id": "IT-domain-domain",
@@ -8367,11 +8367,11 @@
     "Švajčiarsko"
    ]
   },
-  "images": [
-   "Flag of Malta.svg",
-   "Flag of Italy.svg",
-   "Flag of France.svg",
-   "Flag of Switzerland.svg"
+  "flags": [
+   "MT",
+   "IT",
+   "FR",
+   "CH"
   ]
  },
  {
@@ -8398,7 +8398,7 @@
     "Albánsko"
    ]
   },
-  "image": "Flag of Malta.svg"
+  "flag": "MT"
  },
  {
   "id": "MT-domain-domain",
@@ -8849,11 +8849,11 @@
     "Slovensko"
    ]
   },
-  "images": [
-   "Flag of the Czech Republic.svg",
-   "Flag of Austria.svg",
-   "Flag of Poland.svg",
-   "Flag of Slovakia.svg"
+  "flags": [
+   "CZ",
+   "AT",
+   "PL",
+   "SK"
   ]
  },
  {
@@ -8880,7 +8880,7 @@
     "Slovensko"
    ]
   },
-  "image": "Flag of the Czech Republic.svg"
+  "flag": "CZ"
  },
  {
   "id": "CZ-domain-domain",
@@ -9381,11 +9381,11 @@
     "Česko"
    ]
   },
-  "images": [
-   "Flag of Slovakia.svg",
-   "Flag of Hungary.svg",
-   "Flag of Ukraine.svg",
-   "Flag of the Czech Republic.svg"
+  "flags": [
+   "SK",
+   "HU",
+   "UA",
+   "CZ"
   ]
  },
  {
@@ -9412,7 +9412,7 @@
     "Česko"
    ]
   },
-  "image": "Flag of Slovakia.svg"
+  "flag": "SK"
  },
  {
   "id": "SK-domain-domain",
@@ -9813,11 +9813,11 @@
     "Švédsko"
    ]
   },
-  "images": [
-   "Flag of Poland.svg",
-   "Flag of the Czech Republic.svg",
-   "Flag of Belarus.svg",
-   "Flag of Sweden.svg"
+  "flags": [
+   "PL",
+   "CZ",
+   "BY",
+   "SE"
   ]
  },
  {
@@ -9844,7 +9844,7 @@
     "Rusko"
    ]
   },
-  "image": "Flag of Poland.svg"
+  "flag": "PL"
  },
  {
   "id": "PL-domain-domain",
@@ -10345,11 +10345,11 @@
     "Srbsko"
    ]
   },
-  "images": [
-   "Flag of Hungary.svg",
-   "Flag of Ukraine.svg",
-   "Flag of Austria.svg",
-   "Flag of Serbia.svg"
+  "flags": [
+   "HU",
+   "UA",
+   "AT",
+   "RS"
   ]
  },
  {
@@ -10376,7 +10376,7 @@
     "Chorvátsko"
    ]
   },
-  "image": "Flag of Hungary.svg"
+  "flag": "HU"
  },
  {
   "id": "HU-domain-domain",
@@ -10877,11 +10877,11 @@
     "Taliansko"
    ]
   },
-  "images": [
-   "Flag of Slovenia.svg",
-   "Flag of Hungary.svg",
-   "Flag of Austria.svg",
-   "Flag of Italy.svg"
+  "flags": [
+   "SI",
+   "HU",
+   "AT",
+   "IT"
   ]
  },
  {
@@ -10908,7 +10908,7 @@
     "Maďarsko"
    ]
   },
-  "image": "Flag of Slovenia.svg"
+  "flag": "SI"
  },
  {
   "id": "SI-domain-domain",
@@ -11309,11 +11309,11 @@
     "Čierna Hora"
    ]
   },
-  "images": [
-   "Flag of Croatia.svg",
-   "Flag of Slovenia.svg",
-   "Flag of Bosnia and Herzegovina.svg",
-   "Flag of Montenegro.svg"
+  "flags": [
+   "HR",
+   "SI",
+   "BA",
+   "ME"
   ]
  },
  {
@@ -11340,7 +11340,7 @@
     "Bosna a Hercegovina"
    ]
   },
-  "image": "Flag of Croatia.svg"
+  "flag": "HR"
  },
  {
   "id": "HR-domain-domain",
@@ -11841,11 +11841,11 @@
     "Čierna Hora"
    ]
   },
-  "images": [
-   "Flag of Bosnia and Herzegovina.svg",
-   "Flag of Croatia.svg",
-   "Flag of Serbia.svg",
-   "Flag of Montenegro.svg"
+  "flags": [
+   "BA",
+   "HR",
+   "RS",
+   "ME"
   ]
  },
  {
@@ -11872,7 +11872,7 @@
     "Čierna Hora"
    ]
   },
-  "image": "Flag of Bosnia and Herzegovina.svg"
+  "flag": "BA"
  },
  {
   "id": "BA-domain-domain",
@@ -12223,11 +12223,11 @@
     "Chorvátsko"
    ]
   },
-  "images": [
-   "Flag of Serbia.svg",
-   "Flag of Montenegro.svg",
-   "Flag of Bulgaria.svg",
-   "Flag of Croatia.svg"
+  "flags": [
+   "RS",
+   "ME",
+   "BG",
+   "HR"
   ]
  },
  {
@@ -12254,7 +12254,7 @@
     "Maďarsko"
    ]
   },
-  "image": "Flag of Serbia.svg"
+  "flag": "RS"
  },
  {
   "id": "RS-domain-domain",
@@ -12680,11 +12680,11 @@
     "Albánsko"
    ]
   },
-  "images": [
-   "Flag of Montenegro.svg",
-   "Flag of Bosnia and Herzegovina.svg",
-   "Flag of Croatia.svg",
-   "Flag of Albania.svg"
+  "flags": [
+   "ME",
+   "BA",
+   "HR",
+   "AL"
   ]
  },
  {
@@ -12711,7 +12711,7 @@
     "Srbsko"
    ]
   },
-  "image": "Flag of Montenegro.svg"
+  "flag": "ME"
  },
  {
   "id": "ME-domain-domain",
@@ -13087,11 +13087,11 @@
     "Srbsko"
    ]
   },
-  "images": [
-   "Flag of Albania.svg",
-   "Flag of Greece.svg",
-   "Flag of North Macedonia.svg",
-   "Flag of Serbia.svg"
+  "flags": [
+   "AL",
+   "GR",
+   "MK",
+   "RS"
   ]
  },
  {
@@ -13118,7 +13118,7 @@
     "Severné Macedónsko"
    ]
   },
-  "image": "Flag of Albania.svg"
+  "flag": "AL"
  },
  {
   "id": "AL-domain-domain",
@@ -13544,11 +13544,11 @@
     "Albánsko"
    ]
   },
-  "images": [
-   "Flag of North Macedonia.svg",
-   "Flag of Greece.svg",
-   "Flag of Bulgaria.svg",
-   "Flag of Albania.svg"
+  "flags": [
+   "MK",
+   "GR",
+   "BG",
+   "AL"
   ]
  },
  {
@@ -13575,7 +13575,7 @@
     "Albánsko"
    ]
   },
-  "image": "Flag of North Macedonia.svg"
+  "flag": "MK"
  },
  {
   "id": "MK-domain-domain",
@@ -13926,11 +13926,11 @@
     "Severné Macedónsko"
    ]
   },
-  "images": [
-   "Flag of Greece.svg",
-   "Flag of Cyprus.svg",
-   "Flag of Albania.svg",
-   "Flag of North Macedonia.svg"
+  "flags": [
+   "GR",
+   "CY",
+   "AL",
+   "MK"
   ]
  },
  {
@@ -13957,7 +13957,7 @@
     "Bulharsko"
    ]
   },
-  "image": "Flag of Greece.svg"
+  "flag": "GR"
  },
  {
   "id": "GR-domain-domain",
@@ -14458,11 +14458,11 @@
     "Rumunsko"
    ]
   },
-  "images": [
-   "Flag of Bulgaria.svg",
-   "Flag of Greece.svg",
-   "Flag of Serbia.svg",
-   "Flag of Romania.svg"
+  "flags": [
+   "BG",
+   "GR",
+   "RS",
+   "RO"
   ]
  },
  {
@@ -14489,7 +14489,7 @@
     "Rumunsko"
    ]
   },
-  "image": "Flag of Bulgaria.svg"
+  "flag": "BG"
  },
  {
   "id": "BG-domain-domain",
@@ -14890,11 +14890,11 @@
     "Maďarsko"
    ]
   },
-  "images": [
-   "Flag of Romania.svg",
-   "Flag of Bulgaria.svg",
-   "Flag of Serbia.svg",
-   "Flag of Hungary.svg"
+  "flags": [
+   "RO",
+   "BG",
+   "RS",
+   "HU"
   ]
  },
  {
@@ -14921,7 +14921,7 @@
     "Srbsko"
    ]
   },
-  "image": "Flag of Romania.svg"
+  "flag": "RO"
  },
  {
   "id": "RO-domain-domain",
@@ -15372,11 +15372,11 @@
     "Maďarsko"
    ]
   },
-  "images": [
-   "Flag of Moldova.svg",
-   "Flag of Ukraine.svg",
-   "Flag of Romania.svg",
-   "Flag of Hungary.svg"
+  "flags": [
+   "MD",
+   "UA",
+   "RO",
+   "HU"
   ]
  },
  {
@@ -15403,7 +15403,7 @@
     "Poľsko"
    ]
   },
-  "image": "Flag of Moldova.svg"
+  "flag": "MD"
  },
  {
   "id": "MD-domain-domain",
@@ -15804,11 +15804,11 @@
     "Maďarsko"
    ]
   },
-  "images": [
-   "Flag of Ukraine.svg",
-   "Flag of Russia.svg",
-   "Flag of Belarus.svg",
-   "Flag of Hungary.svg"
+  "flags": [
+   "UA",
+   "RU",
+   "BY",
+   "HU"
   ]
  },
  {
@@ -15835,7 +15835,7 @@
     "Poľsko"
    ]
   },
-  "image": "Flag of Ukraine.svg"
+  "flag": "UA"
  },
  {
   "id": "UA-domain-domain",
@@ -16311,11 +16311,11 @@
     "Ukrajina"
    ]
   },
-  "images": [
-   "Flag of Belarus.svg",
-   "Flag of Poland.svg",
-   "Flag of Lithuania.svg",
-   "Flag of Ukraine.svg"
+  "flags": [
+   "BY",
+   "PL",
+   "LT",
+   "UA"
   ]
  },
  {
@@ -16342,7 +16342,7 @@
     "Rusko"
    ]
   },
-  "image": "Flag of Belarus.svg"
+  "flag": "BY"
  },
  {
   "id": "BY-domain-domain",
@@ -16743,11 +16743,11 @@
     "Rusko"
    ]
   },
-  "images": [
-   "Flag of Lithuania.svg",
-   "Flag of Latvia.svg",
-   "Flag of Poland.svg",
-   "Flag of Russia.svg"
+  "flags": [
+   "LT",
+   "LV",
+   "PL",
+   "RU"
   ]
  },
  {
@@ -16774,7 +16774,7 @@
     "Bielorusko"
    ]
   },
-  "image": "Flag of Lithuania.svg"
+  "flag": "LT"
  },
  {
   "id": "LT-domain-domain",
@@ -17200,11 +17200,11 @@
     "Švédsko"
    ]
   },
-  "images": [
-   "Flag of Latvia.svg",
-   "Flag of Lithuania.svg",
-   "Flag of Belarus.svg",
-   "Flag of Sweden.svg"
+  "flags": [
+   "LV",
+   "LT",
+   "BY",
+   "SE"
   ]
  },
  {
@@ -17231,7 +17231,7 @@
     "Litva"
    ]
   },
-  "image": "Flag of Latvia.svg"
+  "flag": "LV"
  },
  {
   "id": "LV-domain-domain",
@@ -17582,11 +17582,11 @@
     "Lotyšsko"
    ]
   },
-  "images": [
-   "Flag of Estonia.svg",
-   "Flag of Finland.svg",
-   "Flag of Russia.svg",
-   "Flag of Latvia.svg"
+  "flags": [
+   "EE",
+   "FI",
+   "RU",
+   "LV"
   ]
  },
  {
@@ -17613,7 +17613,7 @@
     "Fínsko"
    ]
   },
-  "image": "Flag of Estonia.svg"
+  "flag": "EE"
  },
  {
   "id": "EE-domain-domain",
@@ -18014,11 +18014,11 @@
     "Nórsko"
    ]
   },
-  "images": [
-   "Flag of Russia.svg",
-   "Flag of Finland.svg",
-   "Flag of Estonia.svg",
-   "Flag of Norway.svg"
+  "flags": [
+   "RU",
+   "FI",
+   "EE",
+   "NO"
   ]
  },
  {
@@ -18045,7 +18045,7 @@
     "Bielorusko"
    ]
   },
-  "image": "Flag of Russia.svg"
+  "flag": "RU"
  },
  {
   "id": "RU-domain-domain",
@@ -18446,11 +18446,11 @@
     "Belgicko"
    ]
   },
-  "images": [
-   "Flag of Cyprus.svg",
-   "Flag of the United Kingdom (3-5).svg",
-   "Flag of Greece.svg",
-   "Flag of Belgium.svg"
+  "flags": [
+   "CY",
+   "GB",
+   "GR",
+   "BE"
   ]
  },
  {
@@ -18477,7 +18477,7 @@
     "Francúzsko"
    ]
   },
-  "image": "Flag of Cyprus.svg"
+  "flag": "CY"
  },
  {
   "id": "CY-domain-domain",
