@@ -80,11 +80,11 @@ export function Sidebar({
               layout
               animate={{ x: mine ? 8 : 0 }}
               className={`hr-card flex items-center justify-between gap-3 rounded-2xl px-4 py-3 ${p.out ? "opacity-50 grayscale" : ""}`}
-              style={
-                mine
-                  ? { boxShadow: `0 8px 0 ${INK}, 0 0 0 4px ${p.color}` }
-                  : undefined
-              }
+              style={{
+                boxShadow: mine
+                  ? `0 8px 0 ${INK}, 0 0 0 4px ${p.color}`
+                  : `0 8px 0 ${INK}`,
+              }}
             >
               <span className="flex min-w-0 items-center gap-2 font-display text-lg font-bold">
                 <Token name={p.name} color={p.color} size={32} />
