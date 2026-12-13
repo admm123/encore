@@ -489,6 +489,8 @@ export const sk: Messages = {
     answer: "Odpovedať",
     dontKnow: "Neviem",
     funFact: "Zaujímavosť",
+    music: "Hudba",
+    sounds: "Zvuky",
     didYouMean: (name) => `Myslíš ${name}? Enter = áno`,
     unknownCountry: "Takú krajinu nepoznáme. Skontroluj pravopis.",
     unknownCapital: "Také mesto nepoznáme. Skontroluj pravopis.",

@@ -1,8 +1,10 @@
 "use client";
 import { motion } from "motion/react";
+import { useSyncExternalStore } from "react";
 import { useT } from "@/i18n/client";
 import { CAPITAL_TOWERS } from "../config";
 import { territoriesOf } from "../lib/rules";
+import { isOff, onSoundChange, setOff } from "../lib/sound";
 import type { GameState } from "../types";
 import { Token } from "./Panel";
 import { INK } from "./theme";
@@ -119,13 +121,47 @@ export function Sidebar({
           );
         })}
       </ul>
-      <button
-        onClick={onNewGame}
-        className="hr-btn self-start rounded-full bg-white px-4 py-1.5 text-sm font-bold text-[#1c2541]"
-      >
-        {t.newGame}
-      </button>
+      <div className="flex flex-wrap gap-2 self-start">
+        <button
+          onClick={onNewGame}
+          className="hr-btn rounded-full bg-white px-4 py-1.5 text-sm font-bold text-[#1c2541]"
+        >
+          {t.newGame}
+        </button>
+        <SoundSwitch channel="music" label={t.music} />
+        <SoundSwitch channel="sfx" label={t.sounds} />
+      </div>
       <p className="mt-auto text-[11px] text-white/40">{t.credits}</p>
     </aside>
+  );
+}
+
+/** music or effects on/off (remembered in this browser) */
+function SoundSwitch({
+  channel,
+  label,
+}: {
+  channel: "music" | "sfx";
+  label: string;
+}) {
+  const off = useSyncExternalStore(
+    onSoundChange,
+    () => isOff(channel),
+    () => false,
+  );
+  return (
+    <button
+      type="button"
+      aria-pressed={!off}
+      onClick={() => setOff(channel, !off)}
+      className="hr-btn rounded-full px-3 py-1.5 text-sm font-bold"
+      style={{
+        backgroundColor: off ? "#ffffff99" : "#ffd166",
+        color: INK,
+        textDecoration: off ? "line-through" : undefined,
+      }}
+    >
+      {channel === "music" ? "♪" : off ? "🔇" : "🔊"} {label}
+    </button>
   );
 }

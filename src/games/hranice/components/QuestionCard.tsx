@@ -5,6 +5,7 @@ import { useLocale, useT } from "@/i18n/client";
 import { FEEDBACK_MS } from "../config";
 import { shuffled } from "../lib/questions";
 import type { Question } from "../types";
+import { sfx } from "../lib/sound";
 import { Context } from "./Context";
 import { INK } from "./theme";
 
@@ -40,6 +41,7 @@ export function QuestionCard({
     if (picked !== undefined) return;
     const ms = performance.now() - started.current;
     setPicked(slot);
+    sfx(slot === right ? "right" : "wrong");
     setTimeout(
       () => done.current({ right: slot === right, ms, answered: true }),
       FEEDBACK_MS,

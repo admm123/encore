@@ -6,6 +6,7 @@ import { FEEDBACK_MS } from "../config";
 import { judge, readTyped, type Typed } from "../lib/typed";
 import type { Question, TypedAnswer } from "../types";
 import type { Answer } from "./QuestionCard";
+import { sfx } from "../lib/sound";
 import { Context } from "./Context";
 import { INK } from "./theme";
 
@@ -46,6 +47,7 @@ export function TypedCard({
     const ms = performance.now() - started.current;
     const verdict = read ? judge(answer, read) : { right: false, close: false };
     setResult(verdict);
+    sfx(verdict.right ? "right" : "wrong");
     setTimeout(
       () => onDone({ right: verdict.right, ms, answered: !!read }),
       FEEDBACK_MS + 600,

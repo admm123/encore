@@ -30,6 +30,7 @@ import {
   territoriesOf,
 } from "./lib/rules";
 import { loadGame, storeGame } from "./lib/saved";
+import { setMood, sfx, stopMusic, unlock, type Sfx } from "./lib/sound";
 import type { GameEvent, GameState } from "./types";
 
 /** what is open over the map: a free territory's question, or a battle */
@@ -95,6 +96,16 @@ function Confetti({ colors }: { colors: string[] }) {
 }
 
 /** Hranice: 2–4 players at one computer conquer Europe with questions. */
+const EVENT_SOUND: Record<GameEvent["kind"], Sfx> = {
+  claimed: "claimed",
+  claimFailed: "failed",
+  conquered: "conquered",
+  defended: "defended",
+  towerHit: "boom",
+  capitalFell: "fall",
+  skipped: "pop",
+};
+
 export default function Hranice() {
   const t = useT();
   const [players, setPlayers] = useState<Player[]>(() =>
@@ -133,6 +144,33 @@ export default function Hranice() {
     return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stage, shown?.n]);
+  // the sounds of each stage
+  useEffect(() => {
+    if (!stage || !shown) return;
+    if (stage === "fly") return sfx("whoosh");
+    if (stage === "fill") return sfx("fill");
+    sfx(EVENT_SOUND[shown.e.kind]);
+    if (shown.e.kind === "capitalFell" && state?.winner !== null) {
+      const id = setTimeout(() => sfx("victory"), 1300);
+      return () => clearTimeout(id);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stage, shown?.n]);
+  // music from the first click on (browsers want one); battle music in a battle
+  useEffect(() => {
+    window.addEventListener("pointerdown", unlock);
+    window.addEventListener("keydown", unlock);
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+      stopMusic();
+    };
+  }, []);
+  useEffect(() => {
+    setMood(action?.kind === "battle" ? "battle" : "map");
+    if (action?.kind === "battle") sfx("horn");
+  }, [action?.kind]);
+
   const show = (prev: GameState, next: GameState, e: GameEvent) => {
     const actor = prev.turn;
     const to = "country" in e ? e.country : null;
@@ -198,6 +236,7 @@ export default function Hranice() {
 
   const options = new Set(action || shown ? [] : targets(state));
   const pick = (code: string) => {
+    sfx("pick");
     if (state.phase === "capitals") return setState(pickCapital(state, code));
     setAction({ kind: state.owner[code] === null ? "claim" : "battle", code });
   };

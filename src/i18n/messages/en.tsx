@@ -500,6 +500,8 @@ export const en = {
     answer: "Answer",
     dontKnow: "I don't know",
     funFact: "Fun fact",
+    music: "Music",
+    sounds: "Sounds",
     didYouMean: (name: string) => `Did you mean ${name}? Enter = yes`,
     unknownCountry: "We don't know that country. Check the spelling.",
     unknownCapital: "We don't know that city. Check the spelling.",
