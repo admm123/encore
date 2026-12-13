@@ -1,6 +1,6 @@
 "use client";
 import { motion } from "motion/react";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useLocale, useT } from "@/i18n/client";
 import { MAP_SIZE, OTHER_LAND, TERRITORIES, TERRITORY } from "../lib/map";
 import type { GameState } from "../types";
@@ -33,23 +33,6 @@ const BEYOND = [
   { x: 1029, y: -SEA_PAD, width: SEA_PAD, height: 2 * SEA_PAD },
   { x: -SEA_PAD, y: 921, width: 2 * SEA_PAD, height: SEA_PAD },
 ];
-/** room kept free on the right for the cards on wide screens, and around the map (px) */
-const CARDS_PX = 368;
-const GAP_PX = 16;
-
-/** the part of the board to show so the map fits, centred in the space left of the cards */
-function viewFor(w: number, h: number) {
-  const { width: mw, height: mh } = MAP_SIZE;
-  if (!w || !h) return `0 0 ${mw} ${mh}`;
-  const right = w >= 1024 ? CARDS_PX : 0;
-  // the full height: the map's top and bottom edges fall on the screen's
-  const s = Math.min((w - right - 2 * GAP_PX) / mw, h / mh);
-  const vw = w / s;
-  const vh = h / s;
-  const x = -((w - right) / s - mw) / 2;
-  const y = -(vh - mh) / 2;
-  return `${x} ${y} ${vw} ${vh}`;
-}
 
 function Flight({ anim }: { anim: MapAnim }) {
   const [x0, y0] = anim.from!;
@@ -152,15 +135,6 @@ export function MapView({
   const t = useT().hranice;
   const locale = useLocale();
   const box = useRef<HTMLDivElement>(null);
-  const [view, setView] = useState(() => viewFor(0, 0));
-  useLayoutEffect(() => {
-    const el = box.current!;
-    const fit = () => setView(viewFor(el.clientWidth, el.clientHeight));
-    fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
   const [hover, setHover] = useState<{
     code: string;
     x: number;
@@ -200,9 +174,19 @@ export function MapView({
   });
 
   return (
-    <div ref={box} className="relative h-full w-full">
+    <div
+      ref={box}
+      className="relative mx-auto overflow-hidden rounded-[2rem] border-4"
+      style={{
+        // as big as the space allows, in the map's own shape
+        width: `min(100cqw, 100cqh * ${MAP_SIZE.width / MAP_SIZE.height})`,
+        aspectRatio: `${MAP_SIZE.width} / ${MAP_SIZE.height}`,
+        borderColor: INK,
+        boxShadow: `0 8px 0 ${INK}`,
+      }}
+    >
       <svg
-        viewBox={view}
+        viewBox={`0 0 ${MAP_SIZE.width} ${MAP_SIZE.height}`}
         className="block h-full w-full"
         style={{ backgroundColor: SEA }}
         role="img"

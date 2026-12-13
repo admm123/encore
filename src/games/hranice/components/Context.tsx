@@ -13,7 +13,7 @@ export function Context({ text }: { text: string }) {
         className="font-display absolute -top-3 left-1/2 -translate-x-1/2 rounded-full border-2 px-3 text-xs font-bold whitespace-nowrap"
         style={{ borderColor: INK, backgroundColor: "#ffd166", color: INK }}
       >
-        💡 {t.funFact}
+        {t.funFact}
       </span>
       {text}
     </div>

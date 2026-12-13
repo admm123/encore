@@ -45,7 +45,7 @@ export function Sidebar({
   const t = useT().hranice;
   const player = state.players[state.turn];
   return (
-    <aside className="pointer-events-none absolute top-4 right-4 bottom-4 z-10 flex w-80 max-w-[calc(100%-2rem)] flex-col gap-4 overflow-y-auto *:pointer-events-auto">
+    <aside className="flex w-full shrink-0 flex-col gap-4 lg:w-80 lg:overflow-y-auto lg:px-2 lg:pt-2 lg:pb-3">
       {state.phase !== "over" && (
         <motion.div
           key={`${state.turn}${state.phase}`}
@@ -80,7 +80,6 @@ export function Sidebar({
             <motion.li
               key={p.id}
               layout
-              animate={{ x: mine ? 8 : 0 }}
               className={`hr-card flex items-center justify-between gap-3 rounded-2xl px-4 py-3 ${p.out ? "opacity-50 grayscale" : ""}`}
               style={{
                 boxShadow: mine
@@ -154,14 +153,61 @@ function SoundSwitch({
       type="button"
       aria-pressed={!off}
       onClick={() => setOff(channel, !off)}
-      className="hr-btn rounded-full px-3 py-1.5 text-sm font-bold"
+      className="hr-btn inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold"
       style={{
         backgroundColor: off ? "#ffffff99" : "#ffd166",
         color: INK,
-        textDecoration: off ? "line-through" : undefined,
       }}
     >
-      {channel === "music" ? "♪" : off ? "🔇" : "🔊"} {label}
+      <SoundIcon channel={channel} off={off} /> {label}
     </button>
+  );
+}
+
+function SoundIcon({
+  channel,
+  off,
+}: {
+  channel: "music" | "sfx";
+  off: boolean;
+}) {
+  return (
+    <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden>
+      {channel === "music" ? (
+        <path
+          d="M7 15V4l9-2v11"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2}
+          strokeLinejoin="round"
+        />
+      ) : (
+        <path d="M3 8h3l5-4v12l-5-4H3z" fill="currentColor" />
+      )}
+      {channel === "music" ? (
+        <>
+          <circle cx={5} cy={15} r={2.5} fill="currentColor" />
+          <circle cx={14} cy={13} r={2.5} fill="currentColor" />
+        </>
+      ) : (
+        !off && (
+          <path
+            d="M14 7q2 3 0 6M16.5 5q3.5 5 0 10"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.8}
+            strokeLinecap="round"
+          />
+        )
+      )}
+      {off && (
+        <path
+          d="M2 2L18 18"
+          stroke="currentColor"
+          strokeWidth={2.2}
+          strokeLinecap="round"
+        />
+      )}
+    </svg>
   );
 }

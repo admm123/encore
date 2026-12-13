@@ -256,7 +256,7 @@ export default function Hranice() {
     (e?.kind === "capitalFell" && stage === "fill");
 
   return (
-    <main className="hranice relative h-[calc(100dvh-var(--nav-h))] w-full overflow-hidden">
+    <main className="hranice mx-auto flex w-full max-w-[110rem] flex-col gap-6 p-4 lg:h-[calc(100dvh-var(--nav-h))] lg:flex-row lg:justify-center lg:gap-8 lg:p-5">
       <motion.div
         key={shake ? `shake${shown?.n}` : "map"}
         animate={
@@ -268,7 +268,7 @@ export default function Hranice() {
             : undefined
         }
         transition={{ duration: 0.6 }}
-        className="absolute inset-0"
+        className="flex aspect-[1000/892] min-h-0 min-w-0 items-center justify-center [container-type:size] lg:aspect-auto lg:max-w-[calc((100dvh-var(--nav-h)-3rem)*1.121)] lg:flex-1"
       >
         <MapView
           state={state}
