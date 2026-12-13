@@ -1,5 +1,5 @@
 "use client";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { useRef, useState } from "react";
 import { useLocale, useT } from "@/i18n/client";
 import { MAP_SIZE, OTHER_LAND, TERRITORIES, TERRITORY } from "../lib/map";
@@ -8,6 +8,62 @@ import { Castle } from "./Castle";
 import { FREE, INK, OTHER, SEA, WAVE } from "./theme";
 
 const flagSrc = (code: string) => `/images/flags/${code.toLowerCase()}.webp`;
+
+/**
+ * What just happened, played on the map: `fly`: a banner in the player's colour flies from their
+ * land to the territory (and bounces back if it failed); `fill`: the territories in `changed` take
+ * their new colour from the middle out (until then they keep `prev`); `done`: all as in the state.
+ */
+export type MapAnim = {
+  key: string;
+  stage: "fly" | "fill" | "done";
+  from: [number, number] | null;
+  to: string | null;
+  success: boolean;
+  color: string;
+  prev: Record<string, number | null>;
+  changed: string[];
+};
+export const FLY_MS = 1100;
+export const FILL_MS = 1500;
+
+function Flight({ anim }: { anim: MapAnim }) {
+  const [x0, y0] = anim.from!;
+  const [x1, y1] = TERRITORY.get(anim.to!)!.label;
+  const top = Math.min(y0, y1) - 70;
+  const near = [x0 + (x1 - x0) * 0.8, y0 + (y1 - y0) * 0.8];
+  return (
+    <motion.g
+      pointerEvents="none"
+      initial={{ x: x0, y: y0, scale: 0.4 }}
+      animate={
+        anim.success
+          ? {
+              x: [x0, (x0 + x1) / 2, x1],
+              y: [y0, top, y1],
+              scale: [0.6, 1.4, 1],
+            }
+          : {
+              x: [x0, near[0], x0],
+              y: [y0, top, y0],
+              scale: [0.6, 1.3, 0.6],
+              opacity: [1, 1, 0],
+            }
+      }
+      transition={{ duration: FLY_MS / 1000, ease: "easeInOut" }}
+    >
+      <ellipse cy={4} rx={10} ry={3} fill={INK} opacity={0.3} />
+      <path d="M0 2V-40" stroke={INK} strokeWidth={3} strokeLinecap="round" />
+      <path
+        d="M1 -40h24l-7 8l7 8h-24z"
+        fill={anim.color}
+        stroke={INK}
+        strokeWidth={2.5}
+        strokeLinejoin="round"
+      />
+    </motion.g>
+  );
+}
 
 /** a round badge over a territory you can choose: "?" for a free one, swords for a battle */
 function Badge({
@@ -54,19 +110,19 @@ function Badge({
 /**
  * Europe as a cartoon board: every territory in its owner's colour, capitals as castles.
  * Territories in `options` can be clicked (marching outline and a badge); `focus` is the one
- * being fought over; `flash` pops when a territory has just changed hands.
+ * being fought over; `anim` shows what just happened: a banner flies over, the new colour spreads.
  */
 export function MapView({
   state,
   options,
   focus,
-  flash,
+  anim,
   onPick,
 }: {
   state: GameState;
   options: Set<string>;
   focus?: string | null;
-  flash?: { code: string; key: string } | null;
+  anim?: MapAnim | null;
   onPick?: (code: string) => void;
 }) {
   const t = useT().hranice;
@@ -77,10 +133,14 @@ export function MapView({
     x: number;
     y: number;
   } | null>(null);
-  const colorOf = (code: string) => {
-    const o = state.owner[code];
-    return o === null || o === undefined ? FREE : state.players[o].color;
-  };
+  const ownerColor = (o: number | null | undefined) =>
+    o === null || o === undefined ? FREE : state.players[o].color;
+  const colorOf = (code: string) =>
+    ownerColor(
+      anim && anim.stage !== "done" && anim.changed.includes(code)
+        ? anim.prev[code]
+        : state.owner[code],
+    );
   const turnColor = state.players[state.turn]?.color ?? "#fff";
   const capitals = state.players
     .map((p, i) => ({ code: p.capital, player: i }))
@@ -196,16 +256,15 @@ export function MapView({
           />
         ))}
 
-        {/* what you can choose: a little lighter, nothing more */}
+        {/* what you can choose: a light wash and an edge in the colour of the player on turn */}
         {TERRITORIES.filter((tr) => options.has(tr.code)).map((tr) => (
           <path
             key={tr.code}
             d={tr.d}
-            fill="#fff"
-            fillOpacity={0.35}
-            stroke="#fff"
-            strokeOpacity={0.8}
-            strokeWidth={2}
+            fill={turnColor}
+            fillOpacity={0.22}
+            stroke={turnColor}
+            strokeWidth={3.5}
             strokeLinejoin="round"
             pointerEvents="none"
           />
@@ -256,22 +315,50 @@ export function MapView({
           />
         ))}
 
-        <AnimatePresence>
-          {flash && (
-            <motion.path
-              key={flash.key}
-              d={TERRITORY.get(flash.code)!.d}
-              fill="#fff"
-              stroke="#fff"
-              strokeWidth={6}
-              pointerEvents="none"
-              style={{ transformBox: "fill-box", transformOrigin: "center" }}
-              initial={{ opacity: 0.9, scale: 1.25 }}
-              animate={{ opacity: 0, scale: 1 }}
-              transition={{ duration: 0.7, ease: "easeOut" }}
-            />
-          )}
-        </AnimatePresence>
+        {/* a territory changing hands: the new colour spreads from its middle */}
+        {anim?.stage === "fill" &&
+          anim.changed.map((code, i) => {
+            const tr = TERRITORY.get(code)!;
+            const id = `hr-grow-${anim.key}-${code}`;
+            return (
+              <g key={id} pointerEvents="none">
+                <clipPath id={id}>
+                  <motion.circle
+                    cx={tr.label[0]}
+                    cy={tr.label[1]}
+                    initial={{ r: 0 }}
+                    animate={{ r: 650 }}
+                    transition={{
+                      duration: 1.3,
+                      delay: Math.min(0.6, i * 0.04),
+                      ease: "easeIn",
+                    }}
+                  />
+                </clipPath>
+                <path
+                  d={tr.d}
+                  fill={ownerColor(state.owner[code])}
+                  stroke={INK}
+                  strokeWidth={2.5}
+                  clipPath={`url(#${id})`}
+                />
+              </g>
+            );
+          })}
+        {anim?.stage === "fill" && anim.to && (
+          <motion.circle
+            key={`ring-${anim.key}`}
+            cx={TERRITORY.get(anim.to)!.label[0]}
+            cy={TERRITORY.get(anim.to)!.label[1]}
+            fill="none"
+            stroke="#fff"
+            strokeWidth={5}
+            initial={{ r: 4, opacity: 1 }}
+            animate={{ r: 110, opacity: 0 }}
+            transition={{ duration: 0.9, ease: "easeOut" }}
+            pointerEvents="none"
+          />
+        )}
 
         {TERRITORIES.filter(
           (tr) => options.has(tr.code) && state.phase === "play",
@@ -318,6 +405,10 @@ export function MapView({
             </motion.g>
           );
         })}
+
+        {anim?.stage === "fly" && anim.from && anim.to && (
+          <Flight anim={anim} />
+        )}
 
         {/* a compass in the Atlantic, for the look */}
         <g transform="translate(70 830)" pointerEvents="none" opacity={0.85}>

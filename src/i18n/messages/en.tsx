@@ -527,6 +527,12 @@ export const en = {
       isOut: (loser: string, winner: string) =>
         `${loser} is out. All their land goes to ${winner}.`,
       skipped: (name: string) => `${name} has no move: next player.`,
+      claimedBy: (name: string, country: string) => `${name} claims ${country}`,
+      conqueredBy: (name: string, country: string, from: string) =>
+        `${name} takes ${country} from ${from}`,
+      defendedBy: (name: string, country: string) =>
+        `${name} holds on to ${country}`,
+      nextTurn: (name: string) => `Next: ${name}`,
     },
     winner: (name: string) => `${name} rules Europe!`,
     playAgain: "Play again",

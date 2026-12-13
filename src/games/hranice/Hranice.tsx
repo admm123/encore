@@ -13,12 +13,13 @@ import type { Player } from "@/games/shared/types";
 import { BattleScreen } from "./components/BattleScreen";
 import { Castle } from "./components/Castle";
 import { ClaimScreen } from "./components/ClaimScreen";
-import { EventBanner } from "./components/EventBanner";
-import { MapView } from "./components/MapView";
+import { EventPopup } from "./components/EventPopup";
+import { FILL_MS, FLY_MS, MapView, type MapAnim } from "./components/MapView";
 import { Setup } from "./components/Setup";
 import { Sidebar } from "./components/Sidebar";
 import { INK } from "./components/theme";
 import { MIN_PLAYERS } from "./config";
+import { CODES, TERRITORY } from "./lib/map";
 import {
   battle,
   claim,
@@ -33,7 +34,24 @@ import type { GameEvent, GameState } from "./types";
 
 /** what is open over the map: a free territory's question, or a battle */
 type Action = { kind: "claim" | "battle"; code: string };
-const EVENT_MS = 3500;
+type Shown = { e: GameEvent; n: number; actor: number; anim: MapAnim };
+
+/** where the banner starts: the player's land next to the target that is closest, else their capital */
+function launchFrom(
+  s: GameState,
+  player: number,
+  to: string,
+): [number, number] | null {
+  const [x, y] = TERRITORY.get(to)!.label;
+  const mine = TERRITORY.get(to)!.neighbours.filter(
+    (c) => s.owner[c] === player,
+  );
+  const dist = (c: string) =>
+    Math.hypot(TERRITORY.get(c)!.label[0] - x, TERRITORY.get(c)!.label[1] - y);
+  const start =
+    mine.sort((a, b) => dist(a) - dist(b))[0] ?? s.players[player].capital;
+  return start ? TERRITORY.get(start)!.label : null;
+}
 
 /** paper bits falling over the winner */
 function Confetti({ colors }: { colors: string[] }) {
@@ -85,7 +103,8 @@ export default function Hranice() {
   const [saved, setSaved] = useState<GameState | null>(null);
   const [state, setState] = useState<GameState | null>(null);
   const [action, setAction] = useState<Action | null>(null);
-  const [event, setEvent] = useState<{ e: GameEvent; n: number } | null>(null);
+  /** what just happened: first played on the map, then told in a popup */
+  const [shown, setShown] = useState<Shown | null>(null);
 
   // the names of last time and a waiting game, only in the browser
   useEffect(() => {
@@ -99,19 +118,57 @@ export default function Hranice() {
   useEffect(() => {
     if (state) storeGame(state);
   }, [state]);
+  // the banner flies, then the colour spreads, then the popup
+  const stage = shown?.anim.stage;
   useEffect(() => {
-    if (!event) return;
-    const id = setTimeout(() => setEvent(null), EVENT_MS);
+    if (!stage || stage === "done") return;
+    const next =
+      stage === "fly" && shown!.anim.success && shown!.anim.changed.length
+        ? "fill"
+        : "done";
+    const id = setTimeout(
+      () => setShown((s) => s && { ...s, anim: { ...s.anim, stage: next } }),
+      stage === "fly" ? FLY_MS : FILL_MS,
+    );
     return () => clearTimeout(id);
-  }, [event]);
-  const show = (e: GameEvent) =>
-    setEvent((old) => ({ e, n: (old?.n ?? 0) + 1 }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stage, shown?.n]);
+  const show = (prev: GameState, next: GameState, e: GameEvent) => {
+    const actor = prev.turn;
+    const to = "country" in e ? e.country : null;
+    const changed = CODES.filter((c) => prev.owner[c] !== next.owner[c]);
+    const success =
+      e.kind === "claimed" ||
+      e.kind === "conquered" ||
+      e.kind === "towerHit" ||
+      e.kind === "capitalFell";
+    const from = to ? launchFrom(prev, actor, to) : null;
+    setShown((old) => ({
+      e,
+      n: (old?.n ?? 0) + 1,
+      actor,
+      anim: {
+        key: String((old?.n ?? 0) + 1),
+        stage: from ? "fly" : "done",
+        from,
+        to,
+        success,
+        color: prev.players[actor].color,
+        prev: prev.owner,
+        changed: to
+          ? [to, ...changed.filter((c) => c !== to)].filter((c) =>
+              changed.includes(c),
+            )
+          : changed,
+      },
+    }));
+  };
   // nobody can move (all around is theirs): the next player
   useEffect(() => {
     if (state?.phase === "play" && !targets(state).length) {
       const [next, e] = skip(state);
       setState(next);
-      show(e);
+      show(state, next, e);
     }
   }, [state]);
 
@@ -139,7 +196,7 @@ export default function Hranice() {
       </div>
     );
 
-  const options = new Set(action ? [] : targets(state));
+  const options = new Set(action || shown ? [] : targets(state));
   const pick = (code: string) => {
     if (state.phase === "capitals") return setState(pickCapital(state, code));
     setAction({ kind: state.owner[code] === null ? "claim" : "battle", code });
@@ -147,23 +204,22 @@ export default function Hranice() {
   const after = ([next, e]: [GameState, GameEvent], asked: string[]) => {
     setAction(null);
     setState({ ...next, asked: [...next.asked, ...asked] });
-    show(e);
+    show(state, next, e);
   };
   const attacking =
     state.phase === "play" &&
     targets(state).some((c) => state.owner[c] !== null);
   const winner = state.winner !== null ? state.players[state.winner] : null;
-  const e = event?.e;
-  const flash =
-    e && "country" in e && e.kind !== "claimFailed" && e.kind !== "defended"
-      ? { code: e.country, key: `${event.n}` }
-      : null;
-  const shake = e?.kind === "towerHit" || e?.kind === "capitalFell";
+  const e = shown?.e;
+  // a capital hit shakes the board
+  const shake =
+    (e?.kind === "towerHit" && stage === "done") ||
+    (e?.kind === "capitalFell" && stage === "fill");
 
   return (
     <main className="hranice mx-auto flex w-full max-w-[110rem] flex-col gap-6 px-4 py-4 lg:flex-row">
       <motion.div
-        key={shake ? `shake${event?.n}` : "map"}
+        key={shake ? `shake${shown?.n}` : "map"}
         animate={
           shake
             ? {
@@ -179,14 +235,16 @@ export default function Hranice() {
           state={state}
           options={options}
           focus={action?.code}
-          flash={flash}
+          anim={shown?.anim}
           onPick={pick}
         />
-        <AnimatePresence>
-          {event && <EventBanner key={event.n} event={event.e} state={state} />}
-        </AnimatePresence>
       </motion.div>
-      <Sidebar state={state} attacking={attacking} onNewGame={leave} />
+      {/* until the popup is closed, the turn shown is still the one that was just played */}
+      <Sidebar
+        state={shown ? { ...state, turn: shown.actor } : state}
+        attacking={attacking}
+        onNewGame={leave}
+      />
 
       <AnimatePresence>
         {action?.kind === "claim" && (
@@ -210,7 +268,16 @@ export default function Hranice() {
             onDone={(won, ids) => after(battle(state, action.code, won), ids)}
           />
         )}
-        {winner && (
+        {shown && stage === "done" && (
+          <EventPopup
+            key={`popup${shown.n}`}
+            event={shown.e}
+            state={state}
+            actor={shown.actor}
+            onClose={() => setShown(null)}
+          />
+        )}
+        {winner && !shown && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

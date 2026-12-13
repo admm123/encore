@@ -516,6 +516,11 @@ export const sk: Messages = {
       isOut: (loser, winner) =>
         `${loser} vypadáva. Celé územie preberá ${winner}.`,
       skipped: (name) => `${name} nemá ťah: hrá ďalší.`,
+      claimedBy: (name, country) => `${name} obsadzuje: ${country}`,
+      conqueredBy: (name, country, from) =>
+        `${name} dobýja: ${country} (doteraz: ${from})`,
+      defendedBy: (name, country) => `${name} si drží: ${country}`,
+      nextTurn: (name) => `Na ťahu: ${name}`,
     },
     winner: (name) => `${name} vládne Európe!`,
     playAgain: "Hrať znova",
