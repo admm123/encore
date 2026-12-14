@@ -1,6 +1,6 @@
 "use client";
 import { motion } from "motion/react";
-import { useT } from "@/i18n/client";
+import { useLocale, useT } from "@/i18n/client";
 import { MAX_NAME_LENGTH } from "@/games/shared/config";
 import { makePlayer } from "@/games/shared/lib/players";
 import type { Player } from "@/games/shared/types";
@@ -23,6 +23,7 @@ export function Setup({
   onResume?: () => void;
 }) {
   const t = useT();
+  const locale = useLocale();
   const h = t.hranice;
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col items-center gap-8 px-4 py-10">
@@ -53,7 +54,7 @@ export function Setup({
           className="font-display text-7xl font-bold tracking-tight text-[#fff6e0] sm:text-8xl"
           style={{ textShadow: "0 6px 0 #f97316, 0 10px 0 #7c2d12" }}
         >
-          Hranice
+          {locale === "sk" ? "Hranice" : "Borders"}
         </motion.h1>
         <p className="mt-4 text-lg font-medium text-white/80">{h.tagline}</p>
       </div>

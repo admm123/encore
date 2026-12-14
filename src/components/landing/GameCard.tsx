@@ -1,7 +1,7 @@
-import { getT } from "@/i18n/server";
+import { getLocale, getT } from "@/i18n/server";
 import Link from "next/link";
 import { DailyCardAction, PlaySign } from "./DailyCardAction";
-import { gameHref, type GameInfo } from "@/games/registry";
+import { gameHref, titleOf, type GameInfo } from "@/games/registry";
 
 const CARD =
   "relative flex h-full flex-col overflow-hidden rounded-2xl border p-4 sm:p-5 short:p-4";
@@ -36,7 +36,7 @@ export async function GameCard({
         {game.daily ? <DailyCardAction slug={game.slug} /> : <PlaySign />}
       </span>
       <span className="font-display mt-3 text-lg font-bold leading-tight short:mt-2">
-        {game.title}
+        {titleOf(game, await getLocale())}
       </span>
       <span className="mt-1 text-xs leading-snug text-white/60">
         {t.games[game.slug].tagline}

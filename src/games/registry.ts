@@ -12,6 +12,8 @@ export type GameInfo = {
   /** which world the game belongs to (see config/tenants.ts) */
   tenant: "songs" | "movies" | "world";
   title: string;
+  /** the name in Slovak, when it differs */
+  titleSk?: string;
   /** Tailwind gradient classes for the game's card */
   gradient: string;
   status: GameStatus;
@@ -60,7 +62,8 @@ export const GAMES: GameInfo[] = [
   {
     slug: "hranice",
     tenant: "world",
-    title: "Hranice",
+    title: "Borders",
+    titleSk: "Hranice",
     gradient: "from-sky-300 via-cyan-500 to-emerald-600",
     // still being built: playable on the developer's computer only
     status: process.env.NODE_ENV === "development" ? "live" : "coming-soon",
@@ -74,3 +77,7 @@ export const dailyGames = (tenant?: GameInfo["tenant"]) =>
   );
 
 export const gameHref = (game: GameInfo) => `/games/${game.slug}`;
+
+/** The game's name in the language of the page. */
+export const titleOf = (game: GameInfo, locale: string) =>
+  (locale === "sk" && game.titleSk) || game.title;

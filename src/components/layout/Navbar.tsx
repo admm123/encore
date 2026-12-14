@@ -1,5 +1,5 @@
 "use client";
-import { useT } from "@/i18n/client";
+import { useLocale, useT } from "@/i18n/client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -7,10 +7,11 @@ import { LanguageSwitch } from "@/components/layout/LanguageSwitch";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { SITE } from "@/config/site";
 import { TENANTS, tenantGames, tenantOf } from "@/config/tenants";
-import { gameHref } from "@/games/registry";
+import { gameHref, titleOf } from "@/games/registry";
 
 export function Navbar() {
   const t = useT();
+  const locale = useLocale();
   const pathname = usePathname();
   const tenant = tenantOf(pathname);
   // the menu lists the current tenant's games only
@@ -77,7 +78,7 @@ export function Navbar() {
                         <GameIcon game={game} className="h-9 w-9" />
                         <span className="min-w-0">
                           <span className="block font-semibold">
-                            {game.title}
+                            {titleOf(game, locale)}
                           </span>
                           <span className="block truncate text-xs text-white/50">
                             {live
