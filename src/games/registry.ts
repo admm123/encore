@@ -65,8 +65,8 @@ export const GAMES: GameInfo[] = [
     title: "Borders",
     titleSk: "Hranice",
     gradient: "from-sky-300 via-cyan-500 to-emerald-600",
-    // still being built: playable on the developer's computer only
-    status: process.env.NODE_ENV === "development" ? "live" : "coming-soon",
+
+    status: "live",
   },
 ];
 
