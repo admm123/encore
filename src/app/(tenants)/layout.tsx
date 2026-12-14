@@ -1,12 +1,6 @@
 import type { ReactNode } from "react";
-import { HomeMusic } from "@/components/HomeMusic";
 
-/** Songs and Movies home pages: the lounge music keeps playing when switching between them. */
+/** The old home pages of each kind of game: they only send visitors on to the arcade. */
 export default function TenantsLayout({ children }: { children: ReactNode }) {
-  return (
-    <>
-      {children}
-      <HomeMusic />
-    </>
-  );
+  return children;
 }

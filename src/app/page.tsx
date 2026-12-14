@@ -1,37 +1,61 @@
 import { getT } from "@/i18n/server";
-import { PhotoCredit } from "@/components/landing/HomeShell";
-import { TenantCard } from "@/components/landing/TenantCard";
-import { LegalLinks } from "@/components/layout/LegalLinks";
-import { TENANTS } from "@/config/tenants";
+import { DailyBanner, GameGrid, LiveStrip } from "@/components/arcade/Arcade";
+import { HomeMusic } from "@/components/HomeMusic";
+import { TENANTS, type TenantId } from "@/config/tenants";
+import { GAMES, dailyGames } from "@/games/registry";
+import { getArcadeStats } from "@/lib/stats/public-stats";
 
-/** Start page: pick a world (songs, movies, …). */
-export default async function StartPage() {
-  const t = await getT();
+/**
+ * The arcade: today's challenge on top, what people are playing right now, then every game.
+ * ?w=songs (movies, world) starts with that kind of game picked.
+ */
+export default async function ArcadePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ w?: string }>;
+}) {
+  const [t, stats, { w }] = await Promise.all([
+    getT(),
+    getArcadeStats(),
+    searchParams,
+  ]);
+  const games = GAMES.filter((g) => g.status === "live");
+  const kinds = TENANTS.map((k) => k.id).filter((k) =>
+    games.some((g) => g.tenant === k),
+  );
+  const initial = kinds.find((k) => k === w) ?? null;
+  const daily = dailyGames()[0];
   return (
-    <main
-      data-home
-      data-picker
-      className="relative isolate flex min-h-[calc(100dvh-var(--nav-h))] flex-col"
-    >
-      <h1 className="font-display px-4 pb-6 pt-8 text-center text-3xl font-extrabold tracking-tight sm:text-4xl short:pb-4 short:pt-5">
-        {t.start.title}
-      </h1>
-      <div className="tenant-picker mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 px-4 sm:px-6 md:flex-row md:gap-6">
-        {TENANTS.map((tenant) => (
-          <TenantCard key={tenant.id} tenant={tenant} />
-        ))}
+    <main className="relative isolate overflow-hidden">
+      {/* soft coloured lights slowly drifting behind everything */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="arc-glow absolute -left-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-fuchsia-600/20 blur-3xl" />
+        <div
+          className="arc-glow absolute -right-40 top-40 h-[32rem] w-[32rem] rounded-full bg-amber-500/15 blur-3xl"
+          style={{ animationDelay: "-6s" }}
+        />
+        <div
+          className="arc-glow absolute bottom-0 left-1/3 h-[30rem] w-[30rem] rounded-full bg-sky-500/15 blur-3xl"
+          style={{ animationDelay: "-12s" }}
+        />
       </div>
-      <div className="px-4 pb-4 pt-5 text-center text-[11px] text-white/30 short:pb-2 short:pt-3">
-        {t.footer.photos}: <PhotoCredit photo="concert" /> ·{" "}
-        <PhotoCredit photo="cinema" />
-        {TENANTS.some((tenant) => tenant.id === "world") && (
-          <>
-            {" "}
-            · <PhotoCredit photo="earth" />
-          </>
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-10">
+        <h1 className="sr-only">{t.start.title}</h1>
+        {daily && (
+          <DailyBanner
+            game={daily}
+            today={daily.slug === "heist" ? (stats?.heistToday ?? null) : null}
+          />
         )}
-        <LegalLinks className="mt-1" />
+        <LiveStrip games={games} stats={stats} />
+        <GameGrid
+          games={games}
+          kinds={kinds as TenantId[]}
+          stats={stats}
+          initial={initial}
+        />
       </div>
+      <HomeMusic />
     </main>
   );
 }

@@ -6,16 +6,13 @@ import { useEffect, useRef, useState } from "react";
 import { LanguageSwitch } from "@/components/layout/LanguageSwitch";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { SITE } from "@/config/site";
-import { TENANTS, tenantGames, tenantOf } from "@/config/tenants";
-import { gameHref, titleOf } from "@/games/registry";
+import { GAMES, gameHref, titleOf } from "@/games/registry";
 
 export function Navbar() {
   const t = useT();
   const locale = useLocale();
   const pathname = usePathname();
-  const tenant = tenantOf(pathname);
-  // the menu lists the current tenant's games only
-  const games = tenant ? tenantGames(tenant) : [];
+  const games = GAMES;
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -43,19 +40,6 @@ export function Navbar() {
         </Link>
 
         <div className="flex h-14 items-center gap-1 sm:gap-3">
-          {/* hidden on the start page (globals.css): the cards are the switch there */}
-          <div className="tenant-switch flex rounded-full bg-white/5 p-1 text-xs font-semibold sm:text-sm">
-            {TENANTS.map((tenantInfo) => (
-              <Link
-                key={tenantInfo.id}
-                href={tenantInfo.href}
-                aria-current={tenantInfo.id === tenant ? "true" : undefined}
-                className={`rounded-full px-2.5 py-1 transition sm:px-3 ${tenantInfo.id === tenant ? "bg-white text-black" : "text-white/60 hover:text-white"}`}
-              >
-                {t.tenants[tenantInfo.id].name}
-              </Link>
-            ))}
-          </div>
           {games.length > 0 && (
             <div className="relative" ref={menuRef}>
               <button

@@ -62,6 +62,37 @@ export const en = {
   },
 
   start: { title: "What are we playing?" },
+  arcade: {
+    all: "All",
+    todaysChallenge: "Today's challenge",
+    newIn: "New one in",
+    play: "Play now",
+    playersToday: (n: number) =>
+      `${full.format(n)} ${plural(n, "player", "players")} today`,
+    escaped: (p: number) => `${p}% got away`,
+    bestHaul: (p: number) => `biggest haul: ${p}% of the vault`,
+    beFirst: "Nobody has played today's yet",
+    playedToday: (n: number) =>
+      `${full.format(n)} ${plural(n, "game", "games")} played today`,
+    quiet: "Fresh start – no games played yet today",
+    live: "Live",
+    lastPlayed: (ago: string) => `played ${ago}`,
+    today: (n: number) => `${full.format(n)} today`,
+    ago: {
+      now: "just now",
+      minutes: (n: number) => `${n} min ago`,
+      hours: (n: number) => `${n} h ago`,
+      days: (n: number) => (n === 1 ? "yesterday" : `${n} days ago`),
+    },
+    streak: (n: number) => `a streak of ${n}`,
+    escapedWith: (p: number) => `escaped with ${p}% of the vault`,
+    caught: "caught by the police",
+    multi: (players: number, top: number) =>
+      `${players} players · the winner scored ${full.format(top)}`,
+    scored: (n: number) =>
+      `scored ${full.format(n)} ${plural(n, "point", "points")}`,
+    finished: "finished a game",
+  },
   daily: {
     label: "Daily",
   },

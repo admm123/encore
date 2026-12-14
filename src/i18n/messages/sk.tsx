@@ -66,6 +66,37 @@ export const sk: Messages = {
   },
 
   start: { title: "Čo si zahráme?" },
+  arcade: {
+    all: "Všetko",
+    todaysChallenge: "Dnešná výzva",
+    newIn: "Ďalšia za",
+    play: "Hrať",
+    playersToday: (n: number) =>
+      `dnes ${full.format(n)} ${plural(n, "hráč", "hráči", "hráčov")}`,
+    escaped: (p: number) => `útek sa podaril: ${p} %`,
+    bestHaul: (p: number) => `najväčší lup: ${p} % trezoru`,
+    beFirst: "Dnešnú výzvu ešte nikto nehral",
+    playedToday: (n: number) =>
+      `dnes ${full.format(n)} ${plural(n, "odohraná hra", "odohrané hry", "odohraných hier")}`,
+    quiet: "Nový deň – dnes sa ešte nehralo",
+    live: "Naživo",
+    lastPlayed: (ago: string) => `hrané ${ago}`,
+    today: (n: number) => `dnes ${full.format(n)}`,
+    ago: {
+      now: "práve teraz",
+      minutes: (n: number) => `pred ${n} min`,
+      hours: (n: number) => `pred ${n} h`,
+      days: (n: number) => (n === 1 ? "včera" : `pred ${n} dňami`),
+    },
+    streak: (n: number) => `séria ${n}`,
+    escapedWith: (p: number) => `útek s lupom ${p} % trezoru`,
+    caught: "polícia zasiahla",
+    multi: (players: number, top: number) =>
+      `${players} ${plural(players, "hráč", "hráči", "hráčov")} · víťaz: ${full.format(top)} b.`,
+    scored: (n: number) =>
+      `${full.format(n)} ${plural(n, "bod", "body", "bodov")}`,
+    finished: "dohraná hra",
+  },
   daily: {
     label: "Denná hra",
   },
